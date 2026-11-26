@@ -4,7 +4,6 @@ import {
   Star,
   ExternalLink,
   ShieldCheck,
-  Sparkles,
   ArrowUpRight,
   ArrowDown,
   ArrowRight,
@@ -21,99 +20,6 @@ import {
 import { Reveal } from '@/components/Reveal';
 import SafeImg from '@/components/SafeImg';
 import { products } from '@/data/storeData';
-
-// Coordinated Streetwear Editorial Color Palette
-// Calibrated for high-contrast accessibility & youthful streetwear energy
-const CARD_THEMES = [
-  {
-    bg: '#D8FF62', // Electric Lime
-    textColor: '#111111',
-    mutedColor: 'rgba(17, 17, 17, 0.72)',
-    starColor: '#111111',
-    pillBg: '#111111',
-    pillText: '#D8FF62',
-    badgeBg: 'rgba(17, 17, 17, 0.1)',
-    border: 'rgba(17, 17, 17, 0.14)',
-    accentName: 'ELECTRIC LIME',
-  },
-  {
-    bg: '#83E7B2', // Mint Green
-    textColor: '#111111',
-    mutedColor: 'rgba(17, 17, 17, 0.72)',
-    starColor: '#111111',
-    pillBg: '#111111',
-    pillText: '#83E7B2',
-    badgeBg: 'rgba(17, 17, 17, 0.1)',
-    border: 'rgba(17, 17, 17, 0.14)',
-    accentName: 'MINT GREEN',
-  },
-  {
-    bg: '#FF9678', // Coral Orange
-    textColor: '#111111',
-    mutedColor: 'rgba(17, 17, 17, 0.74)',
-    starColor: '#111111',
-    pillBg: '#111111',
-    pillText: '#FFFFFF',
-    badgeBg: 'rgba(17, 17, 17, 0.1)',
-    border: 'rgba(17, 17, 17, 0.14)',
-    accentName: 'CORAL ORANGE',
-  },
-  {
-    bg: '#8DE4F5', // Sky Blue
-    textColor: '#111111',
-    mutedColor: 'rgba(17, 17, 17, 0.72)',
-    starColor: '#111111',
-    pillBg: '#111111',
-    pillText: '#8DE4F5',
-    badgeBg: 'rgba(17, 17, 17, 0.1)',
-    border: 'rgba(17, 17, 17, 0.14)',
-    accentName: 'SKY BLUE',
-  },
-  {
-    bg: '#FF78AD', // Bubblegum Pink
-    textColor: '#111111',
-    mutedColor: 'rgba(17, 17, 17, 0.74)',
-    starColor: '#111111',
-    pillBg: '#111111',
-    pillText: '#FF78AD',
-    badgeBg: 'rgba(17, 17, 17, 0.1)',
-    border: 'rgba(17, 17, 17, 0.14)',
-    accentName: 'BUBBLEGUM PINK',
-  },
-  {
-    bg: '#F5E9D8', // Warm Cream
-    textColor: '#111111',
-    mutedColor: 'rgba(17, 17, 17, 0.72)',
-    starColor: '#A70F20',
-    pillBg: '#A70F20',
-    pillText: '#FFFFFF',
-    badgeBg: 'rgba(167, 15, 32, 0.12)',
-    border: 'rgba(17, 17, 17, 0.14)',
-    accentName: 'WARM CREAM',
-  },
-  {
-    bg: '#A70F20', // Deep NALAYAK Red
-    textColor: '#FFFFFF',
-    mutedColor: 'rgba(255, 255, 255, 0.82)',
-    starColor: '#FFE066',
-    pillBg: '#FFFFFF',
-    pillText: '#A70F20',
-    badgeBg: 'rgba(255, 255, 255, 0.18)',
-    border: 'rgba(255, 255, 255, 0.18)',
-    accentName: 'NALAYAK RED',
-  },
-  {
-    bg: '#151515', // Ink Black
-    textColor: '#F5E9D8',
-    mutedColor: 'rgba(245, 233, 216, 0.75)',
-    starColor: '#D8FF62',
-    pillBg: '#D8FF62',
-    pillText: '#151515',
-    badgeBg: 'rgba(255, 255, 255, 0.12)',
-    border: 'rgba(255, 255, 255, 0.15)',
-    accentName: 'INK BLACK',
-  },
-];
 
 export default function CustomerReviews() {
   const [reviewsList, setReviewsList] = useState([]);
@@ -286,6 +192,11 @@ export default function CustomerReviews() {
   const displayedReviews = useMemo(() => {
     return filteredReviews.slice(0, visibleCount);
   }, [filteredReviews, visibleCount]);
+  const averageRating = useMemo(() => {
+    if (!reviewsList.length) return null;
+    const total = reviewsList.reduce((sum, review) => sum + (Number(review.rating) || 0), 0);
+    return (total / reviewsList.length).toFixed(1);
+  }, [reviewsList]);
 
   // Reset pagination when category changes
   const handleCategoryChange = (catId) => {
@@ -376,61 +287,59 @@ export default function CustomerReviews() {
 
   return (
     <section
-      className="py-8 md:py-12 px-4 md:px-8 max-w-[1600px] mx-auto border-t border-line bg-paper"
+      className="py-14 md:py-20 px-4 md:px-8 max-w-[1600px] mx-auto border-t border-line bg-paper"
       data-testid="customer-reviews-section"
       aria-label="Customer Reviews and Verbatim Dispatches"
     >
-      {/* ── 1. SECTION EDITORIAL HEADER ── */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6 md:mb-8 border-b border-line pb-5">
-        <div>
-          {/* Punchy Streetwear Editorial Heading */}
-          <h2 className="font-display font-black uppercase tracking-tight leading-[0.88] text-4xl sm:text-6xl md:text-7xl text-ink">
-            REAL PEOPLE. UNREAL FITS.
+      <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end mb-10 md:mb-14 border-b border-line pb-8 md:pb-10">
+        <div className="max-w-4xl">
+          <div className="flex items-center gap-2 mb-4">
+            <span className="h-2 w-2 bg-[#D8FF62]" />
+            <p className="text-[10px] font-semibold tracking-[0.28em] text-smoke uppercase">NALAYAK COMMUNITY / VERBATIM</p>
+          </div>
+          <h2 className="font-display font-black uppercase tracking-tighter leading-[0.86] text-5xl sm:text-6xl md:text-8xl text-ink">
+            REAL PEOPLE.<br />
+            <span className="text-smoke">UNREAL FITS.</span>
           </h2>
+          <p className="mt-5 max-w-xl text-sm md:text-base leading-relaxed text-smoke">
+            Straight from the people wearing it. Product feedback, community dispatches, and verified Google reviews.
+          </p>
         </div>
 
-        {/* Right Header: Google Trust Pill or Community Status */}
-        <div className="flex flex-col sm:items-end gap-3 self-start lg:self-end">
-          {meta.isLiveGoogle ? (
-            <div className="flex flex-col sm:items-end gap-1.5">
-              <a
-                href={meta.googleMapsUrl || 'https://maps.google.com'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 border border-ink bg-white text-[10px] tracking-[0.25em] text-ink uppercase hover:bg-ink hover:text-paper transition-colors group shadow-sm"
-                data-testid="reviews-trust-badge"
-              >
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="font-bold">GOOGLE BUSINESS REVIEWS</span>
-                <ExternalLink size={11} className="transition-transform group-hover:translate-x-0.5" />
-              </a>
-              {meta.rating && (
-                <p className="text-[11px] font-mono text-smoke">
-                  ★ {meta.rating.toFixed(1)} AVERAGE ACROSS {meta.userRatingsTotal || 0} REVIEWS
-                </p>
-              )}
+        <div className="flex flex-col sm:flex-row lg:flex-col lg:items-end gap-5 lg:gap-4">
+          <div className="flex items-center gap-4">
+            <div className="font-display font-black text-5xl md:text-6xl leading-none text-ink">
+              {meta.isLiveGoogle && meta.rating ? meta.rating.toFixed(1) : averageRating || '—'}
             </div>
-          ) : (
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setSubmitError('');
-                  setIsFeedbackModalOpen(true);
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-ink bg-ink text-paper text-[10px] tracking-widest uppercase font-bold hover:bg-neutral-800 transition-colors shadow-sm"
-              >
-                <MessageSquarePlus size={12} />
-                <span>LEAVE FEEDBACK</span>
-              </button>
+            <div>
+              <div className="flex items-center gap-1 text-ink" aria-label="Customer rating">
+                {[...Array(5)].map((_, index) => (
+                  <Star key={index} size={14} className="fill-current" />
+                ))}
+              </div>
+              <p className="mt-1 text-[10px] tracking-[0.18em] text-smoke uppercase">
+                {meta.isLiveGoogle
+                  ? `${meta.userRatingsTotal || reviewsList.length} VERIFIED REVIEWS`
+                  : `${reviewsList.length} CUSTOMER DISPATCHES`}
+              </p>
             </div>
-          )}
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setSubmitError('');
+              setIsFeedbackModalOpen(true);
+            }}
+            className="inline-flex w-fit items-center gap-2 bg-ink px-5 py-3 text-[10px] font-bold tracking-[0.2em] uppercase text-paper transition-colors hover:bg-neutral-700"
+          >
+            <MessageSquarePlus size={13} />
+            <span>LEAVE A REVIEW</span>
+          </button>
         </div>
       </div>
 
-      {/* ── 2. CATEGORY FILTER BAR ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-3 border-b border-line/60">
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Review categories">
+      <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="no-scrollbar flex max-w-full items-center gap-6 overflow-x-auto border-b border-line" role="tablist" aria-label="Review categories">
           {categories.map((c) => {
             const active = activeCategory === c.id;
             const count =
@@ -451,19 +360,20 @@ export default function CustomerReviews() {
                 aria-selected={active}
                 onClick={() => handleCategoryChange(c.id)}
                 data-testid={`reviews-filter-${c.id}`}
-                className={`text-[10px] tracking-[0.2em] uppercase px-3 py-2 border transition-all duration-200 ${
+                className={`relative shrink-0 py-3 text-[10px] tracking-[0.18em] uppercase transition-colors ${
                   active
-                    ? 'border-ink bg-ink text-paper font-semibold shadow-sm'
-                    : 'border-line bg-white/70 text-smoke hover:text-ink hover:border-ink/50'
+                    ? 'font-bold text-ink after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[2px] after:bg-ink'
+                    : 'text-smoke hover:text-ink'
                 }`}
               >
-                {c.label} ({count})
+                {c.label}<span className="ml-1.5 text-[9px] opacity-60">{count}</span>
               </button>
             );
           })}
         </div>
-
-
+        <p className="shrink-0 text-[10px] font-mono tracking-widest text-smoke uppercase">
+          {loading ? 'LOADING DISPATCHES' : `${filteredReviews.length} DISPATCH${filteredReviews.length === 1 ? '' : 'ES'}`}
+        </p>
       </div>
 
       {/* ── 3. REVIEWS GRID OR RESTRAINED EMPTY / LOADING STATE ── */}
@@ -518,302 +428,124 @@ export default function CustomerReviews() {
           </button>
         </div>
       ) : (
-        /* Review Grid */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
+        <div className="columns-1 md:columns-2 xl:columns-3 gap-5">
           {displayedReviews.map((review, index) => {
             const hasProduct = isProductReview(review);
-            const theme = CARD_THEMES[index % CARD_THEMES.length];
             const imageSrc = hasProduct ? getProductImage(review) : null;
             const productLink = hasProduct ? getProductUrl(review) : null;
             const isGoogle = review.source === 'google';
 
             return (
-              <Reveal key={review.id} delay={0.05 + (index % 3) * 0.08}>
+              <Reveal key={review.id} delay={0.04 + (index % 3) * 0.06} className="mb-5 break-inside-avoid">
                 <article
-                  className="group relative flex flex-col h-full rounded-2xl md:rounded-3xl overflow-hidden border border-line bg-white shadow-sm hover:shadow-xl transition-all duration-300 ease-out hover:-translate-y-1.5 focus-within:ring-2 focus-within:ring-ink"
+                  className="group relative overflow-hidden border border-line bg-white transition-shadow duration-300 hover:shadow-lg focus-within:ring-2 focus-within:ring-ink"
                   data-testid={`review-card-${review.id}`}
                 >
-                  {/* ── CARD VARIANT 1: PRODUCT-SPECIFIC CUSTOMER REVIEW ── */}
-                  {hasProduct && imageSrc ? (
-                    <>
-                      {/* UPPER HALF: GENUINE PRODUCT PHOTOGRAPHY */}
-                      <div className="relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-neutral-900 flex-shrink-0">
-                        <SafeImg
-                          id={imageSrc}
-                          w={900}
-                          alt={`${review.author} review for ${review.piece}`}
-                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                        />
+                  {hasProduct && imageSrc && (
+                    <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100">
+                      <SafeImg
+                        id={imageSrc}
+                        w={900}
+                        alt={`${review.author} review for ${review.piece}`}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <span className="absolute left-4 top-4 bg-ink px-2.5 py-1.5 text-[9px] font-semibold tracking-[0.18em] text-paper uppercase">
+                        PRODUCT REVIEW
+                      </span>
+                      {review.is_verified_buyer && (
+                        <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 bg-paper px-2.5 py-1.5 text-[9px] font-semibold tracking-[0.12em] text-ink uppercase">
+                          <ShieldCheck size={11} />
+                          VERIFIED BUYER
+                        </span>
+                      )}
+                    </div>
+                  )}
 
-                        {/* Gradient overlay for contrast */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/25 pointer-events-none" />
-
-                        {/* Top Floating Badges */}
-                        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 z-10 pointer-events-none">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono tracking-wider uppercase font-semibold bg-black/75 backdrop-blur-md text-white border border-white/15 shadow-sm">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#D8FF62]" />
-                            {review.tag || review.categoryLabel || 'ATELIER PIECE'}
-                          </span>
-
-                          {/* Strictly only show Verified Buyer if confirmed by backend */}
-                          {review.is_verified_buyer && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] tracking-wider uppercase font-bold bg-white/95 backdrop-blur-md text-ink shadow-sm">
-                              <Sparkles size={11} className="text-[#A70F20]" />
-                              <span>VERIFIED BUYER</span>
-                            </span>
-                          )}
+                  <div className="p-5 sm:p-6">
+                    <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
+                      <div className="flex min-w-0 items-center gap-3">
+                        {review.avatar_url ? (
+                          <SafeImg
+                            id={review.avatar_url}
+                            w={100}
+                            alt={review.author}
+                            className="h-10 w-10 shrink-0 border border-line object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-ink font-display text-xs font-black text-paper">
+                            {review.initials || review.author?.slice(0, 2).toUpperCase() || 'NV'}
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <h3 className="truncate font-display text-sm font-black uppercase tracking-tight text-ink">
+                            {review.author}
+                          </h3>
+                          <p className="mt-1 truncate text-[10px] font-mono tracking-wide text-smoke uppercase">
+                            {review.location || (isGoogle ? 'Google Review' : 'NALAYAK Community')} · {review.date || 'RECENT'}
+                          </p>
                         </div>
+                      </div>
+                      <span className="shrink-0 text-[9px] font-semibold tracking-[0.14em] text-smoke uppercase">
+                        {isGoogle ? 'GOOGLE' : 'ATELIER'}
+                      </span>
+                    </div>
 
-                        {/* Hover Quick-Inspect Pill */}
+                    <div className="mt-4 flex items-center gap-1" aria-label={`${review.rating || 5} out of 5 stars`}>
+                      {[...Array(5)].map((_, starIndex) => (
+                        <Star
+                          key={starIndex}
+                          size={13}
+                          className={starIndex < (review.rating || 5) ? 'fill-ink text-ink' : 'text-neutral-300'}
+                        />
+                      ))}
+                      <span className="ml-1.5 text-[10px] font-mono font-semibold text-smoke">
+                        {(review.rating || 5)}.0
+                      </span>
+                    </div>
+
+                    {review.highlight && (
+                      <h4 className="mt-4 font-display text-lg font-black uppercase leading-tight tracking-tight text-ink">
+                        “{review.highlight}”
+                      </h4>
+                    )}
+                    <blockquote className="mt-3 text-sm leading-relaxed text-neutral-700">
+                      “{review.quote}”
+                    </blockquote>
+
+                    <div className="mt-5 flex min-h-9 items-center justify-between gap-3 border-t border-line pt-4">
+                      {productLink ? (
+                        <Link to={productLink} className="inline-flex min-w-0 items-center gap-1.5 text-[10px] font-bold tracking-[0.12em] text-ink uppercase hover:underline">
+                          <Shirt size={12} className="shrink-0" />
+                          <span className="truncate">{review.piece}</span>
+                          <ArrowUpRight size={11} className="shrink-0" />
+                        </Link>
+                      ) : (
+                        <span className="text-[9px] font-mono tracking-[0.12em] text-smoke uppercase">
+                          {isGoogle ? 'VERIFIED GOOGLE REVIEW' : 'COMMUNITY DISPATCH'}
+                        </span>
+                      )}
+
+                      {isGoogle && (review.attribution_url || meta.googleMapsUrl) ? (
+                        <a
+                          href={review.attribution_url || meta.googleMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex shrink-0 items-center gap-1 text-[10px] font-semibold tracking-widest text-ink uppercase hover:underline"
+                        >
+                          MAPS <ExternalLink size={10} />
+                        </a>
+                      ) : (
                         <button
                           type="button"
                           onClick={() => setSelectedReview(review)}
-                          aria-label={`Inspect full review by ${review.author}`}
-                          className="absolute bottom-3 right-3 z-10 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-mono tracking-wider uppercase font-bold bg-white text-ink shadow-lg hover:bg-ink hover:text-white"
+                          aria-label={`Read full review by ${review.author}`}
+                          className="inline-flex shrink-0 items-center gap-1 text-[10px] font-semibold tracking-widest text-ink uppercase hover:underline"
                         >
-                          <span>SPECS & VERBATIM</span>
-                          <ArrowUpRight size={11} />
+                          FULL REVIEW <ArrowRight size={11} />
                         </button>
-                      </div>
-
-                      {/* LOWER HALF: VIBRANT EDITORIAL COLOUR BLOCK */}
-                      <div
-                        className="p-5 sm:p-6 md:p-7 flex flex-col justify-between flex-grow transition-colors duration-200"
-                        style={{
-                          backgroundColor: theme.bg,
-                          color: theme.textColor,
-                        }}
-                      >
-                        <div>
-                          {/* Customer Identity Row */}
-                          <div
-                            className="flex items-center justify-between gap-3 pb-3 border-b"
-                            style={{ borderColor: theme.border }}
-                          >
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              {review.avatar_url ? (
-                                <SafeImg
-                                  id={review.avatar_url}
-                                  w={100}
-                                  alt={review.author}
-                                  className="w-10 h-10 rounded-full object-cover border-2 border-black/15 shadow-sm flex-shrink-0"
-                                />
-                              ) : (
-                                <div
-                                  className="w-10 h-10 rounded-full font-display font-black text-xs flex items-center justify-center border-2 border-black/15 shadow-sm flex-shrink-0"
-                                  style={{ backgroundColor: theme.pillBg, color: theme.pillText }}
-                                >
-                                  {review.initials || 'NV'}
-                                </div>
-                              )}
-
-                              <div className="min-w-0">
-                                <div className="flex items-center gap-1.5">
-                                  <h4 className="font-display font-black text-sm uppercase tracking-tight truncate leading-tight">
-                                    {review.author}
-                                  </h4>
-                                  {review.is_verified_buyer && (
-                                    <ShieldCheck size={13} className="flex-shrink-0 opacity-80" />
-                                  )}
-                                </div>
-                                <p
-                                  className="text-[11px] font-mono tracking-wide truncate mt-0.5"
-                                  style={{ color: theme.mutedColor }}
-                                >
-                                  {review.location || 'Community Review'} · {review.date || 'RECENT'}
-                                </p>
-                              </div>
-                            </div>
-
-                            <div
-                              className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center border shadow-xs"
-                              style={{
-                                borderColor: theme.border,
-                                backgroundColor: theme.badgeBg,
-                                color: theme.textColor,
-                              }}
-                              title="NALAYAK Atelier Verbatim"
-                            >
-                              <span className="font-serif text-sm leading-none select-none">✦</span>
-                            </div>
-                          </div>
-
-                          {/* Star Rating */}
-                          <div className="flex items-center gap-1 mt-3.5 mb-2.5" aria-label={`${review.rating || 5} out of 5 stars`}>
-                            {[...Array(5)].map((_, i) => (
-                              <Star
-                                key={i}
-                                size={13}
-                                className={i < (review.rating || 5) ? 'fill-current' : 'opacity-25'}
-                                style={{ color: theme.starColor }}
-                              />
-                            ))}
-                            <span className="text-xs font-mono font-bold ml-1 tracking-tight">
-                              {(review.rating || 5)}.0
-                            </span>
-                          </div>
-
-                          {/* Editorial Headline */}
-                          {review.highlight && (
-                            <h3 className="font-display font-black uppercase text-base sm:text-lg tracking-tight leading-snug line-clamp-2 mb-2">
-                              “{review.highlight}”
-                            </h3>
-                          )}
-
-                          {/* Authentic Review Excerpt */}
-                          <blockquote
-                            className="text-xs sm:text-sm leading-relaxed line-clamp-3 mb-5 font-normal"
-                            style={{ color: theme.textColor }}
-                          >
-                            “{review.quote}”
-                          </blockquote>
-                        </div>
-
-                        {/* Bottom Garment Link & Full Details Button */}
-                        <div
-                          className="pt-3 border-t flex items-center justify-between gap-2 text-xs"
-                          style={{ borderColor: theme.border }}
-                        >
-                          {productLink ? (
-                            <Link
-                              to={productLink}
-                              className="group/link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all duration-200 shadow-sm"
-                              style={{
-                                backgroundColor: theme.pillBg,
-                                color: theme.pillText,
-                              }}
-                            >
-                              <span className="truncate max-w-[170px] sm:max-w-[200px]">
-                                {review.piece}
-                              </span>
-                              <ArrowUpRight
-                                size={11}
-                                className="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                              />
-                            </Link>
-                          ) : (
-                            <span
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
-                              style={{
-                                backgroundColor: theme.badgeBg,
-                                color: theme.textColor,
-                              }}
-                            >
-                              {review.piece || 'ATELIER FIT'}
-                            </span>
-                          )}
-
-                          <button
-                            type="button"
-                            onClick={() => setSelectedReview(review)}
-                            className="text-[10px] font-mono tracking-wider uppercase font-semibold underline underline-offset-4 hover:opacity-75 transition-opacity"
-                            style={{ color: theme.textColor }}
-                          >
-                            FULL DETAILS
-                          </button>
-                        </div>
-                      </div>
-                    </>
-                  ) : (
-                    /* ── CARD VARIANT 2: UNIVERSAL REVIEW (GOOGLE BUSINESS / GENERAL BRAND) ── */
-                    <div className="p-6 sm:p-7 flex flex-col justify-between flex-grow bg-white">
-                      <div>
-                        {/* Header: Reviewer Identity & Source Badge */}
-                        <div className="flex items-center justify-between gap-3 pb-4 border-b border-line/70">
-                          <div className="flex items-center gap-3 min-w-0">
-                            {review.avatar_url ? (
-                              <img
-                                src={review.avatar_url}
-                                alt={review.author}
-                                className="w-10 h-10 rounded-full object-cover border border-line shadow-xs flex-shrink-0"
-                                onError={(e) => {
-                                  e.target.style.display = 'none';
-                                }}
-                              />
-                            ) : (
-                              <div className="w-10 h-10 rounded-full bg-ink text-paper font-display font-black text-xs flex items-center justify-center border border-ink shadow-xs flex-shrink-0">
-                                {review.initials || 'GV'}
-                              </div>
-                            )}
-
-                            <div className="min-w-0">
-                              <h4 className="font-display font-black text-sm uppercase tracking-tight truncate leading-tight text-ink">
-                                {review.author}
-                              </h4>
-                              <p className="text-[11px] font-mono text-smoke tracking-wide truncate mt-0.5">
-                                {review.date || 'RECENT'}
-                              </p>
-                            </div>
-                          </div>
-
-                          {/* Source Attribution Badge */}
-                          {isGoogle ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-blue-50 text-blue-700 border border-blue-200">
-                              <span className="font-serif font-black text-xs">G</span>
-                              <span>GOOGLE</span>
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-neutral-100 text-ink border border-line">
-                              <span>✦ ATELIER</span>
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Rating Row */}
-                        <div className="flex items-center gap-1 mt-4 mb-3" aria-label={`${review.rating || 5} out of 5 stars`}>
-                          {[...Array(5)].map((_, i) => (
-                            <Star
-                              key={i}
-                              size={14}
-                              className={i < (review.rating || 5) ? 'fill-ink text-ink' : 'text-neutral-200'}
-                            />
-                          ))}
-                          <span className="text-xs font-mono font-bold ml-1.5 text-ink tracking-tight">
-                            {(review.rating || 5)}.0 / 5.0
-                          </span>
-                        </div>
-
-                        {/* Headline if present */}
-                        {review.highlight && (
-                          <h3 className="font-display font-black uppercase text-base sm:text-lg tracking-tight leading-snug text-ink mb-2">
-                            “{review.highlight}”
-                          </h3>
-                        )}
-
-                        {/* Verbatim Review Quote */}
-                        <blockquote className="text-xs sm:text-sm text-neutral-800 leading-relaxed font-normal mb-4 font-sans">
-                          “{review.quote}”
-                        </blockquote>
-                      </div>
-
-                      {/* Universal Card Footer */}
-                      <div className="pt-3 border-t border-line/60 flex items-center justify-between text-xs">
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-smoke">
-                          {isGoogle ? 'VERIFIED GOOGLE BUSINESS REVIEW' : 'ATELIER COMMUNITY DISPATCH'}
-                        </span>
-
-                        {isGoogle && (review.attribution_url || meta.googleMapsUrl) ? (
-                          <a
-                            href={review.attribution_url || meta.googleMapsUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase text-ink hover:underline"
-                          >
-                            <span>MAPS</span>
-                            <ExternalLink size={10} />
-                          </a>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => setSelectedReview(review)}
-                            className="text-[10px] font-mono uppercase font-semibold text-smoke hover:text-ink hover:underline"
-                          >
-                            READ FULL
-                          </button>
-                        )}
-                      </div>
+                      )}
                     </div>
-                  )}
+                  </div>
                 </article>
               </Reveal>
             );

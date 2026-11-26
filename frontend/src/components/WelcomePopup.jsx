@@ -51,6 +51,11 @@ export default function WelcomePopup() {
     setSubmitting(true);
 
     try {
+      if (!supabase) {
+        toast.error('Welcome signups are unavailable until Supabase is configured.');
+        return;
+      }
+
       const { error } = await supabase
         .from('welcome_signups')
         .insert({

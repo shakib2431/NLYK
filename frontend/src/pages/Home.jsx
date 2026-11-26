@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import Marquee from 'react-fast-marquee';
 import { toast } from 'sonner';
 import SafeImg from '@/components/SafeImg';
@@ -16,104 +16,96 @@ import CustomerReviews from '@/components/CustomerReviews';
 import { useSeo } from '@/hooks/useSeo';
 
 
-function Hero() {
-  const ref = useRef(null);
+const HERO_FALLBACK_IMAGES = [
+  '/hero/hero-chaos-edit.jpg',
+  '/hero/hero-after-hours.jpg',
+  '/hero/hero-everyday-nalayak.jpg',
+];
+
+function Hero({ products = [] }) {
   const [slide, setSlide] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  });
+  const slides = useMemo(() => {
+    const catalogSlides = (products || [])
+      .filter((product) => product.status !== 'archived')
+      .slice(0, 12)
+      .map((product) => ({
+        image: product.images?.[0] || product.image || HERO_FALLBACK_IMAGES[0],
+        name: product.name || 'NALAYAK ORIGINAL',
+        price: product.price,
+        to: `/product/${product.slug || product.id}`,
+      }));
 
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
-
-  const slides = [
-    {
-      desktop: '/hero/hero-chaos-edit.jpg',
-      mobile: '/hero/hero-chaos-edit.jpg',
-      headline: ['NOT FOR', 'EVERYONE.'],
-      copy: 'Clothes for people who were never interested in fitting in.',
-    },
-    {
-      desktop: '/hero/hero-after-hours.jpg',
-      mobile: '/hero/hero-after-hours.jpg',
-      headline: ['AFTER', 'HOURS.'],
-      copy: 'Stealth boxy cuts engineered for the plans that start past midnight.',
-    },
-    {
-      desktop: '/hero/hero-everyday-nalayak.jpg',
-      mobile: '/hero/hero-everyday-nalayak.jpg',
-      headline: ['DAILY', 'DISRESPECT.'],
-      copy: 'Heavyweight combed cotton. Pre-shrunk so your size stays your size.',
-    },
-  ];
+    return catalogSlides.length
+      ? catalogSlides
+      : HERO_FALLBACK_IMAGES.map((image, index) => ({
+          image,
+          name: ['CHAOS EDIT', 'AFTER HOURS', 'EVERYDAY NALAYAK'][index],
+          price: null,
+          to: '/new-arrivals',
+        }));
+  }, [products]);
+  const safeSlides = slides?.length
+    ? slides
+    : HERO_FALLBACK_IMAGES.map((image, index) => ({
+          image,
+          name: ['CHAOS EDIT', 'AFTER HOURS', 'EVERYDAY NALAYAK'][index],
+          price: null,
+          to: '/new-arrivals',
+        }));
 
   useEffect(() => {
-    if (paused) return;
     const timer = setInterval(() => {
-      setSlide((current) => (current + 1) % slides.length);
-    }, 5500);
+      setSlide((current) => (current + 1) % safeSlides.length);
+    }, 4200);
 
     return () => clearInterval(timer);
-  }, [paused, slides.length]);
+  }, [safeSlides.length]);
 
-  const currentSlide = slides[slide];
+  const currentSlide = safeSlides[slide] || safeSlides[0];
+
+  const handlePointerMove = (event) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    setPointer({
+      x: ((event.clientX - bounds.left) / bounds.width - 0.5) * 2,
+      y: ((event.clientY - bounds.top) / bounds.height - 0.5) * 2,
+    });
+  };
 
   return (
     <section
-      ref={ref}
-      className="relative h-[92vh] min-h-[620px] overflow-hidden bg-ink"
+      className="relative h-[100svh] min-h-[680px] overflow-hidden bg-ink"
       data-testid="hero"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseLeave={() => {
+        setPointer({ x: 0, y: 0 });
+      }}
+      onMouseMove={handlePointerMove}
     >
-      <motion.div
-        className="absolute inset-0"
-        style={{ y, scale }}
-      >
-        <picture>
-          <source
-            media="(max-width: 768px)"
-            srcSet={currentSlide.mobile}
-          />
-          <motion.img
-            key={currentSlide.desktop}
-            src={currentSlide.desktop}
-            alt="NALAYAK AW26 campaign — the wrong crowd"
-            className="h-full w-full object-cover opacity-95"
-            loading={slide === 0 ? 'eager' : 'lazy'}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-          />
-        </picture>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_48%,rgba(244,241,234,0.16),transparent_24%),linear-gradient(110deg,#111111_0%,#111111_58%,#1b1b1b_100%)]" />
+      <div
+        className="absolute -right-[12%] top-[-35%] h-[95%] w-[75%] rounded-full border border-paper/10"
+        style={{ transform: `translate(${pointer.x * -8}px, ${pointer.y * -8}px) rotate(-12deg)` }}
+      />
+      <div
+        className="absolute right-[8%] top-[9%] h-[70%] w-[52%] rounded-full border border-paper/10"
+        style={{ transform: `translate(${pointer.x * 10}px, ${pointer.y * 10}px) rotate(18deg)` }}
+      />
 
-        {/* High-legibility gradient overlays */}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/30 to-transparent" />
-      </motion.div>
-
-      <div className="relative z-10 h-full flex flex-col justify-end pb-12 md:pb-20 px-4 md:px-8 max-w-[1600px] mx-auto w-full">
+      <div className="relative z-10 h-full max-w-[1600px] mx-auto w-full px-4 md:px-8 grid md:grid-cols-[52%_48%] items-center">
         <motion.div
-          key={slide}
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease }}
-          className="max-w-3xl"
+          initial={{ opacity: 0, x: -24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease }}
+          className="relative z-20 pt-12 md:pt-0 max-w-3xl"
         >
-
-
-          <h1 className="font-display font-black uppercase tracking-tighter leading-[0.85] text-paper text-[12vw] sm:text-[9vw] md:text-[6.2vw] text-balance">
-            {currentSlide.headline.map((line, idx) => (
-              <span key={idx} className="block">
-                {line}
-              </span>
-            ))}
+          <p className="mb-5 text-[10px] tracking-[0.38em] text-paper/55">AW26 — THE WRONG CROWD</p>
+          <h1 className="font-display font-black uppercase tracking-tighter leading-[0.78] text-paper text-[15vw] sm:text-[11vw] md:text-[7.2vw]">
+            <span className="block">NOT FOR</span>
+            <span className="block text-paper/92">EVERYONE.</span>
           </h1>
-
-          <p className="mt-4 md:mt-5 text-sm md:text-base text-paper/80 max-w-md leading-relaxed font-sans">
-            {currentSlide.copy}
+          <p className="mt-6 text-sm md:text-base text-paper/70 max-w-md leading-relaxed">
+            Clothes for people who were never interested in fitting in.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -124,41 +116,76 @@ function Hero() {
             >
               {hero.primary.label}
             </Link>
-
             <Link
               to={hero.secondary.to}
               data-testid="hero-explore-btn"
-              className="border border-paper text-paper px-8 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-paper hover:text-ink transition-colors duration-300"
+              className="border border-paper/70 text-paper px-8 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-paper hover:text-ink transition-colors duration-300"
             >
               {hero.secondary.label}
             </Link>
           </div>
         </motion.div>
 
-        {/* Slide Selector & Progress Indicators */}
-        <div className="mt-10 pt-6 border-t border-paper/15 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            {slides.map((s, idx) => (
-              <button
-                key={idx}
-                onClick={() => setSlide(idx)}
-                data-testid={`hero-slide-indicator-${idx}`}
-                aria-label={`Go to slide ${idx + 1}`}
-                className="group flex items-center gap-2 text-[10px] tracking-[0.25em] font-medium transition-colors"
+        <div className="absolute md:relative inset-y-0 right-0 w-[62%] md:w-full flex items-center justify-center perspective-[1400px]">
+          <div
+            className="relative h-[66vh] min-h-[440px] max-h-[760px] w-[92%] md:w-[88%] transition-transform duration-700"
+            style={{
+              transform: `rotateY(${pointer.x * -5}deg) rotateX(${pointer.y * 3}deg)`,
+              transformStyle: 'preserve-3d',
+            }}
+          >
+            <AnimatePresence mode="sync">
+              <motion.div
+                key={`${currentSlide.image}-${slide}`}
+                className="absolute left-[8%] top-[4%] z-30 h-[88%] w-[84%] overflow-hidden rounded-sm border border-paper/25 bg-[#dedbd3] shadow-[0_40px_100px_rgba(0,0,0,0.55)]"
+                initial={{ opacity: 0, x: 110, rotateY: -24, scale: 0.92, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, x: 0, rotateY: 0, scale: 1, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, x: -90, rotateY: 20, scale: 0.94, filter: 'blur(6px)' }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformStyle: 'preserve-3d', backfaceVisibility: 'hidden' }}
               >
-                <span className={slide === idx ? 'text-paper font-bold' : 'text-paper/40 group-hover:text-paper/80'}>
-                  0{idx + 1}
-                </span>
-                <span
-                  className={`h-[2px] transition-all duration-300 ${
-                    slide === idx ? 'w-10 md:w-16 bg-paper' : 'w-4 md:w-6 bg-paper/20 group-hover:bg-paper/50'
-                  }`}
-                />
-              </button>
-            ))}
+                <Link to={currentSlide.to} aria-label={`Shop ${currentSlide.name}`} className="block h-full w-full">
+                  <img
+                    src={currentSlide.image}
+                    alt={currentSlide.name}
+                    className="h-full w-full object-cover"
+                    loading={slide === 0 ? 'eager' : 'lazy'}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/90 via-ink/30 to-transparent px-5 pb-6 pt-24 md:px-8 md:pb-8">
+                    <div>
+                      <p className="text-[9px] tracking-[0.28em] text-paper/65">THE WRONG CROWD / {String(slide + 1).padStart(2, '0')}</p>
+                      <p className="mt-2 text-sm md:text-base font-medium tracking-[0.12em] text-paper">{currentSlide.name}</p>
+                    </div>
+                    {currentSlide.price ? (
+                      <p className="text-xs md:text-sm text-paper">₹{currentSlide.price}</p>
+                    ) : null}
+                  </div>
+                </Link>
+              </motion.div>
+            </AnimatePresence>
           </div>
+        </div>
 
-
+        <div className="absolute z-40 left-4 right-4 md:left-8 md:right-8 bottom-7 flex items-center gap-5">
+          <span className="shrink-0 text-[10px] tracking-[0.28em] text-paper/65">
+            {String(slide + 1).padStart(2, '0')} / {String(safeSlides.length).padStart(2, '0')}
+          </span>
+          <div
+            className="h-px flex-1 overflow-hidden bg-paper/25"
+            role="progressbar"
+            aria-label="Featured products"
+            aria-valuemin={0}
+            aria-valuemax={safeSlides.length}
+            aria-valuenow={slide + 1}
+          >
+            <motion.div
+              key={slide}
+              className="h-full origin-left bg-paper"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 4.2, ease: 'linear' }}
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -543,7 +570,7 @@ export default function Home() {
   return (
     <main>
       {/* 1. Campaign Hero */}
-      <Hero />
+      <Hero products={products} />
 
       {/* 2. Editorial Marquee */}
       <EditorialMarquee />
