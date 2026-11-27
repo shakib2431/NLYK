@@ -146,3 +146,38 @@
     animation: none;
   }
 }
+
+/* ── NAलAYAK Announcement Marquee ─────────────────────────────────────────── */
+@keyframes nlyk-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.nlyk-marquee-track {
+  will-change: transform;
+  animation: nlyk-marquee-scroll 42s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nlyk-marquee-viewport:hover .nlyk-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nlyk-marquee-track {
+    animation: none;
+    transform: translate3d(0, 0, 0);
+  }
+  .nlyk-marquee-viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nlyk-marquee-viewport::-webkit-scrollbar {
+    display: none;
+  }
+}

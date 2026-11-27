@@ -60,15 +60,15 @@ export const megaMenuData = {
         to: '/new-arrivals',
       },
       {
-        title: 'GRAPHIC TEES',
-        subtitle: '240 GSM DROP-SHOULDER',
-        image: '/products/devanagari-chaos-tee-front.jpg',
-        to: '/tees',
+        title: 'CRIMSON DRAGON HOODIE',
+        subtitle: '450 GSM BOX-CUT FLEECE',
+        image: '/products/crimson-dragon-hoodie-front.jpg',
+        to: '/product/crimson-dragon-hoodie',
       },
       {
-        title: 'STEALTH HOODIES',
-        subtitle: '450 GSM BOX-CUT FLEECE',
-        image: '/products/after-hours-stealth-hoodie-front.jpg',
+        title: 'WARRIOR & CITY CREWS',
+        subtitle: 'HEAVYWEIGHT CREWNECKS',
+        image: '/products/nalayak-warrior-sweatshirt-front.jpg',
         to: '/hoodies',
       },
       {
@@ -97,21 +97,9 @@ export const megaMenuData = {
     viewAllText: 'EXPLORE FULL CATALOGUE',
     items: [
       {
-        title: 'TEES',
-        subtitle: '240 GSM COMBED COTTON',
-        image: '/products/devanagari-chaos-tee-front.jpg',
-        to: '/tees',
-      },
-      {
-        title: 'SHIRTS',
-        subtitle: 'HEAVYWEIGHT TWILL & RELAXED',
-        image: 'photo-1596755094514-f87e34085b2c',
-        to: '/shirts',
-      },
-      {
         title: 'HOODIES',
         subtitle: '450 GSM BRUSHED FLEECE',
-        image: '/products/after-hours-stealth-hoodie-front.jpg',
+        image: '/products/crimson-dragon-hoodie-front.jpg',
         to: '/hoodies',
       },
       {
@@ -140,15 +128,15 @@ export const megaMenuData = {
     viewAllText: 'EXPLORE MEN’S STREETWEAR',
     items: [
       {
-        title: 'BOXY TEES',
-        subtitle: 'DROP-SHOULDER CUTS',
-        image: '/products/devanagari-chaos-tee-front.jpg',
-        to: '/tees',
+        title: 'IN CITY CREWNECK',
+        subtitle: '450 GSM FLEECE',
+        image: '/products/nalayak-in-city-sweatshirt-front.jpg',
+        to: '/product/nalayak-in-city-crewneck',
       },
       {
         title: 'OVERSIZED HOODIES',
         subtitle: '450 GSM STEALTH FLEECE',
-        image: '/products/after-hours-stealth-hoodie-front.jpg',
+        image: '/products/crimson-dragon-hoodie-front.jpg',
         to: '/hoodies',
       },
       {
@@ -177,15 +165,15 @@ export const megaMenuData = {
     viewAllText: 'EXPLORE WOMEN’S STREETWEAR',
     items: [
       {
-        title: 'HER CHAOS BABY TEE',
-        subtitle: 'RIBBED CROPPED FIT',
-        image: '/her-chaos-crop-tee-white.png',
-        to: '/women',
+        title: 'WARRIOR CREWNECK',
+        subtitle: 'CROPPED BOXY FIT',
+        image: '/products/nalayak-warrior-sweatshirt-front.jpg',
+        to: '/product/nalayak-warrior-crewneck',
       },
       {
         title: 'BOYFRIEND HOODIES',
         subtitle: 'RELAXED UNISEX DRAPING',
-        image: '/products/after-hours-stealth-hoodie-front.jpg',
+        image: '/products/crimson-dragon-hoodie-front.jpg',
         to: '/hoodies',
       },
       {
@@ -219,7 +207,7 @@ export default function MegaMenu({ activeMenu, onClose, onMouseEnter, onMouseLea
     ? categories.filter((c) => c.is_active !== false).map((c) => ({
         title: c.name || c.title || (c.slug ? c.slug.toUpperCase() : 'CATEGORY'),
         subtitle: c.subtitle || c.kicker || c.desc || '',
-        image: c.image || '/products/devanagari-chaos-tee-front.jpg',
+        image: c.image || '/products/crimson-dragon-hoodie-front.jpg',
         to: c.to || (c.slug === 'custom-design' ? '/custom-design' : `/${c.slug}`),
       }))
     : staticMenu.items;

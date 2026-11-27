@@ -1,10 +1,9 @@
-import Marquee from 'react-fast-marquee';
 import { useEffect, useState, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Search, Heart, User, ShoppingBag, Menu, ChevronDown } from 'lucide-react';
 import { AnimatePresence } from 'framer-motion';
-import { site } from '@/data/storeData';
 import { useStore } from '@/context/StoreContext';
+import AnnouncementMarquee from '@/components/AnnouncementMarquee';
 import MobileNav from '@/components/MobileNav';
 import MegaMenu from '@/components/MegaMenu';
 
@@ -72,21 +71,7 @@ export default function Header() {
 
   return (
     <>
-      <div
-        className="bg-ink text-paper py-2 overflow-hidden"
-        data-testid="announcement-bar"
-      >
-        <Marquee speed={35} gradient={false} pauseOnHover>
-          {[...Array(4)].map((_, i) => (
-            <span
-              key={i}
-              className="mx-10 text-[10px] md:text-[11px] tracking-[0.25em] font-medium whitespace-nowrap"
-            >
-              {site.announcement}
-            </span>
-          ))}
-        </Marquee>
-      </div>
+      <AnnouncementMarquee />
 
       <header
         className={`sticky top-0 z-40 border-b transition-colors duration-300 ${

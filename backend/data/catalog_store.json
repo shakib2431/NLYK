@@ -1,1903 +1,5 @@
 {
   "products": {
-    "p01": {
-      "id": "p01",
-      "slug": "nalayak-standard-tee",
-      "name": "NALAYAK STANDARD TEE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 999,
-      "compareAt": 1299,
-      "cost_price": 400,
-      "category": "tees",
-      "gender": "unisex",
-      "badge": "BEST SELLER",
-      "desc": "The tee that started the disrespect. Heavyweight 240 GSM cotton, boxy fit, zero apologies. Pre-shrunk so your size stays your size.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.24 PM.jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        },
-        {
-          "name": "Chalk",
-          "hex": "#F4F1EA"
-        },
-        {
-          "name": "Ash",
-          "hex": "#8C8C8C"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p01_XS_Jet",
-          "sku": "NLYK-NALAYAK-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_S_Jet",
-          "sku": "NLYK-NALAYAK-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_M_Jet",
-          "sku": "NLYK-NALAYAK-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_L_Jet",
-          "sku": "NLYK-NALAYAK-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_XL_Jet",
-          "sku": "NLYK-NALAYAK-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_XS_Chalk",
-          "sku": "NLYK-NALAYAK-CHA-XS",
-          "size": "XS",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_S_Chalk",
-          "sku": "NLYK-NALAYAK-CHA-S",
-          "size": "S",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_M_Chalk",
-          "sku": "NLYK-NALAYAK-CHA-M",
-          "size": "M",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_L_Chalk",
-          "sku": "NLYK-NALAYAK-CHA-L",
-          "size": "L",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_XL_Chalk",
-          "sku": "NLYK-NALAYAK-CHA-XL",
-          "size": "XL",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_XS_Ash",
-          "sku": "NLYK-NALAYAK-ASH-XS",
-          "size": "XS",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_S_Ash",
-          "sku": "NLYK-NALAYAK-ASH-S",
-          "size": "S",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_M_Ash",
-          "sku": "NLYK-NALAYAK-ASH-M",
-          "size": "M",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_L_Ash",
-          "sku": "NLYK-NALAYAK-ASH-L",
-          "size": "L",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p01_XL_Ash",
-          "sku": "NLYK-NALAYAK-ASH-XL",
-          "size": "XL",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        }
-      ],
-      "stock": 30,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "tees",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.557914+00:00",
-      "updated_at": "2026-10-26T11:59:32.606521+00:00"
-    },
-    "p03": {
-      "id": "p03",
-      "slug": "no-approval-oversized-tee",
-      "name": "NO APPROVAL OVERSIZED TEE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1299,
-      "compareAt": 1599,
-      "cost_price": 520,
-      "category": "tees",
-      "gender": "men",
-      "badge": null,
-      "desc": "Dropped shoulders, dropped standards. An oversized fit for people who stopped asking for permission years ago.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.25 PM (2).jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        },
-        {
-          "name": "Olive",
-          "hex": "#4A5340"
-        },
-        {
-          "name": "Paper",
-          "hex": "#FFFFFF"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p03_XS_Jet",
-          "sku": "NLYK-NO-APPRO-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_S_Jet",
-          "sku": "NLYK-NO-APPRO-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_M_Jet",
-          "sku": "NLYK-NO-APPRO-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_L_Jet",
-          "sku": "NLYK-NO-APPRO-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_XL_Jet",
-          "sku": "NLYK-NO-APPRO-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_XS_Olive",
-          "sku": "NLYK-NO-APPRO-OLI-XS",
-          "size": "XS",
-          "color_name": "Olive",
-          "color_hex": "#4A5340",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_S_Olive",
-          "sku": "NLYK-NO-APPRO-OLI-S",
-          "size": "S",
-          "color_name": "Olive",
-          "color_hex": "#4A5340",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_M_Olive",
-          "sku": "NLYK-NO-APPRO-OLI-M",
-          "size": "M",
-          "color_name": "Olive",
-          "color_hex": "#4A5340",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_L_Olive",
-          "sku": "NLYK-NO-APPRO-OLI-L",
-          "size": "L",
-          "color_name": "Olive",
-          "color_hex": "#4A5340",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_XL_Olive",
-          "sku": "NLYK-NO-APPRO-OLI-XL",
-          "size": "XL",
-          "color_name": "Olive",
-          "color_hex": "#4A5340",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_XS_Paper",
-          "sku": "NLYK-NO-APPRO-PAP-XS",
-          "size": "XS",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_S_Paper",
-          "sku": "NLYK-NO-APPRO-PAP-S",
-          "size": "S",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_M_Paper",
-          "sku": "NLYK-NO-APPRO-PAP-M",
-          "size": "M",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_L_Paper",
-          "sku": "NLYK-NO-APPRO-PAP-L",
-          "size": "L",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p03_XL_Paper",
-          "sku": "NLYK-NO-APPRO-PAP-XL",
-          "size": "XL",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        }
-      ],
-      "stock": 15,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "tees",
-        "men"
-      ],
-      "created_at": "2026-10-25T14:08:07.557914+00:00",
-      "updated_at": "2026-10-26T11:59:42.712593+00:00"
-    },
-    "p04": {
-      "id": "p04",
-      "slug": "chaos-club-tee",
-      "name": "CHAOS CLUB TEE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1199,
-      "compareAt": null,
-      "cost_price": 480,
-      "category": "tees",
-      "gender": "unisex",
-      "badge": null,
-      "desc": "First rule of Chaos Club: tell everyone. Garment-dyed, slightly faded, fully unbothered.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.25 PM.jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Ash",
-          "hex": "#8C8C8C"
-        },
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p04_XS_Ash",
-          "sku": "NLYK-CHAOS-CL-ASH-XS",
-          "size": "XS",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p04_S_Ash",
-          "sku": "NLYK-CHAOS-CL-ASH-S",
-          "size": "S",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p04_M_Ash",
-          "sku": "NLYK-CHAOS-CL-ASH-M",
-          "size": "M",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p04_L_Ash",
-          "sku": "NLYK-CHAOS-CL-ASH-L",
-          "size": "L",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p04_XL_Ash",
-          "sku": "NLYK-CHAOS-CL-ASH-XL",
-          "size": "XL",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p04_XS_Jet",
-          "sku": "NLYK-CHAOS-CL-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p04_S_Jet",
-          "sku": "NLYK-CHAOS-CL-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p04_M_Jet",
-          "sku": "NLYK-CHAOS-CL-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p04_L_Jet",
-          "sku": "NLYK-CHAOS-CL-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p04_XL_Jet",
-          "sku": "NLYK-CHAOS-CL-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        }
-      ],
-      "stock": 20,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "tees",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.557914+00:00",
-      "updated_at": "2026-10-26T11:59:45.949055+00:00"
-    },
-    "p05": {
-      "id": "p05",
-      "slug": "basically-famous-tee",
-      "name": "BASICALLY FAMOUS TEE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1099,
-      "compareAt": null,
-      "cost_price": 440,
-      "category": "tees",
-      "gender": "men",
-      "badge": null,
-      "desc": "For the main character in a film nobody funded. Soft-hand print, regular fit, unreasonable confidence included.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.26 PM (1).jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Paper",
-          "hex": "#FFFFFF"
-        },
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p05_XS_Paper",
-          "sku": "NLYK-BASICALL-PAP-XS",
-          "size": "XS",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p05_S_Paper",
-          "sku": "NLYK-BASICALL-PAP-S",
-          "size": "S",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p05_M_Paper",
-          "sku": "NLYK-BASICALL-PAP-M",
-          "size": "M",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p05_L_Paper",
-          "sku": "NLYK-BASICALL-PAP-L",
-          "size": "L",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p05_XL_Paper",
-          "sku": "NLYK-BASICALL-PAP-XL",
-          "size": "XL",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p05_XS_Jet",
-          "sku": "NLYK-BASICALL-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p05_S_Jet",
-          "sku": "NLYK-BASICALL-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p05_M_Jet",
-          "sku": "NLYK-BASICALL-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p05_L_Jet",
-          "sku": "NLYK-BASICALL-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p05_XL_Jet",
-          "sku": "NLYK-BASICALL-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        }
-      ],
-      "stock": 10,
-      "status": "active",
-      "newArrival": true,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "tees",
-        "men"
-      ],
-      "created_at": "2026-10-25T14:08:07.557914+00:00",
-      "updated_at": "2026-10-25T14:08:07.557914+00:00"
-    },
-    "p06": {
-      "id": "p06",
-      "slug": "frequency-tee",
-      "name": "FREQUENCY TEE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 999,
-      "compareAt": null,
-      "cost_price": 400,
-      "category": "tees",
-      "gender": "unisex",
-      "badge": null,
-      "desc": "Tune in, opt out. A tonal graphic tee for people whose vibe is legally distinct from everyone else’s.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.26 PM.jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        },
-        {
-          "name": "Maroon",
-          "hex": "#5C2E2E"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p06_XS_Jet",
-          "sku": "NLYK-FREQUENC-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 4,
-          "price_override": null
-        },
-        {
-          "id": "var_p06_S_Jet",
-          "sku": "NLYK-FREQUENC-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 4,
-          "price_override": null
-        },
-        {
-          "id": "var_p06_M_Jet",
-          "sku": "NLYK-FREQUENC-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 4,
-          "price_override": null
-        },
-        {
-          "id": "var_p06_L_Jet",
-          "sku": "NLYK-FREQUENC-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 4,
-          "price_override": null
-        },
-        {
-          "id": "var_p06_XL_Jet",
-          "sku": "NLYK-FREQUENC-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 4,
-          "price_override": null
-        },
-        {
-          "id": "var_p06_XS_Maroon",
-          "sku": "NLYK-FREQUENC-MAR-XS",
-          "size": "XS",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 4,
-          "price_override": null
-        },
-        {
-          "id": "var_p06_S_Maroon",
-          "sku": "NLYK-FREQUENC-MAR-S",
-          "size": "S",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 4,
-          "price_override": null
-        },
-        {
-          "id": "var_p06_M_Maroon",
-          "sku": "NLYK-FREQUENC-MAR-M",
-          "size": "M",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 4,
-          "price_override": null
-        },
-        {
-          "id": "var_p06_L_Maroon",
-          "sku": "NLYK-FREQUENC-MAR-L",
-          "size": "L",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 4,
-          "price_override": null
-        },
-        {
-          "id": "var_p06_XL_Maroon",
-          "sku": "NLYK-FREQUENC-MAR-XL",
-          "size": "XL",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 4,
-          "price_override": null
-        }
-      ],
-      "stock": 40,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "tees",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.557914+00:00",
-      "updated_at": "2026-10-26T11:59:49.970745+00:00"
-    },
-    "p07": {
-      "id": "p07",
-      "slug": "after-hours-tee",
-      "name": "AFTER HOURS TEE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1149,
-      "compareAt": null,
-      "cost_price": 460,
-      "category": "tees",
-      "gender": "women",
-      "badge": "NEW",
-      "desc": "Cut for the hours that don’t make it to the group chat. Cropped boxy fit, midnight-grade cotton.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.27 PM (1).jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        },
-        {
-          "name": "Paper",
-          "hex": "#FFFFFF"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p07_XS_Jet",
-          "sku": "NLYK-AFTER-HO-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p07_S_Jet",
-          "sku": "NLYK-AFTER-HO-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p07_M_Jet",
-          "sku": "NLYK-AFTER-HO-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p07_L_Jet",
-          "sku": "NLYK-AFTER-HO-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p07_XL_Jet",
-          "sku": "NLYK-AFTER-HO-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p07_XS_Paper",
-          "sku": "NLYK-AFTER-HO-PAP-XS",
-          "size": "XS",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p07_S_Paper",
-          "sku": "NLYK-AFTER-HO-PAP-S",
-          "size": "S",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p07_M_Paper",
-          "sku": "NLYK-AFTER-HO-PAP-M",
-          "size": "M",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p07_L_Paper",
-          "sku": "NLYK-AFTER-HO-PAP-L",
-          "size": "L",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p07_XL_Paper",
-          "sku": "NLYK-AFTER-HO-PAP-XL",
-          "size": "XL",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 2,
-          "price_override": null
-        }
-      ],
-      "stock": 20,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "tees",
-        "women"
-      ],
-      "created_at": "2026-10-25T14:08:07.557914+00:00",
-      "updated_at": "2026-10-26T11:59:54.872162+00:00"
-    },
-    "p08": {
-      "id": "p08",
-      "slug": "her-chaos-crop-tee",
-      "name": "HER CHAOS CROP TEE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 999,
-      "compareAt": 1199,
-      "cost_price": 400,
-      "category": "tees",
-      "gender": "women",
-      "badge": null,
-      "desc": "Cropped, not tamed. A sharper silhouette with the same terrible decision-making built in.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/products/her-chaos-crop-tee-front.jpg",
-        "/products/her-chaos-crop-tee-back.jpg"
-      ],
-      "colorImages": {
-        "Paper": "/her-chaos-crop-tee-white.png"
-      },
-      "colors": [
-        {
-          "name": "Paper",
-          "hex": "#FFFFFF"
-        },
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        },
-        {
-          "name": "Maroon",
-          "hex": "#5C2E2E"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p08_XS_Paper",
-          "sku": "NLYK-HER-CHAO-PAP-XS",
-          "size": "XS",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_S_Paper",
-          "sku": "NLYK-HER-CHAO-PAP-S",
-          "size": "S",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_M_Paper",
-          "sku": "NLYK-HER-CHAO-PAP-M",
-          "size": "M",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_L_Paper",
-          "sku": "NLYK-HER-CHAO-PAP-L",
-          "size": "L",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_XL_Paper",
-          "sku": "NLYK-HER-CHAO-PAP-XL",
-          "size": "XL",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_XS_Jet",
-          "sku": "NLYK-HER-CHAO-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_S_Jet",
-          "sku": "NLYK-HER-CHAO-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_M_Jet",
-          "sku": "NLYK-HER-CHAO-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_L_Jet",
-          "sku": "NLYK-HER-CHAO-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_XL_Jet",
-          "sku": "NLYK-HER-CHAO-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_XS_Maroon",
-          "sku": "NLYK-HER-CHAO-MAR-XS",
-          "size": "XS",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_S_Maroon",
-          "sku": "NLYK-HER-CHAO-MAR-S",
-          "size": "S",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_M_Maroon",
-          "sku": "NLYK-HER-CHAO-MAR-M",
-          "size": "M",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_L_Maroon",
-          "sku": "NLYK-HER-CHAO-MAR-L",
-          "size": "L",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p08_XL_Maroon",
-          "sku": "NLYK-HER-CHAO-MAR-XL",
-          "size": "XL",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 1,
-          "price_override": null
-        }
-      ],
-      "stock": 15,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "tees",
-        "women"
-      ],
-      "created_at": "2026-10-25T14:08:07.562218+00:00",
-      "updated_at": "2026-10-26T11:59:07.407637+00:00"
-    },
-    "p11": {
-      "id": "p11",
-      "slug": "night-shift-shirt",
-      "name": "NIGHT SHIFT SHIRT",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1799,
-      "compareAt": null,
-      "cost_price": 720,
-      "category": "shirts",
-      "gender": "unisex",
-      "badge": "NEW",
-      "desc": "For the 9pm to 4am economy. Fluid drape, dark tones, zero interest in your 9am standup.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.28 PM.jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p11_XS_Jet",
-          "sku": "NLYK-NIGHT-SH-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p11_S_Jet",
-          "sku": "NLYK-NIGHT-SH-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p11_M_Jet",
-          "sku": "NLYK-NIGHT-SH-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p11_L_Jet",
-          "sku": "NLYK-NIGHT-SH-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p11_XL_Jet",
-          "sku": "NLYK-NIGHT-SH-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        }
-      ],
-      "stock": 10,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "shirts",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.562633+00:00",
-      "updated_at": "2026-10-26T12:02:40.944656+00:00"
-    },
-    "p12": {
-      "id": "p12",
-      "slug": "summer-of-chaos-shirt",
-      "name": "SUMMER OF CHAOS SHIRT",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1599,
-      "compareAt": null,
-      "cost_price": 640,
-      "category": "shirts",
-      "gender": "women",
-      "badge": null,
-      "desc": "Breathable, unbothered, slightly wrinkled on purpose. The shirt equivalent of leaving the party without saying bye.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.51 PM.jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Chalk",
-          "hex": "#F4F1EA"
-        },
-        {
-          "name": "Paper",
-          "hex": "#FFFFFF"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p12_XS_Chalk",
-          "sku": "NLYK-SUMMER-O-CHA-XS",
-          "size": "XS",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p12_S_Chalk",
-          "sku": "NLYK-SUMMER-O-CHA-S",
-          "size": "S",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p12_M_Chalk",
-          "sku": "NLYK-SUMMER-O-CHA-M",
-          "size": "M",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p12_L_Chalk",
-          "sku": "NLYK-SUMMER-O-CHA-L",
-          "size": "L",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p12_XL_Chalk",
-          "sku": "NLYK-SUMMER-O-CHA-XL",
-          "size": "XL",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p12_XS_Paper",
-          "sku": "NLYK-SUMMER-O-PAP-XS",
-          "size": "XS",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p12_S_Paper",
-          "sku": "NLYK-SUMMER-O-PAP-S",
-          "size": "S",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p12_M_Paper",
-          "sku": "NLYK-SUMMER-O-PAP-M",
-          "size": "M",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p12_L_Paper",
-          "sku": "NLYK-SUMMER-O-PAP-L",
-          "size": "L",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p12_XL_Paper",
-          "sku": "NLYK-SUMMER-O-PAP-XL",
-          "size": "XL",
-          "color_name": "Paper",
-          "color_hex": "#FFFFFF",
-          "stock": 1,
-          "price_override": null
-        }
-      ],
-      "stock": 10,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "shirts",
-        "women"
-      ],
-      "created_at": "2026-10-25T14:08:07.562633+00:00",
-      "updated_at": "2026-10-26T12:02:26.405768+00:00"
-    },
-    "p13": {
-      "id": "p13",
-      "slug": "anti-normal-hoodie",
-      "name": "ANTI-NORMAL HOODIE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 2499,
-      "compareAt": null,
-      "cost_price": 1000,
-      "category": "hoodies",
-      "gender": "unisex",
-      "badge": "BEST SELLER",
-      "desc": "400 GSM brushed fleece with a hood big enough to hide from small talk. The uniform of the unapologetic.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.52 PM (1).jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        },
-        {
-          "name": "Ash",
-          "hex": "#8C8C8C"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p13_XS_Jet",
-          "sku": "NLYK-ANTI-NOR-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p13_S_Jet",
-          "sku": "NLYK-ANTI-NOR-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p13_M_Jet",
-          "sku": "NLYK-ANTI-NOR-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p13_L_Jet",
-          "sku": "NLYK-ANTI-NOR-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p13_XL_Jet",
-          "sku": "NLYK-ANTI-NOR-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p13_XS_Ash",
-          "sku": "NLYK-ANTI-NOR-ASH-XS",
-          "size": "XS",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p13_S_Ash",
-          "sku": "NLYK-ANTI-NOR-ASH-S",
-          "size": "S",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p13_M_Ash",
-          "sku": "NLYK-ANTI-NOR-ASH-M",
-          "size": "M",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p13_L_Ash",
-          "sku": "NLYK-ANTI-NOR-ASH-L",
-          "size": "L",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p13_XL_Ash",
-          "sku": "NLYK-ANTI-NOR-ASH-XL",
-          "size": "XL",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 3,
-          "price_override": null
-        }
-      ],
-      "stock": 30,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "hoodies",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.562633+00:00",
-      "updated_at": "2026-10-26T12:02:23.820827+00:00"
-    },
-    "p14": {
-      "id": "p14",
-      "slug": "bad-decisions-hoodie",
-      "name": "BAD DECISIONS HOODIE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 2599,
-      "compareAt": 2999,
-      "cost_price": 1040,
-      "category": "hoodies",
-      "gender": "unisex",
-      "badge": null,
-      "desc": "Warm enough for the walk home you should not be taking. Puff print back graphic, kangaroo pocket, no judgement.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.52 PM.jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Maroon",
-          "hex": "#5C2E2E"
-        },
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p14_XS_Maroon",
-          "sku": "NLYK-BAD-DECI-MAR-XS",
-          "size": "XS",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p14_S_Maroon",
-          "sku": "NLYK-BAD-DECI-MAR-S",
-          "size": "S",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p14_M_Maroon",
-          "sku": "NLYK-BAD-DECI-MAR-M",
-          "size": "M",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p14_L_Maroon",
-          "sku": "NLYK-BAD-DECI-MAR-L",
-          "size": "L",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p14_XL_Maroon",
-          "sku": "NLYK-BAD-DECI-MAR-XL",
-          "size": "XL",
-          "color_name": "Maroon",
-          "color_hex": "#5C2E2E",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p14_XS_Jet",
-          "sku": "NLYK-BAD-DECI-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p14_S_Jet",
-          "sku": "NLYK-BAD-DECI-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p14_M_Jet",
-          "sku": "NLYK-BAD-DECI-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p14_L_Jet",
-          "sku": "NLYK-BAD-DECI-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p14_XL_Jet",
-          "sku": "NLYK-BAD-DECI-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        }
-      ],
-      "stock": 10,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "hoodies",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.562633+00:00",
-      "updated_at": "2026-10-26T12:02:20.857006+00:00"
-    },
-    "p15": {
-      "id": "p15",
-      "slug": "wrong-crowd-hoodie",
-      "name": "WRONG CROWD HOODIE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 2399,
-      "compareAt": null,
-      "cost_price": 960,
-      "category": "hoodies",
-      "gender": "unisex",
-      "badge": null,
-      "desc": "Heavyweight fleece, embroidered logo, and a fit roomy enough for you and your reputation.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.53 PM (1).jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        },
-        {
-          "name": "Olive",
-          "hex": "#4A5340"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p15_XS_Jet",
-          "sku": "NLYK-WRONG-CR-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p15_S_Jet",
-          "sku": "NLYK-WRONG-CR-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p15_M_Jet",
-          "sku": "NLYK-WRONG-CR-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p15_L_Jet",
-          "sku": "NLYK-WRONG-CR-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p15_XL_Jet",
-          "sku": "NLYK-WRONG-CR-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p15_XS_Olive",
-          "sku": "NLYK-WRONG-CR-OLI-XS",
-          "size": "XS",
-          "color_name": "Olive",
-          "color_hex": "#4A5340",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p15_S_Olive",
-          "sku": "NLYK-WRONG-CR-OLI-S",
-          "size": "S",
-          "color_name": "Olive",
-          "color_hex": "#4A5340",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p15_M_Olive",
-          "sku": "NLYK-WRONG-CR-OLI-M",
-          "size": "M",
-          "color_name": "Olive",
-          "color_hex": "#4A5340",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p15_L_Olive",
-          "sku": "NLYK-WRONG-CR-OLI-L",
-          "size": "L",
-          "color_name": "Olive",
-          "color_hex": "#4A5340",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p15_XL_Olive",
-          "sku": "NLYK-WRONG-CR-OLI-XL",
-          "size": "XL",
-          "color_name": "Olive",
-          "color_hex": "#4A5340",
-          "stock": 1,
-          "price_override": null
-        }
-      ],
-      "stock": 10,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "hoodies",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.563435+00:00",
-      "updated_at": "2026-10-26T12:00:19.651943+00:00"
-    },
-    "p16": {
-      "id": "p16",
-      "slug": "after-dark-hoodie",
-      "name": "AFTER DARK HOODIE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 2699,
-      "compareAt": null,
-      "cost_price": 1080,
-      "category": "hoodies",
-      "gender": "women",
-      "badge": "LIMITED",
-      "desc": "Blackout fleece for blackout plans. Cropped-oversized hybrid fit. Limited run — when it’s gone, it’s a rumour.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.53 PM.jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p16_XS_Jet",
-          "sku": "NLYK-AFTER-DA-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p16_S_Jet",
-          "sku": "NLYK-AFTER-DA-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p16_M_Jet",
-          "sku": "NLYK-AFTER-DA-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p16_L_Jet",
-          "sku": "NLYK-AFTER-DA-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p16_XL_Jet",
-          "sku": "NLYK-AFTER-DA-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        }
-      ],
-      "stock": 5,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "hoodies",
-        "women"
-      ],
-      "created_at": "2026-10-25T14:08:07.563435+00:00",
-      "updated_at": "2026-10-26T12:00:24.542111+00:00"
-    },
     "p17": {
       "id": "p17",
       "slug": "off-duty-cargo",
@@ -2846,383 +948,6 @@
       "created_at": "2026-10-25T14:08:07.563435+00:00",
       "updated_at": "2026-10-26T12:07:35.884903+00:00"
     },
-    "p25": {
-      "id": "p25",
-      "slug": "midnight-cargo-tee",
-      "name": "MIDNIGHT CARGO TEE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1299,
-      "compareAt": null,
-      "cost_price": 520,
-      "category": "tees",
-      "gender": "unisex",
-      "badge": "CLUB",
-      "desc": "A club-first heavyweight tee with utility pocketing. Black on black, because subtlety is a choice we occasionally make.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.57 PM (2).jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p25_XS_Jet",
-          "sku": "NLYK-MIDNIGHT-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p25_S_Jet",
-          "sku": "NLYK-MIDNIGHT-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p25_M_Jet",
-          "sku": "NLYK-MIDNIGHT-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p25_L_Jet",
-          "sku": "NLYK-MIDNIGHT-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p25_XL_Jet",
-          "sku": "NLYK-MIDNIGHT-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 3,
-          "price_override": null
-        }
-      ],
-      "stock": 15,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": true,
-      "tags": [
-        "tees",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.564458+00:00",
-      "updated_at": "2026-10-26T12:00:44.963728+00:00"
-    },
-    "p26": {
-      "id": "p26",
-      "slug": "the-500-hoodie",
-      "name": "THE 500 HOODIE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 2999,
-      "compareAt": null,
-      "cost_price": 1200,
-      "category": "hoodies",
-      "gender": "unisex",
-      "badge": "CLUB ONLY",
-      "desc": "Made for the first 500 and nobody else. Numbered internal label, 450 GSM fleece, never restocked.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.57 PM.jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        },
-        {
-          "name": "Chalk",
-          "hex": "#F4F1EA"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p26_XS_Jet",
-          "sku": "NLYK-THE-500-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 15,
-          "price_override": null
-        },
-        {
-          "id": "var_p26_S_Jet",
-          "sku": "NLYK-THE-500-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 15,
-          "price_override": null
-        },
-        {
-          "id": "var_p26_M_Jet",
-          "sku": "NLYK-THE-500-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 15,
-          "price_override": null
-        },
-        {
-          "id": "var_p26_L_Jet",
-          "sku": "NLYK-THE-500-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 15,
-          "price_override": null
-        },
-        {
-          "id": "var_p26_XL_Jet",
-          "sku": "NLYK-THE-500-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 15,
-          "price_override": null
-        },
-        {
-          "id": "var_p26_XS_Chalk",
-          "sku": "NLYK-THE-500-CHA-XS",
-          "size": "XS",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 15,
-          "price_override": null
-        },
-        {
-          "id": "var_p26_S_Chalk",
-          "sku": "NLYK-THE-500-CHA-S",
-          "size": "S",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 15,
-          "price_override": null
-        },
-        {
-          "id": "var_p26_M_Chalk",
-          "sku": "NLYK-THE-500-CHA-M",
-          "size": "M",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 15,
-          "price_override": null
-        },
-        {
-          "id": "var_p26_L_Chalk",
-          "sku": "NLYK-THE-500-CHA-L",
-          "size": "L",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 15,
-          "price_override": null
-        },
-        {
-          "id": "var_p26_XL_Chalk",
-          "sku": "NLYK-THE-500-CHA-XL",
-          "size": "XL",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 15,
-          "price_override": null
-        }
-      ],
-      "stock": 150,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "hoodies",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.564458+00:00",
-      "updated_at": "2026-10-26T12:07:27.793382+00:00"
-    },
-    "p27": {
-      "id": "p27",
-      "slug": "static-noise-overshirt",
-      "name": "STATIC NOISE OVERSHIRT",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 2199,
-      "compareAt": null,
-      "cost_price": 880,
-      "category": "shirts",
-      "gender": "unisex",
-      "badge": "CLUB",
-      "desc": "Textured heavyweight overshirt. Club sees it Thursday. Everyone else squints until Friday.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.58 PM (1).jpeg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Ash",
-          "hex": "#8C8C8C"
-        },
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p27_XS_Ash",
-          "sku": "NLYK-STATIC-N-ASH-XS",
-          "size": "XS",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p27_S_Ash",
-          "sku": "NLYK-STATIC-N-ASH-S",
-          "size": "S",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p27_M_Ash",
-          "sku": "NLYK-STATIC-N-ASH-M",
-          "size": "M",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p27_L_Ash",
-          "sku": "NLYK-STATIC-N-ASH-L",
-          "size": "L",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p27_XL_Ash",
-          "sku": "NLYK-STATIC-N-ASH-XL",
-          "size": "XL",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p27_XS_Jet",
-          "sku": "NLYK-STATIC-N-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p27_S_Jet",
-          "sku": "NLYK-STATIC-N-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p27_M_Jet",
-          "sku": "NLYK-STATIC-N-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p27_L_Jet",
-          "sku": "NLYK-STATIC-N-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p27_XL_Jet",
-          "sku": "NLYK-STATIC-N-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        }
-      ],
-      "stock": 10,
-      "status": "active",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": true,
-      "tags": [
-        "shirts",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.564458+00:00",
-      "updated_at": "2026-10-25T14:08:07.564458+00:00"
-    },
     "p28": {
       "id": "p28",
       "slug": "off-script-denim",
@@ -3365,178 +1090,31 @@
       "created_at": "2026-10-25T14:08:07.564458+00:00",
       "updated_at": "2026-10-25T14:08:07.564458+00:00"
     },
-    "p30": {
-      "id": "p30",
-      "slug": "devanagari-chaos-tee",
-      "name": "THE DEVANAGARI CHAOS TEE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1499,
-      "compareAt": null,
-      "cost_price": 600,
-      "category": "tees",
-      "gender": "unisex",
-      "badge": "NEW",
-      "desc": "Heavyweight 240 GSM drop-shoulder tee in jet black. Minimal gothic compass star on the chest, raw distressed Devanagari lettering across the back.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/products/devanagari-chaos-tee-front.jpg",
-        "/products/devanagari-chaos-tee-back.jpg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        },
-        {
-          "name": "Ash",
-          "hex": "#8C8C8C"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p30_XS_Jet",
-          "sku": "NLYK-DEVANAGA-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p30_S_Jet",
-          "sku": "NLYK-DEVANAGA-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p30_M_Jet",
-          "sku": "NLYK-DEVANAGA-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p30_L_Jet",
-          "sku": "NLYK-DEVANAGA-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p30_XL_Jet",
-          "sku": "NLYK-DEVANAGA-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p30_XS_Ash",
-          "sku": "NLYK-DEVANAGA-ASH-XS",
-          "size": "XS",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p30_S_Ash",
-          "sku": "NLYK-DEVANAGA-ASH-S",
-          "size": "S",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p30_M_Ash",
-          "sku": "NLYK-DEVANAGA-ASH-M",
-          "size": "M",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p30_L_Ash",
-          "sku": "NLYK-DEVANAGA-ASH-L",
-          "size": "L",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p30_XL_Ash",
-          "sku": "NLYK-DEVANAGA-ASH-XL",
-          "size": "XL",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        }
-      ],
-      "stock": 20,
-      "status": "active",
-      "newArrival": true,
-      "bestSeller": false,
-      "featured": true,
-      "clubEarlyAccess": false,
-      "tags": [
-        "tees",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.564458+00:00",
-      "updated_at": "2026-10-25T14:08:07.564458+00:00"
-    },
-    "p31": {
-      "id": "p31",
-      "slug": "after-hours-stealth-hoodie",
-      "name": "AFTER HOURS STEALTH HOODIE",
+    "p_top_01": {
+      "id": "p_top_01",
+      "slug": "crimson-dragon-hoodie",
+      "name": "CRIMSON DRAGON HOODIE",
       "kicker": "NALAYAK HEAVYWEIGHT",
       "price": 2899,
-      "compareAt": null,
+      "compareAt": 3499,
       "cost_price": 1160,
       "category": "hoodies",
       "gender": "unisex",
       "badge": "NEW",
-      "desc": "Heavyweight 450 GSM stealth boxy hoodie in washed mineral black. Concealed kangaroo pocket, tonal high-density compass badge, and midnight architectural typography on back.",
+      "desc": "Heavyweight 450 GSM boxy fleece hoodie featuring a crimson dragon front wrap, cracked-scale sleeves, hood and kangaroo pocket with NAलAYAK branding, plus a zippered dragon-eye centerpiece on the back.",
       "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "composition": "100% Combed Heavyweight Cotton Fleece. 450 GSM.",
       "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
       "story": "Engineered in India for the ones who were never interested in fitting in.",
       "images": [
-        "/products/after-hours-stealth-hoodie-front.jpg",
-        "/products/after-hours-stealth-hoodie-back.jpg"
+        "/products/crimson-dragon-hoodie-front.jpg",
+        "/products/crimson-dragon-hoodie-back.jpg"
       ],
       "colorImages": {},
       "colors": [
         {
           "name": "Jet",
           "hex": "#111111"
-        },
-        {
-          "name": "Ash",
-          "hex": "#8C8C8C"
         }
       ],
       "sizes": [
@@ -3546,429 +1124,92 @@
         "L",
         "XL"
       ],
-      "variants": [
-        {
-          "id": "var_p31_XS_Jet",
-          "sku": "NLYK-AFTER-HO-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p31_S_Jet",
-          "sku": "NLYK-AFTER-HO-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p31_M_Jet",
-          "sku": "NLYK-AFTER-HO-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p31_L_Jet",
-          "sku": "NLYK-AFTER-HO-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p31_XL_Jet",
-          "sku": "NLYK-AFTER-HO-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p31_XS_Ash",
-          "sku": "NLYK-AFTER-HO-ASH-XS",
-          "size": "XS",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p31_S_Ash",
-          "sku": "NLYK-AFTER-HO-ASH-S",
-          "size": "S",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p31_M_Ash",
-          "sku": "NLYK-AFTER-HO-ASH-M",
-          "size": "M",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p31_L_Ash",
-          "sku": "NLYK-AFTER-HO-ASH-L",
-          "size": "L",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        },
-        {
-          "id": "var_p31_XL_Ash",
-          "sku": "NLYK-AFTER-HO-ASH-XL",
-          "size": "XL",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 2,
-          "price_override": null
-        }
-      ],
-      "stock": 20,
-      "status": "active",
-      "newArrival": true,
-      "bestSeller": false,
-      "featured": true,
-      "clubEarlyAccess": false,
       "tags": [
         "hoodies",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.564458+00:00",
-      "updated_at": "2026-10-25T14:08:07.564458+00:00"
-    },
-    "p32": {
-      "id": "p32",
-      "slug": "everyday-nalayak-essential-tee",
-      "name": "EVERYDAY NALAYAK ESSENTIAL TEE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1199,
-      "compareAt": null,
-      "cost_price": 480,
-      "category": "tees",
-      "gender": "unisex",
-      "badge": "NEW",
-      "desc": "Chalk-white 220 GSM combed cotton boxy tee. Minimal black embroidered compass emblem on the chest with tonal back stitch detailing.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/products/everyday-nalayak-essential-tee-front.jpg",
-        "/products/everyday-nalayak-essential-tee-back.jpg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Chalk",
-          "hex": "#F4F1EA"
-        },
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
+        "topwear",
+        "unisex",
+        "dragon"
       ],
       "variants": [
         {
-          "id": "var_p32_XS_Chalk",
-          "sku": "NLYK-EVERYDAY-CHA-XS",
-          "size": "XS",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p32_S_Chalk",
-          "sku": "NLYK-EVERYDAY-CHA-S",
-          "size": "S",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p32_M_Chalk",
-          "sku": "NLYK-EVERYDAY-CHA-M",
-          "size": "M",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p32_L_Chalk",
-          "sku": "NLYK-EVERYDAY-CHA-L",
-          "size": "L",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p32_XL_Chalk",
-          "sku": "NLYK-EVERYDAY-CHA-XL",
-          "size": "XL",
-          "color_name": "Chalk",
-          "color_hex": "#F4F1EA",
-          "stock": 3,
-          "price_override": null
-        },
-        {
-          "id": "var_p32_XS_Jet",
-          "sku": "NLYK-EVERYDAY-JET-XS",
+          "id": "var_p_top_01_XS_Jet",
+          "sku": "NLYK-CRIMSON-JET-XS",
           "size": "XS",
           "color_name": "Jet",
           "color_hex": "#111111",
-          "stock": 3,
+          "stock": 5,
           "price_override": null
         },
         {
-          "id": "var_p32_S_Jet",
-          "sku": "NLYK-EVERYDAY-JET-S",
+          "id": "var_p_top_01_S_Jet",
+          "sku": "NLYK-CRIMSON-JET-S",
           "size": "S",
           "color_name": "Jet",
           "color_hex": "#111111",
-          "stock": 3,
+          "stock": 5,
           "price_override": null
         },
         {
-          "id": "var_p32_M_Jet",
-          "sku": "NLYK-EVERYDAY-JET-M",
+          "id": "var_p_top_01_M_Jet",
+          "sku": "NLYK-CRIMSON-JET-M",
           "size": "M",
           "color_name": "Jet",
           "color_hex": "#111111",
-          "stock": 3,
+          "stock": 5,
           "price_override": null
         },
         {
-          "id": "var_p32_L_Jet",
-          "sku": "NLYK-EVERYDAY-JET-L",
+          "id": "var_p_top_01_L_Jet",
+          "sku": "NLYK-CRIMSON-JET-L",
           "size": "L",
           "color_name": "Jet",
           "color_hex": "#111111",
-          "stock": 3,
+          "stock": 5,
           "price_override": null
         },
         {
-          "id": "var_p32_XL_Jet",
-          "sku": "NLYK-EVERYDAY-JET-XL",
+          "id": "var_p_top_01_XL_Jet",
+          "sku": "NLYK-CRIMSON-JET-XL",
           "size": "XL",
           "color_name": "Jet",
           "color_hex": "#111111",
-          "stock": 3,
+          "stock": 5,
           "price_override": null
         }
       ],
-      "stock": 30,
-      "status": "archived",
-      "newArrival": false,
-      "bestSeller": false,
-      "featured": false,
-      "clubEarlyAccess": false,
-      "tags": [
-        "tees",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.564458+00:00",
-      "updated_at": "2026-10-26T12:00:56.545734+00:00"
-    },
-    "p33": {
-      "id": "p33",
-      "slug": "archive-specimen-series-001",
-      "name": "ARCHIVE SPECIMEN SERIES 001 TEE",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1699,
-      "compareAt": null,
-      "cost_price": 680,
-      "category": "tees",
-      "gender": "unisex",
-      "badge": "LIMITED",
-      "desc": "Vintage acid-wash charcoal oversized tee. Hand-treated marble finish, discharge ink gothic typography, and SERIES 001 woven archive labeling.",
-      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/products/archive-specimen-series-001-front.jpg",
-        "/products/archive-specimen-series-001-back.jpg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Ash",
-          "hex": "#8C8C8C"
-        },
-        {
-          "name": "Jet",
-          "hex": "#111111"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "variants": [
-        {
-          "id": "var_p33_XS_Ash",
-          "sku": "NLYK-ARCHIVE-ASH-XS",
-          "size": "XS",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p33_S_Ash",
-          "sku": "NLYK-ARCHIVE-ASH-S",
-          "size": "S",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p33_M_Ash",
-          "sku": "NLYK-ARCHIVE-ASH-M",
-          "size": "M",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p33_L_Ash",
-          "sku": "NLYK-ARCHIVE-ASH-L",
-          "size": "L",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p33_XL_Ash",
-          "sku": "NLYK-ARCHIVE-ASH-XL",
-          "size": "XL",
-          "color_name": "Ash",
-          "color_hex": "#8C8C8C",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p33_XS_Jet",
-          "sku": "NLYK-ARCHIVE-JET-XS",
-          "size": "XS",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p33_S_Jet",
-          "sku": "NLYK-ARCHIVE-JET-S",
-          "size": "S",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p33_M_Jet",
-          "sku": "NLYK-ARCHIVE-JET-M",
-          "size": "M",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p33_L_Jet",
-          "sku": "NLYK-ARCHIVE-JET-L",
-          "size": "L",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        },
-        {
-          "id": "var_p33_XL_Jet",
-          "sku": "NLYK-ARCHIVE-JET-XL",
-          "size": "XL",
-          "color_name": "Jet",
-          "color_hex": "#111111",
-          "stock": 1,
-          "price_override": null
-        }
-      ],
-      "stock": 10,
+      "stock": 25,
       "status": "active",
       "newArrival": true,
-      "bestSeller": false,
+      "bestSeller": true,
       "featured": true,
       "clubEarlyAccess": false,
-      "tags": [
-        "tees",
-        "unisex"
-      ],
-      "created_at": "2026-10-25T14:08:07.564458+00:00",
-      "updated_at": "2026-10-25T14:08:07.564458+00:00"
+      "created_at": "2026-11-27T13:32:21.788Z",
+      "updated_at": "2026-11-27T13:32:21.788Z"
     },
-    "p_fb5714": {
-      "id": "p_fb5714",
-      "slug": "red-flag-scarlet-rebellion-hoodie",
-      "name": "RED FLAG — SCARLET REBELLION HOODIE",
+    "p_top_02": {
+      "id": "p_top_02",
+      "slug": "nalayak-warrior-crewneck",
+      "name": "NAलAYAK WARRIOR CREWNECK",
       "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1999,
-      "compareAt": null,
-      "cost_price": null,
+      "price": 2499,
+      "compareAt": 2999,
+      "cost_price": 1000,
       "category": "hoodies",
       "gender": "unisex",
       "badge": "NEW",
-      "desc": "Make them stare. Let the red flag speak. 🚩\n\nIntroducing the **Red Flag — Scarlet Rebellion Hoodie** by NALAYAK. A bold, oversized streetwear essential in deep crimson, featuring the unapologetic statement “I am a red flag but the material is quality” on the front and striking Indian-inspired artwork on the back.\n\nDesigned for those who refuse to blend in, this piece combines desi attitude with rebellious street culture. The rich red colour, statement graphics, and premium-inspired details make it a standout addition to your rotation.\n\n**Details**\n- Bold crimson-red colourway\n- Oversized streetwear aesthetic\n- Statement typography on the front\n- Eye-catching illustrated back graphic\n- Ribbed cuffs and hem with a relaxed silhouette\n\n**Wear your chaos. Own your red flag. Stay NALAYAK.**\n\n*Fabric composition, GSM, and fit specifications should be confirmed before publishing as product facts.*",
-      "fit": "Oversized boxy drop-shoulder cut.",
-      "composition": "100% Combed Heavyweight Cotton.",
-      "care": "Cold machine wash inside out. Dry in shade.",
-      "story": "",
+      "desc": "Deep violet 450 GSM cropped boxy crewneck sweatshirt with contrast white architectural seam piping, purple moon warrior artwork across the front and sleeves, and NAलayak warrior chest emblem.",
+      "fit": "Relaxed cropped boxy drop-shoulder silhouette. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton Fleece. 450 GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
       "images": [
-        "/uploads/media_20261026_084120_c67ebb.jpg",
-        "/uploads/media_20261026_084120_281d59.jpg",
-        "/uploads/media_20261026_084120_137a7e.jpg",
-        "/uploads/media_20261026_084120_d8acda.jpg",
-        "/uploads/media_20261026_084120_f787ef.jpg",
-        "/uploads/media_20261026_084120_c766f9.jpg",
-        "/uploads/media_20261026_084120_05a84d.jpg",
-        "/uploads/media_20261026_084120_360080.jpg",
-        "/uploads/media_20261026_084120_c9bb18.jpg"
+        "/products/nalayak-warrior-sweatshirt-front.jpg"
       ],
       "colorImages": {},
       "colors": [
         {
-          "name": "#A10F20",
-          "hex": "#A10F20"
+          "name": "Violet",
+          "hex": "#3B1E66"
         }
       ],
       "sizes": [
@@ -3978,49 +1219,56 @@
         "L",
         "XL"
       ],
+      "tags": [
+        "hoodies",
+        "crewneck",
+        "topwear",
+        "unisex",
+        "warrior"
+      ],
       "variants": [
         {
-          "id": "var_p_fb5714_XS_BLACK",
-          "sku": "NLYK-RED-FLAG-BLA-XS",
+          "id": "var_p_top_02_XS_Violet",
+          "sku": "NLYK-NALAYAK-VIO-XS",
           "size": "XS",
-          "color_name": "BLACK",
-          "color_hex": "#0a0a0a",
+          "color_name": "Violet",
+          "color_hex": "#3B1E66",
           "stock": 5,
           "price_override": null
         },
         {
-          "id": "var_p_fb5714_S_BLACK",
-          "sku": "NLYK-RED-FLAG-BLA-S",
+          "id": "var_p_top_02_S_Violet",
+          "sku": "NLYK-NALAYAK-VIO-S",
           "size": "S",
-          "color_name": "BLACK",
-          "color_hex": "#0a0a0a",
+          "color_name": "Violet",
+          "color_hex": "#3B1E66",
           "stock": 5,
           "price_override": null
         },
         {
-          "id": "var_p_fb5714_M_BLACK",
-          "sku": "NLYK-RED-FLAG-BLA-M",
+          "id": "var_p_top_02_M_Violet",
+          "sku": "NLYK-NALAYAK-VIO-M",
           "size": "M",
-          "color_name": "BLACK",
-          "color_hex": "#0a0a0a",
+          "color_name": "Violet",
+          "color_hex": "#3B1E66",
           "stock": 5,
           "price_override": null
         },
         {
-          "id": "var_p_fb5714_L_BLACK",
-          "sku": "NLYK-RED-FLAG-BLA-L",
+          "id": "var_p_top_02_L_Violet",
+          "sku": "NLYK-NALAYAK-VIO-L",
           "size": "L",
-          "color_name": "BLACK",
-          "color_hex": "#0a0a0a",
+          "color_name": "Violet",
+          "color_hex": "#3B1E66",
           "stock": 5,
           "price_override": null
         },
         {
-          "id": "var_p_fb5714_XL_BLACK",
-          "sku": "NLYK-RED-FLAG-BLA-XL",
+          "id": "var_p_top_02_XL_Violet",
+          "sku": "NLYK-NALAYAK-VIO-XL",
           "size": "XL",
-          "color_name": "BLACK",
-          "color_hex": "#0a0a0a",
+          "color_name": "Violet",
+          "color_hex": "#3B1E66",
           "stock": 5,
           "price_override": null
         }
@@ -4028,40 +1276,36 @@
       "stock": 25,
       "status": "active",
       "newArrival": true,
-      "bestSeller": false,
-      "featured": false,
-      "tags": [
-        "tees",
-        "streetwear"
-      ],
-      "created_at": "2026-10-26T08:41:58.194689+00:00",
-      "updated_at": "2026-10-26T08:44:43.969216+00:00"
+      "bestSeller": true,
+      "featured": true,
+      "clubEarlyAccess": false,
+      "created_at": "2026-11-27T13:32:21.788Z",
+      "updated_at": "2026-11-27T13:32:21.788Z"
     },
-    "p_92dc77": {
-      "id": "p_92dc77",
-      "slug": "RED-FLAG-DESI-REBELLION-HOODIE",
-      "name": "RED FLAG — DESI REBELLION HOODIE",
+    "p_top_03": {
+      "id": "p_top_03",
+      "slug": "nalayak-in-city-crewneck",
+      "name": "NAलAYAK IN CITY CREWNECK",
       "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1999,
-      "compareAt": null,
-      "cost_price": null,
+      "price": 2499,
+      "compareAt": 2999,
+      "cost_price": 1000,
       "category": "hoodies",
-      "gender": "women",
+      "gender": "unisex",
       "badge": "NEW",
-      "desc": "Not every red flag is a warning. Some are a whole statement. 🚩\n\nMeet the Red Flag — Desi Rebellion Hoodie by NALAYAK, where unapologetic attitude meets Indian street culture. Drenched in deep crimson red, this statement piece features the iconic words “I am a red flag but the material is quality” across the front, paired with bold vintage-inspired Indian artwork on the back.\n\nMade for the ones who break rules, challenge expectations, and wear their personality without an apology. The relaxed streetwear silhouette, striking graphic placement, and rich red colour make this hoodie impossible to ignore.\n\nTHE DETAILS\n\nDeep crimson red colourway\n\nBold statement typography on the front\n\nVintage-inspired desi artwork on the back\n\nHooded design with adjustable drawstrings\n\nFront kangaroo pocket\n\nRibbed cuffs and hem\n\nStatement streetwear aesthetic\n\nYour vibe. Your rules. Your red flag.\n\nNALAYAK — Not made for everyone.",
-      "fit": "Oversized boxy drop-shoulder cut.",
-      "composition": "100% Combed Heavyweight Cotton.",
-      "care": "Cold machine wash inside out. Dry in shade.",
-      "story": "",
+      "desc": "Cobalt blue 450 GSM relaxed crewneck sweatshirt featuring Naलayak IN CITY typography and an all-over neon city skyline wrap across the front and sleeves.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton Fleece. 450 GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
       "images": [
-        "/uploads/media_20261026_084851_482e64.jpg",
-        "/uploads/media_20261026_084851_2c1348.jpg"
+        "/products/nalayak-in-city-sweatshirt-front.jpg"
       ],
       "colorImages": {},
       "colors": [
         {
-          "name": "#A10F20",
-          "hex": "#A10F20"
+          "name": "Cobalt",
+          "hex": "#183B8A"
         }
       ],
       "sizes": [
@@ -4071,49 +1315,56 @@
         "L",
         "XL"
       ],
+      "tags": [
+        "hoodies",
+        "crewneck",
+        "topwear",
+        "unisex",
+        "city"
+      ],
       "variants": [
         {
-          "id": "var_p_92dc77_XS_#A10F20",
-          "sku": "NLYK-RED-FLAG-A10-XS",
+          "id": "var_p_top_03_XS_Cobalt",
+          "sku": "NLYK-NALAYAK-COB-XS",
           "size": "XS",
-          "color_name": "#A10F20",
-          "color_hex": "#A10F20",
+          "color_name": "Cobalt",
+          "color_hex": "#183B8A",
           "stock": 5,
           "price_override": null
         },
         {
-          "id": "var_p_92dc77_S_#A10F20",
-          "sku": "NLYK-RED-FLAG-A10-S",
+          "id": "var_p_top_03_S_Cobalt",
+          "sku": "NLYK-NALAYAK-COB-S",
           "size": "S",
-          "color_name": "#A10F20",
-          "color_hex": "#A10F20",
+          "color_name": "Cobalt",
+          "color_hex": "#183B8A",
           "stock": 5,
           "price_override": null
         },
         {
-          "id": "var_p_92dc77_M_#A10F20",
-          "sku": "NLYK-RED-FLAG-A10-M",
+          "id": "var_p_top_03_M_Cobalt",
+          "sku": "NLYK-NALAYAK-COB-M",
           "size": "M",
-          "color_name": "#A10F20",
-          "color_hex": "#A10F20",
+          "color_name": "Cobalt",
+          "color_hex": "#183B8A",
           "stock": 5,
           "price_override": null
         },
         {
-          "id": "var_p_92dc77_L_#A10F20",
-          "sku": "NLYK-RED-FLAG-A10-L",
+          "id": "var_p_top_03_L_Cobalt",
+          "sku": "NLYK-NALAYAK-COB-L",
           "size": "L",
-          "color_name": "#A10F20",
-          "color_hex": "#A10F20",
+          "color_name": "Cobalt",
+          "color_hex": "#183B8A",
           "stock": 5,
           "price_override": null
         },
         {
-          "id": "var_p_92dc77_XL_#A10F20",
-          "sku": "NLYK-RED-FLAG-A10-XL",
+          "id": "var_p_top_03_XL_Cobalt",
+          "sku": "NLYK-NALAYAK-COB-XL",
           "size": "XL",
-          "color_name": "#A10F20",
-          "color_hex": "#A10F20",
+          "color_name": "Cobalt",
+          "color_hex": "#183B8A",
           "stock": 5,
           "price_override": null
         }
@@ -4121,14 +1372,11 @@
       "stock": 25,
       "status": "active",
       "newArrival": true,
-      "bestSeller": false,
-      "featured": false,
-      "tags": [
-        "tees",
-        "streetwear"
-      ],
-      "created_at": "2026-10-26T08:49:00.574751+00:00",
-      "updated_at": "2026-10-26T08:50:50.662797+00:00"
+      "bestSeller": true,
+      "featured": true,
+      "clubEarlyAccess": false,
+      "created_at": "2026-11-27T13:32:21.788Z",
+      "updated_at": "2026-11-27T13:32:21.788Z"
     }
   },
   "collections": {
@@ -4140,8 +1388,7 @@
       "desc": "Prints, volume, and a complete disregard for subtlety.",
       "image": "/collections/the-chaos-edit.jpg",
       "products": [
-        "devanagari-chaos-tee",
-        "basically-famous-tee",
+        "crimson-dragon-hoodie",
         "off-duty-cargo"
       ],
       "isActive": true,
@@ -4156,8 +1403,8 @@
       "desc": "For the plans that start after midnight.",
       "image": "/collections/after-hours.jpg",
       "products": [
-        "after-hours-stealth-hoodie",
-        "static-noise-overshirt"
+        "nalayak-warrior-crewneck",
+        "nalayak-in-city-crewneck"
       ],
       "isActive": true,
       "created_at": "2026-10-25T14:08:07.564458+00:00",
@@ -4186,7 +1433,7 @@
       "desc": "Small runs. Big regret if you miss them.",
       "image": "/collections/limited-drops.jpg",
       "products": [
-        "archive-specimen-series-001",
+        "crimson-dragon-hoodie",
         "off-script-denim",
         "wrong-place-trousers"
       ],
@@ -4287,22 +1534,10 @@
     },
     "categoryTiles": [
       {
-        "label": "TEES",
-        "spec": "240 GSM COMBED",
-        "to": "/tees",
-        "image": "/products/devanagari-chaos-tee-front.jpg"
-      },
-      {
-        "label": "SHIRTS",
-        "spec": "HEAVY TWILL",
-        "to": "/shirts",
-        "image": "photo-1596755094514-f87e34085b2c"
-      },
-      {
         "label": "HOODIES",
         "spec": "450 GSM FLEECE",
         "to": "/hoodies",
-        "image": "/products/after-hours-stealth-hoodie-front.jpg"
+        "image": "/products/crimson-dragon-hoodie-front.jpg"
       },
       {
         "label": "BOTTOMS",
@@ -5213,7 +2448,7 @@
       "desc": "Heavyweight combed cotton oversized tees with drop-shoulder silhouettes.",
       "image": "/products/devanagari-chaos-tee-front.jpg",
       "display_order": 1,
-      "is_active": true
+      "is_active": false
     },
     "shirts": {
       "id": "cat_shirts",
@@ -5223,7 +2458,7 @@
       "desc": "Relaxed-fit heavyweight twill and utility button-downs.",
       "image": "photo-1596755094514-f87e34085b2c",
       "display_order": 2,
-      "is_active": true
+      "is_active": false
     },
     "hoodies": {
       "id": "cat_hoodies",
@@ -5231,7 +2466,7 @@
       "name": "HOODIES",
       "subtitle": "450 GSM BRUSHED FLEECE",
       "desc": "Ultra-dense 450 GSM box-cut fleece hoodies and crewnecks.",
-      "image": "/products/after-hours-stealth-hoodie-front.jpg",
+      "image": "/products/crimson-dragon-hoodie-front.jpg",
       "display_order": 3,
       "is_active": true
     },

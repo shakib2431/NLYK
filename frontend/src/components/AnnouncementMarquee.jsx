@@ -1,0 +1,71 @@
+// Single editable configuration array for the top announcement ticker.
+// Note: 8-hour dispatch is intentionally omitted because store shipping policy
+// states a 48-hour dispatch window (InfoPages.jsx).
+export const ANNOUNCEMENT_ITEMS = [
+  'NOT FOR EVERYONE.',
+  'THE NEW DROP IS HERE.',
+  'PRE-ORDERS ARE NOW OPEN.',
+  'BUILT DIFFERENT. WORN DIFFERENT.',
+  'YOUR STYLE. YOUR RULES.',
+];
+
+function CompassCrossSeparator() {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      width="9"
+      height="9"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0 opacity-60"
+    >
+      <path
+        d="M6 0.5L7.15 4.85L11.5 6L7.15 7.15L6 11.5L4.85 7.15L0.5 6L4.85 4.85L6 0.5Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function MarqueeSequence({ ariaHidden = false }) {
+  // Repeat sequence twice per group so one group exceeds wide desktop viewports cleanly.
+  const sequence = [...ANNOUNCEMENT_ITEMS, ...ANNOUNCEMENT_ITEMS];
+
+  return (
+    <div
+      className="nlyk-marquee-group flex shrink-0 items-center"
+      aria-hidden={ariaHidden || undefined}
+    >
+      {sequence.map((text, idx) => (
+        <span
+          key={`${idx}-${text}`}
+          className="inline-flex shrink-0 items-center gap-7 md:gap-10 pr-7 md:pr-10 whitespace-nowrap"
+        >
+          <span>{text}</span>
+          <CompassCrossSeparator />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Seamless CSS-driven luxury streetwear announcement ticker.
+ */
+export default function AnnouncementMarquee() {
+  if (!ANNOUNCEMENT_ITEMS.length) return null;
+
+  return (
+    <div
+      className="nlyk-marquee-viewport w-full h-[34px] md:h-[36px] bg-[#111111] text-[#FFFFFF] overflow-hidden flex items-center font-sans font-semibold uppercase text-[11px] md:text-[11.5px] leading-none tracking-[1.8px] select-none"
+      data-testid="announcement-bar"
+      role="region"
+      aria-label="Brand announcements"
+    >
+      <div className="nlyk-marquee-track flex items-center w-max">
+        <MarqueeSequence />
+        <MarqueeSequence ariaHidden />
+      </div>
+    </div>
+  );
+}
