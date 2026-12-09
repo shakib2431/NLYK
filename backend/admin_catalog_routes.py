@@ -89,6 +89,8 @@ class ProductInput(BaseModel):
     care: Optional[str] = "Cold machine wash inside out. Dry in shade."
     story: Optional[str] = ""
     images: List[str] = Field(default_factory=list)
+    modelUrl: Optional[str] = None
+    spinImages: List[str] = Field(default_factory=list)
     colorImages: Optional[Dict[str, str]] = Field(default_factory=dict)
     colors: List[Dict[str, Any]] = Field(default_factory=list)
     sizes: List[str] = Field(default_factory=lambda: ["XS", "S", "M", "L", "XL"])

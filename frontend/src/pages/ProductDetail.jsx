@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
-import { Heart, Minus, Plus, Truck, RotateCcw, Box, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { Heart, Minus, Plus, Truck, RotateCcw, RotateCw, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Viewer3D from '@/components/Viewer3D';
 import SizeGuideModal from '@/components/SizeGuideModal';
@@ -16,6 +16,12 @@ import { getDropState, canPurchase, formatReleaseLabel } from '@/services/member
 import { formatINR } from '@/data/storeData';
 import { useStore } from '@/context/StoreContext';
 import { useSeo } from '@/hooks/useSeo';
+
+const supports360 = (product) =>
+  Boolean(
+    product?.modelUrl?.trim() ||
+    (Array.isArray(product?.spinImages) && product.spinImages.length >= 12)
+  );
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -45,6 +51,7 @@ export default function ProductDetail() {
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
   const [isTouchDevice, setIsTouchDevice] = useState(false);
   const selectedColorImage = product?.colorImages?.[color?.name] || null;
+  const canView360 = supports360(product);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -307,13 +314,13 @@ export default function ProductDetail() {
               </button>
             ))}
           </div>
-          {product.has3D && (
+          {canView360 && (
             <button
               data-testid="pdp-view-3d"
               onClick={() => setShow3D(true)}
               className="mt-3 w-full flex items-center justify-center gap-2 rounded-xl border border-white/20 py-3 text-[11px] tracking-[0.25em] font-medium text-paper/85 hover:bg-paper hover:text-ink transition-colors duration-300"
             >
-              <Box size={14} strokeWidth={1.5} /> VIEW IN 3D
+              <RotateCw size={14} strokeWidth={1.5} /> VIEW 360°
             </button>
           )}
         </div>

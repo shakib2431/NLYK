@@ -721,6 +721,8 @@ export default function Admin() {
                         care: 'Cold machine wash inside out. Dry in shade.',
                         story: '',
                         images: [],
+                        modelUrl: '',
+                        spinImages: [],
                         colors: [{ name: 'BLACK', hex: '#0a0a0a' }],
                         sizes: ['XS', 'S', 'M', 'L', 'XL'],
                         collections: [],
@@ -867,6 +869,8 @@ export default function Admin() {
                     care: 'Cold machine wash inside out. Dry in shade.',
                     story: '',
                     images: [],
+                    modelUrl: '',
+                    spinImages: [],
                     colors: [{ name: 'BLACK', hex: '#0a0a0a' }],
                     sizes: ['XS', 'S', 'M', 'L', 'XL'],
                         collections: [],
@@ -2735,6 +2739,41 @@ export default function Admin() {
                   onChange={(e) => setEditingProduct({ ...editingProduct, desc: e.target.value })}
                   className="w-full bg-zinc-950 border border-zinc-800 p-2 text-white"
                 />
+              </div>
+
+              <div className="sm:col-span-2 border border-zinc-800 bg-zinc-950 p-3 space-y-3">
+                <div>
+                  <label className="block text-zinc-300 font-bold text-xs">TRUE 360° PRODUCT VIEW</label>
+                  <p className="mt-1 text-[10px] text-zinc-500">
+                    Add this piece's real GLB/GLTF model or at least 12 ordered turntable frames. Gallery photos are not used as spin frames.
+                  </p>
+                </div>
+                <div>
+                  <label className="mb-1 block text-zinc-400">3D MODEL URL (GLB / GLTF)</label>
+                  <input
+                    type="text"
+                    value={editingProduct.modelUrl || ''}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, modelUrl: e.target.value || null })}
+                    placeholder="https://.../product-model.glb"
+                    className="w-full bg-zinc-900 border border-zinc-800 p-2 text-xs text-white font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-zinc-400">360° FRAME URLS (ONE PER LINE, CLOCKWISE ORDER)</label>
+                  <textarea
+                    rows={4}
+                    value={(editingProduct.spinImages || []).join('\n')}
+                    onChange={(e) => setEditingProduct({
+                      ...editingProduct,
+                      spinImages: e.target.value.split(/\r?\n/).map((url) => url.trim()).filter(Boolean),
+                    })}
+                    placeholder={'/uploads/product-spin-01.jpg\n/uploads/product-spin-02.jpg\n...'}
+                    className="w-full bg-zinc-900 border border-zinc-800 p-2 text-xs text-white font-mono"
+                  />
+                  <p className="mt-1 text-[9px] text-zinc-500">
+                    {(editingProduct.spinImages || []).length} frames · 12 minimum for the 360° control to appear.
+                  </p>
+                </div>
               </div>
 
               {/* Media Uploader */}

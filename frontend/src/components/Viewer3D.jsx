@@ -8,15 +8,26 @@ export default function Viewer3D({ product, onClose }) {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [rotating, setRotating] = useState(true);
+  const [frameIndex, setFrameIndex] = useState(0);
+  const [frameZoom, setFrameZoom] = useState(1);
   const viewerRef = useRef(null);
   const shellRef = useRef(null);
   const closeRef = useRef(null);
+  const dragXRef = useRef(null);
+  const spinImages = Array.isArray(product.spinImages) && product.spinImages.length >= 12
+    ? product.spinImages
+    : [];
+  const hasModel = Boolean(product.modelUrl?.trim());
 
   useEffect(() => {
     let alive = true;
-    import('@google/model-viewer')
-      .then(() => alive && setReady(true))
-      .catch(() => alive && setFailed(true));
+    if (hasModel) {
+      import('@google/model-viewer')
+        .then(() => alive && setReady(true))
+        .catch(() => alive && setFailed(true));
+    } else {
+      setReady(true);
+    }
     const onKey = (e) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
@@ -26,7 +37,15 @@ export default function Viewer3D({ product, onClose }) {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [onClose]);
+  }, [hasModel, onClose]);
+
+  useEffect(() => {
+    if (!spinImages.length || !rotating) return undefined;
+    const timer = window.setInterval(() => {
+      setFrameIndex((index) => (index + 1) % spinImages.length);
+    }, Math.max(75, 3600 / spinImages.length));
+    return () => window.clearInterval(timer);
+  }, [rotating, spinImages.length]);
 
   useEffect(() => {
     const el = viewerRef.current;
@@ -43,19 +62,46 @@ export default function Viewer3D({ product, onClose }) {
 
   const setFov = (delta) => {
     const el = viewerRef.current;
-    if (!el) return;
+    if (!el) {
+      setFrameZoom((zoom) => Math.min(2.5, Math.max(1, zoom + (delta < 0 ? 0.25 : -0.25))));
+      return;
+    }
     const cur = parseFloat(el.getAttribute('field-of-view') || '30');
     el.setAttribute('field-of-view', `${Math.min(45, Math.max(15, cur + delta))}deg`);
   };
 
-  const poster = product.posterImage ? img(product.posterImage, 1200) : img(product.images[0], 1200);
+  const posterSource = product.posterImage || product.images?.[0] || '';
+  const poster = posterSource.startsWith('/') || /^https?:\/\//i.test(posterSource)
+    ? posterSource
+    : img(posterSource, 1200);
+  const moveFrame = (steps) => {
+    setFrameIndex((index) => ((index + steps) % spinImages.length + spinImages.length) % spinImages.length);
+  };
+  const handlePointerDown = (event) => {
+    if (!spinImages.length) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragXRef.current = event.clientX;
+    setRotating(false);
+  };
+  const handlePointerMove = (event) => {
+    if (dragXRef.current === null) return;
+    const delta = event.clientX - dragXRef.current;
+    const steps = Math.trunc(delta / 6);
+    if (steps) {
+      moveFrame(steps);
+      dragXRef.current += steps * 6;
+    }
+  };
+  const handlePointerUp = () => {
+    dragXRef.current = null;
+  };
 
   return (
     <motion.div
       ref={shellRef}
       role="dialog"
       aria-modal="true"
-      aria-label={`${product.name} 3D viewer`}
+      aria-label={`${product.name} 360 degree product viewer`}
       className="fixed inset-0 z-50 bg-ink text-paper flex flex-col"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -65,7 +111,7 @@ export default function Viewer3D({ product, onClose }) {
     >
       <div className="flex items-center justify-between px-4 md:px-8 h-16 border-b border-paper/15 shrink-0">
         <div>
-          <p className="text-[10px] tracking-[0.3em] text-paper/50">3D VIEW</p>
+          <p className="text-[10px] tracking-[0.3em] text-paper/50">360° PRODUCT VIEW</p>
           <p className="font-display font-bold uppercase tracking-tight text-sm md:text-base">{product.name}</p>
         </div>
         <button
@@ -80,16 +126,49 @@ export default function Viewer3D({ product, onClose }) {
       </div>
 
       <div className="flex-1 relative min-h-0">
-        {failed || !product.modelUrl ? (
+        {failed || (!hasModel && !spinImages.length) ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center" data-testid="viewer-3d-fallback">
             <div className="max-w-md w-full aspect-[3/4] max-h-[60vh] overflow-hidden border border-paper/20">
-              <SafeImg id={product.posterImage || product.images[0]} w={900} alt={product.name} className="h-full w-full object-cover" />
+              <SafeImg id={posterSource} w={900} alt={product.name} className="h-full w-full object-cover" />
             </div>
-            <p className="mt-6 text-[11px] tracking-[0.25em] text-paper/60">3D PREVIEW UNAVAILABLE FOR THIS PIECE — THE PHOTOS DO IT MORE JUSTICE ANYWAY.</p>
+            <p className="mt-6 text-[11px] tracking-[0.25em] text-paper/60">
+              {failed ? 'THE 360° ASSET COULD NOT BE LOADED.' : 'A VERIFIED 3D MODEL OR 12+ TURNTABLE FRAMES ARE REQUIRED.'}
+            </p>
           </div>
         ) : !ready ? (
           <div className="absolute inset-0 flex items-center justify-center" data-testid="viewer-3d-loading">
-            <p className="text-[11px] tracking-[0.35em] text-paper/60 animate-pulse">PREPARING 3D</p>
+            <p className="text-[11px] tracking-[0.35em] text-paper/60 animate-pulse">PREPARING 360° VIEW</p>
+          </div>
+        ) : spinImages.length ? (
+          <div
+            role="application"
+            tabIndex={0}
+            aria-label={`360 degree view of ${product.name}. Drag to rotate or use the left and right arrow keys.`}
+            className="absolute inset-0 flex items-center justify-center overflow-hidden bg-charcoal touch-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-paper"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onKeyDown={(event) => {
+              if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                event.preventDefault();
+                setRotating(false);
+                moveFrame(event.key === 'ArrowRight' ? 1 : -1);
+              }
+            }}
+            data-testid="viewer-360-spin"
+          >
+            <img
+              src={spinImages[frameIndex]}
+              alt=""
+              draggable="false"
+              onError={() => setFailed(true)}
+              className="h-full w-full select-none object-contain"
+              style={{ transform: `scale(${frameZoom})` }}
+            />
+            <span className="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 bg-ink/70 px-3 py-2 text-[9px] tracking-[0.2em] text-paper/75">
+              DRAG TO ROTATE · {String(frameIndex + 1).padStart(2, '0')} / {String(spinImages.length).padStart(2, '0')}
+            </span>
           </div>
         ) : (
           <model-viewer
@@ -121,7 +200,9 @@ export default function Viewer3D({ product, onClose }) {
           <button data-testid="viewer-3d-zoom-out" onClick={() => setFov(5)} aria-label="Zoom out" className="text-paper/50 hover:text-paper transition-colors">
             <ZoomOut size={16} strokeWidth={1.5} />
           </button>
-          <span className="text-[11px] tracking-[0.25em] text-paper/50 hidden sm:inline">DRAG · PINCH · SCROLL</span>
+          <span className="text-[11px] tracking-[0.25em] text-paper/50 hidden sm:inline">
+            {spinImages.length ? 'DRAG TO ROTATE' : 'DRAG · PINCH · SCROLL'}
+          </span>
           <button data-testid="viewer-3d-zoom-in" onClick={() => setFov(-5)} aria-label="Zoom in" className="text-paper/50 hover:text-paper transition-colors">
             <ZoomIn size={16} strokeWidth={1.5} />
           </button>

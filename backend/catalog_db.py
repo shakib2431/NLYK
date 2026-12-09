@@ -421,6 +421,8 @@ class CatalogStore:
                 "care": data.get("care", "Cold wash, dry in shade."),
                 "story": data.get("story", ""),
                 "images": data.get("images") or ["photo-1523381210434-271e8be1f52b"],
+                "modelUrl": data.get("modelUrl") or None,
+                "spinImages": data.get("spinImages") or [],
                 "colorImages": data.get("colorImages") or {},
                 "colors": norm_colors,
                 "sizes": sizes,
@@ -459,7 +461,7 @@ class CatalogStore:
             updatable_fields = [
                 "name", "kicker", "price", "compareAt", "cost_price", "category",
                 "gender", "badge", "desc", "fit", "composition", "care", "story",
-                "images", "colorImages", "colors", "sizes", "status", "newArrival",
+                "images", "modelUrl", "spinImages", "colorImages", "colors", "sizes", "status", "newArrival",
                 "bestSeller", "featured", "tags"
             ]
 

@@ -830,10 +830,7 @@
       "stock": 10,
       "newArrival": false,
       "bestSeller": false,
-      "featured": true,
-      "has3D": true,
-      "modelUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/MaterialsVariantsShoe/glTF-Binary/MaterialsVariantsShoe.glb",
-      "posterImage": "photo-1552346154-21d32810aba3"
+      "featured": true
     },
     {
       "id": "p29",
