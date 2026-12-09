@@ -8,7 +8,7 @@ import SectionHeader from '@/components/SectionHeader';
 import { Reveal } from '@/components/Reveal';
 import { useLiveCatalog } from '@/services/catalog';
 import {
-  hero, manifesto, campaign, story, newsletter, categoryTiles, customDesign, formatINR,
+  hero, manifesto, campaign, story, newsletter, categoryTiles, customDesign, formatINR, img,
 } from '@/data/storeData';
 import CustomerReviews from '@/components/CustomerReviews';
 import { useSeo } from '@/hooks/useSeo';
@@ -184,63 +184,89 @@ function Categories({ categories }) {
   if (tiles.length === 0) return null;
 
   return (
-    <section className="py-8 md:py-12 border-t border-line bg-paper" data-testid="shop-by-category">
-      <div className="px-4 md:px-8 max-w-[1600px] mx-auto mb-5 md:mb-7 flex items-end justify-between gap-4">
-        <div>
-          <p className="text-[10px] md:text-[11px] tracking-[0.3em] text-smoke mb-2">FIND YOUR FREQUENCY</p>
-          <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.9] text-3xl md:text-5xl">
-            SHOP BY CATEGORY
-          </h2>
+    <section className="py-8 md:py-14 border-t border-white/10 bg-[#171717] text-paper" data-testid="shop-by-category">
+      <div className="px-4 md:px-8 max-w-[1600px] mx-auto">
+        <div className="mb-5 md:mb-7 flex items-end justify-between gap-4">
+          <div>
+            <p className="text-[10px] md:text-[11px] tracking-[0.3em] text-paper/50 mb-2">FIND YOUR FREQUENCY</p>
+            <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.9] text-3xl md:text-5xl">
+              SHOP BY CATEGORY
+            </h2>
+          </div>
+          <span className="hidden sm:block text-[10px] tracking-[0.22em] text-paper/45 font-semibold">
+            INDEX / 0{tiles.length}
+          </span>
         </div>
-        <span className="hidden sm:block text-[10px] tracking-[0.22em] text-smoke font-semibold">
-          INDEX / 0{tiles.length}
-        </span>
-      </div>
 
-      <div
-        className="flex gap-2.5 sm:gap-3 md:gap-3.5 overflow-x-auto no-scrollbar px-4 md:px-8 max-w-[1600px] mx-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
-        role="region"
-        aria-label="Shop categories; scroll horizontally to see all categories"
-        tabIndex={0}
-      >
-        {tiles.map((tile, i) => (
-          <Reveal key={tile.label} delay={i * 0.05} className="shrink-0 w-[68vw] sm:w-[38vw] md:w-[19%] md:min-w-0 md:flex-1">
-            <Link
-              to={tile.to}
-              data-testid={`category-tile-${tile.label.toLowerCase()}`}
-              className="home-dimensional-card group relative block overflow-hidden bg-ink aspect-[3/4]"
-            >
-              <SafeImg
-                id={tile.image} w={700} alt={tile.label}
-                className="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-[1.06]"
-              />
+        <div
+          className="grid grid-cols-2 auto-rows-[minmax(150px,34vw)] md:grid-cols-12 md:auto-rows-[230px] gap-2.5 sm:gap-3 md:gap-4"
+          role="region"
+          aria-label="Shop categories"
+        >
+          {tiles.map((tile, i) => {
+            const layout = i === 0
+              ? 'col-span-1 row-span-2 md:col-span-7 md:row-span-2'
+              : i === 1
+                ? 'col-span-1 md:col-span-5'
+                : 'col-span-1 md:col-span-4';
 
-
-
-              {/* Animated Compass Star Watermark */}
-              <div className="absolute top-3 right-3 z-10 pointer-events-none">
-                <img
-                  src="/nalayak-icon.png"
-                  alt=""
-                  className="h-4 w-4 md:h-5 md:w-5 object-contain invert opacity-45 group-hover:opacity-100 group-hover:rotate-45 transition-all duration-500 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
-                />
-              </div>
-
-              <span className="absolute top-3 left-3 z-10 font-sans font-semibold text-[9px] tracking-[0.16em] text-paper/85 border border-paper/40 bg-ink/25 px-2 py-1">
-                0{i + 1} / 0{tiles.length}
-              </span>
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent group-hover:from-ink/95 transition-colors duration-500" />
-              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
-                <h3 className="font-display font-black uppercase tracking-tight text-paper text-xl md:text-2xl">
-                  {tile.label}
-                </h3>
-                <p className="mt-1 text-[9px] md:text-[10px] tracking-[0.18em] text-paper/70 uppercase line-clamp-2">
-                  {tile.spec}
-                </p>
-              </div>
-            </Link>
-          </Reveal>
-        ))}
+            return (
+              <Reveal key={tile.label} delay={i * 0.05} className={layout}>
+                <Link
+                  to={tile.to}
+                  data-testid={`category-tile-${tile.label.toLowerCase()}`}
+                  className="home-dimensional-card group relative block h-full min-h-0 overflow-hidden rounded-[18px] md:rounded-[22px] bg-[#292929]"
+                >
+                  <SafeImg
+                    id={tile.image} w={900} alt={tile.label}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-black/10 group-hover:from-black/95 transition-colors duration-500" />
+                  <div className="absolute top-3 left-3 z-10 rounded-full border border-white/30 bg-black/30 px-2.5 py-1 font-sans text-[9px] font-semibold tracking-[0.16em] text-paper/90 backdrop-blur-sm">
+                    0{i + 1} / 0{tiles.length}
+                  </div>
+                  <div className="absolute top-3 right-3 z-10 pointer-events-none">
+                    <img
+                      src="/nalayak-icon.png"
+                      alt=""
+                      className="h-4 w-4 md:h-5 md:w-5 object-contain invert opacity-50 group-hover:opacity-100 group-hover:rotate-45 transition-all duration-500"
+                    />
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 md:p-7 transition-transform duration-500 group-hover:translate-y-[-2px]">
+                    <h3 className="max-w-[15ch] font-display font-black uppercase tracking-tight text-paper text-xl sm:text-2xl md:text-4xl leading-[0.95]">
+                      {tile.label}
+                    </h3>
+                    <p className="mt-2 text-[9px] md:text-[10px] tracking-[0.18em] text-paper/70 uppercase line-clamp-2">
+                      {tile.spec}
+                    </p>
+                    <span className="mt-3 inline-flex rounded-full border border-white/35 px-3 py-1.5 text-[9px] tracking-[0.18em] text-paper transition-colors group-hover:bg-paper group-hover:text-ink">
+                      SHOP CATEGORY <span className="ml-2" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            );
+          })}
+          {tiles.length === 2 && (
+            <Reveal className="col-span-1 md:col-span-5">
+              <Link
+                to="/new-arrivals"
+                data-testid="category-first-drop"
+                className="group flex h-full min-h-0 flex-col justify-between overflow-hidden rounded-[18px] md:rounded-[22px] border border-white/10 bg-[#242424] p-4 sm:p-5 md:p-7 transition-colors hover:bg-[#2b2b2b]"
+              >
+                <span className="text-[9px] tracking-[0.22em] text-paper/45">NALAYAK / FIRST DROP</span>
+                <span>
+                  <span className="block font-display text-[clamp(1.35rem,4vw,2.4rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
+                    FOUR PIECES.<br />ONE POINT OF VIEW.
+                  </span>
+                  <span className="mt-4 inline-flex items-center gap-2 text-[10px] tracking-[0.2em] text-paper/70 group-hover:text-paper">
+                    EXPLORE THE DROP <span aria-hidden="true">↗</span>
+                  </span>
+                </span>
+              </Link>
+            </Reveal>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -295,7 +321,7 @@ function DropFeature({ product }) {
               id={product.images?.[0]}
               w={1000}
               alt={product.name}
-              className="h-full w-full object-contain mix-blend-multiply"
+              className="h-full w-full object-contain drop-shadow-[0_18px_32px_rgba(0,0,0,0.28)]"
             />
           </motion.div>
           <p className="absolute bottom-5 text-xs text-smoke">Drag to rotate</p>
@@ -477,7 +503,9 @@ function IrlGrid() {
         return response.json();
       })
       .then((data) => {
-        setUploads(Array.isArray(data.items) ? data.items : []);
+        const items = Array.isArray(data) ? data : data?.items;
+        if (!Array.isArray(items)) throw new Error('IRL feed returned an invalid response.');
+        setUploads(items);
         setLoadError(false);
       })
       .catch((error) => {
@@ -494,10 +522,20 @@ function IrlGrid() {
   }, []);
 
   const apiBase = process.env.REACT_APP_BACKEND_URL || '';
-  const tiles = uploads.filter((upload) => !failedUploads[upload.id]).slice(0, 6).map((upload) => ({
-    key: upload.id,
-    src: `${apiBase}/api/irl/file/${upload.id}`,
-  }));
+  const tiles = uploads
+    .filter((upload) => !failedUploads[upload.id])
+    .slice(0, 6)
+    .map((upload) => {
+      const imageUrl = typeof upload.image_url === 'string' ? upload.image_url.trim() : '';
+      return {
+        key: upload.id,
+        src: imageUrl
+          ? /^https?:\/\//i.test(imageUrl) || imageUrl.startsWith('/')
+            ? imageUrl
+            : img(imageUrl, 900)
+          : `${apiBase}/api/irl/file/${encodeURIComponent(upload.id)}`,
+      };
+    });
 
   return (
     <section className="py-8 md:py-12 px-4 md:px-8 max-w-[1600px] mx-auto border-t border-line" data-testid="nalayak-irl">

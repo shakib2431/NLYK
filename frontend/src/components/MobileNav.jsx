@@ -6,7 +6,7 @@ import { nav } from '@/data/storeData';
 export default function MobileNav({ onClose }) {
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-ink text-paper flex flex-col"
+      className="fixed inset-0 z-50 bg-ink text-paper flex flex-col font-header"
       initial={{ x: '-100%' }}
       animate={{ x: 0 }}
       exit={{ x: '-100%' }}
@@ -25,7 +25,7 @@ export default function MobileNav({ onClose }) {
           aria-label="Close menu"
           className="p-2 -mr-2"
         >
-          <X size={20} strokeWidth={1.5} />
+          <X size={23} strokeWidth={1.6} />
         </button>
       </div>
 
@@ -37,7 +37,7 @@ export default function MobileNav({ onClose }) {
           data-testid="mobile-nav-account"
           className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide"
         >
-          <UserRound size={16} strokeWidth={1.5} />
+          <UserRound size={19} strokeWidth={1.6} />
           <span>Login / Account</span>
         </Link>
       </div>

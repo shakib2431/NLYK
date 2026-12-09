@@ -35,7 +35,7 @@ export default function ProductCard({ product, priority = false }) {
       onMouseLeave={() => setHover(false)}
       data-testid={`product-card-${product.slug}`}
     >
-      <div className="relative overflow-hidden bg-white border border-line aspect-[3/4]">
+      <div className="relative overflow-hidden rounded-[16px] bg-white border border-line aspect-[3/4]">
         <Link to={`/product/${product.slug}`} data-testid={`product-link-${product.slug}`} aria-label={product.name}>
           <SafeImg
             id={selectedImage} w={800} alt={product.name}
@@ -80,7 +80,7 @@ export default function ProductCard({ product, priority = false }) {
             toast(wished ? 'Removed from wishlist' : 'Saved to wishlist', { description: product.name });
           }}
           aria-label="Toggle wishlist"
-          className="absolute top-3 right-3 p-2 bg-paper/90 hover:bg-paper transition-colors duration-300"
+          className="absolute top-3 right-3 rounded-full p-2 bg-paper/90 hover:bg-paper transition-colors duration-300"
         >
           <Heart size={16} strokeWidth={1.5} className={wished ? 'fill-ink stroke-ink' : 'stroke-ink'} />
         </button>
@@ -95,7 +95,7 @@ export default function ProductCard({ product, priority = false }) {
               e.preventDefault();
               setMobileQuickAddOpen(!mobileQuickAddOpen);
             }}
-            className="md:hidden absolute bottom-2.5 right-2.5 z-20 h-8 w-8 bg-paper/95 backdrop-blur-sm border border-ink text-ink flex items-center justify-center active:scale-95 shadow-sm"
+            className="md:hidden absolute bottom-2.5 right-2.5 z-20 h-8 w-8 rounded-full bg-paper/95 backdrop-blur-sm border border-ink text-ink flex items-center justify-center active:scale-95 shadow-sm"
           >
             <Plus size={14} strokeWidth={2.5} className={mobileQuickAddOpen ? 'rotate-45 transition-transform' : 'transition-transform'} />
           </button>
@@ -111,7 +111,7 @@ export default function ProductCard({ product, priority = false }) {
           </Link>
         ) : !soldOut ? (
           <div
-            className={`absolute inset-x-0 bottom-0 bg-paper/95 backdrop-blur-md border-t border-ink transition-transform duration-300 ${
+            className={`absolute inset-x-0 bottom-0 rounded-b-[16px] bg-paper/95 backdrop-blur-md border-t border-ink transition-transform duration-300 ${
               hover || mobileQuickAddOpen ? 'translate-y-0 pointer-events-auto' : 'translate-y-full pointer-events-none'
             } z-10`}
           >

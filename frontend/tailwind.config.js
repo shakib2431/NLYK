@@ -8,16 +8,17 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Cabinet Grotesk"', 'sans-serif'],
-        sans: ['Switzer', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Archivo Narrow"', 'sans-serif'],
+        sans: ['"Archivo Narrow"', 'sans-serif'],
+        header: ['"Archivo Narrow"', 'sans-serif'],
       },
       colors: {
         ink: '#171614',
         paper: '#F3F0E8',
-        smoke: '#736D63',
-        line: '#D9D3C8',
-        charcoal: '#3E3B36',
-        concrete: '#B9B2A7',
+        smoke: '#AAA49A',
+        line: '#3B3B3B',
+        charcoal: '#2A2A2A',
+        concrete: '#777777',
         rust: '#7A4331',
         white: '#FBFAF7',
         black: '#171614',

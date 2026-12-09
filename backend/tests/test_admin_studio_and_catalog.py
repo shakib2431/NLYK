@@ -272,7 +272,7 @@ def test_coupon_validation_in_checkout():
 def test_razorpay_club_membership_isolated_and_untouched():
     """Verify Club membership Razorpay checkout endpoints remain intact and registered."""
     import inspect
-    routes = [r.path for r in server.api_router.routes]
+    routes = server.app.openapi()["paths"]
 
     # Membership Razorpay routes must be present
     assert "/api/razorpay/create-order" in routes

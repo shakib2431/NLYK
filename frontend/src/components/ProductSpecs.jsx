@@ -143,7 +143,7 @@ export function ProductSpecBadges({ product }) {
       {badges.slice(0, 4).map((badge, idx) => (
         <span
           key={idx}
-          className="inline-flex items-center border border-line bg-white/60 px-2 py-0.5 text-[9px] font-mono tracking-[0.2em] uppercase text-smoke"
+          className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[9px] font-mono tracking-[0.14em] uppercase text-paper/65"
         >
           {badge}
         </span>
@@ -155,19 +155,22 @@ export function ProductSpecBadges({ product }) {
 /**
  * Technical Atelier Accordion content.
  */
-export function ProductSpecDetails({ product }) {
+export function ProductSpecDetails({ product, hideCare = false }) {
   const { details } = extractVerifiedSpecs(product);
-  if (!details || details.length === 0) return null;
+  const visibleDetails = hideCare
+    ? details.filter((item) => item.label !== 'CARE INSTRUCTIONS')
+    : details;
+  if (!visibleDetails || visibleDetails.length === 0) return null;
 
   return (
     <div className="space-y-3 pt-1 text-xs" data-testid="pdp-technical-specs">
-      <div className="border border-line bg-white divide-y divide-line">
-        {details.map((item, idx) => (
-          <div key={idx} className="grid grid-cols-[130px_1fr] md:grid-cols-[160px_1fr] p-3 text-xs leading-relaxed">
-            <span className="font-mono text-[10px] tracking-[0.15em] text-smoke uppercase font-semibold">
+      <div className="rounded-xl border border-white/10 bg-white/[0.03] divide-y divide-white/10">
+        {visibleDetails.map((item, idx) => (
+          <div key={idx} className="grid grid-cols-[110px_1fr] md:grid-cols-[140px_1fr] gap-3 p-3 text-xs leading-relaxed">
+            <span className="font-mono text-[9px] tracking-[0.12em] text-paper/45 uppercase font-semibold">
               {item.label}
             </span>
-            <span className="text-ink/85">
+            <span className="text-paper/75">
               {item.value}
             </span>
           </div>

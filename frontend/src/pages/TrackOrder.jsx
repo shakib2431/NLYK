@@ -7,31 +7,72 @@ import { useSeo } from '@/hooks/useSeo';
 
 const STEPS = ['PLACED', 'SHIPPED', 'DELIVERED'];
 
-function FitUpload({ order }) {
+function FitUpload({ order, trackingToken }) {
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [state, setState] = useState('idle');
+  const [consent, setConsent] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!preview) return undefined;
+    return () => URL.revokeObjectURL(preview);
+  }, [preview]);
 
   const pick = (f) => {
-    if (!f || !f.type.startsWith('image/')) return;
+    setError('');
+    if (!f) return;
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(f.type)) {
+      setFile(null);
+      setPreview(null);
+      setError('Choose a JPEG, PNG, WebP, or GIF image.');
+      return;
+    }
+    if (f.size > 8 * 1024 * 1024) {
+      setFile(null);
+      setPreview(null);
+      setError('Your photo must be 8 MB or smaller.');
+      return;
+    }
     setFile(f);
     setPreview(URL.createObjectURL(f));
   };
 
   const submit = async () => {
-    if (!file) return;
+    if (!file || !consent || !trackingToken) return;
     setState('uploading');
+    setError('');
     try {
       const fd = new FormData();
       fd.append('file', file);
+      fd.append('order_id', order.order_id);
+      fd.append('token', trackingToken);
+      fd.append('consent', 'true');
       const res = await fetch(
-        `${process.env.REACT_APP_BACKEND_URL}/api/irl/upload?order_id=${encodeURIComponent(order.order_id)}&name=${encodeURIComponent(order.name || '')}`,
+        `${process.env.REACT_APP_BACKEND_URL || ''}/api/irl/upload`,
         { method: 'POST', body: fd }
       );
-      if (!res.ok) throw new Error('upload_failed');
+      if (!res.ok) {
+        let detail = '';
+        try {
+          const response = await res.json();
+          detail = response.detail || '';
+        } catch {
+          detail = '';
+        }
+        const messages = {
+          consent_required: 'Please confirm your permission before sending the photo.',
+          file_too_large: 'Your photo must be 8 MB or smaller.',
+          invalid_image: 'That file could not be verified as a supported image.',
+          order_not_found: 'We could not verify this order. Open the secure tracking link from your order email.',
+          order_not_delivered: 'Photo uploads are available after your order is delivered.',
+        };
+        throw new Error(messages[detail] || 'We could not send your photo. Please try again.');
+      }
       setState('done');
-    } catch {
+    } catch (uploadError) {
       setState('idle');
+      setError(uploadError.message || 'We could not send your photo. Please try again.');
     }
   };
 
@@ -57,7 +98,7 @@ function FitUpload({ order }) {
           {preview ? 'SWAP PHOTO' : 'CHOOSE PHOTO'}
           <input
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp,image/gif"
             className="hidden"
             data-testid="fit-upload-input"
             onChange={(e) => pick(e.target.files?.[0])}
@@ -69,14 +110,29 @@ function FitUpload({ order }) {
         {file && (
           <button
             onClick={submit}
-            disabled={state === 'uploading'}
+            disabled={state === 'uploading' || !consent}
             data-testid="fit-upload-submit"
-            className="bg-ink text-paper px-8 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors disabled:opacity-50"
+            className="bg-ink text-paper px-8 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {state === 'uploading' ? 'UPLOADING' : 'SEND IT'}
           </button>
         )}
       </div>
+      {file && (
+        <label className="mt-5 flex items-start gap-3 text-xs text-smoke cursor-pointer">
+          <input
+            type="checkbox"
+            checked={consent}
+            onChange={(event) => setConsent(event.target.checked)}
+            data-testid="fit-upload-consent"
+            className="mt-0.5 accent-ink"
+          />
+          <span>
+            I confirm I have permission to share this photo and allow NALAYAK to feature it publicly if approved.
+          </span>
+        </label>
+      )}
+      {error && <p className="mt-4 text-sm text-red-600" role="alert" data-testid="fit-upload-error">{error}</p>}
     </div>
   );
 }
@@ -231,7 +287,14 @@ export default function TrackOrder() {
         <span className="px-2 py-0.5 border border-line text-ink font-bold">{(order.payment_status || 'PAID').toUpperCase()}</span>
       </div>
 
-      {(order.status || '').toLowerCase() === 'delivered' && <FitUpload order={order} />}
+      {(order.status || '').toLowerCase() === 'delivered' && trackingToken && (
+        <FitUpload order={order} trackingToken={trackingToken} />
+      )}
+      {(order.status || '').toLowerCase() === 'delivered' && !trackingToken && (
+        <p className="mt-14 border border-line p-6 text-sm text-smoke" data-testid="fit-upload-secure-link">
+          To share a fit photo, open the secure tracking link from your order confirmation email.
+        </p>
+      )}
 
       <div className="mt-14 divide-y divide-line border-y border-line" data-testid="track-items">
         {order.items.map((i, n) => (

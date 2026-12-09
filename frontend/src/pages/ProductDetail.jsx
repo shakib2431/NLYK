@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
-import { Heart, Minus, Plus, ChevronDown, Truck, RotateCcw, Box, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { Heart, Minus, Plus, Truck, RotateCcw, Box, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Viewer3D from '@/components/Viewer3D';
 import SizeGuideModal from '@/components/SizeGuideModal';
 import MobileStickyPurchaseBar from '@/components/MobileStickyPurchaseBar';
-import { ProductSpecBadges, ProductSpecDetails } from '@/components/ProductSpecs';
+import { extractVerifiedSpecs, ProductSpecBadges, ProductSpecDetails } from '@/components/ProductSpecs';
 import { toast } from 'sonner';
 import SafeImg from '@/components/SafeImg';
 import ProductCard from '@/components/ProductCard';
@@ -16,23 +16,6 @@ import { getDropState, canPurchase, formatReleaseLabel } from '@/services/member
 import { formatINR } from '@/data/storeData';
 import { useStore } from '@/context/StoreContext';
 import { useSeo } from '@/hooks/useSeo';
-
-function Accordion({ title, children, testId }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="border-b border-line">
-      <button
-        onClick={() => setOpen(!open)}
-        data-testid={testId}
-        className="w-full flex items-center justify-between py-4 text-[11px] tracking-[0.25em] font-medium"
-      >
-        {title}
-        <ChevronDown size={14} className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
-      </button>
-      {open && <div className="pb-5 text-sm text-ink/70 leading-relaxed">{children}</div>}
-    </div>
-  );
-}
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -52,6 +35,7 @@ export default function ProductDetail() {
   const [show3D, setShow3D] = useState(false);
   const [showZoom, setShowZoom] = useState(false);
   const [showSizeGuide, setShowSizeGuide] = useState(false);
+  const [detailsTab, setDetailsTab] = useState('details');
   const sizeGuideTriggerRef = useRef(null);
   const [showStickyBar, setShowStickyBar] = useState(false);
   const mainPurchaseRef = useRef(null);
@@ -132,6 +116,7 @@ export default function ProductDetail() {
     setImgIndex(0); 
     setQty(1);
     setShowStickyBar(false);
+    setDetailsTab('details');
     if (product) {
       if (product.colors && product.colors.length > 0) {
         setColor(product.colors[0]);
@@ -173,6 +158,8 @@ export default function ProductDetail() {
   const discount = product.compareAt
     ? Math.round(((product.compareAt - product.price) / product.compareAt) * 100)
     : 0;
+  const productSpecs = extractVerifiedSpecs(product);
+  const careInstructions = productSpecs.details.find((item) => item.label === 'CARE INSTRUCTIONS');
 
   const subscribed = dropAlerts.includes(product.slug);
   const toggleNotify = () => {
@@ -228,24 +215,25 @@ export default function ProductDetail() {
 
   return (
     <main className="max-w-[1600px] mx-auto pb-24 md:pb-0" data-testid={`pdp-${product.slug}`}>
-      <div className="px-4 md:px-8 pt-8">
-        <nav className="text-[10px] tracking-[0.25em] text-smoke" aria-label="Breadcrumb">
-          <Link to="/" className="hover:text-ink transition-colors">HOME</Link>
+      <section className="mx-3 md:mx-8 mt-4 overflow-hidden rounded-[24px] md:rounded-[30px] border border-black/10 bg-[#1d1d1d] text-paper">
+      <div className="px-4 md:px-8 pt-5 md:pt-7">
+        <nav className="text-[10px] tracking-[0.2em] text-paper/45" aria-label="Breadcrumb">
+          <Link to="/" className="hover:text-paper transition-colors">HOME</Link>
           <span className="mx-2">/</span>
-          <Link to={`/${product.category || 'shop'}`} className="hover:text-ink transition-colors">{(product.category || 'shop').toUpperCase()}</Link>
+          <Link to={`/${product.category || 'shop'}`} className="hover:text-paper transition-colors">{(product.category || 'shop').toUpperCase()}</Link>
           <span className="mx-2">/</span>
-          <span className="text-ink">{product.name}</span>
+          <span className="text-paper/80">{product.name}</span>
         </nav>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-6 lg:gap-10 px-4 md:px-8 py-5 md:py-7">
+      <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 px-3 sm:px-5 md:px-8 py-4 md:py-6">
         <div>
           <motion.div
             key={`${imgIndex}-${color?.name || 'default'}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
-            className="relative bg-white border border-line aspect-[3/4] overflow-hidden group select-none"
+            className="relative bg-[#292929] border border-white/10 rounded-[18px] md:rounded-[22px] aspect-[3/4] overflow-hidden group select-none"
             data-testid="pdp-gallery"
           >
             <button
@@ -285,24 +273,24 @@ export default function ProductDetail() {
 
             {/* Subtle hover zoom hint on desktop, tap to enlarge hint on touch */}
             <div
-              className={`pointer-events-none absolute bottom-3 right-3 z-10 flex items-center gap-1.5 bg-paper/90 backdrop-blur-sm px-2.5 py-1 text-[9px] tracking-[0.2em] font-medium uppercase text-smoke border border-line/60 transition-opacity duration-300 ${
+              className={`pointer-events-none absolute bottom-3 right-3 z-10 flex items-center gap-1.5 rounded-full bg-black/65 backdrop-blur-sm px-3 py-1.5 text-[9px] tracking-[0.16em] font-medium uppercase text-paper/75 border border-white/15 transition-opacity duration-300 ${
                 isHovered ? 'opacity-0' : 'opacity-85 group-hover:opacity-100'
               }`}
               aria-hidden="true"
             >
-              <ZoomIn size={12} className="text-ink" />
+              <ZoomIn size={12} className="text-paper" />
               <span className="hidden sm:inline">HOVER TO EXPLORE</span>
               <span className="sm:hidden">TAP TO EXPAND</span>
             </div>
 
             {product.badge && (
-              <span className="pointer-events-none absolute top-4 left-4 z-10 px-2 py-1 text-[10px] tracking-[0.2em] font-medium bg-paper border border-ink">
+              <span className="pointer-events-none absolute top-4 left-4 z-10 rounded-full px-3 py-1.5 text-[10px] tracking-[0.16em] font-medium bg-paper text-ink">
                 {product.badge}
               </span>
             )}
           </motion.div>
           
-          <div className="mt-3 flex gap-3">
+          <div className="mt-3 flex gap-2.5 overflow-x-auto no-scrollbar">
             {(product.images || []).map((id, i) => (
               <button
                 key={id}
@@ -312,7 +300,7 @@ export default function ProductDetail() {
                   setIsHovered(false);
                   setMousePos({ x: 50, y: 50 });
                 }}
-                className={`h-20 w-16 bg-white border overflow-hidden transition-colors ${i === imgIndex ? 'border-ink' : 'border-line hover:border-smoke'}`}
+                className={`h-20 w-16 shrink-0 rounded-xl bg-[#292929] border overflow-hidden transition-colors ${i === imgIndex ? 'border-paper' : 'border-white/15 hover:border-white/50'}`}
                 aria-label={`View image ${i + 1}`}
               >
                 <SafeImg id={id} w={200} alt="" className="h-full w-full object-cover" />
@@ -323,36 +311,36 @@ export default function ProductDetail() {
             <button
               data-testid="pdp-view-3d"
               onClick={() => setShow3D(true)}
-              className="mt-3 w-full flex items-center justify-center gap-2 border border-ink py-3 text-[11px] tracking-[0.3em] font-medium hover:bg-ink hover:text-paper transition-colors duration-300"
+              className="mt-3 w-full flex items-center justify-center gap-2 rounded-xl border border-white/20 py-3 text-[11px] tracking-[0.25em] font-medium text-paper/85 hover:bg-paper hover:text-ink transition-colors duration-300"
             >
               <Box size={14} strokeWidth={1.5} /> VIEW IN 3D
             </button>
           )}
         </div>
 
-        <div className="lg:sticky lg:top-28 self-start">
+        <div className="lg:sticky lg:top-28 self-start rounded-[18px] md:rounded-[22px] border border-white/10 bg-[#292929] p-4 sm:p-5 md:p-7">
           <Reveal y={16}>
-            <p className="text-[11px] tracking-[0.3em] text-smoke uppercase">{product.category} — {product.gender}</p>
-            <h1 className="mt-2 font-display font-extrabold uppercase tracking-tight leading-[0.95] text-3xl md:text-5xl">
+            <p className="text-[10px] tracking-[0.25em] text-paper/45 uppercase">{product.category} — {product.gender}</p>
+            <h1 className="mt-2 font-display font-extrabold uppercase tracking-tight leading-[0.98] text-3xl md:text-5xl text-paper">
               {product.name}
             </h1>
             <div className="mt-4 flex items-baseline gap-3">
-              <span className="text-xl font-semibold" data-testid="pdp-price">{formatINR(product.price)}</span>
+              <span className="text-xl font-semibold text-paper" data-testid="pdp-price">{formatINR(product.price)}</span>
               {product.compareAt && (
                 <>
-                  <span className="text-smoke line-through">{formatINR(product.compareAt)}</span>
-                  <span className="text-[11px] tracking-[0.15em] bg-ink text-paper px-2 py-0.5">-{discount}%</span>
+                  <span className="text-paper/45 line-through">{formatINR(product.compareAt)}</span>
+                  <span className="rounded-full text-[10px] tracking-[0.12em] bg-white/10 text-paper px-2.5 py-1">-{discount}%</span>
                 </>
               )}
             </div>
-            <p className="mt-1 text-[11px] text-smoke tracking-wide">MRP incl. of all taxes</p>
+            <p className="mt-1 text-[11px] text-paper/45 tracking-wide">MRP incl. of all taxes</p>
 
             {/* Verified atelier specification badges */}
             <ProductSpecBadges product={product} />
 
             <div className="mt-8">
-              <p className="text-[11px] tracking-[0.25em] font-medium mb-3">
-                COLOUR — <span className="text-smoke">{color?.name.toUpperCase()}</span>
+              <p className="text-[10px] tracking-[0.2em] font-medium mb-3 text-paper/60">
+                COLOUR — <span className="text-paper">{color?.name.toUpperCase()}</span>
               </p>
               <div className="flex gap-2">
                 {(product.colors || []).map((c) => (
@@ -367,7 +355,7 @@ export default function ProductDetail() {
                     }}
                     title={c.name}
                     aria-label={`Colour ${c.name}`}
-                    className={`h-9 w-9 border-2 transition-colors ${color?.name === c.name ? 'border-ink' : 'border-line hover:border-smoke'}`}
+                    className={`h-8 w-8 rounded-full border-2 transition-all ${color?.name === c.name ? 'border-paper ring-2 ring-paper/25 ring-offset-2 ring-offset-[#292929]' : 'border-white/25 hover:border-white/70'}`}
                     style={{ backgroundColor: c.hex }}
                   />
                 ))}
@@ -376,7 +364,7 @@ export default function ProductDetail() {
 
             <div ref={sizeSectionRef} className="mt-8" data-testid="pdp-size-section">
               <div className="flex items-center justify-between mb-3">
-                <p className="text-[11px] tracking-[0.25em] font-medium">SIZE</p>
+                <p className="text-[10px] tracking-[0.2em] font-medium text-paper/75">SELECT SIZE</p>
                 <button
                   ref={sizeGuideTriggerRef}
                   type="button"
@@ -384,38 +372,38 @@ export default function ProductDetail() {
                   data-testid="pdp-size-guide-link"
                   aria-haspopup="dialog"
                   aria-expanded={showSizeGuide}
-                  className="text-[11px] tracking-[0.15em] text-smoke underline underline-offset-4 hover:text-ink transition-colors cursor-pointer"
+                  className="rounded-full border border-white/15 px-3 py-1.5 text-[9px] tracking-[0.14em] text-paper/65 hover:border-white/40 hover:text-paper transition-colors cursor-pointer"
                 >
                   SIZE GUIDE
                 </button>
               </div>
-              <div className={`flex flex-wrap gap-2 p-1 transition-all duration-300 ${sizeError ? "ring-1 ring-red-500 bg-red-50/30" : ""}`}>
+              <div className={`flex flex-wrap gap-2 p-1 transition-all duration-300 ${sizeError ? "rounded-xl ring-1 ring-red-400 bg-red-950/30" : ""}`}>
                 {(product.sizes || []).map((s) => (
                   <button
                     key={s}
                     data-testid={`pdp-size-${s.toLowerCase().replace(' ', '-')}`}
                     onClick={() => { setSize(s); setSizeError(false); }}
-                    className={`min-w-[52px] border px-4 py-3 text-[12px] tracking-wide transition-colors duration-200 ${size === s ? 'bg-ink text-paper border-ink' : 'border-line hover:border-ink'}`}
+                    className={`min-w-[48px] rounded-full border px-4 py-2.5 text-[11px] tracking-[0.08em] transition-all duration-200 ${size === s ? 'bg-paper text-ink border-paper' : 'bg-white/5 text-paper border-white/20 hover:border-white/70'}`}
                   >
                     {s}
                   </button>
                 ))}
               </div>
               {soldOut && (
-                <p className="mt-3 text-[11px] tracking-[0.2em] text-smoke" data-testid="pdp-soldout">
+                <p className="mt-3 text-[11px] tracking-[0.2em] text-paper/50" data-testid="pdp-soldout">
                   SOLD OUT.
                 </p>
               )}
             </div>
 
             <div className="mt-8 flex items-center gap-4">
-              <p className="text-[11px] tracking-[0.25em] font-medium">QTY</p>
-              <div className="flex items-center border border-ink">
-                <button data-testid="pdp-qty-dec" onClick={() => setQty(Math.max(1, qty - 1))} className="px-3 py-2 hover:bg-ink hover:text-paper transition-colors" aria-label="Decrease quantity">
+              <p className="text-[10px] tracking-[0.2em] font-medium text-paper/55">QTY</p>
+              <div className="flex items-center rounded-full border border-white/20 overflow-hidden">
+                <button data-testid="pdp-qty-dec" onClick={() => setQty(Math.max(1, qty - 1))} className="px-3 py-2 hover:bg-white hover:text-ink transition-colors" aria-label="Decrease quantity">
                   <Minus size={13} />
                 </button>
-                <span className="px-4 text-sm font-medium" data-testid="pdp-qty">{qty}</span>
-                <button data-testid="pdp-qty-inc" onClick={() => setQty(qty + 1)} className="px-3 py-2 hover:bg-ink hover:text-paper transition-colors" aria-label="Increase quantity">
+                <span className="px-3 text-sm font-medium" data-testid="pdp-qty">{qty}</span>
+                <button data-testid="pdp-qty-inc" onClick={() => setQty(qty + 1)} className="px-3 py-2 hover:bg-white hover:text-ink transition-colors" aria-label="Increase quantity">
                   <Plus size={13} />
                 </button>
               </div>
@@ -423,19 +411,19 @@ export default function ProductDetail() {
 
             <div ref={mainPurchaseRef} data-testid="pdp-purchase-section">
               {dropState === 'locked' || dropState === 'coming-soon' ? (
-                <div className="mt-8 border border-ink p-6 md:p-8 text-center" data-testid="pdp-locked">
-                  <p className="text-[11px] tracking-[0.25em] text-smoke mb-2">
+                <div className="mt-8 rounded-2xl border border-white/15 bg-[#222] p-6 md:p-8 text-center" data-testid="pdp-locked">
+                  <p className="text-[11px] tracking-[0.25em] text-paper/50 mb-2">
                     {dropState === 'coming-soon'
                       ? `COMING SOON — CLUB ACCESS ${formatReleaseLabel(product.clubReleaseAt)}`
                       : 'CLUB ACCESS ONLY'}
                   </p>
-                  <p className="font-display font-extrabold uppercase tracking-tight text-2xl">
+                  <p className="font-display font-extrabold uppercase tracking-tight text-2xl text-paper">
                     THIS PIECE ISN'T PUBLIC YET.
                   </p>
                   <Link
                     to="/club"
                     data-testid="pdp-join-club-btn"
-                    className="inline-block mt-5 bg-ink text-paper px-8 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors duration-300"
+                    className="inline-block mt-5 rounded-xl bg-paper text-ink px-8 py-4 text-[11px] tracking-[0.25em] font-medium hover:bg-white/85 transition-colors duration-300"
                   >
                     JOIN THE CLUB
                   </Link>
@@ -443,7 +431,7 @@ export default function ProductDetail() {
                     <button
                       onClick={toggleNotify}
                       data-testid="pdp-notify-btn"
-                      className="block mx-auto mt-4 text-[11px] tracking-[0.25em] text-smoke hover:text-ink transition-colors underline underline-offset-4"
+                      className="block mx-auto mt-4 text-[11px] tracking-[0.25em] text-paper/60 hover:text-paper transition-colors underline underline-offset-4"
                     >
                       {subscribed ? "YOU'RE ON THE LIST." : 'NOTIFY ME AT PUBLIC RELEASE'}
                     </button>
@@ -452,16 +440,16 @@ export default function ProductDetail() {
               ) : (
                 <>
                   {dropState === 'club-live' && (
-                    <p className="mt-8 text-[11px] tracking-[0.25em] text-smoke" data-testid="pdp-club-live">
+                    <p className="mt-8 text-[11px] tracking-[0.25em] text-paper/55" data-testid="pdp-club-live">
                       CLUB EARLY ACCESS — YOU'RE IN FIRST.
                     </p>
                   )}
-                  <div className={`${dropState === 'club-live' ? 'mt-3' : 'mt-8'} grid grid-cols-[1fr_auto] gap-3`}>
+                  <div className={`${dropState === 'club-live' ? 'mt-3' : 'mt-8'} grid grid-cols-[1fr_auto] gap-2`}>
                     <button
                       data-testid="pdp-add-to-bag"
                       disabled={soldOut}
                       onClick={() => tryAdd(false)}
-                      className="bg-ink text-paper py-4 text-[12px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="rounded-xl bg-paper text-ink py-4 text-[11px] tracking-[0.22em] font-semibold hover:bg-white/85 transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {soldOut ? 'SOLD OUT' : 'ADD TO BAG'}
                     </button>
@@ -472,7 +460,7 @@ export default function ProductDetail() {
                         toast(wished ? 'Removed from wishlist' : 'Saved to wishlist', { description: product.name });
                       }}
                       aria-label="Toggle wishlist"
-                      className="border border-ink px-5 hover:bg-ink hover:text-paper transition-colors duration-300"
+                      className="rounded-xl border border-white/20 px-4 text-paper/85 hover:bg-white hover:text-ink transition-colors duration-300"
                     >
                       <Heart size={17} strokeWidth={1.5} className={wished ? 'fill-current' : ''} />
                     </button>
@@ -481,7 +469,7 @@ export default function ProductDetail() {
                     <button
                       data-testid="pdp-buy-now"
                       onClick={() => tryAdd(true)}
-                      className="mt-3 w-full border border-ink py-4 text-[12px] tracking-[0.3em] font-medium hover:bg-ink hover:text-paper transition-colors duration-300"
+                      className="mt-2.5 w-full rounded-xl border border-white/20 py-3.5 text-[11px] tracking-[0.22em] font-medium text-paper hover:bg-white hover:text-ink transition-colors duration-300"
                     >
                       BUY NOW
                     </button>
@@ -490,22 +478,28 @@ export default function ProductDetail() {
               )}
             </div>
 
-            <div className="mt-6 space-y-3 text-sm text-ink/70">
-              <p className="flex items-center gap-3"><Truck size={15} strokeWidth={1.5} /> Free shipping above ₹999. Dispatched in 48 hours.</p>
-              <p className="flex items-center gap-3"><RotateCcw size={15} strokeWidth={1.5} /> 7-day easy returns.</p>
+            <div className="mt-5 grid grid-cols-2 gap-2">
+              <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#222] p-3">
+                <Truck size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-paper/60" />
+                <p className="text-[10px] leading-relaxed text-paper/60">Free shipping above ₹999.<br /><span className="text-paper/85">Dispatched in 48 hours.</span></p>
+              </div>
+              <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#222] p-3">
+                <RotateCcw size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-paper/60" />
+                <p className="text-[10px] leading-relaxed text-paper/60"><span className="text-paper/85">7-day easy returns.</span><br />Unused with tags on.</p>
+              </div>
             </div>
 
             {dropState === 'sold-out' && (
               <button
                 onClick={toggleNotify}
                 data-testid="pdp-restock-btn"
-                className="mt-3 w-full border border-ink py-4 text-[12px] tracking-[0.3em] font-medium hover:bg-ink hover:text-paper transition-colors duration-300"
+                className="mt-3 w-full rounded-xl border border-white/20 py-4 text-[11px] tracking-[0.22em] font-medium hover:bg-white hover:text-ink transition-colors duration-300"
               >
                 {subscribed ? "YOU'RE ON THE LIST." : 'NOTIFY WHEN BACK'}
               </button>
             )}
 
-            <p className="mt-5 text-[11px] tracking-[0.2em] text-smoke" data-testid="pdp-member-line">
+            <p className="mt-5 text-[10px] tracking-[0.16em] text-paper/50" data-testid="pdp-member-line">
               {member && (member.membershipType || 'free') !== 'free' ? (
                 'CLUB MEMBERS GET EARLY ACCESS.'
               ) : (
@@ -514,7 +508,7 @@ export default function ProductDetail() {
                   {!member && (
                     <>
                       —{' '}
-                      <Link to="/membership" data-testid="pdp-members-link" className="text-ink underline underline-offset-4 hover:text-smoke transition-colors">
+                      <Link to="/membership" data-testid="pdp-members-link" className="text-paper underline underline-offset-4 hover:text-paper/70 transition-colors">
                         JOIN FREE
                       </Link>
                     </>
@@ -523,26 +517,63 @@ export default function ProductDetail() {
               )}
             </p>
 
-            <div className="mt-8 border-t border-line">
-              <Accordion title="DESCRIPTION" testId="pdp-acc-description">{product.desc}</Accordion>
-              <Accordion title="FABRIC & SPECIFICATIONS" testId="pdp-acc-specs">
-                <ProductSpecDetails product={product} />
-              </Accordion>
-              <Accordion title="DELIVERY" testId="pdp-acc-delivery">
-                Dispatched within 48 hours from Kolkata. Metro cities: 2–4 days. Everywhere else: 4–7 days. Tracking lands in your inbox the moment it ships.
-              </Accordion>
-              <Accordion title="RETURNS" testId="pdp-acc-returns">
-                7-day return window, unused with tags on. Refund hits your account in 5–7 working days. Sale pieces are final — choose wisely.
-              </Accordion>
+            <div className="mt-7 border-t border-white/10 pt-5">
+              <div className="flex gap-5 overflow-x-auto no-scrollbar border-b border-white/10" role="tablist" aria-label="Product information">
+                {[
+                  { id: 'details', label: 'DETAILS & DESCRIPTION' },
+                  { id: 'washcare', label: 'WASHCARE' },
+                  { id: 'shipping', label: 'SHIPPING' },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    id={`pdp-tab-${tab.id}`}
+                    aria-selected={detailsTab === tab.id}
+                    aria-controls="pdp-tab-panel"
+                    data-testid={`pdp-details-tab-${tab.id}`}
+                    onClick={() => setDetailsTab(tab.id)}
+                    className={`relative shrink-0 pb-3 text-[9px] tracking-[0.14em] transition-colors ${
+                      detailsTab === tab.id ? 'text-paper' : 'text-paper/45 hover:text-paper/75'
+                    }`}
+                  >
+                    {tab.label}
+                    {detailsTab === tab.id && <span className="absolute inset-x-0 bottom-0 h-px bg-paper" />}
+                  </button>
+                ))}
+              </div>
+              <div
+                id="pdp-tab-panel"
+                role="tabpanel"
+                aria-labelledby={`pdp-tab-${detailsTab}`}
+                data-testid="pdp-tab-content"
+                className="min-h-24 py-4 text-[12px] leading-relaxed text-paper/65"
+              >
+                {detailsTab === 'details' && (
+                  <div className="space-y-4">
+                    <p>{product.desc}</p>
+                    <ProductSpecDetails product={product} hideCare />
+                  </div>
+                )}
+                {detailsTab === 'washcare' && (
+                  <p>{careInstructions?.value || 'Care instructions are not available for this item.'}</p>
+                )}
+                {detailsTab === 'shipping' && (
+                  <div className="space-y-3">
+                    <p>Dispatched within 48 hours from Kolkata. Metro cities: 2–4 days. Everywhere else: 4–7 days. Tracking lands in your inbox the moment it ships.</p>
+                    <p>7-day return window, unused with tags on. Refunds are processed in 5–7 working days. Sale pieces are final sale.</p>
+                  </div>
+                )}
+              </div>
             </div>
 
-            <div className="mt-10 border border-line p-6 md:p-8" data-testid="pdp-custom-cta">
-              <p className="text-[11px] tracking-[0.25em] text-smoke mb-2">LOOKING FOR SOMETHING CUSTOM?</p>
-              <p className="font-display font-extrabold uppercase tracking-tight text-xl md:text-2xl">WANT SOMETHING DIFFERENT?</p>
+            <div className="mt-5 rounded-2xl border border-white/10 bg-[#222] p-5 md:p-6" data-testid="pdp-custom-cta">
+              <p className="text-[10px] tracking-[0.2em] text-paper/45 mb-2">LOOKING FOR SOMETHING CUSTOM?</p>
+              <p className="font-display font-extrabold uppercase tracking-tight text-xl md:text-2xl text-paper">WANT SOMETHING DIFFERENT?</p>
               <Link
                 to="/custom-design"
                 data-testid="pdp-custom-link"
-                className="inline-block mt-4 text-[11px] tracking-[0.25em] border-b border-ink pb-1 hover:text-smoke hover:border-smoke transition-colors"
+                className="inline-block mt-4 text-[10px] tracking-[0.2em] border-b border-white/50 pb-1 text-paper/75 hover:text-paper hover:border-paper transition-colors"
               >
                 TALK TO NALAYAK →
               </Link>
@@ -550,6 +581,7 @@ export default function ProductDetail() {
           </Reveal>
         </div>
       </div>
+      </section>
 
       <section className="px-4 md:px-8 py-8 md:py-12 border-t border-line" data-testid="complete-the-look">
         <SectionHeader title="COMPLETE THE LOOK" />

@@ -7,6 +7,7 @@ Discounts, Storefront CMS, Admin Sessions, and Audit Logging.
 import json
 import logging
 import os
+import secrets
 import shutil
 import threading
 import uuid
@@ -44,6 +45,7 @@ class CatalogStore:
             "storefront": {},
             "admin_sessions": {},
             "audit_logs": [],
+            "newsletter_subscribers": {},
         }
         self.load()
 
@@ -1156,11 +1158,13 @@ class CatalogStore:
         return items
 
     def update_irl_status(self, file_id: str, status: str, admin_identity: str = "admin") -> Optional[Dict[str, Any]]:
+        clean_status = (status or "").lower()
+        if clean_status not in ("approved", "pending", "rejected"):
+            raise ValueError(f"Unsupported IRL status: {status}")
         with _lock:
             item = self._store.get("irl", {}).get(file_id)
             if not item:
                 return None
-            clean_status = "approved" if status.lower() == "approved" else "rejected"
             item["status"] = clean_status
             item["updated_at"] = _now_iso()
             self._log_audit(admin_identity, "update_irl_status", "irl", file_id, {"status": clean_status})
@@ -1816,6 +1820,57 @@ class CatalogStore:
             results.sort(key=lambda r: str(r.get("created_at") or r.get("publish_time") or ""), reverse=True)
             return results
 
+    def subscribe_newsletter(self, email: str) -> Dict[str, Any]:
+        with _lock:
+            subscribers = self._store.setdefault("newsletter_subscribers", {})
+            existing = subscribers.get(email)
+            if existing and existing.get("subscribed"):
+                if not existing.get("unsubscribe_token"):
+                    existing["unsubscribe_token"] = secrets.token_urlsafe(32)
+                    self.save()
+                return {"status": "already_subscribed"}
+
+            now = _now_iso()
+            unsubscribe_token = secrets.token_urlsafe(32)
+            subscribers[email] = {
+                "email": email,
+                "subscribed": True,
+                "subscribed_at": now,
+                "consented_at": now,
+                "marketing_consent": True,
+                "unsubscribe_token": unsubscribe_token,
+                "unsubscribed_at": None,
+            }
+            self.save()
+            return {"status": "subscribed", "unsubscribe_token": unsubscribe_token}
+
+    def unsubscribe_newsletter(self, email: str, token: str) -> bool:
+        with _lock:
+            subscriber = self._store.setdefault("newsletter_subscribers", {}).get(email)
+            expected_token = str(subscriber.get("unsubscribe_token") or "") if subscriber else ""
+            if (
+                not subscriber
+                or not subscriber.get("subscribed")
+                or not expected_token
+                or not token
+                or not secrets.compare_digest(
+                    expected_token,
+                    token,
+                )
+            ):
+                return False
+
+            subscriber["subscribed"] = False
+            subscriber["unsubscribed_at"] = _now_iso()
+            self.save()
+            return True
+
+    def list_newsletter_subscribers(self) -> List[Dict[str, Any]]:
+        with _lock:
+            subscribers = self._store.get("newsletter_subscribers", {}).values()
+            active = [dict(subscriber) for subscriber in subscribers if subscriber.get("subscribed")]
+            return sorted(active, key=lambda subscriber: subscriber.get("subscribed_at", ""), reverse=True)
+
     def get_review(self, review_id: str) -> Optional[Dict[str, Any]]:
         with _lock:
             return self._store.get("reviews", {}).get(review_id)
@@ -1848,7 +1903,7 @@ class CatalogStore:
             review_doc = {
                 "id": review_id,
                 "source": "customer",
-                "status": "approved",  # directly published
+                "status": "pending",
                 "author": author,
                 "initials": initials,
                 "email": email or None,
@@ -1943,11 +1998,14 @@ class CatalogStore:
                         break
                         
                 key = existing_key or f"google-{google_id.replace('/', '_')}"
+                attribution_url = str(r.get("attribution_url") or "").lower()
+                avatar_url = str(r.get("avatar_url") or "").lower()
                 doc = {
                     "id": key,
                     "google_review_id": google_id,
                     "source": "google",
                     "status": "approved",
+                    "is_demo": "cid=12345" in attribution_url or "sample-photo-" in avatar_url,
                     "author": r.get("author") or "Google Verified Reviewer",
                     "initials": r.get("initials") or "GV",
                     "avatar_url": r.get("avatar_url"),
@@ -2007,7 +2065,23 @@ class CatalogStore:
         self._store.setdefault("sign_in_accounts", {})
         self._store.setdefault("categories", {})
         self._store.setdefault("reviews", {})
+        self._store.setdefault("newsletter_subscribers", {})
         self._store.setdefault("google_reviews_cache", {"data": None, "timestamp": 0.0})
+        for review in self._store["reviews"].values():
+            attribution_url = str(review.get("attribution_url") or "").lower()
+            avatar_url = str(review.get("avatar_url") or "").lower()
+            review_email_domain = str(review.get("email") or "").lower().rsplit("@", 1)[-1]
+            if review.get("source") == "google" and (
+                "cid=12345" in attribution_url or "sample-photo-" in avatar_url
+            ):
+                review["is_demo"] = True
+            if review.get("source") == "customer" and review_email_domain in {
+                "test.com",
+                "example.com",
+                "example.net",
+                "example.org",
+            }:
+                review["is_demo"] = True
         if not self._store.get("orders") or len(self._store["orders"]) == 0:
             self._seed_orders_customers_and_irl()
         if not self._store.get("categories") or len(self._store["categories"]) == 0:

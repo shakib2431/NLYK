@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException, UploadFile, File, Header, Response, Query, Cookie, Depends, Request
+from fastapi import FastAPI, APIRouter, HTTPException, UploadFile, File, Form, Header, Response, Query, Cookie, Depends, Request
 from fastapi.responses import JSONResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
@@ -2367,6 +2367,8 @@ async def list_orders(
 # â”€â”€ Order tracking + shipping status â”€â”€
 @api_router.get("/orders/{order_id}")
 async def get_order(order_id: str, token: str = None):
+    from catalog_db import catalog_store
+
     # First check catalog_store authoritative / local store
     local_order = catalog_store.get_order(order_id)
     if local_order:
@@ -2638,7 +2640,9 @@ SUPABASE_STORAGE_BUCKET = "irl"
 
 # Server-side secret key. NEVER expose this to the frontend.
 SUPABASE_STORAGE_KEY = (
-    os.environ.get("SUPABASE_FUNCTION_SECRET") or ""
+    os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+    or os.environ.get("SUPABASE_FUNCTION_SECRET")
+    or ""
 ).strip()
 
 APP_NAME = "nalayak"
@@ -2754,7 +2758,10 @@ def admin_guard(
 # â”€â”€ IRL / Real Life uploads â€” Supabase Storage + Supabase Postgres â”€â”€
 
 def supabase_storage_headers(content_type: str | None = None):
-    secret = os.environ.get("SUPABASE_FUNCTION_SECRET", "")
+    secret = (
+        os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+        or os.environ.get("SUPABASE_FUNCTION_SECRET", "").strip()
+    )
     if not secret:
         raise HTTPException(
             status_code=503,
@@ -3694,6 +3701,16 @@ class ReviewSubmitInput(BaseModel):
     category: Optional[str] = Field(None, max_length=40)
 
 
+class NewsletterSubscribeInput(BaseModel):
+    email: str = Field(..., min_length=3, max_length=254)
+    consent: bool
+
+
+class NewsletterUnsubscribeInput(BaseModel):
+    email: str = Field(..., min_length=3, max_length=254)
+    token: str = Field(..., min_length=32, max_length=128)
+
+
 class ReviewModerateInput(BaseModel):
     status: Optional[str] = Field(None, pattern="^(pending|approved|rejected)$")
     is_verified_buyer: Optional[bool] = None
@@ -3890,11 +3907,43 @@ async def submit_customer_review(
 
     return {
         "success": True,
-        "message": "Review submitted and published live to the storefront.",
+        "message": "Review submitted for atelier approval.",
         "review_id": created_review["id"],
         "status": created_review["status"],
         "is_verified_buyer": created_review["is_verified_buyer"],
     }
+
+
+def normalize_newsletter_email(email: str) -> str:
+    normalized = (email or "").strip().lower()
+    if not _re.fullmatch(r"[^@\s]{1,64}@[^@\s.]+(?:\.[^@\s.]+)+", normalized):
+        raise HTTPException(status_code=422, detail="Enter a valid email address.")
+    return normalized
+
+
+@api_router.post("/newsletter/subscribe")
+async def subscribe_newsletter(input: NewsletterSubscribeInput):
+    if not input.consent:
+        raise HTTPException(status_code=422, detail="Consent is required to join the mailing list.")
+
+    email = normalize_newsletter_email(input.email)
+    from catalog_db import catalog_store
+
+    result = catalog_store.subscribe_newsletter(email)
+    response = {"status": result["status"]}
+    if result.get("unsubscribe_token"):
+        response["unsubscribe_token"] = result["unsubscribe_token"]
+    return response
+
+
+@api_router.post("/newsletter/unsubscribe")
+async def unsubscribe_newsletter(input: NewsletterUnsubscribeInput):
+    email = normalize_newsletter_email(input.email)
+    from catalog_db import catalog_store
+
+    if not catalog_store.unsubscribe_newsletter(email, input.token):
+        raise HTTPException(status_code=404, detail="No active subscription was found.")
+    return {"status": "unsubscribed"}
 
 
 # ── Public Reviews Endpoint (Storefront) ──
@@ -3902,7 +3951,6 @@ async def submit_customer_review(
 async def get_reviews(
     source: str = Query("auto", description="Provider mode: auto, google, customer, or community"),
     refresh: bool = Query(False, description="Bypass cache"),
-    include_demo: bool = Query(False, description="Include design fixtures"),
 ):
     """
     Returns verified reviews for NALAYAK STUDIOS storefront.
@@ -3931,7 +3979,7 @@ async def get_reviews(
     from catalog_db import catalog_store
 
     # 1. Fetch all approved reviews from catalog_store
-    approved_reviews = catalog_store.list_reviews(status="approved", include_demo=include_demo)
+    approved_reviews = catalog_store.list_reviews(status="approved")
 
     # 2. Check Google Places configuration
     is_google_configured = bool(GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID)
@@ -3954,10 +4002,10 @@ async def get_reviews(
 
     # If Google mode specifically requested
     if effective_source == "google":
-        google_items = [r for r in approved_reviews if r.get("source") == "google"] or google_reviews
+        google_items = google_reviews
         payload = {
             "source_mode": "google",
-            "is_live_google": is_google_configured and len(google_items) > 0,
+            "is_live_google": is_google_configured and bool(google_items),
             "google_configured": is_google_configured,
             "attribution": "Powered by Google",
             "disclaimer": "GOOGLE VERIFIED CUSTOMER REVIEWS",
@@ -3969,11 +4017,14 @@ async def get_reviews(
         }
         return payload
 
-    # Auto or Community mode: Combine approved customer reviews, Google reviews, and community dispatches
-    combined_reviews = list(approved_reviews)
-    if not is_google_configured or not google_reviews:
-        # Ensure we have our rich verified community archive dispatches
-        pass
+    # Auto or Community mode: include only live Google results and approved customer dispatches.
+    combined_reviews = [
+        review for review in approved_reviews
+        if review.get("source") != "google"
+        and (effective_source != "customer" or review.get("source") == "customer")
+    ]
+    if effective_source == "auto" and google_reviews:
+        combined_reviews.extend(google_reviews)
 
     # Safe sanitization: do not leak customer emails or internal IP info
     sanitized_reviews = []
@@ -4040,6 +4091,14 @@ async def get_admin_reviews(
         "google_configured": bool(GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID),
         "place_id": GOOGLE_PLACE_ID or None,
     }
+
+
+@api_router.get("/admin/newsletter/subscribers")
+async def get_newsletter_subscribers(admin_auth: dict = Depends(admin_guard)):
+    from catalog_db import catalog_store
+
+    subscribers = catalog_store.list_newsletter_subscribers()
+    return {"subscribers": subscribers, "total": len(subscribers)}
 
 
 @api_router.post("/admin/reviews/{review_id}/approve")
@@ -4264,46 +4323,93 @@ async def purge_reviews_cache(
 
 
 
-@api_router.post("/irl/upload")
+IRL_MAX_IMAGE_BYTES = 8 * 1024 * 1024
+IRL_CONSENT_VERSION = "irl-consent-v1"
 
+
+async def _get_delivered_order_for_irl(order_id: str, token: str):
+    if not order_id or len(order_id) > 100 or not token or len(token) > 256:
+        raise HTTPException(status_code=404, detail="order_not_found")
+
+    token_hash = hashlib.sha256(token.encode("utf-8")).hexdigest()
+    headers = supabase_rest_headers()
+    base_url = supabase_rest_url()
+
+    try:
+        async with _httpx.AsyncClient(timeout=30) as client_http:
+            response = await client_http.get(
+                f"{base_url}/orders",
+                params={
+                    "select": "order_id,status",
+                    "order_id": f"eq.{order_id}",
+                    "tracking_token_hash": f"eq.{token_hash}",
+                    "limit": "1",
+                },
+                headers=headers,
+            )
+
+        if response.status_code >= 400:
+            logger.error(
+                "IRL order verification failed: %s %s",
+                response.status_code,
+                response.text,
+            )
+            raise HTTPException(status_code=502, detail="order_verification_failed")
+
+        orders = response.json()
+        if not isinstance(orders, list) or not orders:
+            raise HTTPException(status_code=404, detail="order_not_found")
+
+        order = orders[0]
+        if (order.get("status") or "").lower() != "delivered":
+            raise HTTPException(status_code=409, detail="order_not_delivered")
+        return order
+
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("IRL order verification request failed: %s", exc)
+        raise HTTPException(status_code=502, detail="order_verification_failed")
+
+
+def _validate_irl_image(data: bytes, content_type: str):
+    mime = (content_type or "").split(";", 1)[0].strip().lower()
+    signatures = {
+        "image/jpeg": (b"\xff\xd8\xff", "jpg"),
+        "image/png": (b"\x89PNG\r\n\x1a\n", "png"),
+        "image/gif": (b"GIF87a", "gif"),
+    }
+
+    if mime == "image/webp":
+        if len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+            return "webp", mime
+    elif mime in signatures:
+        signature, extension = signatures[mime]
+        if data.startswith(signature):
+            return extension, mime
+
+    raise HTTPException(status_code=400, detail="invalid_image")
+
+
+@api_router.post("/irl/upload")
 async def irl_upload(
     file: UploadFile = File(...),
-    order_id: str = "",
-    name: str = "",
+    order_id: str = Form(...),
+    token: str = Form(...),
+    consent: bool = Form(False),
 ):
-    if not (file.content_type or "").startswith("image/"):
-        raise HTTPException(
-            status_code=400,
-            detail="images_only",
-        )
+    if not consent:
+        raise HTTPException(status_code=400, detail="consent_required")
 
-    data = await file.read()
+    await _get_delivered_order_for_irl(order_id, token)
 
-    if len(data) > 8 * 1024 * 1024:
-        raise HTTPException(
-            status_code=400,
-            detail="file_too_large",
-        )
+    data = await file.read(IRL_MAX_IMAGE_BYTES + 1)
+    if len(data) > IRL_MAX_IMAGE_BYTES:
+        raise HTTPException(status_code=400, detail="file_too_large")
 
-    ext = (file.filename or "jpg").split(".")[-1].lower()
-
-    if ext not in (
-        "jpg",
-        "jpeg",
-        "png",
-        "webp",
-        "gif",
-        "heic",
-    ):
-        ext = "jpg"
-
+    ext, content_type = _validate_irl_image(data, file.content_type or "")
     storage_path = f"nalayak/{_uuid.uuid4()}.{ext}"
-
-    storage_url = supabase_storage_url(
-        f"object/irl/{storage_path}"
-    )
-
-    content_type = file.content_type or "image/jpeg"
+    storage_url = supabase_storage_url(f"object/irl/{storage_path}")
 
     try:
         async with _httpx.AsyncClient(timeout=120) as client_http:
@@ -4315,105 +4421,101 @@ async def irl_upload(
 
         if upload_resp.status_code >= 400:
             logger.error(
-                "Supabase IRL storage upload failed: "
-                f"{upload_resp.status_code} {upload_resp.text}"
+                "Supabase IRL storage upload failed: %s %s",
+                upload_resp.status_code,
+                upload_resp.text,
             )
-            raise HTTPException(
-                status_code=502,
-                detail="Failed to upload IRL image",
-            )
+            raise HTTPException(status_code=502, detail="Failed to upload IRL image")
 
     except HTTPException:
         raise
-
-    except Exception as e:
-        logger.error(
-            f"Supabase IRL storage upload failed: {e}"
-        )
-        raise HTTPException(
-            status_code=502,
-            detail="Failed to upload IRL image",
-        )
+    except Exception as exc:
+        logger.exception("Supabase IRL storage upload failed: %s", exc)
+        raise HTTPException(status_code=502, detail="Failed to upload IRL image")
 
     file_id = str(_uuid.uuid4())
-
     doc = {
         "id": file_id,
         "user_id": None,
-        "order_id": order_id or None,
+        "order_id": order_id,
         "storage_path": storage_path,
         "original_filename": file.filename,
         "content_type": content_type,
         "status": "pending",
         "is_deleted": False,
+        "consent_granted_at": datetime.now(timezone.utc).isoformat(),
+        "consent_version": IRL_CONSENT_VERSION,
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
-
     headers = {
         **supabase_rest_headers(),
         "Prefer": "return=representation",
     }
-
     base_url = supabase_rest_url()
 
     try:
         async with _httpx.AsyncClient(timeout=30) as client_http:
-            resp = await client_http.post(
+            response = await client_http.post(
                 f"{base_url}/irl_uploads",
                 headers=headers,
                 json=doc,
             )
 
-        if resp.status_code >= 400:
+        if response.status_code >= 400:
             logger.error(
-                "Supabase IRL database insert failed: "
-                f"{resp.status_code} {resp.text}"
+                "Supabase IRL database insert failed: %s %s",
+                response.status_code,
+                response.text,
             )
-
-            # Clean up the uploaded object if database insert fails.
             try:
                 async with _httpx.AsyncClient(timeout=30) as client_http:
-                    await client_http.delete(
+                    cleanup_resp = await client_http.delete(
                         storage_url,
                         headers=supabase_storage_headers(),
                     )
-            except Exception:
-                pass
-
-            raise HTTPException(
-                status_code=502,
-                detail="Failed to save IRL upload",
-            )
+                if cleanup_resp.status_code >= 400:
+                    logger.error(
+                        "Could not clean up unrecorded IRL image: %s %s",
+                        cleanup_resp.status_code,
+                        cleanup_resp.text,
+                    )
+            except Exception as cleanup_error:
+                logger.exception(
+                    "Could not clean up unrecorded IRL image: %s",
+                    cleanup_error,
+                )
+            raise HTTPException(status_code=502, detail="Failed to save IRL upload")
 
     except HTTPException:
         raise
+    except Exception as exc:
+        logger.exception("Supabase IRL database insert failed: %s", exc)
+        raise HTTPException(status_code=502, detail="Failed to save IRL upload")
 
-    except Exception as e:
-        logger.error(
-            f"Supabase IRL database insert failed: {e}"
-        )
-        raise HTTPException(
-            status_code=502,
-            detail="Failed to save IRL upload",
-        )
+    return {"id": file_id, "status": "pending"}
 
+
+def _catalog_irl_response(item: dict):
     return {
-        "id": file_id,
-        "status": "pending",
+        **item,
+        "id": f"catalog:{item.get('id', '')}",
+        "source": "editorial",
     }
 
 
 @api_router.get("/irl/approved")
 async def irl_approved():
+    from catalog_db import catalog_store
+
     headers = supabase_rest_headers()
     base_url = supabase_rest_url()
 
     try:
         async with _httpx.AsyncClient(timeout=30) as client_http:
-            resp = await client_http.get(
+            response = await client_http.get(
                 f"{base_url}/irl_uploads",
                 params={
-                    "select": "id,order_id,created_at",
+                    "select": "id,created_at",
                     "status": "eq.approved",
                     "is_deleted": "eq.false",
                     "order": "created_at.desc",
@@ -4422,27 +4524,48 @@ async def irl_approved():
                 headers=headers,
             )
 
-        if resp.status_code >= 400:
+        if response.status_code >= 400:
             logger.error(
-                "Supabase approved IRL lookup failed: "
-                f"{resp.status_code} {resp.text}"
+                "Supabase approved IRL lookup failed: %s %s",
+                response.status_code,
+                response.text,
             )
             raise HTTPException(
                 status_code=502,
                 detail="Failed to fetch approved IRL uploads",
             )
 
-        return {
-            "items": resp.json()
-        }
+        uploaded_items = [
+            {
+                "id": str(item["id"]),
+                "created_at": item.get("created_at"),
+                "status": "approved",
+                "source": "customer",
+            }
+            for item in response.json()
+        ]
+        editorial_items = [
+            {
+                "id": item["id"],
+                "image_url": item.get("image_url"),
+                "created_at": item.get("created_at"),
+            }
+            for item in (
+                _catalog_irl_response(item)
+                for item in catalog_store.list_irl(status="approved")
+            )
+        ]
+        items = sorted(
+            [*uploaded_items, *editorial_items],
+            key=lambda item: item.get("created_at") or "",
+            reverse=True,
+        )
+        return {"items": items[:12]}
 
     except HTTPException:
         raise
-
-    except Exception as e:
-        logger.error(
-            f"Supabase approved IRL request failed: {e}"
-        )
+    except Exception as exc:
+        logger.exception("Supabase approved IRL request failed: %s", exc)
         raise HTTPException(
             status_code=502,
             detail="Failed to fetch approved IRL uploads",
@@ -4625,9 +4748,9 @@ async def irl_file(file_id: str):
 
 @api_router.get("/admin/irl")
 async def admin_irl(
-    x_admin_key: str = Header(None),
+    admin: Dict[str, Any] = Depends(admin_guard),
 ):
-    admin_guard(x_admin_key)
+    from catalog_db import catalog_store
 
     headers = supabase_rest_headers()
     base_url = supabase_rest_url()
@@ -4637,7 +4760,10 @@ async def admin_irl(
             resp = await client_http.get(
                 f"{base_url}/irl_uploads",
                 params={
-                    "select": "*",
+                    "select": (
+                        "id,order_id,original_filename,status,created_at,"
+                        "consent_granted_at"
+                    ),
                     "is_deleted": "eq.false",
                     "order": "created_at.desc",
                     "limit": "100",
@@ -4655,9 +4781,31 @@ async def admin_irl(
                 detail="Failed to fetch IRL uploads",
             )
 
-        return {
-            "items": resp.json()
-        }
+        uploaded_items = [
+            {
+                "id": str(item["id"]),
+                "order_id": item.get("order_id"),
+                "name": "COMMUNITY SUBMISSION",
+                "handle": "",
+                "city": "",
+                "caption": "Customer-submitted fit photo",
+                "status": item.get("status", "pending"),
+                "created_at": item.get("created_at"),
+                "source": "customer",
+                "original_filename": item.get("original_filename"),
+            }
+            for item in resp.json()
+        ]
+        editorial_items = [
+            _catalog_irl_response(item)
+            for item in catalog_store.list_irl()
+        ]
+        items = sorted(
+            [*uploaded_items, *editorial_items],
+            key=lambda item: item.get("created_at") or "",
+            reverse=True,
+        )
+        return {"items": items[:100]}
 
     except HTTPException:
         raise
@@ -4676,10 +4824,8 @@ async def admin_irl(
 async def admin_irl_status(
     file_id: str,
     input: OrderStatusInput,
-    x_admin_key: str = Header(None),
+    admin: Dict[str, Any] = Depends(admin_guard),
 ):
-    admin_guard(x_admin_key)
-
     if input.status not in (
         "approved",
         "rejected",
@@ -4689,6 +4835,18 @@ async def admin_irl_status(
             status_code=400,
             detail="invalid_status",
         )
+
+    from catalog_db import catalog_store
+
+    if file_id.startswith("catalog:"):
+        item = catalog_store.update_irl_status(
+            file_id=file_id.removeprefix("catalog:"),
+            status=input.status,
+            admin_identity=admin.get("admin_identity", "admin"),
+        )
+        if not item:
+            raise HTTPException(status_code=404, detail="not_found")
+        return {"id": file_id, "status": item["status"]}
 
     headers = {
         **supabase_rest_headers(),
@@ -4703,6 +4861,7 @@ async def admin_irl_status(
                 f"{base_url}/irl_uploads",
                 params={
                     "id": f"eq.{file_id}",
+                    "is_deleted": "eq.false",
                 },
                 headers=headers,
                 json={
@@ -4746,14 +4905,130 @@ async def admin_irl_status(
         )
 
 
+class IrlEntryInput(BaseModel):
+    name: str = "NALAYAK COMMUNITY"
+    handle: Optional[str] = "@nalayakstudios"
+    city: Optional[str] = "Kolkata"
+    image_url: str = Field(..., min_length=1, max_length=2048)
+    caption: Optional[str] = "Nalayak AW26 Studio Fit."
+    order_id: Optional[str] = None
+    status: str = "approved"
+
+
+@api_router.post("/admin/irl/create")
+async def create_admin_irl(
+    input: IrlEntryInput,
+    admin: Dict[str, Any] = Depends(admin_guard),
+):
+    from catalog_db import catalog_store
+
+    if input.status not in ("approved", "pending"):
+        raise HTTPException(status_code=400, detail="invalid_status")
+    if not input.image_url.strip():
+        raise HTTPException(status_code=400, detail="image_url_required")
+
+    item = catalog_store.create_irl_entry(
+        data=input.model_dump(),
+        admin_identity=admin.get("admin_identity", "admin"),
+    )
+    return {"status": "success", "item": _catalog_irl_response(item)}
+
+
+@api_router.delete("/admin/irl/{file_id}")
+async def delete_admin_irl(
+    file_id: str,
+    admin: Dict[str, Any] = Depends(admin_guard),
+):
+    from catalog_db import catalog_store
+
+    if file_id.startswith("catalog:"):
+        deleted = catalog_store.delete_irl_entry(
+            file_id=file_id.removeprefix("catalog:"),
+            admin_identity=admin.get("admin_identity", "admin"),
+        )
+        if not deleted:
+            raise HTTPException(status_code=404, detail="not_found")
+        return {"status": "success", "file_id": file_id}
+
+    headers = supabase_rest_headers()
+    base_url = supabase_rest_url()
+    try:
+        async with _httpx.AsyncClient(timeout=30) as client_http:
+            record_resp = await client_http.get(
+                f"{base_url}/irl_uploads",
+                params={
+                    "select": "id,storage_path",
+                    "id": f"eq.{file_id}",
+                    "is_deleted": "eq.false",
+                    "limit": "1",
+                },
+                headers=headers,
+            )
+            if record_resp.status_code >= 400:
+                logger.error(
+                    "Supabase IRL delete lookup failed: %s %s",
+                    record_resp.status_code,
+                    record_resp.text,
+                )
+                raise HTTPException(status_code=502, detail="Failed to delete IRL upload")
+
+            records = record_resp.json()
+            if not records:
+                raise HTTPException(status_code=404, detail="not_found")
+
+            storage_path = records[0].get("storage_path")
+            if storage_path:
+                storage_resp = await client_http.delete(
+                    supabase_storage_url(f"object/irl/{storage_path}"),
+                    headers=supabase_storage_headers(),
+                )
+                if storage_resp.status_code >= 400 and storage_resp.status_code != 404:
+                    logger.error(
+                        "Supabase IRL image deletion failed: %s %s",
+                        storage_resp.status_code,
+                        storage_resp.text,
+                    )
+                    raise HTTPException(
+                        status_code=502,
+                        detail="Failed to delete IRL image",
+                    )
+
+            update_resp = await client_http.patch(
+                f"{base_url}/irl_uploads",
+                params={
+                    "id": f"eq.{file_id}",
+                    "is_deleted": "eq.false",
+                },
+                headers={
+                    **headers,
+                    "Prefer": "return=representation",
+                },
+                json={"is_deleted": True},
+            )
+
+        if update_resp.status_code >= 400:
+            logger.error(
+                "Supabase IRL deletion status update failed: %s %s",
+                update_resp.status_code,
+                update_resp.text,
+            )
+            raise HTTPException(status_code=502, detail="Failed to delete IRL upload")
+        if not update_resp.json():
+            raise HTTPException(status_code=404, detail="not_found")
+        return {"status": "success", "file_id": file_id}
+
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("Supabase IRL delete request failed: %s", exc)
+        raise HTTPException(status_code=502, detail="Failed to delete IRL upload")
+
+
 @api_router.get("/admin/irl-file/{file_id}")
 async def admin_irl_file(
     file_id: str,
-    x_admin_key: str = Header(None),
-
+    admin: Dict[str, Any] = Depends(admin_guard),
 ):
-    admin_guard(x_admin_key)
-
     headers = supabase_rest_headers()
     base_url = supabase_rest_url()
 

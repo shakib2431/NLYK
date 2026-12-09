@@ -29,7 +29,7 @@ export default function SearchOverlay() {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-paper flex flex-col"
+      className="fixed inset-0 z-50 bg-paper flex flex-col font-header"
       initial={{ opacity: 0, y: -24 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -24 }}
@@ -43,9 +43,9 @@ export default function SearchOverlay() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && go()}
-            placeholder="SEARCH THE WRONG STUFF"
+            placeholder="SEARCH NALAYAK"
             data-testid="search-input"
-            className="flex-1 bg-transparent font-display font-extrabold uppercase tracking-tight text-2xl md:text-4xl placeholder:text-smoke/50 focus:outline-none"
+            className="flex-1 bg-transparent font-header font-medium uppercase tracking-wide text-base placeholder:text-smoke/50 focus:outline-none"
           />
           <button data-testid="search-close-btn" onClick={() => setSearchOpen(false)} aria-label="Close search" className="p-1 hover:text-smoke transition-colors">
             <X size={24} strokeWidth={1.5} />

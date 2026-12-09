@@ -1,4 +1,4 @@
-@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800,900&f[]=switzer@400,500,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -8,38 +8,42 @@
     :root {
         --brand-ink: #171614;
         --brand-paper: #F3F0E8;
-        --brand-charcoal: #3E3B36;
-        --brand-concrete: #B9B2A7;
+        --brand-charcoal: #2A2A2A;
+        --brand-concrete: #777777;
         --brand-rust: #7A4331;
-        --brand-smoke: #736D63;
-        --brand-line: #D9D3C8;
-        --background: 43 32% 93%;
-        --foreground: 40 7% 8%;
-        --card: 43 33% 97%;
-        --card-foreground: 40 7% 8%;
-        --popover: 43 33% 97%;
-        --popover-foreground: 40 7% 8%;
-        --primary: 40 7% 8%;
-        --primary-foreground: 43 32% 93%;
-        --secondary: 40 14% 89%;
-        --secondary-foreground: 40 7% 8%;
-        --muted: 40 14% 89%;
-        --muted-foreground: 38 7% 42%;
+        --brand-smoke: #AAA49A;
+        --brand-line: #3B3B3B;
+        --store-background: #1D1D1D;
+        --store-surface: #292929;
+        --store-text: #F3F0E8;
+        --store-muted: #AAA49A;
+        --store-line: #3B3B3B;
+        --background: 0 0% 11%;
+        --foreground: 43 32% 93%;
+        --card: 0 0% 16%;
+        --card-foreground: 43 32% 93%;
+        --popover: 0 0% 16%;
+        --popover-foreground: 43 32% 93%;
+        --primary: 43 32% 93%;
+        --primary-foreground: 0 0% 11%;
+        --secondary: 0 0% 20%;
+        --secondary-foreground: 43 32% 93%;
+        --muted: 0 0% 20%;
+        --muted-foreground: 40 7% 68%;
         --accent: 16 43% 34%;
         --accent-foreground: 43 32% 93%;
         --destructive: 0 84.2% 60.2%;
         --destructive-foreground: 0 0% 98%;
-        --border: 39 17% 82%;
-        --input: 39 17% 82%;
+        --border: 0 0% 25%;
+        --input: 0 0% 25%;
         --ring: 16 43% 34%;
-        --radius: 0px;
+        --radius: 0.75rem;
     }
 }
 
 @layer base {
     * {
         @apply border-border;
-        border-radius: 0 !important;
     }
     html {
         scroll-behavior: auto;
@@ -52,6 +56,7 @@
     }
     body {
         @apply bg-background text-foreground font-sans;
+        font-size: 17px;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
@@ -203,7 +208,156 @@
 
 .home-drop-stage {
   perspective: 1200px;
-  background: #fff;
+  background: var(--store-surface);
+}
+
+@layer utilities {
+  .bg-paper {
+    background-color: var(--store-background);
+  }
+  .bg-paper\/95 {
+    background-color: rgb(29 29 29 / 95%);
+  }
+  .bg-paper\/90 {
+    background-color: rgb(29 29 29 / 90%);
+  }
+  .bg-paper\/80 {
+    background-color: rgb(29 29 29 / 80%);
+  }
+  .bg-ink {
+    background-color: #171614;
+  }
+  .bg-ink\/85 {
+    background-color: rgb(23 22 20 / 85%);
+  }
+  .hover\:bg-ink:hover {
+    background-color: #2A2A2A;
+  }
+  .hover\:bg-ink\/85:hover {
+    background-color: rgb(23 22 20 / 85%);
+  }
+  .bg-white {
+    background-color: var(--store-surface);
+  }
+  .bg-white\/95 {
+    background-color: rgb(41 41 41 / 95%);
+  }
+  .bg-white\/90 {
+    background-color: rgb(41 41 41 / 90%);
+  }
+  .bg-white\/80 {
+    background-color: rgb(41 41 41 / 80%);
+  }
+  .bg-white\/60 {
+    background-color: rgb(41 41 41 / 60%);
+  }
+  .bg-white\/50 {
+    background-color: rgb(41 41 41 / 50%);
+  }
+  .bg-white\/5 {
+    background-color: rgb(243 240 232 / 5%);
+  }
+  .bg-neutral-50 {
+    background-color: #202020;
+  }
+  .bg-neutral-100 {
+    background-color: #252525;
+  }
+  .bg-neutral-200 {
+    background-color: #303030;
+  }
+  .text-neutral-900,
+  .text-neutral-800,
+  .text-black {
+    color: var(--store-text);
+  }
+  .text-neutral-700 {
+    color: #D6D2CA;
+  }
+  .text-neutral-600,
+  .text-neutral-500 {
+    color: var(--store-muted);
+  }
+  .text-ink {
+    color: var(--store-text);
+  }
+  .text-ink\/95 {
+    color: rgb(243 240 232 / 95%);
+  }
+  .text-ink\/90 {
+    color: rgb(243 240 232 / 90%);
+  }
+  .text-ink\/85 {
+    color: rgb(243 240 232 / 85%);
+  }
+  .text-ink\/80 {
+    color: rgb(243 240 232 / 80%);
+  }
+  .text-ink\/75 {
+    color: rgb(243 240 232 / 75%);
+  }
+  .text-ink\/70 {
+    color: rgb(243 240 232 / 70%);
+  }
+  .text-ink\/60 {
+    color: rgb(243 240 232 / 60%);
+  }
+  .text-ink\/50 {
+    color: rgb(243 240 232 / 50%);
+  }
+  .text-ink\/40 {
+    color: rgb(243 240 232 / 40%);
+  }
+  .text-ink\/30 {
+    color: rgb(243 240 232 / 30%);
+  }
+  .border-ink {
+    border-color: rgb(243 240 232 / 55%);
+  }
+  .border-ink\/80 {
+    border-color: rgb(243 240 232 / 80%);
+  }
+  .border-ink\/60 {
+    border-color: rgb(243 240 232 / 60%);
+  }
+  .border-ink\/50 {
+    border-color: rgb(243 240 232 / 50%);
+  }
+  .border-ink\/40 {
+    border-color: rgb(243 240 232 / 40%);
+  }
+  .border-ink\/35 {
+    border-color: rgb(243 240 232 / 35%);
+  }
+  .border-ink\/30 {
+    border-color: rgb(243 240 232 / 30%);
+  }
+  .border-ink\/25 {
+    border-color: rgb(243 240 232 / 25%);
+  }
+  .border-ink\/20 {
+    border-color: rgb(243 240 232 / 20%);
+  }
+  .border-ink\/15 {
+    border-color: rgb(243 240 232 / 15%);
+  }
+  .border-ink\/10 {
+    border-color: rgb(243 240 232 / 10%);
+  }
+  .stroke-ink {
+    stroke: var(--store-text);
+  }
+  .fill-ink {
+    fill: var(--store-text);
+  }
+  .ring-ink {
+    --tw-ring-color: var(--store-text);
+  }
+  .border-line,
+  .border-neutral-200,
+  .border-neutral-300 {
+    border-color: var(--store-line);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

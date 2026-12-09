@@ -30,10 +30,10 @@ def test_reviews_fallback_when_credentials_missing():
             assert res["rating"] is None
             assert res["user_ratings_total"] is None
             assert "COMMUNITY" in res["attribution"].upper()
-            assert len(res["reviews"]) >= 5
-            # Ensure no fake star ratings on community reviews
+            # Design fixtures are never presented as live customer feedback.
             for rev in res["reviews"]:
-                assert rev.get("rating") is None
+                assert rev.get("source") != "google"
+                assert not rev.get("is_demo")
 
     asyncio.run(run())
 
@@ -127,9 +127,13 @@ def test_reviews_google_places_success_and_normalization():
             assert res["rating"] == 4.9
             assert res["user_ratings_total"] == 38
             assert res["attribution"] == "Powered by Google"
-            assert len(res["reviews"]) == 2
+            google_reviews = [
+                review for review in res["reviews"]
+                if review.get("source") == "google"
+            ]
+            assert len(google_reviews) == 2
 
-            r1 = res["reviews"][0]
+            r1 = google_reviews[0]
             assert r1["author"] == "Aman Verma"
             assert r1["initials"] == "AV"
             assert r1["rating"] == 5
@@ -137,7 +141,7 @@ def test_reviews_google_places_success_and_normalization():
             assert "HEAVYWEIGHT BOXY TEE" in r1["highlight"]
             assert r1["attribution_url"] == "https://maps.google.com/?cid=12345"
 
-            r2 = res["reviews"][1]
+            r2 = google_reviews[1]
             assert r2["author"] == "Rhea S"
             assert r2["initials"] == "RS"
             assert r2["avatar_url"] is None
@@ -176,7 +180,8 @@ def test_reviews_fallback_on_google_api_error_or_timeout():
 
             assert res["source_mode"] == "community"
             assert res["is_live_google"] is False
-            assert len(res["reviews"]) >= 5
+            assert all(rev.get("source") != "google" for rev in res["reviews"])
+            assert all(not rev.get("is_demo") for rev in res["reviews"])
 
         # Scenario 2: Network Connection / Timeout Exception
         fake_client_error = AsyncMock()
@@ -194,7 +199,8 @@ def test_reviews_fallback_on_google_api_error_or_timeout():
 
             assert res["source_mode"] == "community"
             assert res["is_live_google"] is False
-            assert len(res["reviews"]) >= 5
+            assert all(rev.get("source") != "google" for rev in res["reviews"])
+            assert all(not rev.get("is_demo") for rev in res["reviews"])
 
     asyncio.run(run())
 
@@ -227,7 +233,8 @@ def test_reviews_fallback_on_empty_google_reviews():
 
             assert res["source_mode"] == "community"
             assert res["is_live_google"] is False
-            assert len(res["reviews"]) >= 5
+            assert all(rev.get("source") != "google" for rev in res["reviews"])
+            assert all(not rev.get("is_demo") for rev in res["reviews"])
 
     asyncio.run(run())
 
@@ -258,26 +265,28 @@ def test_reviews_caching_and_bypass():
 
 
 def test_reviews_cache_purge_endpoint():
-    """Verify /api/reviews/purge-cache authenticates via X-Admin-Key and flushes cache."""
+    """Verify the admin-protected purge handler flushes review cache."""
     async def run():
         server._reviews_cache = {
             "timestamp": time.time(),
             "data": {"some": "data"},
         }
 
-        # Unauthorized attempt without key
-        with pytest.raises(HTTPException) as exc:
-            await server.purge_reviews_cache(admin_key=None)
-        assert exc.value.status_code == 401
+        with patch.object(server, "ADMIN_KEY", "test-admin-secret"):
+            with pytest.raises(HTTPException) as exc:
+                server.admin_guard(
+                    x_admin_key=None,
+                    x_admin_session=None,
+                    authorization=None,
+                )
+            assert exc.value.status_code == 401
 
-        # Unauthorized attempt with wrong key
-        with pytest.raises(HTTPException) as exc:
-            await server.purge_reviews_cache(admin_key="wrong-key")
-        assert exc.value.status_code == 401
-
-        # Authorized attempt
-        with patch.dict(server.os.environ, {"ADMIN_KEY": "test-admin-secret"}):
-            purge_res = await server.purge_reviews_cache(admin_key="test-admin-secret")
+            admin_auth = server.admin_guard(
+                x_admin_key="test-admin-secret",
+                x_admin_session=None,
+                authorization=None,
+            )
+            purge_res = await server.purge_reviews_cache(admin_auth=admin_auth)
             assert purge_res["purged"] is True
             assert server._reviews_cache["data"] is None
             assert server._reviews_cache["timestamp"] == 0.0

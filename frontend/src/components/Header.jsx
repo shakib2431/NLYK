@@ -74,18 +74,18 @@ export default function Header() {
           scrolled || activeMegaMenu
             ? 'bg-paper border-line shadow-[0_2px_10px_rgba(23,22,20,0.05)]'
             : 'bg-paper/95 border-transparent'
-        }`}
+        } font-header`}
         data-testid="site-header"
       >
-        <div className="relative mx-auto max-w-[1600px] px-4 md:px-8 h-14 md:h-16 flex items-center justify-between gap-4">
+        <div className="relative mx-auto max-w-[1600px] px-4 md:px-8 h-[68px] lg:h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <button
               data-testid="mobile-menu-btn"
-              className="lg:hidden p-1"
+              className="lg:hidden p-2 -ml-2"
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
             >
-              <Menu size={20} strokeWidth={1.5} />
+              <Menu size={25} strokeWidth={1.6} />
             </button>
 
             <Link
@@ -97,7 +97,7 @@ export default function Header() {
               <img
                 src="/NALayak%20Compass%20Gothic%20Logo.png"
                 alt="NALAYAK"
-                className="h-14 md:h-16 w-auto object-contain"
+                className="h-12 md:h-16 w-auto object-contain brightness-0 invert"
               />
             </Link>
           </div>
@@ -117,7 +117,7 @@ export default function Header() {
                     to={item.to}
                     data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                     className={({ isActive }) =>
-                      `text-[11px] tracking-[0.2em] font-semibold transition-all duration-200 flex items-center gap-1 py-1 ${
+                      `text-[14px] xl:text-[15px] tracking-[0.02em] font-medium transition-all duration-200 flex items-center gap-1.5 py-1 ${
                         isOpen || isActive
                           ? 'text-ink border-b-2 border-ink pb-0.5'
                           : 'text-ink/80 hover:text-ink'
@@ -140,26 +140,39 @@ export default function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3 md:gap-4">
-            <button data-testid="search-open-btn" onClick={() => setSearchOpen(true)} aria-label="Search" className="p-1 hover:text-smoke transition-colors duration-300">
-              <Search size={19} strokeWidth={1.5} />
+          <div className="flex items-center gap-2 md:gap-4">
+            <button data-testid="search-open-btn" onClick={() => setSearchOpen(true)} aria-label="Search" className="hidden lg:block p-1 hover:text-smoke transition-colors duration-300">
+              <Search size={22} strokeWidth={1.6} />
             </button>
-            <Link to="/account" data-testid="account-link" aria-label="Account" className="p-1 hidden sm:block hover:text-smoke transition-colors duration-300">
-              <User size={19} strokeWidth={1.5} />
+            <Link to="/account" data-testid="account-link" aria-label="Account" className="p-1 hover:text-smoke transition-colors duration-300">
+              <User size={21} strokeWidth={1.6} />
             </Link>
             <Link to="/wishlist" data-testid="wishlist-link" aria-label="Wishlist" className="p-1 relative hover:text-smoke transition-colors duration-300">
-              <Heart size={19} strokeWidth={1.5} />
+              <Heart size={25} strokeWidth={1.6} />
               {wishlist.length > 0 && (
-                <span className="absolute -top-1 -right-1 bg-ink text-paper text-[9px] h-4 w-4 flex items-center justify-center">{wishlist.length}</span>
+                <span className="absolute -top-1 -right-1 rounded-full bg-rust text-paper text-[9px] h-4 w-4 flex items-center justify-center">{wishlist.length}</span>
               )}
             </Link>
             <button data-testid="cart-open-btn" onClick={() => setCartOpen(true)} aria-label="Open bag" className="p-1 relative hover:text-smoke transition-colors duration-300">
-              <ShoppingBag size={19} strokeWidth={1.5} />
+              <ShoppingBag size={24} strokeWidth={1.6} />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-ink text-paper text-[9px] h-4 w-4 flex items-center justify-center" data-testid="cart-count-badge">{cartCount}</span>
+                <span className="absolute -top-1 -right-1 rounded-full bg-rust text-paper text-[9px] h-4 w-4 flex items-center justify-center" data-testid="cart-count-badge">{cartCount}</span>
               )}
             </button>
           </div>
+        </div>
+
+        <div className="lg:hidden border-t border-line/70 px-4 py-2">
+          <button
+            type="button"
+            data-testid="mobile-search-bar"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Search products"
+            className="relative flex h-10 w-full items-center border border-ink/60 bg-transparent pl-3 pr-11 text-left text-base font-normal tracking-normal text-smoke"
+          >
+            <span>Search NALAYAK</span>
+            <Search size={21} strokeWidth={1.6} className="absolute right-3 text-ink" />
+          </button>
         </div>
 
         {/* Visual Mega Menu Dropdown */}
@@ -174,7 +187,7 @@ export default function Header() {
       {/* Dimmed page backdrop overlay when mega menu is open */}
       {activeMegaMenu && (
         <div
-          className="fixed inset-0 top-[56px] md:top-[64px] bg-black/45 backdrop-blur-[2px] z-30 transition-opacity duration-200"
+          className="fixed inset-0 top-[124px] lg:top-16 bg-black/45 backdrop-blur-[2px] z-30 transition-opacity duration-200"
           onClick={() => setActiveMegaMenu(null)}
           aria-hidden="true"
         />

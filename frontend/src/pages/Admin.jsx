@@ -58,8 +58,70 @@ async function adminFetch(path, key, options = {}) {
     },
   });
   if (res.status === 401) throw new Error('unauthorized');
-  if (!res.ok) throw new Error('failed');
+  if (!res.ok) {
+    let detail = 'failed';
+    try {
+      const body = await res.json();
+      if (typeof body.detail === 'string') detail = body.detail;
+    } catch {
+      // Keep the HTTP failure visible even when the response is not JSON.
+    }
+    throw new Error(detail);
+  }
   return res.json();
+}
+
+function AdminIrlImage({ item, adminKey }) {
+  const [src, setSrc] = useState('');
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let objectUrl;
+    let cancelled = false;
+    setSrc('');
+    setFailed(false);
+
+    fetch(`${API()}/api/admin/irl-file/${encodeURIComponent(item.id)}`, {
+      headers: {
+        'X-Admin-Key': adminKey || '',
+        'X-Admin-Session': localStorage.getItem('nalayak_admin_session') || '',
+      },
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error('irl_image_unavailable');
+        return response.blob();
+      })
+      .then((blob) => {
+        objectUrl = URL.createObjectURL(blob);
+        if (cancelled) {
+          URL.revokeObjectURL(objectUrl);
+          return;
+        }
+        setSrc(objectUrl);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [adminKey, item.id]);
+
+  if (failed) {
+    return <div className="w-full h-full flex items-center justify-center text-[10px] text-zinc-500 font-mono">IMAGE UNAVAILABLE</div>;
+  }
+  if (!src) {
+    return <div className="w-full h-full animate-pulse bg-zinc-800" aria-label="Loading customer photo" />;
+  }
+  return (
+    <img
+      src={src}
+      alt={item.caption || item.name || 'Customer-submitted fit photo'}
+      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+    />
+  );
 }
 
 function StatusButton({ label, onClick, testId }) {
@@ -97,6 +159,7 @@ export default function Admin() {
   // Preserved Sub-module Data State
   const [requests, setRequests] = useState([]);
   const [irl, setIrl] = useState([]);
+  const [irlError, setIrlError] = useState('');
   const [tickets, setTickets] = useState([]);
   const [customers, setCustomers] = useState([]);
   const [accounts, setAccounts] = useState([]);
@@ -206,7 +269,13 @@ export default function Admin() {
       try {
         const i = await adminFetch('/api/admin/irl', activeKey);
         setIrl(i.items || i.irl || []);
-      } catch { setIrl([]); }
+        setIrlError('');
+      } catch (irlLoadError) {
+        setIrl([]);
+        setIrlError(irlLoadError.message === 'unauthorized'
+          ? 'Your admin session expired. Sign in again to review IRL submissions.'
+          : `Could not load IRL submissions (${irlLoadError.message}).`);
+      }
 
       try {
         const custData = await adminFetch('/api/admin/customers', activeKey);
@@ -1926,6 +1995,12 @@ export default function Admin() {
               </div>
             </div>
 
+            {irlError && (
+              <p className="border border-red-900 bg-red-950/40 p-3 text-xs font-mono text-red-300" role="alert">
+                {irlError}
+              </p>
+            )}
+
             {/* KPI Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
               <div className="p-3 border border-zinc-800 bg-zinc-900/60">
@@ -1983,18 +2058,25 @@ export default function Admin() {
                   const isApproved = item.status === 'approved';
                   const imgSrc = item.image_url?.startsWith('http') || item.image_url?.startsWith('/')
                     ? item.image_url
-                    : `https://images.unsplash.com/${item.image_url}?w=600`;
+                    : item.image_url
+                    ? `https://images.unsplash.com/${item.image_url}?w=600`
+                    : '';
+                  const encodedId = encodeURIComponent(item.id);
                   return (
                     <div
                       key={item.id}
                       className="border border-zinc-800 bg-zinc-900 overflow-hidden flex flex-col justify-between group"
                     >
                       <div className="relative aspect-[3/4] overflow-hidden bg-black">
-                        <img
-                          src={imgSrc}
-                          alt={item.caption || item.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
+                        {imgSrc ? (
+                          <img
+                            src={imgSrc}
+                            alt={item.caption || item.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        ) : (
+                          <AdminIrlImage item={item} adminKey={key} />
+                        )}
                         <span className={`absolute top-2 left-2 text-[9px] font-bold px-2 py-0.5 uppercase tracking-wider font-mono ${
                           isApproved ? 'bg-emerald-500 text-black' : 'bg-amber-500 text-black'
                         }`}>
@@ -2010,7 +2092,7 @@ export default function Admin() {
                       <div className="p-3 text-xs font-mono space-y-2 flex-1 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-white uppercase">{item.name}</span>
+                            <span className="font-bold text-white uppercase">{item.name || 'COMMUNITY SUBMISSION'}</span>
                             <span className="text-zinc-500 text-[10px]">{item.handle}</span>
                           </div>
                           {item.caption && (
@@ -2031,14 +2113,15 @@ export default function Admin() {
                               onClick={() =>
                                 act(
                                   async () => {
-                                    await adminFetch(`/api/admin/irl/${item.id}/status`, key, {
+                                    await adminFetch(`/api/admin/irl/${encodedId}/status`, key, {
                                       method: 'POST',
                                       body: JSON.stringify({ status: 'approved' }),
                                     });
                                     const refreshed = await adminFetch('/api/admin/irl', key);
                                     setIrl(refreshed.items || refreshed.irl || []);
+                                    setIrlError('');
                                   },
-                                  `Approved & published fit by ${item.name} to homepage.`
+                                  `Approved & published fit by ${item.name || 'community member'} to homepage.`
                                 )
                               }
                               className="flex-1 bg-white text-black hover:bg-zinc-200 py-1.5 text-[10px] font-bold uppercase transition-colors text-center"
@@ -2050,14 +2133,15 @@ export default function Admin() {
                               onClick={() =>
                                 act(
                                   async () => {
-                                    await adminFetch(`/api/admin/irl/${item.id}/status`, key, {
+                                    await adminFetch(`/api/admin/irl/${encodedId}/status`, key, {
                                       method: 'POST',
                                       body: JSON.stringify({ status: 'pending' }),
                                     });
                                     const refreshed = await adminFetch('/api/admin/irl', key);
                                     setIrl(refreshed.items || refreshed.irl || []);
+                                    setIrlError('');
                                   },
-                                  `Unpublished fit by ${item.name}.`
+                                  `Unpublished fit by ${item.name || 'community member'}.`
                                 )
                               }
                               className="flex-1 border border-zinc-700 hover:border-zinc-500 text-zinc-300 py-1.5 text-[10px] font-bold uppercase transition-colors text-center"
@@ -2071,9 +2155,10 @@ export default function Admin() {
                               if (window.confirm(`Delete photo submission by ${item.name}?`)) {
                                 act(
                                   async () => {
-                                    await adminFetch(`/api/admin/irl/${item.id}`, key, { method: 'DELETE' });
+                                    await adminFetch(`/api/admin/irl/${encodedId}`, key, { method: 'DELETE' });
                                     const refreshed = await adminFetch('/api/admin/irl', key);
                                     setIrl(refreshed.items || refreshed.irl || []);
+                                    setIrlError('');
                                   },
                                   'Fit removed from gallery.'
                                 );
