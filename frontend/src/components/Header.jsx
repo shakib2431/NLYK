@@ -168,7 +168,7 @@ export default function Header() {
             data-testid="mobile-search-bar"
             onClick={() => setSearchOpen(true)}
             aria-label="Search products"
-            className="relative flex h-10 w-full items-center border border-ink/60 bg-transparent pl-3 pr-11 text-left text-base font-normal tracking-normal text-smoke"
+            className="relative flex h-10 w-full items-center border border-ink/60 bg-transparent pl-3 pr-11 text-left text-base font-normal tracking-normal text-smoke shadow-[0_0_12px_rgba(184,12,42,0.2)] transition-[border-color,box-shadow] duration-300 hover:border-rust hover:shadow-[0_0_16px_rgba(184,12,42,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rust/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
           >
             <span>Search NALAYAK</span>
             <Search size={21} strokeWidth={1.6} className="absolute right-3 text-ink" />

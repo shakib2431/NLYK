@@ -173,7 +173,6 @@ function Categories({ categories }) {
     if (list.length > 0) {
       return list.map((c) => ({
         label: (c.name || c.title || c.slug || 'SHOP').toUpperCase(),
-        spec: c.subtitle || c.kicker || c.desc || 'ATELIER ESSENTIAL',
         image: c.image || '/products/crimson-dragon-hoodie-front.jpg',
         to: c.to || (c.slug === 'custom-design' ? '/custom-design' : `/${c.slug}`),
       }));
@@ -187,14 +186,11 @@ function Categories({ categories }) {
     <section className="py-8 md:py-14 border-t border-white/10 bg-[#171717] text-paper" data-testid="shop-by-category">
       <div className="px-4 md:px-8 max-w-[1600px] mx-auto">
         <div className="mb-5 md:mb-7 flex items-end justify-between gap-4">
-          <div>
-            <p className="text-[10px] md:text-[11px] tracking-[0.3em] text-paper/50 mb-2">FIND YOUR FREQUENCY</p>
-            <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.9] text-3xl md:text-5xl">
-              SHOP BY CATEGORY
-            </h2>
-          </div>
-          <span className="hidden sm:block text-[10px] tracking-[0.22em] text-paper/45 font-semibold">
-            INDEX / 0{tiles.length}
+          <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.9] text-3xl md:text-5xl">
+            SHOP BY CATEGORY
+          </h2>
+          <span className="hidden sm:block text-sm text-paper/60">
+            Find your next favourite
           </span>
         </div>
 
@@ -222,25 +218,12 @@ function Categories({ categories }) {
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-black/10 group-hover:from-black/95 transition-colors duration-500" />
-                  <div className="absolute top-3 left-3 z-10 rounded-full border border-white/30 bg-black/30 px-2.5 py-1 font-sans text-[9px] font-semibold tracking-[0.16em] text-paper/90 backdrop-blur-sm">
-                    0{i + 1} / 0{tiles.length}
-                  </div>
-                  <div className="absolute top-3 right-3 z-10 pointer-events-none">
-                    <img
-                      src="/nalayak-icon.png"
-                      alt=""
-                      className="h-4 w-4 md:h-5 md:w-5 object-contain invert opacity-50 group-hover:opacity-100 group-hover:rotate-45 transition-all duration-500"
-                    />
-                  </div>
                   <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 md:p-7 transition-transform duration-500 group-hover:translate-y-[-2px]">
                     <h3 className="max-w-[15ch] font-display font-black uppercase tracking-tight text-paper text-xl sm:text-2xl md:text-4xl leading-[0.95]">
                       {tile.label}
                     </h3>
-                    <p className="mt-2 text-[9px] md:text-[10px] tracking-[0.18em] text-paper/70 uppercase line-clamp-2">
-                      {tile.spec}
-                    </p>
                     <span className="mt-3 inline-flex rounded-full border border-white/35 px-3 py-1.5 text-[9px] tracking-[0.18em] text-paper transition-colors group-hover:bg-paper group-hover:text-ink">
-                      SHOP CATEGORY <span className="ml-2" aria-hidden="true">→</span>
+                      SHOP NOW <span className="ml-2" aria-hidden="true">→</span>
                     </span>
                   </div>
                 </Link>
@@ -254,13 +237,13 @@ function Categories({ categories }) {
                 data-testid="category-first-drop"
                 className="group flex h-full min-h-0 flex-col justify-between overflow-hidden rounded-[18px] md:rounded-[22px] border border-white/10 bg-[#242424] p-4 sm:p-5 md:p-7 transition-colors hover:bg-[#2b2b2b]"
               >
-                <span className="text-[9px] tracking-[0.22em] text-paper/45">NALAYAK / FIRST DROP</span>
+                <span className="text-[9px] tracking-[0.22em] text-paper/55">NEW ARRIVALS</span>
                 <span>
                   <span className="block font-display text-[clamp(1.35rem,4vw,2.4rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
-                    FOUR PIECES.<br />ONE POINT OF VIEW.
+                    THE FIRST DROP
                   </span>
                   <span className="mt-4 inline-flex items-center gap-2 text-[10px] tracking-[0.2em] text-paper/70 group-hover:text-paper">
-                    EXPLORE THE DROP <span aria-hidden="true">↗</span>
+                    VIEW COLLECTION <span aria-hidden="true">↗</span>
                   </span>
                 </span>
               </Link>

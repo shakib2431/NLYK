@@ -100,8 +100,8 @@ export const irlImages = [
 ];
 
 export const categoryTiles = [
-  { label: 'SWEATSHIRTS & HOODIES', spec: 'HEAVYWEIGHT FLEECE', to: '/hoodies', image: '/products/crimson-dragon-hoodie-front.jpg' },
-  { label: 'SWEATPANTS', spec: 'EVERYDAY LOOPBACK COTTON', to: '/bottoms', image: '/female-jeans-chain.png' },
+  { label: 'SWEATSHIRTS & HOODIES', to: '/hoodies', image: '/products/crimson-dragon-hoodie-front.jpg' },
+  { label: 'SWEATPANTS', to: '/bottoms', image: '/female-jeans-chain.png' },
 ];
 
 const APPAREL_SIZES = ['XS', 'S', 'M', 'L', 'XL'];
