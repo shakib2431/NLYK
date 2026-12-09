@@ -10,6 +10,7 @@ import Footer from '@/components/Footer';
 import CartDrawer from '@/components/CartDrawer';
 import SearchOverlay from '@/components/SearchOverlay';
 import WelcomePopup from '@/components/WelcomePopup';
+import WhatsAppFloat from '@/components/WhatsAppFloat';
 import Home from '@/pages/Home';
 import ListingPage from '@/pages/ListingPage';
 import Collections from '@/pages/Collections';
@@ -87,6 +88,7 @@ function Shell() {
         {searchOpen && <SearchOverlay key="search-overlay" />}
       </AnimatePresence>
       <WelcomePopup />
+      <WhatsAppFloat />
       <Toaster position="bottom-right" toastOptions={{ style: { borderRadius: 0, background: 'var(--brand-ink)', color: 'var(--brand-paper)', border: '1px solid var(--brand-ink)' } }} />
     </div>
   );

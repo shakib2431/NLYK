@@ -6,6 +6,7 @@ import SafeImg from '@/components/SafeImg';
 import { Reveal } from '@/components/Reveal';
 import { customDesign } from '@/data/storeData';
 import { useSeo } from '@/hooks/useSeo';
+import './CustomDesign.css';
 
 const EMPTY = {
   name: '', email: '', phone: '', garment: '', description: '',
@@ -13,12 +14,12 @@ const EMPTY = {
 };
 
 const inputCls =
-  'w-full border border-ink bg-transparent px-5 py-4 text-sm tracking-wide placeholder:text-smoke/70 focus:outline-none focus:ring-1 focus:ring-ink';
+  'custom-form-input w-full border px-5 py-4 text-sm tracking-wide focus:outline-none focus:ring-1';
 
 function Field({ label, error, children, testId }) {
   return (
     <div data-testid={testId}>
-      <p className="text-[11px] tracking-[0.25em] font-medium mb-3">{label}</p>
+      <p className="custom-form-label text-[11px] tracking-[0.25em] font-medium mb-3">{label}</p>
       {children}
       {error && <p role="alert" className="mt-2 text-[11px] tracking-[0.15em] text-red-700">{error}</p>}
     </div>
@@ -37,13 +38,48 @@ function Pills({ options, selected, onToggle, multi = true, testPrefix }) {
             aria-pressed={active}
             data-testid={`${testPrefix}-${o.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
             onClick={() => onToggle(o)}
-            className={`border px-5 py-3 text-[11px] tracking-[0.2em] transition-colors duration-200 ${active ? 'bg-ink text-paper border-ink' : 'border-line hover:border-ink'}`}
+            className="custom-choice-pill border px-5 py-3 text-[11px] tracking-[0.2em] transition-colors duration-200"
           >
             {o}
           </button>
         );
       })}
     </div>
+  );
+}
+
+function GarmentSketch({ type = 'hoodie', className = '' }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 180 210"
+      className={`studio-garment-sketch ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {type === 'tee' ? (
+        <>
+          <path d="M63 27 41 35 18 52l14 32 19-9v98h78V75l19 9 14-32-23-17-22-8c-5 11-15 17-28 17S68 38 63 27Z" />
+          <path d="M63 27c4 11 14 17 27 17s23-6 27-17M51 75l9 4m60 0 9-4M64 181v7m52-7v7" />
+          <path d="M70 54v110m40-110v110" strokeDasharray="2 5" />
+        </>
+      ) : type === 'pattern' ? (
+        <>
+          <path d="m31 33 47-12 7 28-47 12-7-28Zm58 2 47 7-5 31-47-7 5-31Zm-46 39 48-8 9 82-48 8-9-82Zm67-3 37 9-17 72-37-9 17-72Z" />
+          <path d="m40 47 29-8m19 39 38 5m-60 38 31-5m30 7 14 3M26 26l-8-7m123 22 11-6M91 154l2 15m-58-47-12 1" strokeDasharray="3 4" />
+          <path d="M18 18v18m0-9h9m125 20h12m-6-6v12M23 118h10m-5-5v10" />
+        </>
+      ) : (
+        <>
+          <path d="M67 31c0-14 9-23 23-23s23 9 23 23l19 7 28 17-14 34-20-10v87c-23 8-65 8-88 0V89L18 99 4 65l28-17 19-7 16-10Z" transform="translate(9 5)" />
+          <path d="M76 36c1 12 6 22 14 28 8-6 13-16 14-28M89 64v105m-22-3v-33c0-8 5-13 13-13h20c8 0 13 5 13 13v33M57 48l16 10m55-10-16 10" />
+          <path d="M30 74 47 83m87 0 17-9M51 89v77m78-77v77" strokeDasharray="2 5" />
+        </>
+      )}
+      <path d="M154 27h14m-7-7v14M8 145h14m-7-7v14" strokeDasharray="2 3" />
+    </svg>
   );
 }
 
@@ -121,7 +157,7 @@ export default function CustomDesign() {
 
   if (step === 'success') {
     return (
-      <main className="px-4 md:px-8 py-32 md:py-44 max-w-[900px] mx-auto text-center" data-testid="custom-success">
+      <main className="custom-design-page custom-design-confirmation px-4 md:px-8 py-32 md:py-44 max-w-[900px] mx-auto text-center" data-testid="custom-success">
         <p className="text-[11px] tracking-[0.35em] text-smoke mb-4">REQUEST {refNo}</p>
         <h1 className="font-display font-black uppercase tracking-tighter leading-[0.85] text-[12vw] md:text-[6vw]">
           REQUEST RECEIVED.
@@ -151,7 +187,7 @@ export default function CustomDesign() {
       ['IDEA', form.description],
     ];
     return (
-      <main className="px-4 md:px-8 py-16 md:py-24 max-w-[900px] mx-auto" data-testid="custom-summary">
+      <main className="custom-design-page custom-design-confirmation px-4 md:px-8 py-16 md:py-24 max-w-[900px] mx-auto" data-testid="custom-summary">
         <Reveal y={16}>
           <p className="text-[11px] tracking-[0.3em] text-smoke mb-2">LAST LOOK</p>
           <h1 className="font-display font-black uppercase tracking-tighter leading-[0.9] text-5xl md:text-7xl mb-12">YOUR REQUEST</h1>
@@ -186,9 +222,9 @@ export default function CustomDesign() {
   }
 
   return (
-    <main data-testid="custom-design-page" className="min-h-screen bg-paper text-ink">
+    <main data-testid="custom-design-page" className="custom-design-page min-h-screen bg-paper text-ink">
       {/* Hero Section — Editorial Split Layout */}
-      <section className="grid lg:grid-cols-12 border-b border-line overflow-hidden bg-paper">
+      <section className="custom-hero-section grid lg:grid-cols-12 border-b border-line overflow-hidden bg-transparent">
         {/* Left Column — Editorial Briefing */}
         <div className="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 md:px-16 lg:px-20 py-16 md:py-24 order-2 lg:order-1">
           <Reveal y={16}>
@@ -199,7 +235,7 @@ export default function CustomDesign() {
               </p>
             </div>
 
-            <h1 className="font-display font-black uppercase tracking-tighter leading-[0.88] text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-ink">
+            <h1 className="custom-hero-heading font-display font-black uppercase tracking-tighter leading-[0.88] text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-ink">
               {customDesign.title || 'MAKE IT YOURS.'}
             </h1>
 
@@ -207,8 +243,8 @@ export default function CustomDesign() {
               {customDesign.desc || "Have an idea that doesn't exist yet? Tell us what you're imagining. We'll explore the concept with you and assess the next steps."}
             </p>
 
-            <div className="mt-6 inline-flex items-center gap-2 border border-line bg-neutral-100/60 px-3.5 py-1.5">
-              <span className="text-[10px] sm:text-[11px] tracking-[0.25em] font-mono text-smoke uppercase">
+            <div className="custom-hero-stamp mt-6 inline-flex items-center gap-2 border px-3.5 py-1.5">
+              <span className="text-[10px] sm:text-[11px] tracking-[0.25em] font-mono uppercase">
                 {customDesign.badge || 'YOUR IDEA. OUR CRAFT. BUILT TO BE DIFFERENT.'}
               </span>
             </div>
@@ -249,6 +285,12 @@ export default function CustomDesign() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10 pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent pointer-events-none" />
 
+          <div className="custom-hero-sketch-wrap" aria-hidden="true">
+            <p className="custom-spec-note">01 / SILHOUETTE STUDY</p>
+            <GarmentSketch type="hoodie" className="custom-hero-sketch" />
+            <span className="custom-sketch-measure">FIT / 02</span>
+          </div>
+
           {/* Studio Watermark & Status Pill */}
           <div className="absolute bottom-6 left-6 z-10 flex items-center gap-2 border border-paper/30 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full text-[10px] font-mono tracking-widest text-paper/90 uppercase">
             <span className="w-1.5 h-1.5 bg-paper" />
@@ -258,10 +300,10 @@ export default function CustomDesign() {
       </section>
 
       {/* Three-Step Bespoke Workflow Process Section */}
-      <section className="relative isolate overflow-hidden border-b border-line bg-[#EAE1D4] px-4 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24" data-testid="custom-process-section">
+      <section className="custom-process-section relative isolate overflow-hidden border-b border-line px-4 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24" data-testid="custom-process-section">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-40"
+          className="pointer-events-none absolute inset-0 opacity-25"
           style={{
             backgroundImage: 'radial-gradient(circle, rgba(122,67,49,0.28) 1px, transparent 1.5px)',
             backgroundSize: '24px 24px',
@@ -283,11 +325,11 @@ export default function CustomDesign() {
                   <span className="h-2 w-2 rotate-45 bg-rust" />
                   FROM FIRST SKETCH TO FINAL BRIEF
                 </p>
-                <h2 className="max-w-[18ch] font-display text-3xl font-black uppercase leading-[0.95] tracking-tight text-ink sm:text-4xl md:text-5xl">
+                <h2 className="max-w-[18ch] font-display text-3xl font-black uppercase leading-[0.95] tracking-tight text-[#F3F0E8] sm:text-4xl md:text-5xl">
                   HOW YOUR CUSTOM PIECE TAKES SHAPE
                 </h2>
               </div>
-              <p className="inline-flex w-fit items-center gap-2 border border-rust/30 bg-paper/65 px-3 py-2 text-[10px] font-mono uppercase tracking-[0.16em] text-rust">
+              <p className="custom-process-stamp inline-flex w-fit items-center gap-2 border px-3 py-2 text-[10px] font-mono uppercase tracking-[0.16em] text-rust">
                 <span className="h-1.5 w-1.5 rounded-full bg-rust" />
                 3 STEPS / MADE WITH YOU
               </p>
@@ -297,16 +339,17 @@ export default function CustomDesign() {
           <div className="grid gap-4 md:grid-cols-3 md:gap-5">
             {/* Step 01 */}
             <Reveal delay={0.05}>
-              <div className="group relative h-full min-h-[220px] overflow-hidden border border-rust/20 bg-paper/85 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-rust/50 hover:shadow-lg hover:shadow-rust/10 sm:p-7">
-                <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-8 font-display text-[9rem] font-black leading-none tracking-tighter text-rust/[0.07]">01</span>
-                <div className="relative">
+              <div className="custom-process-card group relative h-full min-h-[220px] overflow-hidden border p-6 transition-all duration-300 hover:-translate-y-1 sm:p-7">
+                <span aria-hidden="true" className="custom-process-index pointer-events-none absolute -right-2 -top-8 font-display text-[9rem] font-black leading-none tracking-tighter">01</span>
+                <GarmentSketch type="tee" className="custom-card-sketch" />
+                <div className="relative z-10">
                   <div className="mb-8 flex items-center justify-between">
                     <span className="inline-flex h-10 w-10 items-center justify-center bg-rust font-mono text-sm font-bold text-paper">01</span>
                     <span className="h-px flex-1 bg-rust/20 mx-4" />
                     <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-rust">THE BRIEF</span>
                   </div>
-                  <h3 className="mb-3 font-display text-xl font-black uppercase tracking-tight text-ink md:text-2xl">SHARE YOUR IDEA</h3>
-                  <p className="font-sans text-sm leading-relaxed text-smoke/90">
+                  <h3 className="custom-process-title mb-3 font-display text-xl font-black uppercase tracking-tight md:text-2xl">SHARE YOUR IDEA</h3>
+                  <p className="custom-process-copy font-sans text-sm leading-relaxed">
                     Tell us what garment, graphic or concept you have in mind. Upload any sketches, moodboards, or references.
                   </p>
                 </div>
@@ -315,16 +358,17 @@ export default function CustomDesign() {
 
             {/* Step 02 */}
             <Reveal delay={0.1}>
-              <div className="group relative h-full min-h-[220px] overflow-hidden border border-rust/20 bg-paper/85 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-rust/50 hover:shadow-lg hover:shadow-rust/10 sm:p-7">
-                <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-8 font-display text-[9rem] font-black leading-none tracking-tighter text-rust/[0.07]">02</span>
-                <div className="relative">
+              <div className="custom-process-card group relative h-full min-h-[220px] overflow-hidden border p-6 transition-all duration-300 hover:-translate-y-1 sm:p-7">
+                <span aria-hidden="true" className="custom-process-index pointer-events-none absolute -right-2 -top-8 font-display text-[9rem] font-black leading-none tracking-tighter">02</span>
+                <GarmentSketch type="hoodie" className="custom-card-sketch" />
+                <div className="relative z-10">
                   <div className="mb-8 flex items-center justify-between">
                     <span className="inline-flex h-10 w-10 items-center justify-center bg-rust font-mono text-sm font-bold text-paper">02</span>
                     <span className="h-px flex-1 bg-rust/20 mx-4" />
                     <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-rust">THE DIRECTION</span>
                   </div>
-                  <h3 className="mb-3 font-display text-xl font-black uppercase tracking-tight text-ink md:text-2xl">DISCUSS THE DESIGN</h3>
-                  <p className="font-sans text-sm leading-relaxed text-smoke/90">
+                  <h3 className="custom-process-title mb-3 font-display text-xl font-black uppercase tracking-tight md:text-2xl">DISCUSS THE DESIGN</h3>
+                  <p className="custom-process-copy font-sans text-sm leading-relaxed">
                     Our team reviews the brief and discusses feasibility, silhouette cuts, fabric weight, and next steps with you.
                   </p>
                 </div>
@@ -333,16 +377,17 @@ export default function CustomDesign() {
 
             {/* Step 03 */}
             <Reveal delay={0.15}>
-              <div className="group relative h-full min-h-[220px] overflow-hidden border border-rust/20 bg-paper/85 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-rust/50 hover:shadow-lg hover:shadow-rust/10 sm:p-7">
-                <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-8 font-display text-[9rem] font-black leading-none tracking-tighter text-rust/[0.07]">03</span>
-                <div className="relative">
+              <div className="custom-process-card group relative h-full min-h-[220px] overflow-hidden border p-6 transition-all duration-300 hover:-translate-y-1 sm:p-7">
+                <span aria-hidden="true" className="custom-process-index pointer-events-none absolute -right-2 -top-8 font-display text-[9rem] font-black leading-none tracking-tighter">03</span>
+                <GarmentSketch type="pattern" className="custom-card-sketch" />
+                <div className="relative z-10">
                   <div className="mb-8 flex items-center justify-between">
                     <span className="inline-flex h-10 w-10 items-center justify-center bg-rust font-mono text-sm font-bold text-paper">03</span>
                     <span className="h-px flex-1 bg-rust/20 mx-4" />
                     <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-rust">THE MAKE</span>
                   </div>
-                  <h3 className="mb-3 font-display text-xl font-black uppercase tracking-tight text-ink md:text-2xl">EXPLORE PRODUCTION</h3>
-                  <p className="font-sans text-sm leading-relaxed text-smoke/90">
+                  <h3 className="custom-process-title mb-3 font-display text-xl font-black uppercase tracking-tight md:text-2xl">EXPLORE PRODUCTION</h3>
+                  <p className="custom-process-copy font-sans text-sm leading-relaxed">
                     Confirm available options, sample iterations, quantities and costs once feasibility is agreed upon.
                   </p>
                 </div>
@@ -351,12 +396,12 @@ export default function CustomDesign() {
           </div>
 
           {/* Workflow Footnote Disclaimer */}
-          <div className="mt-12 pt-6 border-t border-line/60 flex flex-wrap items-center justify-between gap-4 text-[11px] text-smoke font-mono tracking-wider">
+          <div className="custom-process-footnote mt-12 pt-6 border-t flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono tracking-wider">
             <span>* FEASIBILITY AND ESTIMATES CONFIRMED ONLY AFTER DIRECT CONSULTATION.</span>
             <button
               type="button"
               onClick={() => formRef.current?.scrollIntoView({ behavior: 'smooth' })}
-              className="underline hover:text-ink cursor-pointer font-medium uppercase transition-colors"
+              className="underline cursor-pointer font-medium uppercase transition-colors"
             >
               SUBMIT YOUR BRIEF BELOW ↓
             </button>
@@ -364,9 +409,9 @@ export default function CustomDesign() {
         </div>
       </section>
 
-      <section ref={formRef} className="px-4 md:px-8 py-20 md:py-28 max-w-[900px] mx-auto" data-testid="custom-form-section">
+      <section ref={formRef} className="custom-form-section px-4 md:px-8 py-20 md:py-28 max-w-[1000px] mx-auto" data-testid="custom-form-section">
         <div className="space-y-16">
-          <Reveal>
+          <Reveal className="custom-form-reveal">
             <div>
               <p className="font-display font-black text-smoke/40 text-4xl tracking-tighter mb-6">01</p>
               <h2 className="font-display font-extrabold uppercase tracking-tight text-2xl md:text-3xl mb-8">WHO ARE YOU</h2>
@@ -384,7 +429,7 @@ export default function CustomDesign() {
             </div>
           </Reveal>
 
-          <Reveal>
+          <Reveal className="custom-form-reveal">
             <div>
               <p className="font-display font-black text-smoke/40 text-4xl tracking-tighter mb-6">02</p>
               <h2 className="font-display font-extrabold uppercase tracking-tight text-2xl md:text-3xl mb-8">THE PIECE</h2>
@@ -399,7 +444,7 @@ export default function CustomDesign() {
             </div>
           </Reveal>
 
-          <Reveal>
+          <Reveal className="custom-form-reveal">
             <div>
               <p className="font-display font-black text-smoke/40 text-4xl tracking-tighter mb-6">03</p>
               <h2 className="font-display font-extrabold uppercase tracking-tight text-2xl md:text-3xl mb-8">THE IDEA</h2>
@@ -417,7 +462,7 @@ export default function CustomDesign() {
             </div>
           </Reveal>
 
-          <Reveal>
+          <Reveal className="custom-form-reveal">
             <div>
               <p className="font-display font-black text-smoke/40 text-4xl tracking-tighter mb-6">04</p>
               <h2 className="font-display font-extrabold uppercase tracking-tight text-2xl md:text-3xl mb-8">THE VIBE</h2>
@@ -427,7 +472,7 @@ export default function CustomDesign() {
             </div>
           </Reveal>
 
-          <Reveal>
+          <Reveal className="custom-form-reveal">
             <div>
               <p className="font-display font-black text-smoke/40 text-4xl tracking-tighter mb-6">05</p>
               <h2 className="font-display font-extrabold uppercase tracking-tight text-2xl md:text-3xl mb-8">COLOURS & BUDGET</h2>
@@ -459,7 +504,7 @@ export default function CustomDesign() {
             </div>
           </Reveal>
 
-          <Reveal>
+          <Reveal className="custom-form-reveal">
             <div>
               <p className="font-display font-black text-smoke/40 text-4xl tracking-tighter mb-6">06</p>
               <h2 className="font-display font-extrabold uppercase tracking-tight text-2xl md:text-3xl mb-8">INSPIRATION</h2>
@@ -507,7 +552,7 @@ export default function CustomDesign() {
             </div>
           </Reveal>
 
-          <Reveal>
+          <Reveal className="custom-form-reveal custom-form-submit">
             <div className="pt-4 border-t border-ink">
               <button onClick={review} data-testid="custom-review-btn" className="bg-ink text-paper px-12 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors duration-300">
                 REVIEW REQUEST
