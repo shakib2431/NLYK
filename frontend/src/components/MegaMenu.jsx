@@ -55,7 +55,40 @@ export default function MegaMenu({ activeMenu, onClose, onMouseEnter, onMouseLea
     ...staticMenu,
     items,
   };
+  const isCategoryMenu = activeMenu === 'CATEGORIES';
   const menuColumns = menu.items.length >= 4 ? 'md:grid-cols-4' : menu.items.length === 3 ? 'md:grid-cols-3' : '';
+  const renderCategoryCard = (item) => (
+    <Link
+      key={item.title}
+      to={item.to}
+      onClick={onClose}
+      className="group relative block aspect-[3/2] overflow-hidden border border-line bg-paper"
+      data-testid={`mega-menu-${item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+    >
+      <SafeImg
+        id={item.image}
+        w={800}
+        alt={item.title}
+        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 md:p-5 text-paper">
+        <div>
+          <h4 className="text-sm md:text-base font-bold tracking-wider uppercase leading-snug">
+            {item.title}
+          </h4>
+          {item.subtitle && (
+            <p className="mt-1 text-[9px] tracking-[0.15em] font-mono uppercase text-paper/75">
+              {item.subtitle}
+            </p>
+          )}
+        </div>
+        <span className="flex items-center gap-1 text-[10px] tracking-[0.15em] font-bold uppercase shrink-0">
+          SHOP <ArrowRight size={12} />
+        </span>
+      </div>
+    </Link>
+  );
 
   return (
     <AnimatePresence>
@@ -89,41 +122,63 @@ export default function MegaMenu({ activeMenu, onClose, onMouseEnter, onMouseLea
             </Link>
           </div>
 
-          {/* Cards Track */}
-          <div
-            className={`grid gap-3.5 xl:gap-4.5 grid-cols-2 ${menuColumns}`}
-          >
-            {menu.items.map((item) => (
-              <Link
-                key={item.title}
-                to={item.to}
-                onClick={onClose}
-                className="group block"
-                data-testid={`mega-menu-${item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-              >
-                {/* Rounded Card Visual */}
-                <div className="relative aspect-[4/3] overflow-hidden bg-paper border border-line transition-colors duration-300 group-hover:border-ink/60">
-                  <SafeImg
-                    id={item.image}
-                    w={600}
-                    alt={item.title}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-
-                {/* Typography Below Card */}
-                <div className="pt-3 text-center">
-                  <h4 className="text-[12px] xl:text-[13px] font-bold tracking-wider uppercase text-ink group-hover:text-smoke transition-colors leading-snug">
+          {isCategoryMenu ? (
+            <div className="grid gap-5 lg:grid-cols-[minmax(190px,0.62fr)_repeat(2,minmax(0,1fr))] lg:gap-6">
+              <nav className="flex flex-col justify-center" aria-label="Shop categories">
+                <p className="mb-4 text-[9px] tracking-[0.2em] font-mono text-smoke uppercase">
+                  THE FIRST DROP / 04 PIECES
+                </p>
+                <Link
+                  to="/all"
+                  onClick={onClose}
+                  className="border-b border-line py-3 text-[12px] font-bold tracking-[0.12em] uppercase text-ink hover:text-smoke transition-colors"
+                >
+                  Shop All
+                </Link>
+                {menu.items.map((item) => (
+                  <Link
+                    key={item.title}
+                    to={item.to}
+                    onClick={onClose}
+                    className="border-b border-line py-3 text-[12px] font-bold tracking-[0.12em] uppercase text-ink hover:text-smoke transition-colors"
+                  >
                     {item.title}
-                  </h4>
-                  <p className="mt-1 text-[9.5px] tracking-[0.15em] font-mono text-smoke uppercase truncate">
-                    {item.subtitle}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
+                  </Link>
+                ))}
+              </nav>
+              {menu.items.map(renderCategoryCard)}
+            </div>
+          ) : (
+            <div className={`grid gap-3.5 xl:gap-4.5 grid-cols-2 ${menuColumns}`}>
+              {menu.items.map((item) => (
+                <Link
+                  key={item.title}
+                  to={item.to}
+                  onClick={onClose}
+                  className="group block"
+                  data-testid={`mega-menu-${item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-paper border border-line transition-colors duration-300 group-hover:border-ink/60">
+                    <SafeImg
+                      id={item.image}
+                      w={600}
+                      alt={item.title}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  </div>
+                  <div className="pt-3 text-center">
+                    <h4 className="text-[12px] xl:text-[13px] font-bold tracking-wider uppercase text-ink group-hover:text-smoke transition-colors leading-snug">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1 text-[9.5px] tracking-[0.15em] font-mono text-smoke uppercase truncate">
+                      {item.subtitle}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </motion.div>
     </AnimatePresence>
