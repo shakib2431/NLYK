@@ -1,45 +1,149 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import Marquee from 'react-fast-marquee';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { toast } from 'sonner';
 import SafeImg from '@/components/SafeImg';
 import ProductCard from '@/components/ProductCard';
 import SectionHeader from '@/components/SectionHeader';
-import RackHero from '@/components/RackHero';
 import { Reveal } from '@/components/Reveal';
-import { getNewArrivals, getBestSellers, useLiveCatalog } from '@/services/catalog';
+import { useLiveCatalog } from '@/services/catalog';
 import {
-  marqueeItems, manifesto, campaign, story, newsletter,
-  irlImages, categoryTiles, collections, customDesign,
+  hero, manifesto, campaign, story, newsletter, categoryTiles, customDesign, formatINR,
 } from '@/data/storeData';
 import CustomerReviews from '@/components/CustomerReviews';
 import { useSeo } from '@/hooks/useSeo';
+
+function StandardHero() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const slides = [
+    {
+      desktop: '/hero/hero-everyday-nalayak.jpg',
+      mobile: '/hero/hero-everyday-nalayak.jpg',
+      kicker: hero.kicker,
+      lines: hero.lines,
+      copy: hero.copy,
+      primary: hero.primary,
+      secondary: hero.secondary,
+    },
+    {
+      desktop: '/hero/hero-chaos-edit.jpg',
+      mobile: '/hero/hero-chaos-edit.jpg',
+      kicker: 'BUILT DIFFERENT / WORN DIFFERENT',
+      lines: ['THE WRONG', 'CROWD.'],
+      copy: 'Statement pieces for people who were never interested in blending in.',
+      primary: { label: 'SHOP THE FULL RACK', to: '/all' },
+      secondary: { label: 'EXPLORE COLLECTIONS', to: '/collections' },
+    },
+    {
+      desktop: '/hero/hero-after-hours.jpg',
+      mobile: '/hero/hero-after-hours.jpg',
+      kicker: 'YOUR STYLE / YOUR RULES',
+      lines: ['WEAR IT', 'WRONG.'],
+      copy: 'Streetwear for making your own rules and taking up your own space.',
+      primary: { label: 'SHOP NEW ARRIVALS', to: '/new-arrivals' },
+      secondary: { label: 'MEET THE ATELIER', to: '/about' },
+    },
+  ];
+  const activeSlide = slides[activeIndex];
+
+  useEffect(() => {
+    if (reduceMotion) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % slides.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [reduceMotion, slides.length]);
+
+  return (
+    <section
+      className="relative isolate min-h-[min(70svh,720px)] overflow-hidden bg-ink text-paper"
+      data-testid="hero"
+      aria-roledescription="carousel"
+      aria-label="Featured collections"
+    >
+      {slides.map((slide, index) => (
+        <picture
+          key={slide.desktop}
+          className={`absolute inset-0 -z-20 transition-opacity duration-700 ${
+            index === activeIndex ? 'opacity-100' : 'opacity-0'
+          }`}
+          aria-hidden="true"
+        >
+          <source media="(max-width: 767px)" srcSet={slide.mobile} />
+          <img
+            src={slide.desktop}
+            alt=""
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            className="h-full min-h-[min(70svh,720px)] w-full object-cover object-center saturate-[0.82]"
+          />
+        </picture>
+      ))}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/75 via-ink/30 to-ink/5 md:from-ink/70 md:via-ink/15" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/35 via-transparent to-ink/10" />
+      <div className="mx-auto flex min-h-[min(70svh,720px)] max-w-[1600px] items-end px-5 pb-12 pt-16 sm:px-8 sm:pb-16 md:items-end md:px-12 md:pb-20 md:pt-24">
+        <div key={activeIndex} className={`max-w-3xl ${reduceMotion ? '' : 'animate-in fade-in duration-500'}`}>
+          <p className="mb-4 text-[10px] font-semibold tracking-[0.22em] text-paper/85 sm:text-xs">
+            {activeSlide.kicker}
+          </p>
+          <h1 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-black uppercase leading-[1] tracking-[-0.035em]">
+            {activeSlide.lines.join(' ')}
+          </h1>
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-paper/85 sm:text-base">
+            {activeSlide.copy}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              to={activeSlide.primary.to}
+              className="border border-paper bg-paper px-6 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-ink transition-colors hover:bg-transparent hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+            >
+              {activeSlide.primary.label}
+            </Link>
+            <Link
+              to={activeSlide.secondary.to}
+              className="border border-paper/75 bg-ink/10 px-6 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-paper backdrop-blur-sm transition-colors hover:bg-paper hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+            >
+              {activeSlide.secondary.label}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function EditorialMarquee() {
   return (
-    <div className="bg-ink text-paper py-4 border-y border-ink overflow-hidden" data-testid="editorial-marquee">
-      <Marquee speed={35} gradient={false} pauseOnHover autoFill>
-        {marqueeItems.map((item) => (
-          <span key={item} className="mx-8 font-display font-bold uppercase tracking-[0.2em] text-lg md:text-xl whitespace-nowrap">
-            {item} <span className="text-paper/40 mx-5 text-sm">✦</span>
-          </span>
+    <div className="border-y border-ink bg-ink text-paper" data-testid="editorial-marquee">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 divide-y divide-paper/20 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:px-8">
+        {['MADE IN INDIA', 'KOLKATA ROOTED', 'NOT FOR EVERYONE'].map((item, index) => (
+          <div key={item} className="flex items-center justify-between py-3 text-[10px] font-semibold tracking-[0.24em] sm:justify-center sm:py-4">
+            <span>{item}</span>
+            <span className="font-sans font-semibold text-paper/45 sm:hidden">0{index + 1}</span>
+            <span aria-hidden="true" className="hidden px-5 text-paper/35 sm:inline">✦</span>
+          </div>
         ))}
-      </Marquee>
+      </div>
     </div>
   );
 }
 
-function NalayakEdit() {
+function NalayakEdit({ collections }) {
   return (
     <section className="py-8 md:py-12 px-4 md:px-8 max-w-[1600px] mx-auto" data-testid="nalayak-edit">
       <SectionHeader title="COLLECTIONS" linkTo="/collections" linkLabel="VIEW ALL" />
       <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3 md:gap-3.5">
         {collections.map((c, i) => (
-          <Reveal key={c.slug} delay={i * 0.08} className={i % 4 === 0 || i % 4 === 3 ? 'md:col-span-7' : 'md:col-span-5'}>
+          <Reveal
+            key={c.slug}
+            delay={i * 0.08}
+            className={collections.length === 3 ? 'md:col-span-4' : i % 2 === 0 ? 'md:col-span-7' : 'md:col-span-5'}
+          >
             <Link
               to={`/collections/${c.slug}`}
               data-testid={`collection-tile-${c.slug}`}
-              className="group relative block overflow-hidden bg-ink aspect-[4/3] md:aspect-auto md:h-[480px]"
+              className="home-dimensional-card group relative block overflow-hidden bg-ink aspect-[4/3] md:aspect-auto md:h-[480px]"
             >
               <SafeImg
                 id={c.image} w={1200} alt={c.title}
@@ -48,6 +152,7 @@ function NalayakEdit() {
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 text-paper">
                 <h3 className="font-display font-extrabold uppercase tracking-tight text-2xl md:text-4xl">{c.title}</h3>
+                {c.desc && <p className="mt-2 max-w-sm text-xs md:text-sm text-paper/70 leading-relaxed">{c.desc}</p>}
                 <span className="mt-4 inline-block text-[11px] tracking-[0.25em] border-b border-paper pb-1 group-hover:translate-x-1 transition-transform duration-300">
                   EXPLORE →
                 </span>
@@ -60,14 +165,14 @@ function NalayakEdit() {
   );
 }
 
-function Categories() {
-  const { categories } = useLiveCatalog();
-
+function Categories({ categories }) {
   const tiles = useMemo(() => {
-    const list = (categories || []).filter((c) => c.is_active !== false);
+    const list = (categories || [])
+      .filter((c) => c.is_active !== false)
+      .sort((a, b) => (a.display_order || 99) - (b.display_order || 99));
     if (list.length > 0) {
       return list.map((c) => ({
-        label: (c.name || c.title || c.slug).toUpperCase(),
+        label: (c.name || c.title || c.slug || 'SHOP').toUpperCase(),
         spec: c.subtitle || c.kicker || c.desc || 'ATELIER ESSENTIAL',
         image: c.image || '/products/crimson-dragon-hoodie-front.jpg',
         to: c.to || (c.slug === 'custom-design' ? '/custom-design' : `/${c.slug}`),
@@ -79,24 +184,35 @@ function Categories() {
   if (tiles.length === 0) return null;
 
   return (
-    <section className="py-7 md:py-10 border-t border-line bg-paper" data-testid="shop-by-category">
-      <div className="px-4 md:px-8 max-w-[1600px] mx-auto mb-4 md:mb-6">
-        <h2 className="font-display font-extrabold uppercase tracking-tight text-3xl md:text-5xl">
-          CATEGORIES
-        </h2>
+    <section className="py-8 md:py-12 border-t border-line bg-paper" data-testid="shop-by-category">
+      <div className="px-4 md:px-8 max-w-[1600px] mx-auto mb-5 md:mb-7 flex items-end justify-between gap-4">
+        <div>
+          <p className="text-[10px] md:text-[11px] tracking-[0.3em] text-smoke mb-2">FIND YOUR FREQUENCY</p>
+          <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.9] text-3xl md:text-5xl">
+            SHOP BY CATEGORY
+          </h2>
+        </div>
+        <span className="hidden sm:block text-[10px] tracking-[0.22em] text-smoke font-semibold">
+          INDEX / 0{tiles.length}
+        </span>
       </div>
 
-      <div className="flex gap-2.5 sm:gap-3 md:gap-3.5 overflow-x-auto no-scrollbar px-4 md:px-8 max-w-[1600px] mx-auto">
+      <div
+        className="flex gap-2.5 sm:gap-3 md:gap-3.5 overflow-x-auto no-scrollbar px-4 md:px-8 max-w-[1600px] mx-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+        role="region"
+        aria-label="Shop categories; scroll horizontally to see all categories"
+        tabIndex={0}
+      >
         {tiles.map((tile, i) => (
           <Reveal key={tile.label} delay={i * 0.05} className="shrink-0 w-[68vw] sm:w-[38vw] md:w-[19%] md:min-w-0 md:flex-1">
             <Link
               to={tile.to}
               data-testid={`category-tile-${tile.label.toLowerCase()}`}
-              className="group relative block overflow-hidden bg-ink aspect-[3/4]"
+              className="home-dimensional-card group relative block overflow-hidden bg-ink aspect-[3/4]"
             >
               <SafeImg
                 id={tile.image} w={700} alt={tile.label}
-                className="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-[1.05]"
+                className="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-[1.06]"
               />
 
 
@@ -110,11 +226,17 @@ function Categories() {
                 />
               </div>
 
+              <span className="absolute top-3 left-3 z-10 font-sans font-semibold text-[9px] tracking-[0.16em] text-paper/85 border border-paper/40 bg-ink/25 px-2 py-1">
+                0{i + 1} / 0{tiles.length}
+              </span>
               <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent group-hover:from-ink/95 transition-colors duration-500" />
-              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
                 <h3 className="font-display font-black uppercase tracking-tight text-paper text-xl md:text-2xl">
                   {tile.label}
                 </h3>
+                <p className="mt-1 text-[9px] md:text-[10px] tracking-[0.18em] text-paper/70 uppercase line-clamp-2">
+                  {tile.spec}
+                </p>
               </div>
             </Link>
           </Reveal>
@@ -124,59 +246,60 @@ function Categories() {
   );
 }
 
-function ShopByDepartment() {
-  const departments = [
-    {
-      title: "MEN",
-      to: '/men',
-      image: '/editorial/department-men.jpg',
-      cta: 'SHOP MEN →',
-    },
-    {
-      title: "WOMEN",
-      to: '/women',
-      image: '/editorial/department-women.jpg',
-      cta: 'SHOP WOMEN →',
-    },
-    {
-      title: 'UNISEX',
-      to: '/collections',
-      image: '/collections/the-chaos-edit.jpg',
-      cta: 'EXPLORE ALL →',
-    },
-  ];
+function DropFeature({ product }) {
+  const rotateX = useSpring(0, { stiffness: 140, damping: 22 });
+  const rotateY = useSpring(0, { stiffness: 140, damping: 22 });
+  const reduceMotion = useReducedMotion();
+
+  const tiltStage = (event) => {
+    if (reduceMotion || event.pointerType === 'touch') return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    rotateX.set(y * -8);
+    rotateY.set(x * 10);
+  };
+
+  const resetStage = () => {
+    rotateX.set(0);
+    rotateY.set(0);
+  };
 
   return (
-    <section className="py-8 md:py-12 px-4 md:px-8 max-w-[1600px] mx-auto border-t border-line" data-testid="shop-by-department">
-      <SectionHeader
-        title="DEPARTMENTS"
-      />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3 md:gap-3.5">
-        {departments.map((d, i) => (
-          <Reveal key={d.title} delay={i * 0.08}>
-            <Link
-              to={d.to}
-              data-testid={`department-card-${d.to.replace('/', '')}`}
-              className="group relative block overflow-hidden bg-ink aspect-[3/4]"
-            >
-              <SafeImg
-                id={d.image}
-                w={900}
-                alt={d.title}
-                className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-[1.05]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 text-paper">
-                <h3 className="font-display font-black uppercase tracking-tight text-2xl md:text-3xl leading-tight">
-                  {d.title}
-                </h3>
-                <span className="mt-4 inline-block text-[11px] tracking-[0.25em] border-b border-paper pb-1 font-medium group-hover:translate-x-1 transition-transform duration-300">
-                  {d.cta}
-                </span>
-              </div>
-            </Link>
-          </Reveal>
-        ))}
+    <section className="px-4 py-10 md:px-8 md:py-16" data-testid="drop-feature">
+      <div className="mx-auto grid max-w-[1440px] overflow-hidden border border-line bg-white md:grid-cols-[0.9fr_1.1fr]">
+        <div className="order-2 flex min-h-[300px] flex-col justify-center p-7 sm:p-10 md:order-1 md:min-h-[500px] md:p-12 lg:p-16">
+          <p className="text-sm font-medium text-smoke">Featured piece</p>
+          <h2 className="mt-4 max-w-[18ch] font-display text-[clamp(1.75rem,3.2vw,3rem)] font-semibold leading-[1.05] tracking-tight text-ink">
+            {product.name}
+          </h2>
+          <p className="mt-4 text-lg font-medium text-ink">{formatINR(product.price)}</p>
+          <Link
+            to={`/product/${product.slug}`}
+            className="mt-8 inline-flex w-fit items-center gap-2 bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Shop this piece <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+
+        <div
+          className="home-drop-stage relative order-1 flex min-h-[320px] items-center justify-center overflow-hidden p-5 sm:min-h-[440px] sm:p-8 md:order-2 md:min-h-[500px]"
+          onPointerMove={reduceMotion ? undefined : tiltStage}
+          onPointerLeave={reduceMotion ? undefined : resetStage}
+        >
+          <motion.div
+            className="relative z-10 aspect-[4/5] w-[82%] max-w-[440px]"
+            style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+          >
+            <SafeImg
+              id={product.images?.[0]}
+              w={1000}
+              alt={product.name}
+              className="h-full w-full object-contain mix-blend-multiply"
+            />
+          </motion.div>
+          <p className="absolute bottom-5 text-xs text-smoke">Drag to rotate</p>
+        </div>
       </div>
     </section>
   );
@@ -184,21 +307,22 @@ function ShopByDepartment() {
 
 function Campaign() {
   const ref = useRef(null);
+  const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
 
   return (
     <section ref={ref} className="relative overflow-hidden bg-ink" data-testid="campaign-section">
-      <motion.div className="absolute inset-0" style={{ y }}>
+      <motion.div className="absolute inset-0" style={{ y: reduceMotion ? 0 : y }}>
         <SafeImg
-          id={campaign.bg} w={2000} alt="NALAYAK campaign"
+          id={campaign.bg} w={2000} alt="" aria-hidden="true"
           className="h-[116%] w-full object-cover opacity-50"
         />
       </motion.div>
       <div className="relative z-10 px-4 md:px-8 py-12 md:py-20 max-w-[1600px] mx-auto">
         <Reveal>
           
-          <h2 className="font-display font-black uppercase tracking-tighter leading-[0.85] text-paper text-[13vw] md:text-[7.5vw] max-w-5xl text-balance">
+          <h2 className="max-w-4xl font-display text-[clamp(2rem,5.6vw,4.75rem)] font-black uppercase leading-[0.94] tracking-[-0.035em] text-paper text-balance">
             {campaign.headline}
           </h2>
           <p className="mt-6 text-paper/80 text-sm md:text-base max-w-md">{campaign.copy}</p>
@@ -239,30 +363,64 @@ function Manifesto() {
 
 function CustomDesignSection() {
   return (
-    <section className="grid md:grid-cols-2 border-t border-line" data-testid="custom-design-section">
-      <div className="flex flex-col justify-center px-6 md:px-16 py-8 md:py-12 order-2 md:order-1 bg-white">
+    <section className="grid overflow-hidden border-y border-ink bg-rust text-paper md:grid-cols-2" data-testid="custom-design-section">
+      <div className="relative order-2 flex min-h-[420px] flex-col justify-center overflow-hidden px-6 py-12 sm:px-10 md:order-1 md:min-h-[560px] md:px-14 lg:px-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.14]"
+          style={{
+            backgroundImage: 'radial-gradient(circle, rgba(243,240,232,0.9) 1px, transparent 1.5px)',
+            backgroundSize: '22px 22px',
+            maskImage: 'linear-gradient(135deg, black, transparent 65%)',
+          }}
+        />
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-12 -top-14 h-64 w-64 text-paper/10 md:-right-16 md:-top-16 md:h-80 md:w-80"
+          viewBox="0 0 200 200"
+          fill="none"
+        >
+          <circle cx="100" cy="100" r="77" stroke="currentColor" />
+          <circle cx="100" cy="100" r="58" stroke="currentColor" strokeDasharray="2 5" />
+          <path d="M100 0v200M0 100h200M31 31l138 138m0-138L31 169" stroke="currentColor" />
+          <path d="m100 48 13 39 39 13-39 13-13 39-13-39-39-13 39-13 13-39Z" fill="currentColor" />
+        </svg>
         <Reveal>
-          <p className="text-[11px] tracking-[0.3em] text-smoke mb-4">CUSTOM DESIGN</p>
-          <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.9] text-3xl md:text-5xl">
-            MAKE IT YOURS.
+          <p className="relative mb-5 flex items-center gap-3 text-[10px] font-semibold tracking-[0.28em] text-paper/80">
+            <span className="h-px w-8 bg-paper/70" />
+            NALAYAK CUSTOM LAB / 001
+          </p>
+          <h2 className="relative max-w-[10ch] font-display text-[clamp(2.75rem,5vw,4.75rem)] font-black uppercase leading-[0.88] tracking-[-0.045em] text-balance">
+            YOUR IDEA.
+            <span className="block text-[#E8BC72]">NO RULES.</span>
           </h2>
-          <p className="mt-4 text-sm md:text-base text-ink/70 max-w-md leading-relaxed">
-            Bespoke 1-of-1 pieces engineered directly with our atelier.
+          <p className="relative mt-5 max-w-md text-sm leading-relaxed text-paper/85 md:text-base">
+            Bring a sketch, a reference, or a half-formed idea. We’ll shape a one-off concept with our atelier.
           </p>
           <Link
             to="/custom-design"
             data-testid="custom-cta-btn"
-            className="inline-block self-start mt-8 border border-ink px-8 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink hover:text-paper transition-colors duration-300"
+            className="group relative mt-8 inline-flex w-fit items-center gap-5 border border-paper bg-paper px-6 py-4 text-[10px] font-bold tracking-[0.18em] text-ink transition-colors duration-300 hover:bg-transparent hover:text-paper"
           >
-            START A REQUEST
+            START YOUR CUSTOM REQUEST
+            <span aria-hidden="true" className="text-base transition-transform group-hover:translate-x-1">↗</span>
           </Link>
         </Reveal>
       </div>
-      <div className="relative overflow-hidden min-h-[320px] md:min-h-[520px] order-1 md:order-2">
+      <div className="group relative order-1 min-h-[320px] overflow-hidden bg-ink md:order-2 md:min-h-[560px]">
         <SafeImg
-          id={customDesign.heroImage} w={1400} alt="Nalayak custom design studio"
-          className="absolute inset-0 h-full w-full object-cover"
+          id="/editorial/custom-atelier-studio.jpg" w={1600} alt="Custom hoodie, fabric swatches, and garment sketches laid out at the NALAYAK design atelier"
+          className="absolute inset-0 h-full w-full object-cover object-center saturate-[1.15] transition-transform duration-700 group-hover:scale-[1.03]"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/65 via-transparent to-rust/10" />
+        <div className="absolute left-5 top-5 border border-paper/40 bg-ink/40 px-3 py-2 text-[9px] font-semibold tracking-[0.2em] text-paper backdrop-blur-sm sm:left-8 sm:top-8">
+          SKETCH / SELECT / MAKE
+        </div>
+        <div aria-hidden="true" className="absolute bottom-5 right-5 flex h-16 w-16 rotate-[-10deg] items-center justify-center rounded-full border border-paper/70 bg-rust text-center font-display text-[9px] font-black leading-tight tracking-[0.1em] text-paper sm:bottom-8 sm:right-8">
+          MADE
+          <br />
+          YOURS
+        </div>
       </div>
     </section>
   );
@@ -273,14 +431,14 @@ function BrandStory() {
     <section className="grid md:grid-cols-2 border-t border-line" data-testid="brand-story">
       <div className="relative overflow-hidden min-h-[360px] md:min-h-[620px]">
         <SafeImg
-          id={story.image} w={1400} alt="Inside the NALAYAK atelier workbench"
+          id={story.image} w={1400} alt="NALAYAK streetwear campaign photographed in an Indian city"
           className="absolute inset-0 h-full w-full object-cover"
         />
       </div>
       <div className="flex flex-col justify-center px-6 md:px-16 py-8 md:py-12 bg-white">
         <Reveal>
           <p className="text-[11px] tracking-[0.3em] text-smoke mb-4">THE ATELIER</p>
-          <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.9] text-3xl md:text-5xl text-balance">
+          <h2 className="max-w-[18ch] font-display text-[clamp(2.25rem,4vw,3.5rem)] font-extrabold uppercase tracking-tight leading-[0.98] text-balance">
             {story.headline}
           </h2>
           <div className="mt-6 space-y-4 max-w-md">
@@ -305,81 +463,220 @@ function BrandStory() {
 
 function IrlGrid() {
   const [uploads, setUploads] = useState([]);
+  const [failedUploads, setFailedUploads] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/api/irl/approved`)
-      .then((r) => r.json())
-      .then((d) => setUploads(d.items || []))
-      .catch(() => {});
+    const controller = new AbortController();
+    const apiBase = process.env.REACT_APP_BACKEND_URL || '';
+
+    fetch(`${apiBase}/api/irl/approved`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`IRL feed request failed (${response.status}).`);
+        return response.json();
+      })
+      .then((data) => {
+        setUploads(Array.isArray(data.items) ? data.items : []);
+        setLoadError(false);
+      })
+      .catch((error) => {
+        if (error.name !== 'AbortError') {
+          console.error('Unable to load approved NALAYAK IRL uploads:', error);
+          setLoadError(true);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+
+    return () => controller.abort();
   }, []);
 
-  const tiles = [
-    ...uploads.map((u) => ({ key: u.id, src: `${process.env.REACT_APP_BACKEND_URL}/api/irl/file/${u.id}` })),
-    ...irlImages.map((id) => ({ key: id, id })),
-  ].slice(0, 6);
+  const apiBase = process.env.REACT_APP_BACKEND_URL || '';
+  const tiles = uploads.filter((upload) => !failedUploads[upload.id]).slice(0, 6).map((upload) => ({
+    key: upload.id,
+    src: `${apiBase}/api/irl/file/${upload.id}`,
+  }));
 
   return (
     <section className="py-8 md:py-12 px-4 md:px-8 max-w-[1600px] mx-auto border-t border-line" data-testid="nalayak-irl">
-      <SectionHeader title="NALAYAK IRL" />
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
-        {tiles.map((t, i) => (
-          <Reveal key={t.key} delay={i * 0.05}>
-            <div className="group relative overflow-hidden aspect-square bg-white border border-line">
-              <SafeImg
-                id={t.src || t.id} w={500} alt={`NALAYAK community look ${i + 1}`}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
-              />
-              <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/30 transition-colors duration-500 flex items-center justify-center">
-                <span className="text-paper text-[11px] tracking-[0.3em] opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  @NALAYAK
-                </span>
+      <SectionHeader kicker="APPROVED COMMUNITY UPLOADS" title="NALAYAK IRL" />
+      {tiles.length > 0 ? (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+          {tiles.map((tile, index) => (
+            <Reveal key={tile.key} delay={index * 0.05}>
+              <div className="group relative overflow-hidden aspect-square bg-white border border-line">
+                <img
+                  src={tile.src}
+                  alt={`Approved NALAYAK community upload ${index + 1}`}
+                  loading="lazy"
+                  onError={() => setFailedUploads((current) => ({ ...current, [tile.key]: true }))}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                />
+                <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/30 transition-colors duration-500 flex items-center justify-center">
+                  <span className="text-paper text-[10px] tracking-[0.22em] opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    COMMUNITY ARCHIVE
+                  </span>
+                </div>
               </div>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+            </Reveal>
+          ))}
+        </div>
+      ) : (
+        <div className="border border-line bg-white px-6 py-10 md:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div>
+            <p className="font-display font-black uppercase text-lg">
+              {loading
+                ? 'LOADING THE COMMUNITY ARCHIVE'
+                : loadError
+                ? 'THE ARCHIVE IS OFFLINE'
+                : uploads.length > 0
+                ? 'UPLOADS COULD NOT BE DISPLAYED'
+                : 'NO APPROVED UPLOADS YET'}
+            </p>
+            <p className="mt-2 text-sm text-smoke max-w-lg">
+              {loadError
+                ? 'We could not load community photos just now. Try again later, or find the NALAYAK community on Instagram.'
+                : uploads.length > 0
+                ? 'We could not retrieve the approved community images. Try again later, or find the NALAYAK community on Instagram.'
+                : 'No staged stock shots here. When the community shares approved fits, they will appear here.'}
+            </p>
+          </div>
+          <a
+            href="https://www.instagram.com/nalayak.store/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 border border-ink px-5 py-3 text-[10px] tracking-[0.2em] hover:bg-ink hover:text-paper transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            FIND US ON INSTAGRAM ↗
+          </a>
+        </div>
+      )}
     </section>
   );
 }
 
 function Newsletter() {
   const [email, setEmail] = useState('');
-  const submit = (e) => {
-    e.preventDefault();
-    if (!email.includes('@')) {
-      toast.error('That email looks wrong, even by our standards.');
-      return;
+  const [consent, setConsent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [subscription, setSubscription] = useState(null);
+
+  const submit = async (event) => {
+    event.preventDefault();
+    setSubmitting(true);
+
+    try {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL || ''}/api/newsletter/subscribe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), consent }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.detail || 'We could not save your signup. Please try again.');
+      }
+
+      toast.success(
+        data.status === 'already_subscribed' ? 'You were already on the list.' : 'You’re on the list.',
+        { description: 'Drop updates, only when there is something worth saying.' }
+      );
+      setSubscription(
+        data.unsubscribe_token
+          ? { email: email.trim(), token: data.unsubscribe_token }
+          : null
+      );
+      setEmail('');
+      setConsent(false);
+    } catch (error) {
+      toast.error(error.message || 'We could not save your signup. Please try again.');
+    } finally {
+      setSubmitting(false);
     }
-    toast.success('You’re in. Regret nothing.', { description: 'First access to drops, unlocked.' });
-    setEmail('');
+  };
+
+  const unsubscribe = async () => {
+    if (!subscription?.token) return;
+    setSubmitting(true);
+
+    try {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL || ''}/api/newsletter/unsubscribe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(subscription),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.detail || 'We could not update your signup. Please try again.');
+      }
+
+      toast.success('You’ve been removed from the list.');
+      setSubscription(null);
+    } catch (error) {
+      toast.error(error.message || 'We could not update your signup. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <section className="bg-white border-t border-line" data-testid="newsletter-section">
-      <div className="px-4 md:px-8 py-10 md:py-14 max-w-[1600px] mx-auto">
+      <div className="px-4 md:px-8 py-10 md:py-14 max-w-[1600px] mx-auto grid md:grid-cols-[1.1fr_0.9fr] gap-8 md:gap-16 items-end">
         <Reveal>
+          <p className="text-[10px] tracking-[0.3em] text-smoke mb-4">THE DROP SIGNAL / EMAIL ONLY</p>
           <h2 className="font-display font-black uppercase tracking-tighter leading-[0.85] text-[12vw] md:text-[7vw]">
             {newsletter.headline}
           </h2>
           <p className="mt-4 text-sm md:text-base text-smoke max-w-md">{newsletter.copy}</p>
-          <form onSubmit={submit} className="mt-10 flex flex-col sm:flex-row max-w-xl" data-testid="newsletter-form">
+        </Reveal>
+        <form onSubmit={submit} className="max-w-xl md:justify-self-end w-full" data-testid="newsletter-form">
+          <label htmlFor="newsletter-email" className="sr-only">Your email address</label>
+          <div className="flex flex-col sm:flex-row">
             <input
+              id="newsletter-email"
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(event) => setEmail(event.target.value)}
               placeholder="YOUR EMAIL"
+              autoComplete="email"
+              required
               data-testid="newsletter-email-input"
-              className="flex-1 border border-ink bg-transparent px-5 py-4 text-sm tracking-wide placeholder:text-smoke/70 focus:outline-none focus:ring-1 focus:ring-ink"
+              className="flex-1 border border-ink bg-transparent px-5 py-4 text-sm tracking-wide placeholder:text-smoke/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
             />
             <button
               type="submit"
+              disabled={submitting || !consent}
               data-testid="newsletter-submit-btn"
-              className="mt-3 sm:mt-0 bg-ink text-paper px-8 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors duration-300 sm:border sm:border-ink sm:border-l-0"
+              className="mt-3 sm:mt-0 bg-ink text-paper px-8 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors duration-300 sm:border sm:border-ink sm:border-l-0 disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
-              {newsletter.cta}
+              {submitting ? 'SENDING…' : newsletter.cta}
             </button>
-          </form>
-        </Reveal>
+          </div>
+          <label className="mt-4 flex items-start gap-3 text-xs leading-relaxed text-smoke cursor-pointer">
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={(event) => setConsent(event.target.checked)}
+              required
+              className="mt-0.5 h-4 w-4 accent-ink"
+            />
+            <span>I agree to receive NALAYAK drop and launch emails. No noise; unsubscribe instructions will be included in campaign emails.</span>
+          </label>
+          <p className="mt-3 text-[10px] tracking-wide text-smoke">
+            SIGNUPS ARE SAVED; AUTOMATED CAMPAIGN DELIVERY IS NOT CONNECTED YET.
+          </p>
+          {subscription && (
+            <button
+              type="button"
+              onClick={unsubscribe}
+              disabled={submitting}
+              className="mt-3 text-[10px] tracking-[0.16em] underline underline-offset-4 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              REMOVE {subscription.email.toUpperCase()} FROM THE LIST
+            </button>
+          )}
+        </form>
       </div>
     </section>
   );
@@ -387,27 +684,20 @@ function Newsletter() {
 
 export default function Home() {
   useSeo(null, 'NALAYAK — contemporary Indian streetwear. Clothes for people who were never interested in fitting in.');
-  const { products } = useLiveCatalog();
-  const newArrivals = useMemo(() => (products || []).filter((p) => p.newArrival).slice(0, 4), [products]);
-  const bestSellers = useMemo(() => {
-    const active = products || [];
-    const tagged = active.filter((p) => p.bestSeller);
-    if (tagged.length > 0) return tagged.slice(0, 8);
-    const featured = active.filter((p) => p.featured);
-    if (featured.length > 0) return featured.slice(0, 8);
-    return active.slice(0, 8);
-  }, [products]);
+  const { products, collections, categories } = useLiveCatalog();
+  const newArrivals = useMemo(() => (products || []).slice(0, 4), [products]);
+  const featuredStudy = newArrivals[0];
 
   return (
     <main>
-      {/* 1. Interactive Rack Hero */}
-      <RackHero products={products} />
+      {/* 1. Standard full-width hero slide */}
+      <StandardHero />
 
       {/* 2. Editorial Marquee */}
       <EditorialMarquee />
 
       {/* 3. Shop By Category (Immediate visual discovery) */}
-      <Categories />
+      <Categories categories={categories} />
 
       {/* 4. Curated New Arrivals */}
       {newArrivals.length > 0 && (
@@ -427,57 +717,30 @@ export default function Home() {
         </section>
       )}
 
-      {/* 5. Distinct Men's, Women's & Unisex Discovery */}
-      <ShopByDepartment />
+      {/* 5. The Nalayak Edit (Collections Showcase) */}
+      <NalayakEdit collections={collections || []} />
 
-      {/* 6. The Nalayak Edit (Collections Showcase) */}
-      <NalayakEdit />
-
-      {/* 7. Campaign Parallax Banner */}
+      {/* 6. Campaign Parallax Banner */}
       <Campaign />
 
-      {/* 8. Best Sellers Rail */}
-      {bestSellers.length > 0 && (
-        <section className="py-20 md:py-28 border-t border-line" data-testid="best-sellers-section">
-          <div className="px-4 md:px-8 max-w-[1600px] mx-auto">
-            <SectionHeader
-              title="BEST SELLERS"
-              linkTo="/shop"
-              linkLabel="VIEW ALL"
-            />
-          </div>
-          <div className="flex gap-4 md:gap-5 overflow-x-auto no-scrollbar px-4 md:px-8 max-w-[1600px] mx-auto">
-            {bestSellers.map((p, i) => (
-              <Reveal
-                key={p.id}
-                delay={i * 0.05}
-                className={`shrink-0 w-[62vw] sm:w-[38vw] ${
-                  bestSellers.length <= 4 ? 'md:w-[23%] md:flex-1 md:min-w-0' : 'md:w-[23%]'
-                }`}
-              >
-                <ProductCard product={p} />
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
+      {featuredStudy && <DropFeature product={featuredStudy} />}
 
-      {/* 9. Brand Story & Atelier Craft */}
+      {/* 7. Brand Story & Atelier Craft */}
       <BrandStory />
 
-      {/* 10. Custom Design Section */}
+      {/* 8. Custom Design Section */}
       <CustomDesignSection />
 
-      {/* 11. Nalayak IRL (Community Lookbook) */}
+      {/* 9. Nalayak IRL (Community Lookbook) */}
       <IrlGrid />
 
-      {/* 12. Customer Reviews (Transparent Archive) */}
+      {/* 10. Customer Reviews (Transparent Archive) */}
       <CustomerReviews />
 
-      {/* 13. Brand Manifesto (Anchoring brand philosophy) */}
+      {/* 11. Brand Manifesto (Anchoring brand philosophy) */}
       <Manifesto />
 
-      {/* 14. Newsletter VIP Access */}
+      {/* 12. Newsletter VIP Access */}
       <Newsletter />
     </main>
   );

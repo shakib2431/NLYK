@@ -18,16 +18,9 @@ export const site = {
 
 export const nav = [
   { label: 'NEW IN', to: '/new-arrivals' },
-  { label: 'MEN', to: '/men' },
-  { label: 'WOMEN', to: '/women' },
-  { label: 'TEES', to: '/tees' },
-  { label: 'SHIRTS', to: '/shirts' },
-  { label: 'HOODIES', to: '/hoodies' },
-  { label: 'BOTTOMS', to: '/bottoms' },
-  { label: 'ACCESSORIES', to: '/accessories' },
   { label: 'COLLECTIONS', to: '/collections' },
-  { label: 'CLUB', to: '/club' },
-  { label: 'CUSTOM', to: '/custom-design' },
+  { label: 'SWEATSHIRTS & HOODIES', to: '/hoodies' },
+  { label: 'SWEATPANTS', to: '/bottoms' },
 ];
 
 // export const hero = {
@@ -76,14 +69,14 @@ export const manifesto = [
 ];
 
 export const campaign = {
-  bg: '/hero/hero-chaos-edit.jpg',
+  bg: '/collections/limited-drops.jpg',
   headline: 'WELCOME TO THE WRONG CROWD.',
   copy: 'For people who were never particularly interested in fitting in.',
-  cta: { label: 'EXPLORE THE COLLECTION', to: '/collections/the-chaos-edit' },
+  cta: { label: 'EXPLORE THE FIRST DROP', to: '/collections/limited-drops' },
 };
 
 export const story = {
-  image: '/editorial/about-atelier-craft.jpg',
+  image: '/editorial/about-hero-streetwear.jpg',
   headline: "WE DON'T MAKE CLOTHES FOR EVERYONE.",
   paragraphs: [
     'Heavyweight streetwear engineered in our Kolkata atelier. Built with structure, raw attitude, and zero compromise.',
@@ -107,10 +100,8 @@ export const irlImages = [
 ];
 
 export const categoryTiles = [
-  { label: 'HOODIES', spec: '450 GSM FLEECE', to: '/hoodies', image: '/products/crimson-dragon-hoodie-front.jpg' },
-  { label: 'BOTTOMS', spec: 'TACTICAL UTILITY', to: '/bottoms', image: '/female-jeans-chain.png' },
-  { label: 'CUSTOM DESIGN', spec: 'BESPOKE 1-OF-1 ATELIER', to: '/custom-design', image: '/editorial/about-hero-streetwear.jpg' },
-  { label: 'ACCESSORIES', spec: 'HARDWARE & HEADWEAR', to: '/accessories', image: '/products/nalayak-chain-front.png' },
+  { label: 'SWEATSHIRTS & HOODIES', spec: 'HEAVYWEIGHT FLEECE', to: '/hoodies', image: '/products/crimson-dragon-hoodie-front.jpg' },
+  { label: 'SWEATPANTS', spec: 'EVERYDAY LOOPBACK COTTON', to: '/bottoms', image: '/female-jeans-chain.png' },
 ];
 
 const APPAREL_SIZES = ['XS', 'S', 'M', 'L', 'XL'];
@@ -208,41 +199,35 @@ export const products = [
 
 export const collections = [
   {
-    slug: 'the-chaos-edit', title: 'THE CHAOS EDIT',
-    desc: 'Prints, volume, and a complete disregard for subtlety.',
-    image: '/collections/the-chaos-edit.jpg',
-    products: ['crimson-dragon-hoodie', 'off-duty-cargo'],
-  },
-  {
-    slug: 'after-hours', title: 'AFTER HOURS',
-    desc: 'For the plans that start after midnight.',
-    image: '/collections/after-hours.jpg',
-    products: ['nalayak-warrior-crewneck', 'nalayak-in-city-crewneck'],
-  },
-  {
-    slug: 'everyday-nalayak', title: 'EVERYDAY NALAYAK',
-    desc: 'The daily uniform of the unapologetic.',
-    image: '/collections/everyday-nalayak.jpg',
-    products: ['daily-chaos-joggers', 'side-eye-cap'],
-  },
-  {
-    slug: 'limited-drops', title: 'LIMITED DROPS',
-    desc: 'Small runs. Big regret if you miss them.',
+    slug: 'limited-drops', title: 'THE FIRST DROP',
+    desc: 'Four heavyweight pieces. One point of view.',
     image: '/collections/limited-drops.jpg',
-    products: ['crimson-dragon-hoodie', 'off-script-denim', 'wrong-place-trousers'],
+    products: [
+      'nalayak-warrior-crewneck',
+      'nalayak-in-city-crewneck',
+      'crimson-dragon-hoodie',
+      'daily-chaos-joggers',
+    ],
+  },
+  {
+    slug: 'after-hours', title: 'SWEATSHIRTS & HOODIES',
+    desc: 'Three heavyweight fleece layers from the first drop.',
+    image: '/collections/after-hours.jpg',
+    products: ['nalayak-warrior-crewneck', 'nalayak-in-city-crewneck', 'crimson-dragon-hoodie'],
+  },
+  {
+    slug: 'everyday-nalayak', title: 'SWEATPANTS',
+    desc: 'One easy-wearing essential. No extras.',
+    image: '/collections/everyday-nalayak.jpg',
+    products: ['daily-chaos-joggers'],
   },
 ];
 
 export const footerLinks = {
   SHOP: [
     { label: 'New Arrivals', to: '/new-arrivals' },
-    { label: 'Men', to: '/men' },
-    { label: 'Women', to: '/women' },
-    { label: 'Tees', to: '/tees' },
-    { label: 'Shirts', to: '/shirts' },
-    { label: 'Hoodies', to: '/hoodies' },
-    { label: 'Bottoms', to: '/bottoms' },
-    { label: 'Accessories', to: '/accessories' },
+    { label: 'Sweatshirts & Hoodies', to: '/hoodies' },
+    { label: 'Sweatpants', to: '/bottoms' },
     { label: 'Collections', to: '/collections' },
   ],
   HELP: [
@@ -267,22 +252,19 @@ export const listings = {
   'new-arrivals': {
     title: 'NEW ARRIVALS',
     kicker: '',
-    desc: 'Latest atelier drops and silhouettes.',
-    filter: (p) => p.newArrival,
+    desc: 'The four-piece NALAYAK first drop.',
+    filter: () => true,
     hero: {
       image: '/hero/landing-new-arrivals.jpg',
       badge: 'AW26',
       tagline: 'AUTUMN / WINTER 2026',
       headline: 'NEW ARRIVALS',
-      subhead: 'Heavyweight 300+ GSM cotton, architectural cuts, and relaxed silhouettes.',
+      subhead: 'Two sweatshirts, one hoodie, and one sweatpant. The first NALAYAK drop.',
       cta: 'EXPLORE',
       categoryPills: [
-        { label: 'ALL NEW', category: 'ALL' },
-        { label: 'BOXY TEES', category: 'tees' },
-        { label: 'OVERSIZED HOODIES', category: 'hoodies' },
-        { label: 'CAMP SHIRTS', category: 'shirts' },
-        { label: 'TACTICAL CARGOS', category: 'bottoms' },
-        { label: 'HARDWARE & ACCESSORIES', category: 'accessories' },
+        { label: 'ALL FOUR PIECES', category: 'ALL' },
+        { label: 'SWEATSHIRTS & HOODIES', category: 'hoodies' },
+        { label: 'SWEATPANTS', category: 'bottoms' },
       ],
     },
   },
@@ -300,11 +282,8 @@ export const listings = {
       cta: 'EXPLORE',
       categoryPills: [
         { label: 'ALL MEN', category: 'ALL' },
-        { label: 'BOXY TEES', category: 'tees' },
-        { label: 'OVERSIZED HOODIES', category: 'hoodies' },
-        { label: 'CAMP SHIRTS', category: 'shirts' },
-        { label: 'TACTICAL CARGOS', category: 'bottoms' },
-        { label: 'HARDWARE & HEADWEAR', category: 'accessories' },
+        { label: 'SWEATSHIRTS & HOODIES', category: 'hoodies' },
+        { label: 'SWEATPANTS', category: 'bottoms' },
       ],
     },
   },
@@ -322,18 +301,39 @@ export const listings = {
       cta: 'EXPLORE',
       categoryPills: [
         { label: 'ALL WOMEN', category: 'ALL' },
-        { label: 'CROP & BABY TEES', category: 'tees' },
-        { label: 'RELAXED HOODIES', category: 'hoodies' },
-        { label: 'FLUID SHIRTS', category: 'shirts' },
-        { label: 'WIDE-LEG BOTTOMS', category: 'bottoms' },
-        { label: 'HARDWARE & JEWELRY', category: 'accessories' },
+        { label: 'SWEATSHIRTS & HOODIES', category: 'hoodies' },
+        { label: 'SWEATPANTS', category: 'bottoms' },
       ],
     },
   },
   tees: { title: 'TEES', kicker: '', desc: '240 GSM combed cotton silhouettes.', filter: (p) => p.category === 'tees' },
   shirts: { title: 'SHIRTS', kicker: '', desc: 'Heavy twill structured overshirts.', filter: (p) => p.category === 'shirts' },
-  hoodies: { title: 'HOODIES', kicker: '', desc: '450 GSM fleece boxy fits.', filter: (p) => p.category === 'hoodies' },
-  bottoms: { title: 'BOTTOMS', kicker: '', desc: 'Tactical utility cargos and relaxed pants.', filter: (p) => p.category === 'bottoms' },
+  hoodies: {
+    title: 'SWEATSHIRTS & HOODIES',
+    kicker: '',
+    desc: 'Three heavyweight fleece styles.',
+    filter: (p) => p.category === 'hoodies',
+    hero: {
+      image: '/collections/after-hours.jpg',
+      badge: '3 PIECES',
+      tagline: 'THE FIRST DROP',
+      headline: 'SWEATSHIRTS & HOODIES',
+      subhead: 'Heavyweight fleece, cut for the after-hours.',
+    },
+  },
+  bottoms: {
+    title: 'SWEATPANTS',
+    kicker: '',
+    desc: 'The everyday loopback cotton essential.',
+    filter: (p) => p.category === 'bottoms',
+    hero: {
+      image: '/collections/everyday-nalayak.jpg',
+      badge: '1 PIECE',
+      tagline: 'THE FIRST DROP',
+      headline: 'SWEATPANTS',
+      subhead: 'Easy-wearing fleece. Built to move.',
+    },
+  },
   accessories: { title: 'ACCESSORIES', kicker: '', desc: 'Hardware, chains and headwear.', filter: (p) => p.category === 'accessories' },
   all: { title: 'ALL PIECES', kicker: '', desc: 'Complete atelier catalog.', filter: () => true },
   shop: { title: 'SHOP ALL', kicker: '', desc: 'Complete atelier catalog.', filter: () => true },
@@ -370,7 +370,7 @@ export const membership = {
     },
   ],
   offers: [
-    { title: 'MEMBER PRICING — THE CHAOS EDIT', desc: 'Selected pieces, quieter prices. This week only.', to: '/collections/the-chaos-edit' },
+    { title: 'MEMBER PRICING — THE FIRST DROP', desc: 'Selected pieces, quieter prices. This week only.', to: '/collections/limited-drops' },
     { title: 'EARLY ACCESS — AW26 PREVIEW', desc: 'The next drop opens to members 48 hours early.', to: '/new-arrivals' },
   ],
   activity: [

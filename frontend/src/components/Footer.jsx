@@ -1,11 +1,15 @@
-import { motion } from 'framer-motion';
+import { lazy, Suspense, useRef } from 'react';
+import { useInView } from 'framer-motion';
 import { Instagram, Twitter, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { footerLinks, site } from '@/data/storeData';
-import RotatingPackage3D from '@/components/RotatingPackage3D';
 
+const RotatingPackage3D = lazy(() => import('@/components/RotatingPackage3D'));
 
 export default function Footer() {
+  const packageRef = useRef(null);
+  const showPackage = useInView(packageRef, { once: true, margin: '200px' });
+
   return (
     <footer className="bg-ink text-paper" data-testid="site-footer">
       <div className="mx-auto max-w-[1600px] px-4 md:px-8 pt-16 md:pt-24 pb-10">
@@ -20,8 +24,12 @@ export default function Footer() {
         className="block w-[160px] md:w-[200px] h-auto object-contain"
       />
     </Link>
-    <div className="shrink-0 flex items-center" data-testid="footer-3d-package">
-      <RotatingPackage3D className="w-[80px] h-[95px] sm:w-[90px] sm:h-[105px] md:w-[100px] md:h-[115px]" />
+    <div ref={packageRef} className="shrink-0 flex min-h-[95px] min-w-[80px] items-center sm:min-h-[105px] sm:min-w-[90px] md:min-h-[115px] md:min-w-[100px]" data-testid="footer-3d-package">
+      {showPackage && (
+        <Suspense fallback={<span className="w-[80px] h-[95px] sm:w-[90px] sm:h-[105px] md:w-[100px] md:h-[115px]" aria-hidden="true" />}>
+          <RotatingPackage3D className="w-[80px] h-[95px] sm:w-[90px] sm:h-[105px] md:w-[100px] md:h-[115px]" />
+        </Suspense>
+      )}
     </div>
   </div>
 

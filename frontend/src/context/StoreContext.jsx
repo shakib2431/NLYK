@@ -14,11 +14,23 @@ const load = (key, fallback) => {
   }
 };
 
+const loadLaunchCart = () => {
+  const savedCart = load('nalayak_cart', []);
+  return Array.isArray(savedCart)
+    ? savedCart.filter((item) => item && getProductBySlug(item.slug))
+    : [];
+};
+
+const loadLaunchSlugs = (key) => {
+  const savedSlugs = load(key, []);
+  return Array.isArray(savedSlugs) ? savedSlugs.filter((slug) => getProductBySlug(slug)) : [];
+};
+
 export function StoreProvider({ children }) {
-  const [cart, setCart] = useState(() => load('nalayak_cart', []));
-  const [wishlist, setWishlist] = useState(() => load('nalayak_wishlist', []));
+  const [cart, setCart] = useState(loadLaunchCart);
+  const [wishlist, setWishlist] = useState(() => loadLaunchSlugs('nalayak_wishlist'));
   const [recentSearches, setRecentSearches] = useState(() => load('nalayak_recent_searches', []));
-  const [recentlyViewed, setRecentlyViewed] = useState(() => load('nalayak_recently_viewed', []));
+  const [recentlyViewed, setRecentlyViewed] = useState(() => loadLaunchSlugs('nalayak_recently_viewed'));
   const [member, setMember] = useState(() => load('nalayak_member', null));
   const [dropAlerts, setDropAlerts] = useState(() => load('nalayak_drop_alerts', []));
   const [cartOpen, setCartOpen] = useState(false);

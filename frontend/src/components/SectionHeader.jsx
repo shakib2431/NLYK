@@ -7,7 +7,7 @@ export default function SectionHeader({ kicker, title, desc, linkTo, linkLabel }
         {kicker && (
           <p className="text-[11px] tracking-[0.3em] text-smoke mb-3 font-medium">{kicker}</p>
         )}
-        <h2 className="font-display font-800 uppercase tracking-tight leading-[0.9] text-4xl md:text-6xl font-extrabold">
+        <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.9] text-4xl md:text-6xl">
           {title}
         </h2>
         {desc && <p className="mt-3 text-sm md:text-base text-smoke max-w-md">{desc}</p>}

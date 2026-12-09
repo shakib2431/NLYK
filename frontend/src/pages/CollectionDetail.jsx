@@ -5,7 +5,17 @@ import SafeImg from '@/components/SafeImg';
 import ProductCard from '@/components/ProductCard';
 import { Reveal } from '@/components/Reveal';
 import AdvanceFilterDrawer from '@/components/AdvanceFilterDrawer';
-import { getCollectionBySlug, getCollectionProducts, sortProducts, useLiveCatalog, getProductBySlug } from '@/services/catalog';
+import {
+  getCollectionBySlug,
+  LAUNCH_CATEGORY_IDS,
+  LAUNCH_CATEGORY_LABELS,
+  LAUNCH_CATEGORY_TABS,
+  LAUNCH_COLORS,
+  LAUNCH_SIZES,
+  sortProducts,
+  useLiveCatalog,
+  getProductBySlug,
+} from '@/services/catalog';
 import { formatINR } from '@/data/storeData';
 import { useSeo } from '@/hooks/useSeo';
 
@@ -23,31 +33,9 @@ const PRICE_RANGES = [
   { label: 'ABOVE ₹2,000', test: (p) => p.price > 2000 },
 ];
 
-const CATEGORIES = ['tees', 'shirts', 'hoodies', 'bottoms', 'accessories'];
-const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'OS', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'];
-
-// Direct solid colors only (no color hues or shade clusters)
-const ALL_COLORS = [
-  { name: 'Jet', hex: '#111111', label: 'Jet Black' },
-  { name: 'Chalk', hex: '#F4F1EA', label: 'Chalk White' },
-  { name: 'Ash', hex: '#8C8C8C', label: 'Ash Grey' },
-  { name: 'Cobalt', hex: '#1035FF', label: 'Electric Cobalt' },
-  { name: 'Crimson', hex: '#B80C2A', label: 'Cherry Crimson' },
-  { name: 'Haldi', hex: '#E69500', label: 'Haldi Amber' },
-  { name: 'Forest', hex: '#143822', label: 'Tactical Forest' },
-  { name: 'Terracotta', hex: '#C85A32', label: 'Terracotta' },
-  { name: 'Olive', hex: '#4A5340', label: 'Olive' },
-  { name: 'Maroon', hex: '#5C2E2E', label: 'Maroon' },
-];
-
-const CATEGORY_TABS = [
-  { id: 'ALL', label: 'View all' },
-  { id: 'tees', label: 'T-shirts' },
-  { id: 'shirts', label: 'Shirts' },
-  { id: 'hoodies', label: 'Hoodies' },
-  { id: 'bottoms', label: 'Pants & Cargos' },
-  { id: 'accessories', label: 'Accessories' },
-];
+const CATEGORIES = LAUNCH_CATEGORY_IDS;
+const ALL_SIZES = LAUNCH_SIZES;
+const ALL_COLORS = LAUNCH_COLORS;
 
 export default function CollectionDetail() {
   const { slug } = useParams();
@@ -98,14 +86,14 @@ export default function CollectionDetail() {
     }
 
     const result = [];
-    const categoryOrder = ['tees', 'shirts', 'hoodies', 'bottoms', 'accessories'];
+    const categoryOrder = LAUNCH_CATEGORY_IDS;
 
     categoryOrder.forEach((cat) => {
       const catProducts = filtered.filter((p) => p.category.toLowerCase() === cat);
       if (catProducts.length > 0) {
         result.push({
           type: 'marker',
-          title: cat.toUpperCase(),
+          title: LAUNCH_CATEGORY_LABELS[cat] || cat.toUpperCase(),
           id: `marker-${cat}`,
         });
         catProducts.forEach((p) => {
@@ -199,10 +187,10 @@ export default function CollectionDetail() {
               data-testid="toggle-dense-view-btn"
               onClick={() => setDenseView(!denseView)}
               title={denseView ? 'Switch to Editorial View' : 'Show Everything · Dense Atelier View'}
-              className={`relative flex items-center justify-center h-9 w-9 rounded-full border transition-all duration-300 cursor-pointer ${
+              className={`relative flex items-center justify-center h-9 w-9 border transition-colors duration-300 cursor-pointer ${
                 denseView
                   ? 'bg-ink text-paper border-ink shadow-md scale-105'
-                  : 'bg-white text-ink border-neutral-300 hover:border-ink hover:bg-neutral-50 shadow-sm'
+                  : 'bg-white text-ink border-line hover:border-ink hover:bg-neutral-50'
               }`}
               aria-pressed={denseView}
               aria-label="Toggle Show Everything Dense View"
@@ -220,7 +208,7 @@ export default function CollectionDetail() {
                 <path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" />
               </svg>
               {denseView && (
-                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-rust" />
               )}
             </button>
 
@@ -228,7 +216,7 @@ export default function CollectionDetail() {
             <button
               data-testid="advance-filters-btn"
               onClick={() => setDrawerOpen(true)}
-              className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase border border-neutral-300 bg-white hover:border-ink hover:bg-neutral-50 px-4 py-2 rounded-full shadow-sm transition-all cursor-pointer"
+              className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase border border-line bg-white hover:border-ink hover:bg-neutral-50 px-4 py-2 transition-colors cursor-pointer"
             >
               <SlidersHorizontal size={13} strokeWidth={2} />
               <span>Advance Filters</span>
@@ -244,7 +232,7 @@ export default function CollectionDetail() {
         {/* Horizontal Category Quick Tabs (Revealed in Dense View) */}
         {denseView && (
           <div className="mb-6 flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-            {CATEGORY_TABS.map((tab) => {
+            {LAUNCH_CATEGORY_TABS.map((tab) => {
               const isActive = activeCategoryTab === tab.id;
               return (
                 <button
@@ -360,6 +348,7 @@ export default function CollectionDetail() {
         selectedCategories={cats}
         onToggleCategory={(c) => toggle(cats, setCats, c)}
         allCategories={CATEGORIES}
+        categoryLabels={LAUNCH_CATEGORY_LABELS}
         selectedColors={colors}
         onToggleColor={(c) => toggle(colors, setColors, c)}
         allColors={ALL_COLORS}

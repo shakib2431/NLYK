@@ -206,7 +206,7 @@ if (!checkoutAddress.trim()) {
                 <span className="font-medium" data-testid="summary-subtotal">{formatINR(cartSubtotal)}</span>
               </div>
               {appliedCoupon && (
-                <div className="flex justify-between text-emerald-700 font-medium">
+                <div className="flex justify-between text-rust font-medium">
                   <span>Promo ({appliedCoupon.code})</span>
                   <span>-{formatINR(appliedCoupon.discount)}</span>
                 </div>

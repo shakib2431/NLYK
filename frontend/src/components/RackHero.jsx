@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
+import { useReducedMotion } from 'framer-motion';
 import { useStore } from '@/context/StoreContext';
 import { formatINR } from '@/data/storeData';
 
@@ -19,7 +20,7 @@ function cutOutStudioGarment(src) {
     img.crossOrigin = 'anonymous';
     img.onload = () => {
       try {
-        const maxDim = 900;
+        const maxDim = 640;
         const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
         const w = Math.round(img.width * scale);
         const h = Math.round(img.height * scale);
@@ -186,6 +187,7 @@ function HangerSvg() {
 
 export default function RackHero({ products = [] }) {
   const { addToCart } = useStore();
+  const reduceMotion = useReducedMotion();
 
   const rackProducts = useMemo(() => {
     const active = (products || []).filter((p) => p && p.status !== 'archived');
@@ -201,6 +203,7 @@ export default function RackHero({ products = [] }) {
   const [side, setSide] = useState('front');
   const [selectedSize, setSelectedSize] = useState(null);
   const [cutouts, setCutouts] = useState({});
+  const [isInView, setIsInView] = useState(true);
 
   const stageRef = useRef(null);
   const frameRef = useRef(null);
@@ -247,22 +250,38 @@ export default function RackHero({ products = [] }) {
 
   // Pre-compute transparent garment cutouts
   useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !('IntersectionObserver' in window)) return undefined;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsInView(entry.isIntersecting);
+    }, { rootMargin: '120px' });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     let cancelled = false;
-    rackProducts.forEach((product) => {
-      const frontSrc = product.images?.[0];
-      const backSrc = product.images?.[1];
-      if (frontSrc) {
-        cutOutStudioGarment(frontSrc).then((png) => {
-          if (!cancelled) setCutouts((prev) => ({ ...prev, [frontSrc]: png }));
-        });
-      }
-      if (backSrc) {
-        cutOutStudioGarment(backSrc).then((png) => {
-          if (!cancelled) setCutouts((prev) => ({ ...prev, [backSrc]: png }));
-        });
-      }
-    });
-    return () => { cancelled = true; };
+    let timerId;
+    const sources = [...new Set(
+      rackProducts.flatMap((product) => product.images?.slice(0, 2) || []).filter(Boolean)
+    )];
+
+    const processNext = () => {
+      if (cancelled || sources.length === 0) return;
+      const src = sources.shift();
+      cutOutStudioGarment(src).then((png) => {
+        if (cancelled) return;
+        setCutouts((prev) => ({ ...prev, [src]: png }));
+        timerId = window.setTimeout(processNext, 80);
+      });
+    };
+
+    timerId = window.setTimeout(processNext, 150);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+    };
   }, [rackProducts]);
 
   // Close focus on Escape key
@@ -280,6 +299,7 @@ export default function RackHero({ products = [] }) {
 
   // 60fps spring-damped rack fitting & 3D animation loop
   useEffect(() => {
+    if (!isInView) return undefined;
     let rafId;
 
     const tick = () => {
@@ -318,7 +338,9 @@ export default function RackHero({ products = [] }) {
           }
 
           let targetRotY = 0;
-          if (sIdx === null) {
+          if (reduceMotion) {
+            targetRotY = isSelected || idx === 0 ? 0 : -56;
+          } else if (sIdx === null) {
             targetRotY = isHovered ? tiltX * 0.9 : idx < hIdx ? 58 : -58;
           } else if (isSelected) {
             targetRotY = tiltX * 0.7;
@@ -330,16 +352,25 @@ export default function RackHero({ products = [] }) {
           const targetBlur = isDimmed ? 9 : 0;
           const targetOpacity = isDimmed ? 0.34 : 1;
 
-          [st.x, st.vx] = stepSpring(st.x, st.vx, targetX, 0.11, 0.78);
-          [st.rotY, st.vRotY] = stepSpring(st.rotY, st.vRotY, targetRotY, 0.12, 0.76);
-          [st.swingZ, st.vSwingZ] = stepSpring(st.swingZ, st.vSwingZ, 0, 0.08, 0.86);
-          [st.scale, st.vScale] = stepSpring(st.scale, st.vScale, targetScale, 0.12, 0.78);
-          st.blur += (targetBlur - st.blur) * 0.18;
-          st.opacity += (targetOpacity - st.opacity) * 0.18;
+          if (reduceMotion) {
+            st.x = targetX;
+            st.rotY = targetRotY;
+            st.swingZ = 0;
+            st.scale = targetScale;
+            st.blur = targetBlur;
+            st.opacity = targetOpacity;
+          } else {
+            [st.x, st.vx] = stepSpring(st.x, st.vx, targetX, 0.11, 0.78);
+            [st.rotY, st.vRotY] = stepSpring(st.rotY, st.vRotY, targetRotY, 0.12, 0.76);
+            [st.swingZ, st.vSwingZ] = stepSpring(st.swingZ, st.vSwingZ, 0, 0.08, 0.86);
+            [st.scale, st.vScale] = stepSpring(st.scale, st.vScale, targetScale, 0.12, 0.78);
+            st.blur += (targetBlur - st.blur) * 0.18;
+            st.opacity += (targetOpacity - st.opacity) * 0.18;
+          }
 
-          const pTiltX = isHovered || isSelected ? tiltY * 0.5 : 0;
-          const zTranslate = isSelected ? 90 : isHovered ? 35 : 0;
-          const yOffset = isSelected ? 12 : isHovered ? 4 : 0;
+          const pTiltX = !reduceMotion && (isHovered || isSelected) ? tiltY * 0.5 : 0;
+          const zTranslate = reduceMotion ? 0 : isSelected ? 90 : isHovered ? 35 : 0;
+          const yOffset = reduceMotion ? 0 : isSelected ? 12 : isHovered ? 4 : 0;
 
           slotEl.style.zIndex = String(isSelected ? 50 : isHovered ? 35 : 15 + idx);
           slotEl.style.opacity = st.opacity.toFixed(3);
@@ -368,12 +399,12 @@ export default function RackHero({ products = [] }) {
         shadowRef.current.style.opacity = sIdx !== null ? '0.35' : '1';
       }
 
-      rafId = requestAnimationFrame(tick);
+      if (!reduceMotion) rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
+    tick();
     return () => cancelAnimationFrame(rafId);
-  }, [rackProducts]);
+  }, [rackProducts, isInView, reduceMotion, hoveredIdx, selectedIdx, side]);
 
   const selectedProduct = selectedIdx !== null ? rackProducts[selectedIdx] : null;
   const selectedHasBack = Boolean(selectedProduct?.images?.[1]);
@@ -406,11 +437,13 @@ export default function RackHero({ products = [] }) {
       data-testid="hero"
       onClick={handleCloseFocus}
     >
+      <h1 className="sr-only">NALAYAK — Clothes for the wrong crowd</h1>
       {/* Subtle Instruction Prompt */}
       <p
         className={`mb-1 text-[10px] tracking-[0.28em] uppercase text-smoke transition-opacity duration-300 ${
           selectedIdx !== null ? 'opacity-0' : 'opacity-100'
         }`}
+        aria-hidden="true"
       >
         Hover garments on rail · Click to inspect &amp; select size
       </p>
@@ -420,7 +453,7 @@ export default function RackHero({ products = [] }) {
         {/* Metallic Suspension Rods & Cylindrical Top Rail */}
         <div
           ref={frameRef}
-          className="relative w-[88%] max-w-[920px] transition-all duration-500"
+          className={`relative w-[88%] max-w-[920px] ${reduceMotion ? '' : 'transition-all duration-500'}`}
         >
           <div
             className="absolute left-[7%] -top-16 w-[3px] h-16"
@@ -458,9 +491,10 @@ export default function RackHero({ products = [] }) {
                 key={product.id || product.slug}
                 ref={(el) => { slotElsRef.current[idx] = el; }}
                 type="button"
-                aria-label={product.name}
+                aria-label={`${product.name}, ${formatINR(product.price)}, ${selectedIdx === idx ? 'selected' : 'inspect item'}`}
+                aria-pressed={selectedIdx === idx}
                 data-testid={`rack-item-${product.slug}`}
-                className="absolute top-0 left-1/2 flex flex-col items-center cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
+                className="absolute top-0 left-1/2 flex flex-col items-center cursor-pointer bg-transparent border-0 p-0 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                 style={{
                   width: '240px',
                   transformStyle: 'preserve-3d',
@@ -499,7 +533,7 @@ export default function RackHero({ products = [] }) {
                 </div>
                 <div
                   ref={(el) => { flipperElsRef.current[idx] = el; }}
-                  className="relative w-[175px] sm:w-[210px] md:w-[250px] h-[230px] sm:h-[265px] md:h-[310px] flex items-start justify-center mt-4 transition-transform duration-700"
+                  className={`relative w-[175px] sm:w-[210px] md:w-[250px] h-[230px] sm:h-[265px] md:h-[310px] flex items-start justify-center mt-4 ${reduceMotion ? '' : 'transition-transform duration-700'}`}
                   style={{
                     transformStyle: 'preserve-3d',
                     transformOrigin: '50% 45%',
@@ -542,6 +576,9 @@ export default function RackHero({ products = [] }) {
       {/* Focused Quick-Shop Panel */}
       <div
         onClick={(e) => e.stopPropagation()}
+        role="region"
+        aria-live="polite"
+        aria-label="Quick shop details"
         className={`relative z-40 -mt-2 flex flex-col items-center text-center max-w-md w-full px-4 transition-all duration-300 ${
           selectedProduct
             ? 'pointer-events-auto opacity-100 translate-y-0'

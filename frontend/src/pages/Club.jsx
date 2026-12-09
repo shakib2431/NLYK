@@ -90,7 +90,7 @@ function PaywallModal({ onClose }) {
         order_id: order.id,
         name: 'NALAYAK',
         description: order.description,
-        theme: { color: '#0A0A0A' },
+        theme: { color: '#171614' },
         modal: {
           ondismiss: () => setStage('summary'),
         },

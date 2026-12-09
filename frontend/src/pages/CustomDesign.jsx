@@ -193,7 +193,7 @@ export default function CustomDesign() {
         <div className="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 md:px-16 lg:px-20 py-16 md:py-24 order-2 lg:order-1">
           <Reveal y={16}>
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-1.5 h-1.5 bg-rust" />
               <p className="text-[11px] tracking-[0.3em] font-mono text-smoke uppercase">
                 {customDesign.eyebrow || 'CUSTOM DESIGN / NALAYAK ATELIER'}
               </p>
@@ -207,7 +207,7 @@ export default function CustomDesign() {
               {customDesign.desc || "Have an idea that doesn't exist yet? Tell us what you're imagining. We'll explore the concept with you and assess the next steps."}
             </p>
 
-            <div className="mt-6 inline-flex items-center gap-2 border border-line bg-neutral-100/60 px-3.5 py-1.5 rounded-full">
+            <div className="mt-6 inline-flex items-center gap-2 border border-line bg-neutral-100/60 px-3.5 py-1.5">
               <span className="text-[10px] sm:text-[11px] tracking-[0.25em] font-mono text-smoke uppercase">
                 {customDesign.badge || 'YOUR IDEA. OUR CRAFT. BUILT TO BE DIFFERENT.'}
               </span>
@@ -218,7 +218,7 @@ export default function CustomDesign() {
                 type="button"
                 onClick={() => formRef.current?.scrollIntoView({ behavior: 'smooth' })}
                 data-testid="start-request-btn"
-                className="group inline-flex items-center gap-3 bg-ink text-paper px-9 py-4 text-xs tracking-[0.25em] font-bold uppercase rounded-full hover:bg-neutral-800 transition-all cursor-pointer shadow-lg active:scale-95"
+                className="group inline-flex items-center gap-3 bg-ink text-paper px-9 py-4 text-xs tracking-[0.25em] font-bold uppercase hover:bg-charcoal transition-colors cursor-pointer active:scale-[0.99]"
               >
                 <span>{customDesign.cta || 'START A REQUEST'}</span>
                 <svg
@@ -251,43 +251,62 @@ export default function CustomDesign() {
 
           {/* Studio Watermark & Status Pill */}
           <div className="absolute bottom-6 left-6 z-10 flex items-center gap-2 border border-paper/30 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full text-[10px] font-mono tracking-widest text-paper/90 uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-1.5 h-1.5 bg-paper" />
             <span>NALAYAK ATELIER · SAMPLE ROOM 01</span>
           </div>
         </div>
       </section>
 
       {/* Three-Step Bespoke Workflow Process Section */}
-      <section className="border-b border-line bg-neutral-50/60 py-16 sm:py-20 md:py-24 px-4 md:px-8" data-testid="custom-process-section">
-        <div className="max-w-[1400px] mx-auto">
+      <section className="relative isolate overflow-hidden border-b border-line bg-[#EAE1D4] px-4 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24" data-testid="custom-process-section">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-40"
+          style={{
+            backgroundImage: 'radial-gradient(circle, rgba(122,67,49,0.28) 1px, transparent 1.5px)',
+            backgroundSize: '24px 24px',
+            maskImage: 'linear-gradient(120deg, transparent 5%, black 70%)',
+          }}
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-32 h-[28rem] w-[28rem] rounded-full border border-rust/20 sm:-right-20 sm:-top-44 sm:h-[36rem] sm:w-[36rem]">
+          <div className="absolute inset-8 rounded-full border border-rust/15" />
+          <div className="absolute inset-16 rounded-full border border-dashed border-rust/20" />
+          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-rust/10" />
+          <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-rust/10" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1400px]">
           {/* Section Header */}
           <Reveal y={12}>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 sm:mb-16 border-b border-line pb-6">
+            <div className="mb-10 flex flex-col justify-between gap-5 border-b border-rust/25 pb-6 sm:mb-12 md:mb-16 md:flex-row md:items-end">
               <div>
-                <p className="text-[11px] tracking-[0.3em] font-mono text-smoke uppercase mb-2">ATELIER WORKFLOW</p>
-                <h2 className="font-display font-black uppercase tracking-tight text-3xl sm:text-4xl md:text-5xl text-ink">
-                  HOW BESPOKE COMMISSIONS WORK
+                <p className="mb-3 flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-rust">
+                  <span className="h-2 w-2 rotate-45 bg-rust" />
+                  FROM FIRST SKETCH TO FINAL BRIEF
+                </p>
+                <h2 className="max-w-[18ch] font-display text-3xl font-black uppercase leading-[0.95] tracking-tight text-ink sm:text-4xl md:text-5xl">
+                  HOW YOUR CUSTOM PIECE TAKES SHAPE
                 </h2>
               </div>
-              <p className="text-xs font-mono tracking-widest text-smoke uppercase">
-                DIRECT CONSULTATION · NO SHORTCUTS
+              <p className="inline-flex w-fit items-center gap-2 border border-rust/30 bg-paper/65 px-3 py-2 text-[10px] font-mono uppercase tracking-[0.16em] text-rust">
+                <span className="h-1.5 w-1.5 rounded-full bg-rust" />
+                3 STEPS / MADE WITH YOU
               </p>
             </div>
           </Reveal>
 
-          {/* Three Restrained Editorial Steps */}
-          <div className="grid md:grid-cols-3 gap-8 md:gap-12">
+          <div className="grid gap-4 md:grid-cols-3 md:gap-5">
             {/* Step 01 */}
             <Reveal delay={0.05}>
-              <div className="border-t-2 border-ink pt-6 flex flex-col justify-between h-full">
-                <div>
-                  <span className="font-mono text-xs tracking-[0.25em] text-smoke uppercase block mb-3">
-                    STAGE 01
-                  </span>
-                  <h3 className="font-display font-black uppercase text-xl md:text-2xl tracking-tight text-ink mb-3">
-                    01 — SHARE YOUR IDEA
-                  </h3>
-                  <p className="text-sm text-smoke/90 leading-relaxed font-sans">
+              <div className="group relative h-full min-h-[220px] overflow-hidden border border-rust/20 bg-paper/85 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-rust/50 hover:shadow-lg hover:shadow-rust/10 sm:p-7">
+                <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-8 font-display text-[9rem] font-black leading-none tracking-tighter text-rust/[0.07]">01</span>
+                <div className="relative">
+                  <div className="mb-8 flex items-center justify-between">
+                    <span className="inline-flex h-10 w-10 items-center justify-center bg-rust font-mono text-sm font-bold text-paper">01</span>
+                    <span className="h-px flex-1 bg-rust/20 mx-4" />
+                    <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-rust">THE BRIEF</span>
+                  </div>
+                  <h3 className="mb-3 font-display text-xl font-black uppercase tracking-tight text-ink md:text-2xl">SHARE YOUR IDEA</h3>
+                  <p className="font-sans text-sm leading-relaxed text-smoke/90">
                     Tell us what garment, graphic or concept you have in mind. Upload any sketches, moodboards, or references.
                   </p>
                 </div>
@@ -296,15 +315,16 @@ export default function CustomDesign() {
 
             {/* Step 02 */}
             <Reveal delay={0.1}>
-              <div className="border-t-2 border-ink pt-6 flex flex-col justify-between h-full">
-                <div>
-                  <span className="font-mono text-xs tracking-[0.25em] text-smoke uppercase block mb-3">
-                    STAGE 02
-                  </span>
-                  <h3 className="font-display font-black uppercase text-xl md:text-2xl tracking-tight text-ink mb-3">
-                    02 — DISCUSS THE DESIGN
-                  </h3>
-                  <p className="text-sm text-smoke/90 leading-relaxed font-sans">
+              <div className="group relative h-full min-h-[220px] overflow-hidden border border-rust/20 bg-paper/85 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-rust/50 hover:shadow-lg hover:shadow-rust/10 sm:p-7">
+                <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-8 font-display text-[9rem] font-black leading-none tracking-tighter text-rust/[0.07]">02</span>
+                <div className="relative">
+                  <div className="mb-8 flex items-center justify-between">
+                    <span className="inline-flex h-10 w-10 items-center justify-center bg-rust font-mono text-sm font-bold text-paper">02</span>
+                    <span className="h-px flex-1 bg-rust/20 mx-4" />
+                    <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-rust">THE DIRECTION</span>
+                  </div>
+                  <h3 className="mb-3 font-display text-xl font-black uppercase tracking-tight text-ink md:text-2xl">DISCUSS THE DESIGN</h3>
+                  <p className="font-sans text-sm leading-relaxed text-smoke/90">
                     Our team reviews the brief and discusses feasibility, silhouette cuts, fabric weight, and next steps with you.
                   </p>
                 </div>
@@ -313,15 +333,16 @@ export default function CustomDesign() {
 
             {/* Step 03 */}
             <Reveal delay={0.15}>
-              <div className="border-t-2 border-ink pt-6 flex flex-col justify-between h-full">
-                <div>
-                  <span className="font-mono text-xs tracking-[0.25em] text-smoke uppercase block mb-3">
-                    STAGE 03
-                  </span>
-                  <h3 className="font-display font-black uppercase text-xl md:text-2xl tracking-tight text-ink mb-3">
-                    03 — EXPLORE PRODUCTION
-                  </h3>
-                  <p className="text-sm text-smoke/90 leading-relaxed font-sans">
+              <div className="group relative h-full min-h-[220px] overflow-hidden border border-rust/20 bg-paper/85 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-rust/50 hover:shadow-lg hover:shadow-rust/10 sm:p-7">
+                <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-8 font-display text-[9rem] font-black leading-none tracking-tighter text-rust/[0.07]">03</span>
+                <div className="relative">
+                  <div className="mb-8 flex items-center justify-between">
+                    <span className="inline-flex h-10 w-10 items-center justify-center bg-rust font-mono text-sm font-bold text-paper">03</span>
+                    <span className="h-px flex-1 bg-rust/20 mx-4" />
+                    <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-rust">THE MAKE</span>
+                  </div>
+                  <h3 className="mb-3 font-display text-xl font-black uppercase tracking-tight text-ink md:text-2xl">EXPLORE PRODUCTION</h3>
+                  <p className="font-sans text-sm leading-relaxed text-smoke/90">
                     Confirm available options, sample iterations, quantities and costs once feasibility is agreed upon.
                   </p>
                 </div>

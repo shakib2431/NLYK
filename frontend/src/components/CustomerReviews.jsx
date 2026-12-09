@@ -19,13 +19,15 @@ import {
 } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
 import SafeImg from '@/components/SafeImg';
-import { products } from '@/data/storeData';
+import { useLiveCatalog } from '@/services/catalog';
 
 export default function CustomerReviews() {
+  const { products } = useLiveCatalog();
   const [reviewsList, setReviewsList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState(null);
   const [visibleCount, setVisibleCount] = useState(6);
+  const [sortBy, setSortBy] = useState('newest');
 
   const [meta, setMeta] = useState({
     sourceMode: 'community',
@@ -70,7 +72,9 @@ export default function CustomerReviews() {
       })
       .then((data) => {
         const list = Array.isArray(data?.reviews) ? data.reviews : [];
-        setReviewsList(list);
+        setReviewsList(
+          list.filter((review) => review.source !== 'google' || Boolean(data?.is_live_google))
+        );
         setMeta({
           sourceMode: data?.source_mode || 'community',
           isLiveGoogle: Boolean(data?.is_live_google),
@@ -87,6 +91,17 @@ export default function CustomerReviews() {
         console.warn('Customer reviews fetch error:', err);
         setFetchError('Unable to load reviews right now.');
         setReviewsList([]);
+        setMeta({
+          sourceMode: 'community',
+          isLiveGoogle: false,
+          googleConfigured: false,
+          attribution: 'NALAYAK Verified Dispatches',
+          disclaimer: 'VERIFIED CUSTOMER & ATELIER DISPATCHES',
+          placeName: 'NALAYAK STUDIOS',
+          googleMapsUrl: null,
+          rating: null,
+          userRatingsTotal: null,
+        });
       })
       .finally(() => {
         setLoading(false);
@@ -113,7 +128,7 @@ export default function CustomerReviews() {
       (p) => p.name.toLowerCase() === pieceLower || p.slug.toLowerCase() === pieceLower
     );
     return Boolean(found && found.images && found.images.length > 0);
-  }, []);
+  }, [products]);
 
   // Resolve best genuine product image for product-specific reviews
   const getProductImage = useCallback((rev) => {
@@ -135,13 +150,13 @@ export default function CustomerReviews() {
     }
 
     return null;
-  }, []);
+  }, [products]);
 
   // Resolve product URL for product-specific review
   const getProductUrl = useCallback((rev) => {
     if (rev.source === 'google') return null;
     const slug = rev.productSlug || rev.product_slug;
-    if (slug) return `/product/${slug}`;
+    if (slug) return products.some((product) => product.slug === slug) ? `/product/${slug}` : null;
 
     if (rev.piece) {
       const found = products.find(
@@ -152,23 +167,23 @@ export default function CustomerReviews() {
       if (found) return `/product/${found.slug}`;
     }
     return null;
-  }, []);
+  }, [products]);
 
   // Compute available categories dynamically from genuine loaded reviews
   const categories = useMemo(() => {
-    const list = [{ id: 'all', label: 'ALL DISPATCHES' }];
+    const list = [{ id: 'all', label: 'All reviews' }];
     const hasProductReviews = reviewsList.some((r) => isProductReview(r));
     const hasGoogleReviews = reviewsList.some((r) => r.source === 'google');
-    const has5Star = reviewsList.some((r) => r.rating === 5);
+    const has5Star = reviewsList.some((r) => Number(r.rating) === 5);
 
     if (hasProductReviews) {
-      list.push({ id: 'product', label: 'PRODUCT FITS' });
+      list.push({ id: 'product', label: 'Product reviews' });
     }
     if (hasGoogleReviews || meta.isLiveGoogle) {
-      list.push({ id: 'google', label: 'GOOGLE REVIEWS' });
+      list.push({ id: 'google', label: 'Google reviews' });
     }
     if (has5Star) {
-      list.push({ id: '5star', label: '5-STAR ONLY' });
+      list.push({ id: '5star', label: '5-star reviews' });
     }
     return list;
   }, [reviewsList, meta.isLiveGoogle, isProductReview]);
@@ -183,20 +198,43 @@ export default function CustomerReviews() {
       return reviewsList.filter((r) => r.source === 'google');
     }
     if (activeCategory === '5star') {
-      return reviewsList.filter((r) => r.rating === 5);
+      return reviewsList.filter((r) => Number(r.rating) === 5);
     }
     return reviewsList.filter((r) => r.category === activeCategory);
   }, [reviewsList, activeCategory, isProductReview]);
 
   // Sliced reviews for "Load More" pagination
-  const displayedReviews = useMemo(() => {
-    return filteredReviews.slice(0, visibleCount);
-  }, [filteredReviews, visibleCount]);
-  const averageRating = useMemo(() => {
-    if (!reviewsList.length) return null;
-    const total = reviewsList.reduce((sum, review) => sum + (Number(review.rating) || 0), 0);
-    return (total / reviewsList.length).toFixed(1);
+  const sortedReviews = useMemo(() => {
+    const sorted = [...filteredReviews];
+    if (sortBy === 'highest') {
+      sorted.sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0));
+    } else if (sortBy === 'lowest') {
+      sorted.sort((a, b) => Number(a.rating || 0) - Number(b.rating || 0));
+    } else {
+      const getTimestamp = (review) => Date.parse(review.created_at || review.publish_time || review.date || '') || 0;
+      sorted.sort((a, b) => getTimestamp(b) - getTimestamp(a));
+    }
+    return sorted;
+  }, [filteredReviews, sortBy]);
+  const displayedReviews = useMemo(() => sortedReviews.slice(0, visibleCount), [sortedReviews, visibleCount]);
+  const ratingBreakdown = useMemo(() => {
+    const ratedReviews = reviewsList.filter((review) => Number(review.rating) > 0);
+    const ratings = [5, 4, 3, 2, 1].map((star) => ({
+      star,
+      count: ratedReviews.filter((review) => Math.round(Number(review.rating)) === star).length,
+    }));
+    const total = ratings.reduce((sum, rating) => sum + rating.count, 0);
+    const average = total
+      ? (ratedReviews.reduce((sum, review) => sum + Number(review.rating), 0) / ratedReviews.length).toFixed(1)
+      : null;
+    return { ratings, total, average };
   }, [reviewsList]);
+  const summaryRating = meta.isLiveGoogle && Number(meta.rating) > 0
+    ? Number(meta.rating)
+    : Number(ratingBreakdown.average) || null;
+  const summaryReviewCount = meta.isLiveGoogle
+    ? Number(meta.userRatingsTotal) || reviewsList.length
+    : reviewsList.length;
 
   // Reset pagination when category changes
   const handleCategoryChange = (catId) => {
@@ -214,7 +252,7 @@ export default function CustomerReviews() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [products]);
 
   const handleFeedbackSubmit = async (e) => {
     e.preventDefault();
@@ -261,7 +299,7 @@ export default function CustomerReviews() {
       }
 
       setFeedbackSubmitted(true);
-      fetchReviews(); // Immediately refresh reviews so it appears live right away
+      fetchReviews();
 
       setTimeout(() => {
         setFeedbackSubmitted(false);
@@ -287,42 +325,20 @@ export default function CustomerReviews() {
 
   return (
     <section
-      className="py-14 md:py-20 px-4 md:px-8 max-w-[1600px] mx-auto border-t border-line bg-paper"
+      className="border-t border-line bg-paper px-4 py-12 md:px-8 md:py-16"
       data-testid="customer-reviews-section"
-      aria-label="Customer Reviews and Verbatim Dispatches"
+      aria-label="Customer reviews and ratings"
     >
-      <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end mb-10 md:mb-14 border-b border-line pb-8 md:pb-10">
-        <div className="max-w-4xl">
-          <div className="flex items-center gap-2 mb-4">
-            <span className="h-2 w-2 bg-[#D8FF62]" />
-            <p className="text-[10px] font-semibold tracking-[0.28em] text-smoke uppercase">NALAYAK COMMUNITY / VERBATIM</p>
-          </div>
-          <h2 className="font-display font-black uppercase tracking-tighter leading-[0.86] text-5xl sm:text-6xl md:text-8xl text-ink">
-            REAL PEOPLE.<br />
-            <span className="text-smoke">UNREAL FITS.</span>
-          </h2>
-          <p className="mt-5 max-w-xl text-sm md:text-base leading-relaxed text-smoke">
-            Straight from the people wearing it. Product feedback, community dispatches, and verified Google reviews.
-          </p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row lg:flex-col lg:items-end gap-5 lg:gap-4">
-          <div className="flex items-center gap-4">
-            <div className="font-display font-black text-5xl md:text-6xl leading-none text-ink">
-              {meta.isLiveGoogle && meta.rating ? meta.rating.toFixed(1) : averageRating || '—'}
-            </div>
-            <div>
-              <div className="flex items-center gap-1 text-ink" aria-label="Customer rating">
-                {[...Array(5)].map((_, index) => (
-                  <Star key={index} size={14} className="fill-current" />
-                ))}
-              </div>
-              <p className="mt-1 text-[10px] tracking-[0.18em] text-smoke uppercase">
-                {meta.isLiveGoogle
-                  ? `${meta.userRatingsTotal || reviewsList.length} VERIFIED REVIEWS`
-                  : `${reviewsList.length} CUSTOMER DISPATCHES`}
-              </p>
-            </div>
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-8 flex flex-col gap-5 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-smoke uppercase">Customer feedback</p>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              Customer reviews
+            </h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-smoke">
+              Honest feedback on the fit, feel and quality of NALAYAK pieces.
+            </p>
           </div>
           <button
             type="button"
@@ -330,50 +346,110 @@ export default function CustomerReviews() {
               setSubmitError('');
               setIsFeedbackModalOpen(true);
             }}
-            className="inline-flex w-fit items-center gap-2 bg-ink px-5 py-3 text-[10px] font-bold tracking-[0.2em] uppercase text-paper transition-colors hover:bg-neutral-700"
+            className="inline-flex w-fit items-center justify-center gap-2 border border-ink bg-ink px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-neutral-700"
           >
-            <MessageSquarePlus size={13} />
-            <span>LEAVE A REVIEW</span>
+            <MessageSquarePlus size={16} />
+            <span>Write a review</span>
           </button>
         </div>
-      </div>
 
-      <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="no-scrollbar flex max-w-full items-center gap-6 overflow-x-auto border-b border-line" role="tablist" aria-label="Review categories">
-          {categories.map((c) => {
-            const active = activeCategory === c.id;
-            const count =
-              c.id === 'all'
-                ? reviewsList.length
-                : c.id === 'product'
-                ? reviewsList.filter((r) => isProductReview(r)).length
-                : c.id === 'google'
-                ? reviewsList.filter((r) => r.source === 'google').length
-                : c.id === '5star'
-                ? reviewsList.filter((r) => r.rating === 5).length
-                : reviewsList.filter((r) => r.category === c.id).length;
+        <div className="grid gap-8 border border-line bg-white p-5 sm:p-7 lg:grid-cols-[minmax(220px,0.8fr)_minmax(320px,1.2fr)]">
+          <div className="flex items-center gap-5">
+            <p className="font-display text-5xl font-bold leading-none text-ink sm:text-6xl">
+              {loading ? '—' : summaryRating ? summaryRating.toFixed(1) : '—'}
+            </p>
+            <div>
+              <div className="flex items-center gap-1 text-amber-600" aria-label={summaryRating ? `${summaryRating.toFixed(1)} out of 5 stars` : 'No ratings yet'}>
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star
+                    key={star}
+                    size={17}
+                    className={summaryRating && star <= Math.floor(summaryRating) ? 'fill-current' : 'text-neutral-300'}
+                  />
+                ))}
+              </div>
+              <p className="mt-1 text-sm text-smoke">
+                {loading
+                  ? 'Loading ratings'
+                  : meta.isLiveGoogle
+                  ? `Based on ${summaryReviewCount} Google reviews`
+                  : `Based on ${summaryReviewCount} customer reviews`}
+              </p>
+            </div>
+          </div>
 
-            return (
-              <button
-                key={c.id}
-                role="tab"
-                aria-selected={active}
-                onClick={() => handleCategoryChange(c.id)}
-                data-testid={`reviews-filter-${c.id}`}
-                className={`relative shrink-0 py-3 text-[10px] tracking-[0.18em] uppercase transition-colors ${
-                  active
-                    ? 'font-bold text-ink after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[2px] after:bg-ink'
-                    : 'text-smoke hover:text-ink'
-                }`}
-              >
-                {c.label}<span className="ml-1.5 text-[9px] opacity-60">{count}</span>
-              </button>
-            );
-          })}
+          <div className="space-y-2" role="group" aria-label="Rating breakdown from reviews shown">
+            {ratingBreakdown.ratings.map(({ star, count }) => {
+              const percentage = ratingBreakdown.total ? (count / ratingBreakdown.total) * 100 : 0;
+              return (
+                <div key={star} className="flex items-center gap-3 text-sm">
+                  <span className="w-10 shrink-0 text-right text-smoke">{star} star</span>
+                  <div
+                    className="h-2 flex-1 overflow-hidden bg-neutral-200"
+                    role="img"
+                    aria-label={`${count} of ${ratingBreakdown.total} shown reviews rated ${star} stars`}
+                  >
+                    <div className="h-full bg-amber-600" style={{ width: `${percentage}%` }} />
+                  </div>
+                  <span className="w-6 text-right text-xs text-smoke">{count}</span>
+                </div>
+              );
+            })}
+            <p className="pt-1 text-xs text-smoke">
+              {ratingBreakdown.total
+                ? `Breakdown across ${ratingBreakdown.total} available ratings`
+                : 'No ratings to break down yet'}
+            </p>
+          </div>
         </div>
-        <p className="shrink-0 text-[10px] font-mono tracking-widest text-smoke uppercase">
-          {loading ? 'LOADING DISPATCHES' : `${filteredReviews.length} DISPATCH${filteredReviews.length === 1 ? '' : 'ES'}`}
-        </p>
+
+        <div className="mb-6 mt-8 flex flex-col gap-4 border-b border-line pb-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="no-scrollbar flex max-w-full items-center gap-5 overflow-x-auto" role="tablist" aria-label="Filter reviews">
+            {categories.map((c) => {
+              const active = activeCategory === c.id;
+              const count =
+                c.id === 'all'
+                  ? reviewsList.length
+                  : c.id === 'product'
+                  ? reviewsList.filter((r) => isProductReview(r)).length
+                  : c.id === 'google'
+                  ? reviewsList.filter((r) => r.source === 'google').length
+                  : c.id === '5star'
+                  ? reviewsList.filter((r) => Number(r.rating) === 5).length
+                  : reviewsList.filter((r) => r.category === c.id).length;
+
+              return (
+                <button
+                  key={c.id}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => handleCategoryChange(c.id)}
+                  data-testid={`reviews-filter-${c.id}`}
+                  className={`relative shrink-0 py-2 text-sm transition-colors ${
+                    active
+                      ? 'font-semibold text-ink after:absolute after:inset-x-0 after:bottom-[-13px] after:h-[2px] after:bg-ink'
+                      : 'text-smoke hover:text-ink'
+                  }`}
+                >
+                  {c.label}
+                  <span className="ml-1.5 text-xs text-smoke">({count})</span>
+                </button>
+              );
+            })}
+          </div>
+          <label className="flex shrink-0 items-center gap-2 text-sm text-smoke">
+            Sort by
+            <select
+              value={sortBy}
+              onChange={(event) => setSortBy(event.target.value)}
+              className="border border-line bg-white px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+              aria-label="Sort reviews"
+            >
+              <option value="newest">Most recent</option>
+              <option value="highest">Highest rating</option>
+              <option value="lowest">Lowest rating</option>
+            </select>
+          </label>
       </div>
 
       {/* ── 3. REVIEWS GRID OR RESTRAINED EMPTY / LOADING STATE ── */}
@@ -383,7 +459,7 @@ export default function CustomerReviews() {
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="rounded-2xl md:rounded-3xl border border-line bg-white/60 p-6 animate-pulse flex flex-col justify-between h-[380px]"
+              className="border border-line bg-white/60 p-6 animate-pulse flex flex-col justify-between h-[380px]"
             >
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
@@ -405,15 +481,17 @@ export default function CustomerReviews() {
         </div>
       ) : filteredReviews.length === 0 ? (
         /* Restrained, Authentic Empty State */
-        <div className="py-16 text-center border border-dashed border-line rounded-3xl p-8 bg-white/50 max-w-2xl mx-auto">
-          <div className="w-12 h-12 mx-auto rounded-full bg-ink/5 flex items-center justify-center mb-4">
+        <div className="py-16 text-center border border-dashed border-line p-8 bg-white/50 max-w-2xl mx-auto">
+          <div className="w-12 h-12 mx-auto border border-line bg-ink/5 flex items-center justify-center mb-4">
             <span className="font-serif text-ink text-xl">✦</span>
           </div>
-          <h3 className="font-display font-black text-xl uppercase tracking-tight text-ink mb-2">
-            NO PUBLISHED DISPATCHES YET
+          <h3 className="font-display font-semibold text-xl tracking-tight text-ink mb-2">
+            {fetchError ? 'Reviews are temporarily unavailable' : 'No reviews yet'}
           </h3>
           <p className="text-sm text-smoke max-w-md mx-auto mb-6 leading-relaxed">
-            All customer submissions are verified and reviewed by the atelier before publishing to the community archive. Have a piece from NALAYAK? Be the first to share your fit experience.
+            {fetchError
+              ? 'We could not load reviews just now. Please try again later.'
+              : 'Be the first to share your experience with a NALAYAK piece.'}
           </p>
           <button
             type="button"
@@ -424,11 +502,11 @@ export default function CustomerReviews() {
             className="px-5 py-2.5 bg-ink text-paper text-xs uppercase tracking-widest font-bold hover:bg-neutral-800 transition-colors shadow-sm inline-flex items-center gap-2"
           >
             <MessageSquarePlus size={13} />
-            <span>SHARE YOUR FIT EXPERIENCE</span>
+            <span>Write the first review</span>
           </button>
         </div>
       ) : (
-        <div className="columns-1 md:columns-2 xl:columns-3 gap-5">
+        <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-3">
           {displayedReviews.map((review, index) => {
             const hasProduct = isProductReview(review);
             const imageSrc = hasProduct ? getProductImage(review) : null;
@@ -436,9 +514,9 @@ export default function CustomerReviews() {
             const isGoogle = review.source === 'google';
 
             return (
-              <Reveal key={review.id} delay={0.04 + (index % 3) * 0.06} className="mb-5 break-inside-avoid">
+              <Reveal key={review.id} delay={0.04 + (index % 3) * 0.06} className="h-full">
                 <article
-                  className="group relative overflow-hidden border border-line bg-white transition-shadow duration-300 hover:shadow-lg focus-within:ring-2 focus-within:ring-ink"
+                  className="group relative flex h-full flex-col overflow-hidden border border-line bg-white transition-shadow duration-300 hover:shadow-lg focus-within:ring-2 focus-within:ring-ink"
                   data-testid={`review-card-${review.id}`}
                 >
                   {hasProduct && imageSrc && (
@@ -448,6 +526,9 @@ export default function CustomerReviews() {
                         w={900}
                         alt={`${review.author} review for ${review.piece}`}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        onError={(event) => {
+                          event.currentTarget.style.display = 'none';
+                        }}
                       />
                       <span className="absolute left-4 top-4 bg-ink px-2.5 py-1.5 text-[9px] font-semibold tracking-[0.18em] text-paper uppercase">
                         PRODUCT REVIEW
@@ -461,7 +542,7 @@ export default function CustomerReviews() {
                     </div>
                   )}
 
-                  <div className="p-5 sm:p-6">
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
                       <div className="flex min-w-0 items-center gap-3">
                         {review.avatar_url ? (
@@ -470,6 +551,9 @@ export default function CustomerReviews() {
                             w={100}
                             alt={review.author}
                             className="h-10 w-10 shrink-0 border border-line object-cover"
+                            onError={(event) => {
+                              event.currentTarget.style.display = 'none';
+                            }}
                           />
                         ) : (
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-ink font-display text-xs font-black text-paper">
@@ -480,26 +564,26 @@ export default function CustomerReviews() {
                           <h3 className="truncate font-display text-sm font-black uppercase tracking-tight text-ink">
                             {review.author}
                           </h3>
-                          <p className="mt-1 truncate text-[10px] font-mono tracking-wide text-smoke uppercase">
-                            {review.location || (isGoogle ? 'Google Review' : 'NALAYAK Community')} · {review.date || 'RECENT'}
+                          <p className="mt-1 truncate text-[10px] font-sans font-medium tracking-wide text-smoke uppercase">
+                            {review.location || (isGoogle ? 'Google review' : 'NALAYAK customer')} · {review.date || 'Recent'}
                           </p>
                         </div>
                       </div>
                       <span className="shrink-0 text-[9px] font-semibold tracking-[0.14em] text-smoke uppercase">
-                        {isGoogle ? 'GOOGLE' : 'ATELIER'}
+                        {review.is_verified_buyer ? 'VERIFIED BUYER' : isGoogle ? 'GOOGLE' : 'CUSTOMER'}
                       </span>
                     </div>
 
-                    <div className="mt-4 flex items-center gap-1" aria-label={`${review.rating || 5} out of 5 stars`}>
+                    <div className="mt-4 flex items-center gap-1" aria-label={`${Number(review.rating) || 0} out of 5 stars`}>
                       {[...Array(5)].map((_, starIndex) => (
                         <Star
                           key={starIndex}
                           size={13}
-                          className={starIndex < (review.rating || 5) ? 'fill-ink text-ink' : 'text-neutral-300'}
+                          className={starIndex < (Number(review.rating) || 0) ? 'fill-amber-600 text-amber-600' : 'text-neutral-300'}
                         />
                       ))}
-                      <span className="ml-1.5 text-[10px] font-mono font-semibold text-smoke">
-                        {(review.rating || 5)}.0
+                      <span className="ml-1.5 text-[10px] font-sans font-semibold text-smoke">
+                        {Number(review.rating) ? `${Number(review.rating)}.0` : 'UNRATED'}
                       </span>
                     </div>
 
@@ -512,7 +596,7 @@ export default function CustomerReviews() {
                       “{review.quote}”
                     </blockquote>
 
-                    <div className="mt-5 flex min-h-9 items-center justify-between gap-3 border-t border-line pt-4">
+                    <div className="mt-auto flex min-h-9 items-center justify-between gap-3 border-t border-line pt-4">
                       {productLink ? (
                         <Link to={productLink} className="inline-flex min-w-0 items-center gap-1.5 text-[10px] font-bold tracking-[0.12em] text-ink uppercase hover:underline">
                           <Shirt size={12} className="shrink-0" />
@@ -520,8 +604,8 @@ export default function CustomerReviews() {
                           <ArrowUpRight size={11} className="shrink-0" />
                         </Link>
                       ) : (
-                        <span className="text-[9px] font-mono tracking-[0.12em] text-smoke uppercase">
-                          {isGoogle ? 'VERIFIED GOOGLE REVIEW' : 'COMMUNITY DISPATCH'}
+                        <span className="text-xs text-smoke">
+                          {isGoogle ? 'Google review' : review.is_verified_buyer ? 'Verified purchase' : 'Customer review'}
                         </span>
                       )}
 
@@ -530,7 +614,7 @@ export default function CustomerReviews() {
                           href={review.attribution_url || meta.googleMapsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex shrink-0 items-center gap-1 text-[10px] font-semibold tracking-widest text-ink uppercase hover:underline"
+                          className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-ink hover:underline"
                         >
                           MAPS <ExternalLink size={10} />
                         </a>
@@ -539,9 +623,9 @@ export default function CustomerReviews() {
                           type="button"
                           onClick={() => setSelectedReview(review)}
                           aria-label={`Read full review by ${review.author}`}
-                          className="inline-flex shrink-0 items-center gap-1 text-[10px] font-semibold tracking-widest text-ink uppercase hover:underline"
+                          className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-ink hover:underline"
                         >
-                          FULL REVIEW <ArrowRight size={11} />
+                          Read review <ArrowRight size={11} />
                         </button>
                       )}
                     </div>
@@ -561,18 +645,18 @@ export default function CustomerReviews() {
             onClick={() => setVisibleCount((prev) => prev + 6)}
             className="px-6 py-3 border border-ink bg-ink text-paper text-xs uppercase tracking-widest font-bold hover:bg-neutral-800 transition-colors shadow-sm flex items-center gap-2"
           >
-            <span>LOAD MORE DISPATCHES ({visibleCount} OF {filteredReviews.length})</span>
+            <span>Load more reviews ({visibleCount} of {filteredReviews.length})</span>
             <ArrowDown size={13} />
           </button>
         </div>
       )}
 
       {/* ── 5. BRAND ETHOS STRIP & COMMUNITY SUBMISSION BANNER ── */}
-      <div className="mt-10 pt-6 border-t border-line flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+      <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 text-sm md:flex-row">
         <div className="flex items-center gap-3">
-          <span className="font-serif text-ink text-base">✦</span>
-          <p className="text-smoke font-mono tracking-wide text-[11px] uppercase">
-            EVERY CRITIQUE INFORMS THE NEXT PATTERN · SMALL RUNS · HEAVYWEIGHT 240–450 GSM
+          <span className="text-ink" aria-hidden="true">★</span>
+          <p className="text-smoke">
+            Have a NALAYAK piece? Share your experience with other shoppers.
           </p>
         </div>
 
@@ -582,9 +666,9 @@ export default function CustomerReviews() {
               href={meta.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[11px] font-bold tracking-widest text-ink hover:underline uppercase inline-flex items-center gap-1"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-ink hover:underline"
             >
-              <span>WRITE A GOOGLE REVIEW</span>
+              <span>Review us on Google</span>
               <ExternalLink size={11} />
             </a>
           ) : (
@@ -594,15 +678,15 @@ export default function CustomerReviews() {
                 setSubmitError('');
                 setIsFeedbackModalOpen(true);
               }}
-              className="text-[11px] font-bold tracking-widest text-ink hover:underline uppercase inline-flex items-center gap-1"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-ink hover:underline"
             >
-              <span>SUBMIT ATELIER VERBATIM →</span>
+              <span>Write a review →</span>
             </button>
           )}
 
           <Link
             to="/new-arrivals"
-            className="text-[11px] font-bold tracking-widest text-ink hover:underline uppercase inline-flex items-center gap-1"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-ink hover:underline"
           >
             <span>EXPLORE NEW ARRIVALS →</span>
           </Link>
@@ -620,13 +704,13 @@ export default function CustomerReviews() {
             if (e.target === e.currentTarget) setSelectedReview(null);
           }}
         >
-          <div className="relative w-full max-w-2xl bg-white border border-ink shadow-2xl rounded-2xl md:rounded-3xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-2xl bg-white border border-ink shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             {/* Modal Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-line bg-paper">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="w-2 h-2 bg-ink" />
                 <span className="text-[10px] font-mono tracking-[0.25em] text-ink uppercase font-bold">
-                  {selectedReview.source === 'google' ? 'GOOGLE MAPS VERIFIED' : 'ATELIER VERBATIM ARCHIVE'}
+                  {selectedReview.source === 'google' ? 'Google Maps review' : 'Customer review'}
                 </span>
                 {selectedReview.batch && (
                   <span className="text-[10px] font-mono text-smoke uppercase tracking-wider">
@@ -638,7 +722,7 @@ export default function CustomerReviews() {
               <button
                 type="button"
                 onClick={() => setSelectedReview(null)}
-                className="p-1.5 rounded-full hover:bg-neutral-100 text-ink transition-colors"
+                className="p-1.5 hover:bg-neutral-100 text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 aria-label="Close modal"
               >
                 <X size={18} />
@@ -674,9 +758,9 @@ export default function CustomerReviews() {
               )}
 
               {/* Full Unabridged Review */}
-              <div className="p-4 sm:p-5 rounded-xl bg-paper border border-line/60 mb-6">
+              <div className="p-4 sm:p-5 bg-paper border border-line/60 mb-6">
                 <p className="text-xs font-mono tracking-widest text-smoke uppercase mb-2">
-                  VERBATIM DISPATCH //
+                  Full review
                 </p>
                 <blockquote className="text-sm sm:text-base text-ink leading-relaxed font-sans font-normal">
                   “{selectedReview.quote}”
@@ -704,8 +788,8 @@ export default function CustomerReviews() {
                     <p className="font-display font-extrabold text-sm uppercase text-ink tracking-tight">
                       {selectedReview.author}
                     </p>
-                    <p className="text-[11px] font-mono text-smoke uppercase tracking-wider">
-                      {selectedReview.is_verified_buyer ? '✦ Verified Buyer' : 'Community Dispatch'} · {selectedReview.date || 'RECENT'}
+                    <p className="text-[11px] font-sans text-smoke">
+                      {selectedReview.is_verified_buyer ? 'Verified buyer' : 'Customer review'} · {selectedReview.date || 'Recent'}
                     </p>
                   </div>
                 </div>
@@ -736,18 +820,18 @@ export default function CustomerReviews() {
         </div>
       )}
 
-      {/* ── 7. MODAL: SUBMIT ATELIER FEEDBACK / WRITE A REVIEW ── */}
+      {/* Review submission modal */}
       {isFeedbackModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
-          aria-label="Submit Customer Fit Experience"
+          aria-label="Submit a customer review"
           onClick={(e) => {
             if (e.target === e.currentTarget) setIsFeedbackModalOpen(false);
           }}
         >
-          <div className="relative w-full max-w-4xl max-h-[min(94vh,630px)] bg-white border border-neutral-300 shadow-2xl rounded-2xl md:rounded-3xl overflow-hidden flex flex-col md:flex-row my-auto animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-4xl max-h-[min(94vh,630px)] bg-white border border-line overflow-hidden flex flex-col md:flex-row my-auto animate-in fade-in zoom-in-95 duration-200">
             {/* ── LEFT COLUMN: STREETWEAR HERO BANNER WITH BRANDED MODEL ── */}
             <div className="relative hidden md:block md:w-[280px] lg:w-[320px] flex-shrink-0 bg-neutral-900 overflow-hidden select-none">
               <img
@@ -759,8 +843,8 @@ export default function CustomerReviews() {
 
               {/* Tagged Hotspot Badge on the Model's T-shirt */}
               <div className="absolute bottom-[22%] left-[16%] z-20 group/tag cursor-default">
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/85 backdrop-blur-md border border-[#D8FF62]/80 text-white shadow-xl transition-all duration-300 hover:scale-105 hover:border-[#D8FF62]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D8FF62] animate-pulse" />
+                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-ink/90 backdrop-blur-md border border-paper/60 text-white shadow-xl">
+                  <span className="w-1.5 h-1.5 bg-paper" />
                   <span className="text-[9px] font-mono tracking-widest font-black uppercase text-white">
                     ✦ NALAYAK COMPASS TEE
                   </span>
@@ -780,7 +864,7 @@ export default function CustomerReviews() {
               <button
                 type="button"
                 onClick={() => setIsFeedbackModalOpen(false)}
-                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-1.5 rounded-full hover:bg-neutral-100 text-neutral-800 transition-colors z-10"
+                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-1.5 hover:bg-neutral-100 text-neutral-800 transition-colors z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 aria-label="Close"
               >
                 <X size={18} />
@@ -788,14 +872,14 @@ export default function CustomerReviews() {
 
               {feedbackSubmitted ? (
                 <div className="py-12 text-center my-auto animate-in fade-in">
-                  <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3 border border-emerald-200">
+                  <div className="w-14 h-14 bg-paper text-rust flex items-center justify-center mx-auto mb-3 border border-rust">
                     <CheckCircle2 size={32} />
                   </div>
                   <h4 className="font-display font-black text-lg sm:text-xl uppercase tracking-tight text-neutral-900 mb-1.5">
-                    DISPATCH PUBLISHED TO ATELIER WALL
+                    Thank you for your review
                   </h4>
                   <p className="text-xs sm:text-sm text-neutral-600 max-w-sm mx-auto leading-relaxed">
-                    Thanks for keeping it raw. Your review has been added and is now live on the customer review wall!
+                    Our team will review your submission before it appears on the site.
                   </p>
                 </div>
               ) : (
@@ -803,17 +887,13 @@ export default function CustomerReviews() {
                   {/* Modal Header */}
                   <div className="pb-2.5 mb-3 border-b border-neutral-200/70 pr-8">
                     <p className="text-[9px] font-mono tracking-[0.25em] text-neutral-500 uppercase font-semibold">
-                      NALAYAK ATELIER DISPATCH
+                      NALAYAK CUSTOMER REVIEW
                     </p>
                     <h3 className="font-display font-black text-xl sm:text-2xl lg:text-[26px] uppercase tracking-tight text-neutral-950 leading-[1.0] mt-0.5 mb-1">
-                      SHARE YOUR{' '}
-                      <span className="relative inline-block px-1.5 py-0.5 mx-0.5 text-neutral-950 font-black italic bg-[#D8FF62] rounded-sm transform -skew-x-6">
-                        FIT
-                      </span>{' '}
-                      EXPERIENCE
+                      WRITE A REVIEW
                     </h3>
                     <p className="text-[11px] text-neutral-500 font-sans leading-tight">
-                      Your experience helps the community.
+                      Your feedback helps other shoppers choose with confidence.
                     </p>
                   </div>
 
@@ -845,7 +925,7 @@ export default function CustomerReviews() {
 
                       <div>
                         <label className="block text-[9px] font-mono tracking-wider uppercase text-neutral-600 font-semibold mb-0.5">
-                          TESTED PIECE OR EXPERIENCE *
+                          PRODUCT OR EXPERIENCE *
                         </label>
                         {!customPieceInput ? (
                           <div className="relative flex items-center">
@@ -943,7 +1023,7 @@ export default function CustomerReviews() {
                         </div>
                       </div>
 
-                      <span className="px-2 py-0.5 rounded-xs bg-[#D8FF62] text-neutral-950 font-mono font-black text-[11px] tracking-wider shadow-xs">
+                      <span className="px-2 py-0.5 border border-ink bg-paper text-ink font-mono font-black text-[11px] tracking-wider">
                         {feedbackForm.rating}.0 STARS
                       </span>
                     </div>
@@ -975,7 +1055,7 @@ export default function CustomerReviews() {
                     <div>
                       <div className="flex items-center justify-between mb-0.5">
                         <label className="block text-[9px] font-mono tracking-wider uppercase text-neutral-600 font-semibold">
-                          VERBATIM FEEDBACK *
+                          YOUR REVIEW *
                         </label>
                         <span className="text-[9px] font-mono text-neutral-400">
                           {feedbackForm.quote.length}/500
@@ -1000,14 +1080,14 @@ export default function CustomerReviews() {
                       <div className="flex items-center gap-1.5 text-neutral-500">
                         <ShieldCheck size={14} className="text-neutral-700 flex-shrink-0" />
                         <span className="text-[10px] font-sans leading-tight">
-                          Submissions publish directly to the atelier wall.
+                          Submissions are reviewed before they appear publicly.
                         </span>
                       </div>
 
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="px-5 py-2 bg-black text-white text-[11px] font-mono font-bold uppercase tracking-wider rounded hover:bg-neutral-800 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 flex-shrink-0"
+                        className="px-5 py-2 bg-ink text-paper text-[11px] font-mono font-bold uppercase tracking-wider hover:bg-charcoal transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 flex-shrink-0"
                       >
                         {submitting ? (
                           <>
@@ -1029,6 +1109,7 @@ export default function CustomerReviews() {
           </div>
         </div>
       )}
+      </div>
     </section>
   );
 }

@@ -12,77 +12,66 @@ const API_BASE = () => process.env.REACT_APP_BACKEND_URL || '';
 
 export const fallbackCategories = [
   {
-    id: 'cat_tees',
-    slug: 'tees',
-    name: 'TEES',
-    title: 'TEES',
-    subtitle: '240 GSM COMBED COTTON',
-    desc: 'Heavyweight combed cotton oversized tees with drop-shoulder silhouettes.',
-    image: '/products/crimson-dragon-hoodie-front.jpg',
-    to: '/tees',
-    display_order: 1,
-    is_active: false,
-  },
-  {
-    id: 'cat_shirts',
-    slug: 'shirts',
-    name: 'SHIRTS',
-    title: 'SHIRTS',
-    subtitle: 'HEAVYWEIGHT TWILL & RELAXED',
-    desc: 'Relaxed-fit heavyweight twill and utility button-downs.',
-    image: 'photo-1596755094514-f87e34085b2c',
-    to: '/shirts',
-    display_order: 2,
-    is_active: false,
-  },
-  {
     id: 'cat_hoodies',
     slug: 'hoodies',
-    name: 'HOODIES',
-    title: 'HOODIES',
-    subtitle: '450 GSM BRUSHED FLEECE',
-    desc: 'Ultra-dense 450 GSM box-cut fleece hoodies and crewnecks.',
+    name: 'SWEATSHIRTS & HOODIES',
+    title: 'SWEATSHIRTS & HOODIES',
+    subtitle: 'HEAVYWEIGHT FLEECE',
+    desc: 'Three heavyweight layers from the first NALAYAK drop.',
     image: '/products/crimson-dragon-hoodie-front.jpg',
     to: '/hoodies',
-    display_order: 3,
+    display_order: 1,
     is_active: true,
   },
   {
     id: 'cat_bottoms',
     slug: 'bottoms',
-    name: 'BOTTOMS',
-    title: 'BOTTOMS',
-    subtitle: 'WIDE-LEG CARGOS & DENIM',
-    desc: 'Tactical wide-leg cargo pants, heavy wash denim and hardware tracks.',
+    name: 'SWEATPANTS',
+    title: 'SWEATPANTS',
+    subtitle: 'EVERYDAY LOOPBACK COTTON',
+    desc: 'The launch uniform, built for everyday wear.',
     image: '/female-jeans-chain.png',
     to: '/bottoms',
-    display_order: 4,
+    display_order: 2,
     is_active: true,
   },
-  {
-    id: 'cat_accessories',
-    slug: 'accessories',
-    name: 'ACCESSORIES',
-    title: 'ACCESSORIES',
-    subtitle: 'HARDWARE, CAPS & BAGS',
-    desc: 'Signature sterling-finish chains, distress-embroidered caps and heavy canvas totes.',
-    image: '/products/nalayak-chain-front.png',
-    to: '/accessories',
-    display_order: 5,
-    is_active: true,
-  },
-  {
-    id: 'cat_custom_design',
-    slug: 'custom-design',
-    name: 'CUSTOM DESIGN',
-    title: 'CUSTOM DESIGN',
-    subtitle: 'BESPOKE 1-OF-1 ATELIER',
-    desc: 'Bespoke 1-of-1 editorial atelier pieces handcrafted on demand.',
-    image: '/editorial/about-hero-streetwear.jpg',
-    to: '/custom-design',
-    display_order: 6,
-    is_active: true,
-  },
+];
+
+export const LAUNCH_PRODUCT_SLUGS = [
+  'nalayak-warrior-crewneck',
+  'nalayak-in-city-crewneck',
+  'crimson-dragon-hoodie',
+  'daily-chaos-joggers',
+];
+
+const launchProductOrder = new Map(LAUNCH_PRODUCT_SLUGS.map((slug, index) => [slug, index]));
+const launchProductIdentifiers = new Set([
+  ...LAUNCH_PRODUCT_SLUGS,
+  'p_top_01',
+  'p_top_02',
+  'p_top_03',
+  'p20',
+]);
+
+export const isLaunchProduct = (product) =>
+  Boolean(product && (launchProductIdentifiers.has(product.slug) || launchProductIdentifiers.has(product.id)));
+
+export const LAUNCH_CATEGORY_IDS = ['hoodies', 'bottoms'];
+export const LAUNCH_CATEGORY_LABELS = {
+  hoodies: 'Sweatshirts & Hoodies',
+  bottoms: 'Sweatpants',
+};
+export const LAUNCH_CATEGORY_TABS = [
+  { id: 'ALL', label: 'View all' },
+  { id: 'hoodies', label: LAUNCH_CATEGORY_LABELS.hoodies },
+  { id: 'bottoms', label: LAUNCH_CATEGORY_LABELS.bottoms },
+];
+export const LAUNCH_SIZES = ['XS', 'S', 'M', 'L', 'XL'];
+export const LAUNCH_COLORS = [
+  { name: 'Jet', hex: '#111111', label: 'Jet Black' },
+  { name: 'Violet', hex: '#3B1E66', label: 'Violet' },
+  { name: 'Cobalt', hex: '#1035FF', label: 'Cobalt' },
+  { name: 'Ash', hex: '#8C8C8C', label: 'Ash Grey' },
 ];
 
 // In-memory cache
@@ -168,7 +157,10 @@ let _cachedProducts = fallbackProducts.filter(isProductActive);
 let _cachedCollections = [...fallbackCollections];
 let _cachedCategories = fallbackCategories.filter(isCategoryActive);
 let _cachedContent = null;
+let _hasLiveCollections = false;
 const _subscribers = new Set();
+
+const launchCollections = fallbackCollections;
 
 // Try to hydrate from localStorage if available
 try {
@@ -192,13 +184,12 @@ try {
 } catch {}
 
 const notifySubscribers = () => {
-  const activeProds = _cachedProducts.filter(isProductActive);
   _subscribers.forEach((fn) => {
     try {
       fn({
-        products: activeProds,
-        collections: _cachedCollections,
-        categories: _cachedCategories,
+        products: getProducts(),
+        collections: getCollections(),
+        categories: getCategories(),
         content: _cachedContent,
       });
     } catch (err) {
@@ -249,6 +240,7 @@ export const refreshCatalog = async () => {
       const data = await colRes.value.json();
       if (Array.isArray(data.collections) && data.collections.length > 0) {
         _cachedCollections = data.collections;
+        _hasLiveCollections = true;
         changed = true;
       }
     }
@@ -289,14 +281,17 @@ if (typeof window !== 'undefined') {
 
 // ── SYNCHRONOUS GETTERS (PRESERVED APIS) ──────────────────────────────────────
 
-export const getProducts = () => _cachedProducts.filter(isProductActive);
+export const getProducts = () =>
+  _cachedProducts
+    .filter((product) => isProductActive(product) && isLaunchProduct(product))
+    .sort((a, b) => (launchProductOrder.get(a.slug) ?? Infinity) - (launchProductOrder.get(b.slug) ?? Infinity));
 
 export const getProductBySlug = (slug) => {
   if (!slug || _archivedSlugs.has(slug)) return null;
-  const live = _cachedProducts.find((p) => (p.slug === slug || p.id === slug) && isProductActive(p));
+  const live = getProducts().find((p) => (p.slug === slug || p.id === slug));
   if (live) return live;
   const fallback = fallbackProducts.find((p) => (p.slug === slug || p.id === slug) && isProductActive(p));
-  if (fallback && !_archivedSlugs.has(fallback.slug) && !_archivedSlugs.has(fallback.id)) {
+  if (fallback && isLaunchProduct(fallback) && !_archivedSlugs.has(fallback.slug) && !_archivedSlugs.has(fallback.id)) {
     return fallback;
   }
   return null;
@@ -304,20 +299,32 @@ export const getProductBySlug = (slug) => {
 
 export const getListingProducts = (key) => {
   const cfg = defaultListings[key];
-  const activeList = _cachedProducts.filter(isProductActive);
+  const activeList = getProducts();
   if (!cfg) return activeList;
   return activeList.filter(cfg.filter);
 };
 
-export const getNewArrivals = () => _cachedProducts.filter((p) => isProductActive(p) && p.newArrival);
-export const getBestSellers = () => _cachedProducts.filter((p) => isProductActive(p) && p.bestSeller);
-export const getFeatured = () => _cachedProducts.filter((p) => isProductActive(p) && p.featured);
+export const getNewArrivals = () => getProducts();
+export const getBestSellers = () => getProducts().filter((p) => p.bestSeller);
+export const getFeatured = () => getProducts().filter((p) => p.featured);
 
-export const getCollections = () => _cachedCollections;
+export const getCollections = () => {
+  const availableSlugs = new Set(getProducts().map((product) => product.slug));
+  return launchCollections
+    .map((collection) => {
+      const liveCollection = _cachedCollections.find((item) => item.slug === collection.slug);
+      if (_hasLiveCollections && !liveCollection) return null;
+      return {
+        ...collection,
+        image: liveCollection?.image || collection.image,
+        products: collection.products.filter((slug) => availableSlugs.has(slug)),
+      };
+    })
+    .filter((collection) => collection && collection.products.length > 0);
+};
 
 export const getCollectionBySlug = (slug) =>
-  _cachedCollections.find((c) => c.slug === slug) ||
-  fallbackCollections.find((c) => c.slug === slug) ||
+  getCollections().find((collection) => collection.slug === slug) ||
   null;
 
 export const getCollectionProducts = (slug) => {
@@ -329,16 +336,24 @@ export const getCollectionProducts = (slug) => {
     .filter((p) => isProductActive(p));
 };
 
-export const getCategories = () => _cachedCategories;
+export const getCategories = () => {
+  const availableCategories = new Set(getProducts().map((product) => product.category));
+  const activeCategorySlugs = new Set(_cachedCategories.filter(isCategoryActive).map((category) => category.slug));
+  return fallbackCategories.filter(
+    (category) =>
+      isCategoryActive(category) &&
+      activeCategorySlugs.has(category.slug) &&
+      availableCategories.has(category.slug)
+  );
+};
 
 export const getCategoryBySlug = (slug) =>
-  _cachedCategories.find((c) => c.slug === slug) ||
-  fallbackCategories.find((c) => c.slug === slug) ||
+  getCategories().find((c) => c.slug === slug) ||
   null;
 
 export const getRelatedProducts = (product, count = 4) => {
   if (!product) return [];
-  const activeList = _cachedProducts.filter(isProductActive);
+  const activeList = getProducts();
   return activeList
     .filter((p) => p.id !== product.id && p.category === product.category)
     .concat(activeList.filter((p) => p.id !== product.id && p.category !== product.category))
@@ -348,9 +363,8 @@ export const getRelatedProducts = (product, count = 4) => {
 export const searchProducts = (query) => {
   const q = (query || '').trim().toLowerCase();
   if (!q) return [];
-  return _cachedProducts.filter(
+  return getProducts().filter(
     (p) =>
-      isProductActive(p) &&
       ((p.name || '').toLowerCase().includes(q) ||
         (p.category || '').toLowerCase().includes(q) ||
         (p.desc || '').toLowerCase().includes(q) ||
@@ -379,7 +393,7 @@ export function useLiveCatalog() {
 
   useEffect(() => {
     const unsub = subscribeCatalog(({ products: newProds, collections: newCols, categories: newCats }) => {
-      setProducts(newProds.filter(isProductActive));
+      setProducts(newProds.filter((product) => isProductActive(product) && isLaunchProduct(product)));
       setCollections([...newCols]);
       if (Array.isArray(newCats)) setCategories([...newCats]);
     });

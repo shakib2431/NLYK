@@ -4,11 +4,13 @@ import { X, Minus, Plus, Trash2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { useStore } from '@/context/StoreContext';
-import { formatINR, FREE_SHIPPING_THRESHOLD, products } from '@/data/storeData';
+import { formatINR, FREE_SHIPPING_THRESHOLD } from '@/data/storeData';
+import { useLiveCatalog } from '@/services/catalog';
 import SafeImg from '@/components/SafeImg';
 
 export default function CartDrawer() {
   const { setCartOpen, cart, cartSubtotal, updateQty, removeFromCart, addToCart } = useStore();
+  const { products } = useLiveCatalog();
 
   const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - cartSubtotal);
   const progress = Math.min(100, (cartSubtotal / FREE_SHIPPING_THRESHOLD) * 100);
@@ -21,7 +23,7 @@ export default function CartDrawer() {
         p.stock > 0 &&
         !cart.some((item) => item.slug === p.slug)
     );
-  }, [cart]);
+  }, [cart, products]);
 
   const handleAddAccessory = (acc) => {
     const defaultSize = acc.sizes?.[0] || 'OS';
@@ -196,8 +198,8 @@ export default function CartDrawer() {
             </Link>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               {[
-                { label: 'TEES', to: '/tees' },
-                { label: 'HOODIES', to: '/hoodies' },
+                { label: 'SWEATSHIRTS & HOODIES', to: '/hoodies' },
+                { label: 'SWEATPANTS', to: '/bottoms' },
                 { label: 'COLLECTIONS', to: '/collections' },
               ].map((c) => (
                 <Link

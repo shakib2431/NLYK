@@ -10,11 +10,7 @@ import MegaMenu from '@/components/MegaMenu';
 const desktopNav = [
   { label: 'NEW IN', to: '/new-arrivals', megaKey: 'NEW IN' },
   { label: 'COLLECTIONS', to: '/collections', megaKey: 'COLLECTIONS' },
-  { label: 'CATEGORIES', to: '/collections', megaKey: 'CATEGORIES' },
-  { label: 'MEN', to: '/men', megaKey: 'MEN' },
-  { label: 'WOMEN', to: '/women', megaKey: 'WOMEN' },
-  { label: 'CLUB', to: '/club' },
-  { label: 'CUSTOM', to: '/custom-design' },
+  { label: 'SHOP', to: '/all', megaKey: 'CATEGORIES' },
 ];
 
 export default function Header() {
@@ -76,13 +72,12 @@ export default function Header() {
       <header
         className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
           scrolled || activeMegaMenu
-            ? 'bg-white border-line shadow-[0_2px_10px_rgba(0,0,0,0.04)]'
-            : 'bg-white/95 border-transparent'
+            ? 'bg-paper border-line shadow-[0_2px_10px_rgba(23,22,20,0.05)]'
+            : 'bg-paper/95 border-transparent'
         }`}
-        style={{ backgroundColor: '#FFFFFF' }}
         data-testid="site-header"
       >
-        <div className="mx-auto max-w-[1600px] px-4 md:px-8 h-14 md:h-16 flex items-center justify-between gap-4">
+        <div className="relative mx-auto max-w-[1600px] px-4 md:px-8 h-14 md:h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <button
               data-testid="mobile-menu-btn"
@@ -93,7 +88,12 @@ export default function Header() {
               <Menu size={20} strokeWidth={1.5} />
             </button>
 
-            <Link to="/" data-testid="logo-link" className="flex items-center shrink-0" aria-label="NALAYAK Home">
+            <Link
+              to="/"
+              data-testid="logo-link"
+              className="absolute left-1/2 -translate-x-1/2 flex items-center shrink-0 lg:static lg:translate-x-0"
+              aria-label="NALAYAK Home"
+            >
               <img
                 src="/NALayak%20Compass%20Gothic%20Logo.png"
                 alt="NALAYAK"

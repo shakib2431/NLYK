@@ -15,7 +15,7 @@ function CardFace({ member }) {
     >
       <div
         className="absolute inset-0 opacity-[0.06]"
-        style={{ backgroundImage: 'repeating-linear-gradient(45deg, #F7F7F5 0 1px, transparent 1px 9px)' }}
+        style={{ backgroundImage: 'repeating-linear-gradient(45deg, #F3F0E8 0 1px, transparent 1px 9px)' }}
         aria-hidden="true"
       />
       <div className="absolute inset-4 border border-paper/25" aria-hidden="true" />
@@ -71,24 +71,24 @@ export default function FoundingCard() {
     canvas.width = 1080;
     canvas.height = 1440;
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#0A0A0A';
+    ctx.fillStyle = '#171614';
     ctx.fillRect(0, 0, 1080, 1440);
-    ctx.strokeStyle = 'rgba(247,247,245,0.25)';
+    ctx.strokeStyle = 'rgba(243,240,232,0.25)';
     ctx.lineWidth = 2;
     ctx.strokeRect(48, 48, 984, 1344);
-    ctx.fillStyle = '#F7F7F5';
+    ctx.fillStyle = '#F3F0E8';
     ctx.textBaseline = 'alphabetic';
     ctx.font = '800 88px "Cabinet Grotesk", sans-serif';
     ctx.fillText('NALAYAK', 110, 200);
     ctx.font = '500 30px Switzer, sans-serif';
-    ctx.fillStyle = 'rgba(247,247,245,0.6)';
+    ctx.fillStyle = 'rgba(243,240,232,0.6)';
     if ('letterSpacing' in ctx) ctx.letterSpacing = '10px';
     ctx.fillText('FOUNDING MEMBER', 110, 780);
     ctx.font = '900 220px "Cabinet Grotesk", sans-serif';
-    ctx.fillStyle = '#F7F7F5';
+    ctx.fillStyle = '#F3F0E8';
     ctx.fillText(formatMemberNo(member.foundingNumber), 100, 1030);
     ctx.font = '500 34px Switzer, sans-serif';
-    ctx.fillStyle = 'rgba(247,247,245,0.75)';
+    ctx.fillStyle = 'rgba(243,240,232,0.75)';
     ctx.fillText(`MEMBER SINCE ${member.since}`, 110, 1300);
     ctx.textAlign = 'right';
     ctx.fillText('FIRST IN. ALWAYS IN.', 970, 1300);

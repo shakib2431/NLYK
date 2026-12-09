@@ -13,6 +13,7 @@ export default function AdvanceFilterDrawer({
   selectedCategories = [],
   onToggleCategory,
   allCategories = ['tees', 'shirts', 'hoodies', 'bottoms', 'accessories'],
+  categoryLabels = {},
   selectedColors = [],
   onToggleColor,
   allColors = [
@@ -198,7 +199,7 @@ export default function AdvanceFilterDrawer({
                             : 'bg-neutral-100 text-ink/80 hover:bg-neutral-200'
                         }`}
                       >
-                        {cat}
+                        {categoryLabels[cat] || cat}
                       </button>
                     );
                   })}

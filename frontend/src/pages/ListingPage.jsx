@@ -5,7 +5,16 @@ import SafeImg from '@/components/SafeImg';
 import ProductCard from '@/components/ProductCard';
 import { Reveal } from '@/components/Reveal';
 import AdvanceFilterDrawer from '@/components/AdvanceFilterDrawer';
-import { getListingProducts, sortProducts, useLiveCatalog } from '@/services/catalog';
+import {
+  getListingProducts,
+  LAUNCH_CATEGORY_IDS,
+  LAUNCH_CATEGORY_LABELS,
+  LAUNCH_CATEGORY_TABS,
+  LAUNCH_COLORS,
+  LAUNCH_SIZES,
+  sortProducts,
+  useLiveCatalog,
+} from '@/services/catalog';
 import { listings, formatINR } from '@/data/storeData';
 import { useSeo } from '@/hooks/useSeo';
 
@@ -25,31 +34,9 @@ const PRICE_RANGES = [
   { label: 'ABOVE ₹2,000', test: (p) => p.price > 2000 },
 ];
 
-const CATEGORIES = ['tees', 'shirts', 'hoodies', 'bottoms', 'accessories'];
-const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'OS', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'];
-
-// Direct solid colors only (no color hues or shade clusters)
-const ALL_COLORS = [
-  { name: 'Jet', hex: '#111111', label: 'Jet Black' },
-  { name: 'Chalk', hex: '#F4F1EA', label: 'Chalk White' },
-  { name: 'Ash', hex: '#8C8C8C', label: 'Ash Grey' },
-  { name: 'Cobalt', hex: '#1035FF', label: 'Electric Cobalt' },
-  { name: 'Crimson', hex: '#B80C2A', label: 'Cherry Crimson' },
-  { name: 'Haldi', hex: '#E69500', label: 'Haldi Amber' },
-  { name: 'Forest', hex: '#143822', label: 'Tactical Forest' },
-  { name: 'Terracotta', hex: '#C85A32', label: 'Terracotta' },
-  { name: 'Olive', hex: '#4A5340', label: 'Olive' },
-  { name: 'Maroon', hex: '#5C2E2E', label: 'Maroon' },
-];
-
-const CATEGORY_TABS = [
-  { id: 'ALL', label: 'View all' },
-  { id: 'tees', label: 'T-shirts' },
-  { id: 'shirts', label: 'Shirts' },
-  { id: 'hoodies', label: 'Hoodies' },
-  { id: 'bottoms', label: 'Pants & Cargos' },
-  { id: 'accessories', label: 'Accessories' },
-];
+const CATEGORIES = LAUNCH_CATEGORY_IDS;
+const ALL_SIZES = LAUNCH_SIZES;
+const ALL_COLORS = LAUNCH_COLORS;
 
 export default function ListingPage({ listingKey }) {
   const cfg = listings[listingKey];
@@ -108,14 +95,14 @@ export default function ListingPage({ listingKey }) {
     }
 
     const result = [];
-    const categoryOrder = ['tees', 'shirts', 'hoodies', 'bottoms', 'accessories'];
+    const categoryOrder = LAUNCH_CATEGORY_IDS;
 
     categoryOrder.forEach((cat) => {
       const catProducts = filtered.filter((p) => p.category.toLowerCase() === cat);
       if (catProducts.length > 0) {
         result.push({
           type: 'marker',
-          title: cat.toUpperCase(),
+          title: LAUNCH_CATEGORY_LABELS[cat] || cat.toUpperCase(),
           id: `marker-${cat}`,
         });
         catProducts.forEach((p) => {
@@ -163,7 +150,7 @@ export default function ListingPage({ listingKey }) {
     <main data-testid={`listing-${listingKey}`} className="min-h-screen bg-paper">
       {/* Campaign Hero Banner (New In, Men, Women) */}
       {cfg?.hero ? (
-        <section className="relative w-full h-[52vh] sm:h-[60vh] md:h-[68vh] min-h-[440px] max-h-[720px] bg-ink overflow-hidden select-none">
+        <section className="relative w-full h-[42vh] sm:h-[46vh] md:h-[48vh] min-h-[320px] max-h-[560px] bg-ink overflow-hidden select-none">
           <SafeImg
             id={cfg.hero.image}
             w={2400}
@@ -187,8 +174,8 @@ export default function ListingPage({ listingKey }) {
               </nav>
 
               {cfg.hero.badge && (
-                <div className="inline-flex items-center gap-2 border border-paper/30 bg-black/40 backdrop-blur-md px-3.5 py-1 rounded-full text-[10px] font-mono tracking-widest text-paper/90 uppercase">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <div className="inline-flex items-center gap-2 border border-paper/30 bg-ink/60 px-3.5 py-1 text-[10px] font-mono tracking-widest text-paper/90 uppercase">
+                  <span className="w-1.5 h-1.5 bg-rust" />
                   {cfg.hero.badge}
                 </div>
               )}
@@ -203,7 +190,7 @@ export default function ListingPage({ listingKey }) {
                     {cfg.hero.tagline}
                   </p>
                 )}
-                <h1 className="font-display font-black uppercase tracking-tighter leading-[0.88] text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-paper drop-shadow-sm">
+                <h1 className="font-display font-black uppercase tracking-tight leading-[0.98] text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-paper drop-shadow-sm">
                   {cfg.hero.headline || cfg.title}
                 </h1>
                 {cfg.hero.subhead && (
@@ -217,7 +204,7 @@ export default function ListingPage({ listingKey }) {
                   <button
                     type="button"
                     onClick={scrollToCatalog}
-                    className="group inline-flex items-center gap-3 bg-paper text-ink px-8 py-3.5 text-xs tracking-[0.25em] font-bold uppercase rounded-full hover:bg-neutral-200 transition-all cursor-pointer shadow-xl active:scale-95"
+                    className="group inline-flex items-center gap-3 bg-paper text-ink px-8 py-3.5 text-xs tracking-[0.25em] font-bold uppercase hover:bg-neutral-200 transition-colors cursor-pointer active:scale-[0.99]"
                   >
                     <span>{cfg.hero.cta || 'EXPLORE CATALOG'}</span>
                     <svg
@@ -281,10 +268,10 @@ export default function ListingPage({ listingKey }) {
                       setCats([pill.category]);
                     }
                   }}
-                  className={`rounded-full px-4 sm:px-5 py-2 text-xs font-semibold tracking-wider whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                  className={`px-4 sm:px-5 py-2 text-xs font-semibold tracking-wider whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                     isSelected
                       ? 'bg-ink text-paper shadow-sm ring-1 ring-ink'
-                      : 'bg-white border border-neutral-300 text-ink/80 hover:border-ink hover:text-ink hover:bg-neutral-50'
+                      : 'bg-white border border-line text-ink/80 hover:border-ink hover:text-ink hover:bg-neutral-50'
                   }`}
                 >
                   {pill.label}
@@ -321,10 +308,10 @@ export default function ListingPage({ listingKey }) {
               data-testid="toggle-dense-view-btn"
               onClick={() => setDenseView(!denseView)}
               title={denseView ? 'Switch to Editorial View' : 'Show Everything · Dense Atelier View'}
-              className={`relative flex items-center justify-center h-9 w-9 rounded-full border transition-all duration-300 cursor-pointer ${
+              className={`relative flex items-center justify-center h-9 w-9 border transition-colors duration-300 cursor-pointer ${
                 denseView
                   ? 'bg-ink text-paper border-ink shadow-md scale-105'
-                  : 'bg-white text-ink border-neutral-300 hover:border-ink hover:bg-neutral-50 shadow-sm'
+                  : 'bg-white text-ink border-line hover:border-ink hover:bg-neutral-50'
               }`}
               aria-pressed={denseView}
               aria-label="Toggle Show Everything Dense View"
@@ -342,7 +329,7 @@ export default function ListingPage({ listingKey }) {
                 <path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" />
               </svg>
               {denseView && (
-                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-rust" />
               )}
             </button>
 
@@ -350,7 +337,7 @@ export default function ListingPage({ listingKey }) {
             <button
               data-testid="filter-drawer-btn"
               onClick={() => setDrawerOpen(true)}
-              className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase border border-neutral-300 bg-white hover:border-ink hover:bg-neutral-50 px-4 py-2 rounded-full shadow-sm transition-all cursor-pointer"
+              className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase border border-line bg-white hover:border-ink hover:bg-neutral-50 px-4 py-2 transition-colors cursor-pointer"
             >
               <SlidersHorizontal size={13} strokeWidth={2} />
               <span>Advance Filters</span>
@@ -366,7 +353,7 @@ export default function ListingPage({ listingKey }) {
       {/* Horizontal Category Quick Tabs (Revealed in Dense View or Quick Filter) */}
       {denseView && (
         <div className="mt-5 flex items-center gap-2 overflow-x-auto no-scrollbar py-2">
-          {CATEGORY_TABS.map((tab) => {
+          {LAUNCH_CATEGORY_TABS.map((tab) => {
             const isActive = activeCategoryTab === tab.id;
             return (
               <button
@@ -498,6 +485,7 @@ export default function ListingPage({ listingKey }) {
         selectedCategories={cats}
         onToggleCategory={(c) => toggle(cats, setCats, c)}
         allCategories={CATEGORIES}
+        categoryLabels={LAUNCH_CATEGORY_LABELS}
         selectedColors={colors}
         onToggleColor={(c) => toggle(colors, setColors, c)}
         allColors={ALL_COLORS}

@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 // Single editable configuration array for the top announcement ticker.
 // Note: 8-hour dispatch is intentionally omitted because store shipping policy
 // states a 48-hour dispatch window (InfoPages.jsx).
@@ -53,19 +55,29 @@ function MarqueeSequence({ ariaHidden = false }) {
  * Seamless CSS-driven luxury streetwear announcement ticker.
  */
 export default function AnnouncementMarquee() {
+  const [paused, setPaused] = useState(false);
   if (!ANNOUNCEMENT_ITEMS.length) return null;
 
   return (
     <div
-      className="nlyk-marquee-viewport w-full h-[34px] md:h-[36px] bg-[#111111] text-[#FFFFFF] overflow-hidden flex items-center font-sans font-semibold uppercase text-[11px] md:text-[11.5px] leading-none tracking-[1.8px] select-none"
+      className="nlyk-marquee-viewport relative w-full h-[34px] md:h-[36px] bg-ink text-paper overflow-hidden flex items-center font-sans font-semibold uppercase text-[11px] md:text-[11.5px] leading-none tracking-[1.8px] select-none"
       data-testid="announcement-bar"
       role="region"
       aria-label="Brand announcements"
     >
-      <div className="nlyk-marquee-track flex items-center w-max">
+      <div className={`nlyk-marquee-track flex items-center w-max${paused ? ' is-paused' : ''}`}>
         <MarqueeSequence />
         <MarqueeSequence ariaHidden />
       </div>
+      <button
+        type="button"
+        className="absolute right-0 z-10 h-full bg-ink px-3 text-[9px] tracking-[0.12em] text-paper/80 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-paper"
+        aria-label={paused ? 'Resume announcements' : 'Pause announcements'}
+        aria-pressed={paused}
+        onClick={() => setPaused((current) => !current)}
+      >
+        {paused ? 'PLAY' : 'PAUSE'}
+      </button>
     </div>
   );
 }

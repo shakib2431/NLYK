@@ -87,7 +87,7 @@ function Shell() {
         {searchOpen && <SearchOverlay key="search-overlay" />}
       </AnimatePresence>
       <WelcomePopup />
-      <Toaster position="bottom-right" toastOptions={{ style: { borderRadius: 0, background: '#0A0A0A', color: '#F7F7F5', border: '1px solid #0A0A0A' } }} />
+      <Toaster position="bottom-right" toastOptions={{ style: { borderRadius: 0, background: 'var(--brand-ink)', color: 'var(--brand-paper)', border: '1px solid var(--brand-ink)' } }} />
     </div>
   );
 }

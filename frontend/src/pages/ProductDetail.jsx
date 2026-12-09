@@ -136,7 +136,7 @@ export default function ProductDetail() {
       if (product.colors && product.colors.length > 0) {
         setColor(product.colors[0]);
       } else {
-        setColor({ name: 'Standard', hex: '#0a0a0a' });
+        setColor({ name: 'Standard', hex: '#171614' });
       }
       addRecentlyViewed(product.slug);
       if (product.sizes?.length === 1) {

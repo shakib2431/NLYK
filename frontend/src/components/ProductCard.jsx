@@ -23,7 +23,7 @@ export default function ProductCard({ product, priority = false }) {
     : 0;
 
   const quickAdd = (size) => {
-    const color = product.colors?.find((c) => c.name === selectedColor) || product.colors?.[0] || { name: 'Standard', hex: '#000000' };
+    const color = product.colors?.find((c) => c.name === selectedColor) || product.colors?.[0] || { name: 'Standard', hex: '#171614' };
     addToCart(product, size, color, 1, product.colorImages?.[color?.name] || product.images?.[0]);
     toast.success(`${product.name} — added to bag`, { description: `Size ${size} · ${color?.name || 'Standard'}` });
   };
@@ -54,13 +54,13 @@ export default function ProductCard({ product, priority = false }) {
           <span
             className={`absolute top-3 left-3 px-2.5 py-1 text-[9.5px] tracking-[0.2em] font-bold uppercase shadow-sm ${
               product.badge === 'BEST SELLER'
-                ? 'bg-[#FF4400] text-white'
+                ? 'bg-rust text-paper'
                 : product.badge === 'NEW'
-                ? 'bg-[#1035FF] text-white'
+                ? 'bg-charcoal text-paper'
                 : product.badge === 'LIMITED'
-                ? 'bg-[#143822] text-[#E2E8F0]'
+                ? 'bg-ink text-paper'
                 : product.badge === 'SOLD OUT'
-                ? 'bg-[#262626] text-[#A3A3A3]'
+                ? 'bg-charcoal text-paper/75'
                 : 'bg-ink text-paper'
             }`}
           >
@@ -68,7 +68,7 @@ export default function ProductCard({ product, priority = false }) {
           </span>
         )}
         {discount > 0 && !product.badge && (
-          <span className="absolute top-3 left-3 px-2.5 py-1 text-[9.5px] tracking-[0.2em] font-bold uppercase bg-[#B80C2A] text-white shadow-sm">
+          <span className="absolute top-3 left-3 px-2.5 py-1 text-[9.5px] tracking-[0.2em] font-bold uppercase bg-rust text-paper">
             -{discount}%
           </span>
         )}
