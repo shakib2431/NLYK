@@ -111,8 +111,15 @@ export default function Viewer3D({ product, onClose }) {
     >
       <div className="flex items-center justify-between px-4 md:px-8 h-16 border-b border-paper/15 shrink-0">
         <div>
-          <p className="text-[10px] tracking-[0.3em] text-paper/50">360° PRODUCT VIEW</p>
+          <p className="text-[10px] tracking-[0.3em] text-paper/50">
+            {product.conceptPreview ? '360° CONCEPT PREVIEW' : '360° PRODUCT VIEW'}
+          </p>
           <p className="font-display font-bold uppercase tracking-tight text-sm md:text-base">{product.name}</p>
+          {product.conceptPreview && (
+            <p className="mt-0.5 text-[9px] tracking-[0.16em] text-paper/45">
+              BUILT FROM FRONT / BACK ARTWORK · SIDE DETAILS APPROXIMATED
+            </p>
+          )}
         </div>
         <button
           ref={closeRef}
@@ -171,18 +178,25 @@ export default function Viewer3D({ product, onClose }) {
             </span>
           </div>
         ) : (
-          <model-viewer
-            ref={viewerRef}
-            src={product.modelUrl}
-            poster={poster}
-            camera-controls
-            auto-rotate={rotating}
-            field-of-view="30deg"
-            shadow-intensity="1"
-            exposure="1"
-            style={{ width: '100%', height: '100%', background: 'transparent' }}
-            aria-label={`Interactive 3D model of ${product.name}`}
-          />
+          <div className="absolute inset-0">
+            <model-viewer
+              ref={viewerRef}
+              src={product.modelUrl}
+              poster={poster}
+              camera-controls
+              auto-rotate={rotating}
+              field-of-view="30deg"
+              shadow-intensity="1"
+              exposure="1"
+              style={{ width: '100%', height: '100%', background: 'transparent' }}
+              aria-label={`Interactive 3D model of ${product.name}`}
+            />
+            {product.conceptPreview && (
+              <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-ink/70 px-3 py-2 text-[9px] tracking-[0.18em] text-paper/70">
+                CONCEPT MESH · NOT A FIT OR CONSTRUCTION REFERENCE
+              </p>
+            )}
+          </div>
         )}
       </div>
 

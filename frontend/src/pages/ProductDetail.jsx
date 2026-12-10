@@ -13,7 +13,7 @@ import SectionHeader from '@/components/SectionHeader';
 import { Reveal } from '@/components/Reveal';
 import { getProductBySlug, getRelatedProducts, useLiveCatalog } from '@/services/catalog';
 import { getDropState, canPurchase, formatReleaseLabel } from '@/services/membership';
-import { formatINR } from '@/data/storeData';
+import { formatINR, products as fallbackProducts } from '@/data/storeData';
 import { useStore } from '@/context/StoreContext';
 import { useSeo } from '@/hooks/useSeo';
 
@@ -27,10 +27,21 @@ export default function ProductDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { products } = useLiveCatalog();
-  const product = useMemo(
-    () => products.find((p) => p.slug === slug || p.id === slug) || getProductBySlug(slug),
-    [products, slug]
-  );
+  const product = useMemo(() => {
+    const currentProduct = products.find((p) => p.slug === slug || p.id === slug) || getProductBySlug(slug);
+    const conceptProduct = fallbackProducts.find((p) => p.slug === 'crimson-dragon-hoodie');
+    if (!currentProduct || currentProduct.slug !== conceptProduct?.slug || !conceptProduct.conceptPreview) {
+      return currentProduct;
+    }
+
+    const has360Asset = Boolean(
+      currentProduct.modelUrl?.trim() ||
+      (Array.isArray(currentProduct.spinImages) && currentProduct.spinImages.length >= 12)
+    );
+    return has360Asset
+      ? currentProduct
+      : { ...currentProduct, modelUrl: conceptProduct.modelUrl, conceptPreview: true };
+  }, [products, slug]);
   const { addToCart, wishlist, toggleWishlist, addRecentlyViewed, recentlyViewedProducts, member, dropAlerts, toggleDropAlert, cartOpen, setCartOpen } = useStore();
 
   const [imgIndex, setImgIndex] = useState(0);
@@ -320,7 +331,7 @@ export default function ProductDetail() {
               onClick={() => setShow3D(true)}
               className="mt-3 w-full flex items-center justify-center gap-2 rounded-xl border border-white/20 py-3 text-[11px] tracking-[0.25em] font-medium text-paper/85 hover:bg-paper hover:text-ink transition-colors duration-300"
             >
-              <RotateCw size={14} strokeWidth={1.5} /> VIEW 360°
+              <RotateCw size={14} strokeWidth={1.5} /> {product.conceptPreview ? 'VIEW 360° CONCEPT' : 'VIEW 360°'}
             </button>
           )}
         </div>

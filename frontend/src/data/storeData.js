@@ -130,6 +130,8 @@ export const products = [
     price: 2899, compareAt: 3499, category: 'hoodies', gender: 'unisex',
     desc: 'Heavyweight 450 GSM boxy fleece hoodie featuring a crimson dragon front wrap, cracked-scale sleeves, hood and kangaroo pocket with NAलAYAK branding, plus a zippered dragon-eye centerpiece on the back.',
     images: ['/products/crimson-dragon-hoodie-front.jpg', '/products/crimson-dragon-hoodie-back.jpg'],
+    modelUrl: '/models/crimson-dragon-hoodie-concept.gltf',
+    conceptPreview: true,
     sizes: APPAREL_SIZES, colors: [JET], badge: 'NEW',
     stock: 25, newArrival: true, bestSeller: true, featured: true,
     clubEarlyAccess: false,
