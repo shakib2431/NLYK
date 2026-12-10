@@ -186,9 +186,10 @@ export default function Viewer3D({ product, onClose }) {
               camera-controls
               auto-rotate={rotating}
               field-of-view="30deg"
+              touch-action="none"
               shadow-intensity="1"
               exposure="1"
-              style={{ width: '100%', height: '100%', background: 'transparent' }}
+              style={{ width: '100%', height: '100%', background: 'transparent', touchAction: 'none' }}
               aria-label={`Interactive 3D model of ${product.name}`}
             />
             {product.conceptPreview && (
@@ -214,8 +215,13 @@ export default function Viewer3D({ product, onClose }) {
           <button data-testid="viewer-3d-zoom-out" onClick={() => setFov(5)} aria-label="Zoom out" className="text-paper/50 hover:text-paper transition-colors">
             <ZoomOut size={16} strokeWidth={1.5} />
           </button>
-          <span className="text-[11px] tracking-[0.25em] text-paper/50 hidden sm:inline">
-            {spinImages.length ? 'DRAG TO ROTATE' : 'DRAG · PINCH · SCROLL'}
+          <span className="text-[9px] md:text-[11px] tracking-[0.16em] md:tracking-[0.25em] text-paper/50">
+            {spinImages.length ? 'DRAG TO ROTATE' : (
+              <>
+                <span className="sm:hidden">SWIPE TO ROTATE</span>
+                <span className="hidden sm:inline">DRAG · PINCH · SCROLL</span>
+              </>
+            )}
           </span>
           <button data-testid="viewer-3d-zoom-in" onClick={() => setFov(-5)} aria-label="Zoom in" className="text-paper/50 hover:text-paper transition-colors">
             <ZoomIn size={16} strokeWidth={1.5} />
