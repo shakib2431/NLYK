@@ -2,7 +2,7 @@ const fs = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
 const puppeteer = require('puppeteer');
-const chromium = process.platform === 'linux' ? require('@sparticuz/chromium') : null;
+const chromium = process.platform === 'linux' ? require('@sparticuz/chromium').default : null;
 const readStoreData = require('./read-store-data.cjs');
 
 const buildDir = path.resolve(__dirname, '../build');
