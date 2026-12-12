@@ -3,6 +3,8 @@ const path = require('node:path');
 const sharp = require('sharp');
 const readStoreData = require('./read-store-data.cjs');
 
+sharp.concurrency(1);
+
 const publicDir = path.resolve(__dirname, '../public');
 const outputDir = path.join(publicDir, 'image-variants');
 const manifestPath = path.resolve(__dirname, '../src/data/imageManifest.json');
@@ -214,15 +216,29 @@ async function createSocialImages() {
   }
 }
 
+async function mapWithConcurrency(items, concurrency, mapper) {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+  const workers = Array.from(
+    { length: Math.min(concurrency, items.length) },
+    async () => {
+      while (nextIndex < items.length) {
+        const index = nextIndex;
+        nextIndex += 1;
+        results[index] = await mapper(items[index]);
+      }
+    }
+  );
+  await Promise.all(workers);
+  return results;
+}
+
 async function main() {
   await fs.rm(outputDir, { recursive: true, force: true });
   await fs.mkdir(outputDir, { recursive: true });
   await createBrandMarks();
-  const images = {};
-  for (const file of await collectImages()) {
-    const [url, variants] = await writeVariants(file);
-    images[url] = variants;
-  }
+  const imageEntries = await mapWithConcurrency(await collectImages(), 2, writeVariants);
+  const images = Object.fromEntries(imageEntries);
   await fs.writeFile(manifestPath, `${JSON.stringify({ images }, null, 2)}\n`);
   await createSocialImages();
   console.log(`Optimized ${Object.keys(images).length} storefront images.`);
