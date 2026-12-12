@@ -2,6 +2,7 @@ const fs = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
 const puppeteer = require('puppeteer');
+const chromium = process.platform === 'linux' ? require('@sparticuz/chromium') : null;
 const readStoreData = require('./read-store-data.cjs');
 
 const buildDir = path.resolve(__dirname, '../build');
@@ -193,10 +194,20 @@ async function main() {
   const origin = `http://127.0.0.1:${address.port}`;
   let browser;
   try {
-    browser = await puppeteer.launch({
-      headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
-    });
+    const launchOptions = chromium
+      ? {
+          args: await puppeteer.defaultArgs({
+            args: chromium.args,
+            headless: 'shell',
+          }),
+          executablePath: await chromium.executablePath(),
+          headless: 'shell',
+        }
+      : {
+          headless: true,
+          args: ['--no-sandbox', '--disable-setuid-sandbox'],
+        };
+    browser = await puppeteer.launch(launchOptions);
     const page = await browser.newPage();
     await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
     page.on('pageerror', (error) => console.error('Prerender browser error:', error.message));
