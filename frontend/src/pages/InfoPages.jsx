@@ -22,11 +22,17 @@ function Faq({ q, a, testId }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="border-b border-line">
-      <button onClick={() => setOpen(!open)} data-testid={testId} className="w-full flex items-center justify-between py-5 text-left font-medium text-sm md:text-base">
+      <button
+        onClick={() => setOpen(!open)}
+        data-testid={testId}
+        aria-expanded={open}
+        aria-controls={`${testId}-answer`}
+        className="w-full flex min-h-11 items-center justify-between py-5 text-left font-medium text-sm md:text-base"
+      >
         {q}
         <ChevronDown size={16} className={`shrink-0 ml-4 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
       </button>
-      {open && <p className="pb-5 text-sm text-ink/70 leading-relaxed">{a}</p>}
+      <p id={`${testId}-answer`} hidden={!open} className="pb-5 text-sm text-ink/70 leading-relaxed">{a}</p>
     </div>
   );
 }
@@ -578,7 +584,11 @@ export function Contact() {
 }
 
 export function SizeGuide() {
-  useSeo('Size Guide', 'Nalayak size guide.');
+  useSeo(
+    'Size Guide',
+    'Check NALAYAK relaxed-fit garment measurements for chest, waist and length before choosing your streetwear size.',
+    { breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Size Guide', path: '/size-guide' }] }
+  );
   const rows = [
     ['XS', '36"', '26"', '25.5"'],
     ['S', '38"', '28"', '26"'],
@@ -615,7 +625,11 @@ export function SizeGuide() {
 }
 
 export function Shipping() {
-  useSeo('Shipping', 'Nalayak shipping policy.');
+  useSeo(
+    'Shipping',
+    'NALAYAK ships across India. Get free shipping over ₹999, or pay ₹99 below that. See dispatch and delivery timelines.',
+    { breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Shipping', path: '/shipping' }] }
+  );
   return (
     <PageShell kicker="LOGISTICS" title="SHIPPING" testId="shipping-page">
       <p><span className="font-medium text-ink">Free shipping</span> on all orders above ₹999. Below that, a flat ₹99 — someone has to pay the courier, and we'd rather it be you on small orders.</p>
@@ -627,7 +641,11 @@ export function Shipping() {
 }
 
 export function Returns() {
-  useSeo('Returns', 'Nalayak returns policy.');
+  useSeo(
+    'Returns',
+    'Read the NALAYAK returns and exchange policy, including the 7-day window, item conditions and refund timelines.',
+    { breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Returns', path: '/returns' }] }
+  );
   return (
     <PageShell kicker="NO DRAMA" title="RETURNS" testId="returns-page">
       <p>You get <span className="font-medium text-ink">7 days</span> from delivery to change your mind. Items must be unused, unwashed, and tagged — if it smells like the party, it's yours.</p>
@@ -639,7 +657,6 @@ export function Returns() {
 }
 
 export function FaqPage() {
-  useSeo('FAQ', 'Frequently asked questions.');
   const faqs = [
     ['Are your clothes actually good quality?', 'Offensively so. 240–400 GSM fabrics, reinforced stitching, prints that survive both washes and opinions. Quality is the baseline; the attitude is the product.'],
     ['When do new drops happen?', 'Roughly once a month, in small runs. Join the newsletter or find out from someone better dressed than you.'],
@@ -647,7 +664,28 @@ export function FaqPage() {
     ['Where do you ship?', 'All over India right now. International shipping is in the works.'],
     ['What does Nalayak even mean?', 'Look it up. Then buy the tee anyway.'],
     ['Can I return a limited drop?', 'No. Limited drops are final sale. Commitment issues are not a return reason.'],
+    ['How much does shipping cost?', 'Shipping is free on orders above ₹999. Orders below ₹999 have a flat ₹99 shipping charge.'],
+    ['How long does delivery take?', 'Orders dispatch within 48 hours. Metro cities usually receive orders in 2–4 working days; other destinations in India take 4–7 working days.'],
+    ['What is the returns window?', 'You have 7 days from delivery to request a return. Items must be unused, unwashed and tagged. Refunds take 5–7 working days after the item is received.'],
+    ['How do I choose my size?', 'The size guide lists garment measurements for chest, waist and length. NALAYAK fits are relaxed; size down for a closer fit.'],
+    ['Is NALAYAK membership free?', 'Yes. Membership is free and gives members access to drops and perks.'],
   ];
+  useSeo(
+    'FAQ',
+    'Answers about NALAYAK shipping, returns, sizing, streetwear drops and free membership.',
+    {
+      schema: {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map(([question, answer]) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+      },
+      breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq' }],
+    }
+  );
   return (
     <PageShell kicker="ANSWERS" title="FAQ" testId="faq-page">
       <div className="border-t border-line">

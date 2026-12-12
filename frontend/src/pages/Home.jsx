@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { toast } from 'sonner';
 import SafeImg from '@/components/SafeImg';
+import ResponsiveImage from '@/components/ResponsiveImage';
 import ProductCard from '@/components/ProductCard';
 import SectionHeader from '@/components/SectionHeader';
 import { Reveal } from '@/components/Reveal';
 import { useLiveCatalog } from '@/services/catalog';
 import {
-  hero, manifesto, campaign, story, newsletter, categoryTiles, customDesign, formatINR, img,
+  manifesto, campaign, story, newsletter, categoryTiles, customDesign, formatINR, img,
 } from '@/data/storeData';
 import CustomerReviews from '@/components/CustomerReviews';
 import { useSeo } from '@/hooks/useSeo';
@@ -18,31 +19,25 @@ function StandardHero() {
   const reduceMotion = useReducedMotion();
   const slides = [
     {
-      desktop: '/hero/hero-everyday-nalayak.jpg',
-      mobile: '/hero/hero-everyday-nalayak.jpg',
-      kicker: hero.kicker,
-      lines: hero.lines,
-      copy: hero.copy,
-      primary: hero.primary,
-      secondary: hero.secondary,
+      desktop: '/hero/nalayak-hero-01-shadow.png',
+      mobile: '/hero/nalayak-hero-01-shadow-mobile.jpg',
+      kicker: 'NALAYAK / AW26',
+      lines: ['NOT FOR', 'EVERYONE.'],
+      primary: { label: 'SHOP NOW', to: '/new-arrivals' },
     },
     {
-      desktop: '/hero/hero-chaos-edit.jpg',
-      mobile: '/hero/hero-chaos-edit.jpg',
-      kicker: 'BUILT DIFFERENT / WORN DIFFERENT',
+      desktop: '/hero/nalayak-hero-02-industrial.png',
+      mobile: '/hero/nalayak-hero-02-industrial-mobile.jpg',
+      kicker: 'THE NEW DROP',
       lines: ['THE WRONG', 'CROWD.'],
-      copy: 'Statement pieces for people who were never interested in blending in.',
-      primary: { label: 'SHOP THE FULL RACK', to: '/all' },
-      secondary: { label: 'EXPLORE COLLECTIONS', to: '/collections' },
+      primary: { label: 'SHOP NOW', to: '/collections' },
     },
     {
-      desktop: '/hero/hero-after-hours.jpg',
-      mobile: '/hero/hero-after-hours.jpg',
-      kicker: 'YOUR STYLE / YOUR RULES',
-      lines: ['WEAR IT', 'WRONG.'],
-      copy: 'Streetwear for making your own rules and taking up your own space.',
-      primary: { label: 'SHOP NEW ARRIVALS', to: '/new-arrivals' },
-      secondary: { label: 'MEET THE ATELIER', to: '/about' },
+      desktop: '/hero/nalayak-hero-03-spotlight.png',
+      mobile: '/hero/nalayak-hero-03-spotlight-mobile.png',
+      kicker: 'MADE TO STAND OUT',
+      lines: ['OWN YOUR', 'OUTCAST.'],
+      primary: { label: 'SHOP NOW', to: '/all' },
     },
   ];
   const activeSlide = slides[activeIndex];
@@ -63,52 +58,42 @@ function StandardHero() {
       aria-label="Featured collections"
     >
       {slides.map((slide, index) => (
-        <picture
+        <div
           key={slide.desktop}
           className={`absolute inset-0 -z-20 transition-opacity duration-700 ${
             index === activeIndex ? 'opacity-100' : 'opacity-0'
           }`}
           aria-hidden="true"
         >
-          <source media="(max-width: 767px)" srcSet={slide.mobile} />
-          <img
+          <ResponsiveImage
             src={slide.desktop}
+            mobileSrc={slide.mobile}
             alt=""
             loading={index === 0 ? 'eager' : 'lazy'}
             fetchPriority={index === 0 ? 'high' : 'auto'}
+            sizes="100vw"
             className="h-full min-h-[min(70svh,720px)] w-full object-cover object-center saturate-[0.82]"
           />
-        </picture>
+        </div>
       ))}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/75 via-ink/30 to-ink/5 md:from-ink/70 md:via-ink/15" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent md:bg-gradient-to-l md:from-ink/80 md:via-ink/35 md:to-transparent" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/35 via-transparent to-ink/10" />
-      <div className="mx-auto flex min-h-[min(70svh,720px)] max-w-[1600px] items-end px-5 pb-12 pt-16 sm:px-8 sm:pb-16 md:items-end md:px-12 md:pb-20 md:pt-24">
-        <div key={activeIndex} className={`max-w-3xl ${reduceMotion ? '' : 'animate-in fade-in duration-500'}`}>
-          <p className="mb-4 text-[10px] font-semibold tracking-[0.22em] text-paper/85 sm:text-xs">
+      <div className="mx-auto flex min-h-[min(70svh,720px)] max-w-[1600px] items-end px-5 pb-24 pt-16 sm:px-8 sm:pb-24 md:px-12 md:pb-28 md:pt-24">
+        <div key={activeIndex} className={`w-full max-w-3xl md:ml-auto md:text-right ${reduceMotion ? '' : 'animate-in fade-in duration-500'}`}>
+          <p className="mb-3 text-[10px] font-semibold tracking-[0.22em] text-paper/85 sm:text-xs">
             {activeSlide.kicker}
           </p>
-          <h1 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-black uppercase leading-[1] tracking-[-0.035em]">
+          <h1 className="font-display text-[clamp(2.5rem,7.5vw,5.75rem)] font-black uppercase leading-[0.9] tracking-[-0.045em]">
             {activeSlide.lines.join(' ')}
           </h1>
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-paper/85 sm:text-base">
-            {activeSlide.copy}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              to={activeSlide.primary.to}
-              className="border border-paper bg-paper px-6 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-ink transition-colors hover:bg-transparent hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
-            >
-              {activeSlide.primary.label}
-            </Link>
-            <Link
-              to={activeSlide.secondary.to}
-              className="border border-paper/75 bg-ink/10 px-6 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-paper backdrop-blur-sm transition-colors hover:bg-paper hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
-            >
-              {activeSlide.secondary.label}
-            </Link>
-          </div>
         </div>
       </div>
+      <Link
+        to={activeSlide.primary.to}
+        className="absolute bottom-5 left-1/2 z-10 inline-flex min-h-11 min-w-[136px] -translate-x-1/2 items-center justify-center rounded-full border border-paper bg-paper px-7 py-2.5 text-[11px] font-bold tracking-[0.16em] text-ink transition-colors hover:bg-transparent hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper md:bottom-7"
+      >
+        {activeSlide.primary.label}
+      </Link>
     </section>
   );
 }
@@ -152,7 +137,7 @@ function NalayakEdit({ collections }) {
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 text-paper">
                 <h3 className="font-display font-extrabold uppercase tracking-tight text-2xl md:text-4xl">{c.title}</h3>
-                {c.desc && <p className="mt-2 max-w-sm text-xs md:text-sm text-paper/70 leading-relaxed">{c.desc}</p>}
+                {c.summary && <p className="mt-2 max-w-sm text-sm text-paper/75 leading-relaxed">{c.summary}</p>}
                 <span className="mt-4 inline-block text-[11px] tracking-[0.25em] border-b border-paper pb-1 group-hover:translate-x-1 transition-transform duration-300">
                   EXPLORE →
                 </span>
@@ -704,7 +689,11 @@ function Newsletter() {
 }
 
 export default function Home() {
-  useSeo(null, 'NALAYAK — contemporary Indian streetwear. Clothes for people who were never interested in fitting in.');
+  useSeo(
+    null,
+    'Shop Indian streetwear, sweatshirts, hoodies and sweatpants from ₹1,799–₹2,899. Free shipping over ₹999. Free NALAYAK membership.',
+    { image: '/og-image.png', canonical: '/' }
+  );
   const { products, collections, categories } = useLiveCatalog();
   const newArrivals = useMemo(() => (products || []).slice(0, 4), [products]);
   const featuredStudy = newArrivals[0];

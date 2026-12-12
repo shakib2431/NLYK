@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { img, FALLBACK_IMG } from '@/data/storeData';
+import ResponsiveImage from '@/components/ResponsiveImage';
 
 function resolveSrc(value, w) {
   if (!value) return img(FALLBACK_IMG, w);
@@ -22,7 +23,7 @@ export default function SafeImg({ id, w = 1200, alt = '', className = '', ...res
   }, [id, w]);
 
   return (
-    <img
+    <ResponsiveImage
       src={src}
       alt={alt}
       loading="lazy"

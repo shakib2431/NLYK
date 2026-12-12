@@ -8,6 +8,8 @@ import MobileStickyPurchaseBar from '@/components/MobileStickyPurchaseBar';
 import { extractVerifiedSpecs, ProductSpecBadges, ProductSpecDetails } from '@/components/ProductSpecs';
 import { toast } from 'sonner';
 import SafeImg from '@/components/SafeImg';
+import ResponsiveImage from '@/components/ResponsiveImage';
+import { trackEvent } from '@/services/analytics';
 import ProductCard from '@/components/ProductCard';
 import SectionHeader from '@/components/SectionHeader';
 import { Reveal } from '@/components/Reveal';
@@ -155,8 +157,61 @@ export default function ProductDetail() {
     () => (product ? getRelatedProducts(product, 8).slice(4, 8) : []),
     [product]
   );
+  const trackedProductSlug = product?.slug;
+  const trackedProductId = product?.id || trackedProductSlug;
+  const trackedProductName = product?.name;
+  const trackedProductPrice = product?.price;
 
-  useSeo(product ? product.name : 'Product', product?.desc);
+  useEffect(() => {
+    if (!trackedProductSlug) return;
+    trackEvent('view_item', {
+      currency: 'INR',
+      value: trackedProductPrice,
+      items: [{
+        item_id: trackedProductId,
+        item_name: trackedProductName,
+        price: trackedProductPrice,
+      }],
+    });
+  }, [trackedProductSlug, trackedProductId, trackedProductName, trackedProductPrice]);
+
+  useSeo(
+    product ? product.name : 'Product',
+    product?.metaDescription || product?.desc,
+    product ? {
+      image: `/og/products/${product.slug}.jpg`,
+      type: 'product',
+      schema: {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.name,
+        description: product.metaDescription || product.desc,
+        image: (product.images || []).map((image) =>
+          image.startsWith('http') ? image : `https://nalayak.store${image}`
+        ),
+        sku: product.sku || product.id || product.slug,
+        brand: { '@type': 'Brand', name: 'NALAYAK' },
+        offers: {
+          '@type': 'Offer',
+          url: `https://nalayak.store/product/${product.slug}`,
+          priceCurrency: 'INR',
+          price: Number(product.price).toFixed(2),
+          availability: product.stock > 0
+            ? 'https://schema.org/InStock'
+            : 'https://schema.org/OutOfStock',
+          itemCondition: 'https://schema.org/NewCondition',
+        },
+      },
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        {
+          name: product.category === 'hoodies' ? 'Sweatshirts & Hoodies' : product.category,
+          path: `/${product.category || 'shop'}`,
+        },
+        { name: product.name, path: `/product/${product.slug}` },
+      ],
+    } : { robots: 'noindex,follow' }
+  );
 
   if (!product) {
     return (
@@ -197,6 +252,17 @@ export default function ProductDetail() {
     }
     setSizeError(false);
     addToCart(product, size, color, qty);
+    trackEvent('add_to_cart', {
+      currency: 'INR',
+      value: product.price * qty,
+      items: [{
+        item_id: product.id || product.slug,
+        item_name: product.name,
+        item_variant: [size, color?.name].filter(Boolean).join(' / '),
+        price: product.price,
+        quantity: qty,
+      }],
+    });
     if (buyNow) {
       toast.success('Proceeding to checkout.', { description: `${product.name} — ${size}` });
       navigate('/cart');
@@ -270,7 +336,7 @@ export default function ProductDetail() {
               aria-label="Expand product image in fullscreen"
             >
               {selectedColorImage ? (
-                <img
+                <ResponsiveImage
                   src={selectedColorImage}
                   alt={`${product.name} — ${color?.name || ''}`}
                   className="h-full w-full object-cover select-none pointer-events-none"
@@ -701,7 +767,7 @@ export default function ProductDetail() {
                 onClick={() => setZoomLevel((z) => (z === 1 ? 2 : 1))}
               >
                 {selectedColorImage ? (
-                  <img
+                  <ResponsiveImage
                     src={selectedColorImage}
                     alt={`${product.name} — ${color?.name || ''}`}
                     draggable="false"

@@ -7,9 +7,14 @@ import { useStore } from '@/context/StoreContext';
 import { membership, membershipConfig } from '@/data/storeData';
 import { formatMemberNo, membershipTypeOf, hasClubAccess } from '@/services/membership';
 import { useSeo } from '@/hooks/useSeo';
+import { trackEvent } from '@/services/analytics';
 
 export default function Membership() {
-  useSeo('Members', 'Start with belonging. Access is the reward.');
+  useSeo(
+    'Free Membership',
+    'Join NALAYAK for free to unlock member-first streetwear drops and perks. No membership fee.',
+    { breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Free Membership', path: '/membership' }] }
+  );
   const { member, joinMember } = useStore();
   const type = member ? membershipTypeOf(member) : null;
   const { foundingMemberLimit, foundingMemberPrice, foundingMemberClaimed, clubYearlyPrice } = membershipConfig;
@@ -17,6 +22,7 @@ export default function Membership() {
 
   const joinFree = () => {
     joinMember();
+    trackEvent('membership_signup', { membership_type: 'free' });
     toast.success("YOU'RE IN.", { description: 'Nalayak Member — free, always.' });
     document.getElementById('levels')?.scrollIntoView({ behavior: 'smooth' });
   };

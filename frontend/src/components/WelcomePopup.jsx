@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { useStore } from '@/context/StoreContext';
 import { supabase } from '@/services/supabase';
+import { trackEvent } from '@/services/analytics';
 
 export default function WelcomePopup() {
   const { member, joinMember } = useStore();
@@ -78,6 +79,8 @@ export default function WelcomePopup() {
         }
         return;
       }
+
+      trackEvent('membership_signup', { membership_type: 'free', method: 'email' });
 
       // Only create a membership if the visitor doesn't already have one.
 // Existing founding and Club memberships remain unchanged.

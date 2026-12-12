@@ -182,7 +182,13 @@ export default function Admin() {
   const [editingCollection, setEditingCollection] = useState(null);
   const [editingDiscount, setEditingDiscount] = useState(null);
   const [selectedOrder, setSelectedOrder] = useState(null);
+  const [shiprocketCouriers, setShiprocketCouriers] = useState([]);
+  const [shiprocketCourierId, setShiprocketCourierId] = useState('');
   const [inventoryBatch, setInventoryBatch] = useState({});
+  useEffect(() => {
+    setShiprocketCouriers([]);
+    setShiprocketCourierId('');
+  }, [selectedOrder?.order_id]);
 
   // Filter States
   const [productSearch, setProductSearch] = useState('');
@@ -434,6 +440,26 @@ export default function Admin() {
     }
   };
 
+  const runShiprocketAction = async (path, options, successMsg) => {
+    try {
+      const result = await adminFetch(path, key, options);
+      if (result.order) setSelectedOrder(result.order);
+      if (Array.isArray(result.couriers)) {
+        setShiprocketCouriers(result.couriers);
+        if (result.couriers.length === 0) {
+          toast.error('Shiprocket returned no eligible couriers for this parcel and PIN code.');
+        } else {
+          toast.success(successMsg);
+        }
+      } else {
+        toast.success(successMsg);
+      }
+      await loadStudio(key);
+    } catch (actionError) {
+      toast.error(actionError.message || 'Shiprocket action failed.');
+    }
+  };
+
   // ── FILTERED DATA ──────────────────────────────────────────────
   const filteredProducts = useMemo(() => {
     let list = [...products];
@@ -494,14 +520,14 @@ export default function Admin() {
         const pStatus = (o.payment_status || '').toUpperCase();
         const pMethod = (o.payment_method || '').toUpperCase();
         if (pStatus === 'PAID' || pMethod.includes('RAZORPAY') || pMethod.includes('PREPAID') || pMethod.includes('CARD') || pMethod.includes('UPI')) {
-          acc.razorpayPaid += total;
+          acc.cashfreePaid += total;
         } else if (pMethod.includes('COD') || pMethod.includes('CASH') || pStatus === 'PENDING') {
           acc.codPending += total;
         }
         acc.discountsTotal += Number(o.discount || 0);
         return acc;
       },
-      { gross: 0, razorpayPaid: 0, codPending: 0, discountsTotal: 0 }
+      { gross: 0, cashfreePaid: 0, codPending: 0, discountsTotal: 0 }
     );
   }, [orders]);
 
@@ -1442,8 +1468,8 @@ export default function Admin() {
                 <span className="text-[9px] text-zinc-400 block mt-0.5">{orders.length} orders total</span>
               </div>
               <div className="p-3 border border-zinc-800 bg-zinc-900/60">
-                <span className="text-[10px] text-emerald-500 uppercase block tracking-wider">RAZORPAY PREPAID</span>
-                <span className="text-lg font-bold text-emerald-400 block mt-1">₹{orderFinancials.razorpayPaid.toLocaleString('en-IN')}</span>
+                <span className="text-[10px] text-emerald-500 uppercase block tracking-wider">CASHFREE PREPAID</span>
+                <span className="text-lg font-bold text-emerald-400 block mt-1">₹{orderFinancials.cashfreePaid.toLocaleString('en-IN')}</span>
                 <span className="text-[9px] text-zinc-400 block mt-0.5">UPI, Cards, NetBanking</span>
               </div>
               <div className="p-3 border border-zinc-800 bg-zinc-900/60">
@@ -1487,7 +1513,7 @@ export default function Admin() {
                   className="bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs font-mono text-white outline-none"
                 >
                   <option value="ALL">ALL PAYMENTS</option>
-                  <option value="PAID">PAID (RAZORPAY)</option>
+                  <option value="PAID">PAID (CASHFREE)</option>
                   <option value="PENDING">PENDING PAYMENT</option>
                   <option value="COD">CASH ON DELIVERY</option>
                 </select>
@@ -1541,16 +1567,16 @@ export default function Admin() {
                     <div className="text-xs font-mono space-y-1">
                       <div className="flex items-center gap-1.5">
                         <CreditCard size={12} className={isPaid ? 'text-emerald-400' : 'text-amber-400'} />
-                        <span className="text-zinc-300 font-semibold">{o.payment_method || 'Razorpay UPI'}</span>
+                        <span className="text-zinc-300 font-semibold">{o.payment_method || 'Cashfree'}</span>
                         <span className={`text-[9px] px-1.5 py-0.2 font-bold uppercase ${
                           isPaid ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-amber-950 text-amber-400 border border-amber-800'
                         }`}>
                           {o.payment_status || (o.payment_method?.includes('COD') ? 'PENDING' : 'PAID')}
                         </span>
                       </div>
-                      {o.razorpay_payment_id && (
-                        <p className="text-[10px] text-zinc-500 truncate" title={o.razorpay_payment_id}>
-                          Ref: {o.razorpay_payment_id}
+                              {o.cashfree_payment_id && (
+                                <p className="text-[10px] text-zinc-500 truncate" title={o.cashfree_payment_id}>
+                                  Cashfree ref: {o.cashfree_payment_id}
                         </p>
                       )}
                       <p className="text-[10px] text-zinc-400">
@@ -3001,6 +3027,9 @@ export default function Admin() {
                 <p className="text-zinc-400 text-[10px] mb-1">SHIPPING DESTINATION</p>
                 <p className="text-white font-bold">{selectedOrder.name} ({selectedOrder.phone})</p>
                 <p className="text-zinc-400 mt-1">{selectedOrder.shipping_address}</p>
+                <p className="text-zinc-400 mt-1">
+                  {[selectedOrder.shipping_city, selectedOrder.shipping_state, selectedOrder.shipping_pincode].filter(Boolean).join(', ')}
+                </p>
                 <p className="text-zinc-500 text-[10px] mt-1">{selectedOrder.email}</p>
               </div>
 
@@ -3022,7 +3051,7 @@ export default function Admin() {
               <div className="p-3 bg-zinc-950 border border-zinc-800 space-y-1">
                 <span className="text-zinc-500 text-[10px] uppercase block tracking-wider">PAYMENT AUDIT TRAIL</span>
                 <div className="flex flex-wrap items-center justify-between text-xs pt-1">
-                  <span>Method: <strong className="text-white">{selectedOrder.payment_method || 'Razorpay UPI'}</strong></span>
+                  <span>Method: <strong className="text-white">{selectedOrder.payment_method || 'Cashfree'}</strong></span>
                   <span className={`px-2 py-0.5 font-bold uppercase text-[9px] ${
                     (selectedOrder.payment_status || 'PAID') === 'PAID'
                       ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
@@ -3031,9 +3060,9 @@ export default function Admin() {
                     {selectedOrder.payment_status || (selectedOrder.payment_method?.includes('COD') ? 'PENDING' : 'PAID')}
                   </span>
                 </div>
-                {selectedOrder.razorpay_payment_id && (
+                {selectedOrder.cashfree_payment_id && (
                   <p className="text-[10px] text-zinc-400 mt-1 font-mono">
-                    Razorpay ID: {selectedOrder.razorpay_payment_id}
+                    Cashfree ID: {selectedOrder.cashfree_payment_id}
                   </p>
                 )}
               </div>
@@ -3055,44 +3084,121 @@ export default function Admin() {
                 </a>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-3 pt-3 border-t border-zinc-800">
-                <div>
-                  <label className="block text-zinc-400 text-[10px] mb-1">FULFILLMENT STATUS</label>
-                  <select
-                    defaultValue={selectedOrder.status || 'shipped'}
-                    id="fulfillment-status-select"
-                    className="w-full bg-zinc-950 border border-zinc-800 p-2 text-white"
+              <div className="pt-4 border-t border-zinc-800 space-y-3">
+                <p className="text-[10px] tracking-widest text-zinc-400">SHIPROCKET FULFILLMENT</p>
+                <p className="text-[11px] text-zinc-500">
+                  Payment: {selectedOrder.payment_status || 'UNVERIFIED'} · Shipping: {selectedOrder.shipping_status || 'NOT READY'}
+                </p>
+                {selectedOrder.payment_status !== 'PAID' && (
+                  <p className="text-xs text-amber-400">Shipment actions unlock only after Cashfree payment is verified.</p>
+                )}
+                {selectedOrder.payment_status === 'PAID' && !selectedOrder.shiprocket_shipment_id && (
+                  <button
+                    type="button"
+                    disabled={['creating', 'creation_uncertain'].includes(selectedOrder.shipping_status)}
+                    onClick={() => runShiprocketAction(
+                      `/api/admin/orders/${encodeURIComponent(selectedOrder.order_id)}/shiprocket/create`,
+                      { method: 'POST' },
+                      'Shiprocket order created.'
+                    )}
+                    className="w-full bg-cyan-700 text-white px-4 py-3 text-xs font-mono font-bold disabled:opacity-50"
                   >
-                    <option value="placed">PLACED</option>
-                    <option value="confirmed">CONFIRMED</option>
-                    <option value="processing">PROCESSING</option>
-                    <option value="shipped">SHIPPED</option>
-                    <option value="delivered">DELIVERED</option>
-                    <option value="cancelled">CANCELLED</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-zinc-400 text-[10px] mb-1">COURIER PARTNER</label>
-                  <input
-                    type="text"
-                    id="fulfillment-courier-input"
-                    defaultValue={selectedOrder.tracking_partner || selectedOrder.courier_name || 'Delhivery Express'}
-                    placeholder="Delhivery Express, BlueDart Prime, Shiprocket..."
-                    className="w-full bg-zinc-950 border border-zinc-800 p-2 text-white"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block text-zinc-400 text-[10px] mb-1">TRACKING AWB NUMBER</label>
-                  <input
-                    type="text"
-                    id="fulfillment-awb-input"
-                    defaultValue={selectedOrder.tracking_awb || selectedOrder.tracking_number || `DEL${Math.floor(100000000 + Math.random() * 900000000)}`}
-                    placeholder="DEL9821447012"
-                    className="w-full bg-zinc-950 border border-zinc-800 p-2 text-white"
-                  />
-                </div>
+                    {selectedOrder.shipping_status === 'creation_uncertain'
+                      ? 'SHIPMENT NEEDS RECONCILIATION'
+                      : 'CREATE SHIPROCKET ORDER'}
+                  </button>
+                )}
+                {selectedOrder.shiprocket_shipment_id &&
+                  !selectedOrder.shiprocket_awb &&
+                  selectedOrder.shipping_status !== 'awb_assignment_uncertain' && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => runShiprocketAction(
+                        `/api/admin/orders/${encodeURIComponent(selectedOrder.order_id)}/shiprocket/couriers`,
+                        { method: 'GET' },
+                        'Available couriers loaded.'
+                      )}
+                      className="w-full border border-cyan-700 text-cyan-300 px-4 py-2 text-xs font-mono"
+                    >
+                      FIND AVAILABLE COURIERS
+                    </button>
+                    {shiprocketCouriers.length > 0 && (
+                      <div className="flex gap-2">
+                        <select
+                          value={shiprocketCourierId}
+                          onChange={(event) => setShiprocketCourierId(event.target.value)}
+                          className="flex-1 bg-zinc-950 border border-zinc-800 p-2 text-white text-xs"
+                        >
+                          <option value="">SELECT COURIER</option>
+                          {shiprocketCouriers.map((courier) => (
+                            <option key={courier.courier_company_id} value={courier.courier_company_id}>
+                              {courier.courier_name} · ₹{courier.rate} · {courier.etd || 'ETA unavailable'}
+                            </option>
+                          ))}
+                        </select>
+                        <button
+                          type="button"
+                          disabled={!shiprocketCourierId}
+                          onClick={() => runShiprocketAction(
+                            `/api/admin/orders/${encodeURIComponent(selectedOrder.order_id)}/shiprocket/awb`,
+                            { method: 'POST', body: JSON.stringify({ courier_id: Number(shiprocketCourierId) }) },
+                            'AWB assigned.'
+                          )}
+                          className="bg-white text-black px-3 text-xs font-mono font-bold disabled:opacity-50"
+                        >
+                          ASSIGN AWB
+                        </button>
+                      </div>
+                    )}
+                  </>
+                )}
+                {selectedOrder.shipping_status === 'awb_assignment_uncertain' && (
+                  <p className="text-xs text-amber-400">
+                    AWB status needs Shiprocket reconciliation before retrying.
+                  </p>
+                )}
+                {selectedOrder.shiprocket_awb && (
+                  <p className="text-xs text-cyan-300 font-mono">
+                    {selectedOrder.shiprocket_courier_name || 'Shiprocket'} · AWB {selectedOrder.shiprocket_awb}
+                  </p>
+                )}
+                {selectedOrder.shiprocket_awb && !selectedOrder.shiprocket_label_url && (
+                  <button
+                    type="button"
+                    onClick={() => runShiprocketAction(
+                      `/api/admin/orders/${encodeURIComponent(selectedOrder.order_id)}/shiprocket/label`,
+                      { method: 'POST' },
+                      'Shipping label generated.'
+                    )}
+                    className="w-full border border-zinc-700 text-white px-4 py-2 text-xs font-mono"
+                  >
+                    GENERATE LABEL
+                  </button>
+                )}
+                {selectedOrder.shiprocket_label_url && (
+                  <a
+                    href={selectedOrder.shiprocket_label_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-cyan-300 text-xs underline"
+                  >
+                    OPEN SHIPPING LABEL
+                  </a>
+                )}
+                {selectedOrder.shiprocket_label_url && selectedOrder.shipping_status === 'label_ready' && (
+                  <button
+                    type="button"
+                    onClick={() => runShiprocketAction(
+                      `/api/admin/orders/${encodeURIComponent(selectedOrder.order_id)}/shiprocket/pickup`,
+                      { method: 'POST' },
+                      'Pickup scheduled with Shiprocket.'
+                    )}
+                    className="w-full bg-cyan-700 text-white px-4 py-3 text-xs font-mono font-bold"
+                  >
+                    SCHEDULE PICKUP
+                  </button>
+                )}
               </div>
             </div>
 
@@ -3106,31 +3212,6 @@ export default function Admin() {
                 className="px-4 py-2 border border-zinc-800 text-zinc-400 hover:text-white font-mono text-xs hover:bg-zinc-900 transition-colors"
               >
                 CLOSE
-              </button>
-              <button
-                type="button"
-                onClick={async () => {
-                  const status = document.getElementById('fulfillment-status-select')?.value || 'shipped';
-                  const courier = document.getElementById('fulfillment-courier-input')?.value;
-                  const awb = document.getElementById('fulfillment-awb-input')?.value;
-
-                  await act(
-                    () =>
-                      adminFetch(`/api/admin/orders/${selectedOrder.order_id}/fulfill`, key, {
-                        method: 'POST',
-                        body: JSON.stringify({
-                          status,
-                          courier_name: courier,
-                          tracking_number: awb,
-                        }),
-                      }),
-                    `Order ${selectedOrder.order_id} fulfilled.`
-                  );
-                  setSelectedOrder(null);
-                }}
-                className="bg-white text-black px-6 py-2 text-xs font-mono font-bold hover:bg-zinc-200 transition-colors uppercase"
-              >
-                UPDATE FULFILLMENT
               </button>
             </div>
           </div>

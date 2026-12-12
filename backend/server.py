@@ -16,6 +16,14 @@ from typing import Optional, List, Dict, Any
 import uuid
 from datetime import datetime, timezone, timedelta
 from motor.motor_asyncio import AsyncIOMotorClient
+from cashfree import (
+    CashfreeError,
+    create_order as cashfree_create_order,
+    get_order as cashfree_get_order,
+    get_payments as cashfree_get_payments,
+    order_is_paid as cashfree_order_is_paid,
+    verify_webhook_signature as verify_cashfree_webhook_signature,
+)
 
 
 # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -72,17 +80,6 @@ api_router = APIRouter(prefix="/api")
 # NALAYAK Admin Studio & Storefront Catalog Router
 from admin_catalog_routes import router as catalog_router
 api_router.include_router(catalog_router)
-
-# =========================================================
-# SHIPROCKET CONFIG
-# =========================================================
-
-SHIPROCKET_EMAIL = os.getenv("SHIPROCKET_EMAIL", "")
-SHIPROCKET_PASSWORD = os.getenv("SHIPROCKET_PASSWORD", "")
-
-SHIPROCKET_CONFIGURED = bool(
-    SHIPROCKET_EMAIL and SHIPROCKET_PASSWORD
-)
 
 # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 # Twilio Verify OTP
@@ -1930,6 +1927,9 @@ class OrderInput(BaseModel):
     name: str = ""
     phone: str = ""
     shipping_address: str = ""
+    shipping_city: str = ""
+    shipping_state: str = ""
+    shipping_pincode: str = ""
     items: list = []
     subtotal: int = 0
     shipping: int = 0
@@ -2008,6 +2008,19 @@ async def create_order(
             status_code=400,
             detail="empty_order",
         )
+    if (
+        not input.name.strip()
+        or not input.phone.strip()
+        or not input.shipping_address.strip()
+        or not input.shipping_city.strip()
+        or not input.shipping_state.strip()
+        or not _re.fullmatch(r"\d{6}", input.shipping_pincode.strip())
+    ):
+        raise HTTPException(status_code=400, detail="shipping_details_required")
+    try:
+        customer_phone = normalize_phone(input.phone)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="invalid_phone")
 
     headers = {
         **headers,
@@ -2065,12 +2078,10 @@ async def create_order(
         item_qty = max(1, int(raw_item.get("qty", 1)))
         prod = catalog_store.get_product(slug) if slug else None
 
-        if prod:
-            unit_price = int(prod.get("price") or 0)
-            item_name = prod.get("name", raw_item.get("name", "Piece"))
-        else:
-            unit_price = max(0, int(raw_item.get("price") or 0))
-            item_name = raw_item.get("name", "Piece")
+        if not prod:
+            raise HTTPException(status_code=400, detail="product_not_available")
+        unit_price = int(prod.get("price") or 0)
+        item_name = prod.get("name", raw_item.get("name", "Piece"))
 
         line_total = unit_price * item_qty
         auth_subtotal += line_total
@@ -2093,12 +2104,6 @@ async def create_order(
     auth_shipping = 0 if qualifying_subtotal >= 999 else 199
     auth_total = qualifying_subtotal + auth_shipping
 
-    # Atomically decrement inventory stock
-    try:
-        catalog_store.decrement_inventory_for_order(verified_items)
-    except Exception as e:
-        logger.warning("Inventory decrement error: %s", e)
-
     tracking_token = secrets.token_urlsafe(32)
     tracking_token_hash = hashlib.sha256(
         tracking_token.encode("utf-8")
@@ -2113,15 +2118,50 @@ async def create_order(
         "name": input.name,
         "phone": input.phone,
         "shipping_address": input.shipping_address,
+        "shipping_city": input.shipping_city.strip(),
+        "shipping_state": input.shipping_state.strip(),
+        "shipping_pincode": input.shipping_pincode.strip(),
         "items": verified_items,
         "subtotal": auth_subtotal,
         "discount_code": applied_coupon,
         "discount_amount": auth_discount,
         "shipping": auth_shipping,
         "total": auth_total,
-        "status": "placed",
+        "status": "pending_payment",
+        "payment_status": "PENDING",
+        "payment_method": "Cashfree",
+        "shipping_status": "not_ready",
+        "inventory_status": "pending_payment",
+        "receipt_email_status": "pending",
         "created_at": now,
     }
+
+    return_url_base = SITE_URL.rstrip("/") or "https://www.nalayak.store"
+    try:
+        cashfree_order = await cashfree_create_order(
+            order_id=order_id,
+            amount=auth_total,
+            customer={
+                "id": member_id,
+                "name": input.name.strip(),
+                "email": input.email.strip(),
+                "phone": customer_phone,
+            },
+            return_url=(
+                f"{return_url_base}/cart"
+                f"?cashfree_order_id={order_id}"
+            ),
+        )
+    except CashfreeError as error:
+        logger.error("Cashfree order creation failed for %s: %s", order_id, error)
+        raise HTTPException(status_code=502, detail="payment_initialization_failed")
+
+    payment_session_id = cashfree_order.get("payment_session_id")
+    if not payment_session_id:
+        logger.error("Cashfree response omitted payment session for %s", order_id)
+        raise HTTPException(status_code=502, detail="payment_initialization_failed")
+    doc["cashfree_order_id"] = order_id
+    doc["cashfree_payment_session_id"] = payment_session_id
 
     async with _httpx.AsyncClient(timeout=30) as client_http:
         resp = await client_http.post(
@@ -2142,7 +2182,7 @@ async def create_order(
 
     emailed = False
 
-    if RESEND_API_KEY:
+    if RESEND_API_KEY and doc.get("payment_status") == "PAID":
         rows = "".join(
             f'<tr>'
             f'<td style="padding:8px 0;font-size:13px;color:#333">'
@@ -2256,11 +2296,341 @@ async def create_order(
         "orderId": order_id,
         "trackingToken": tracking_token,
         "emailed": emailed,
+        "paymentSessionId": payment_session_id,
+        "paymentEnvironment": os.getenv("CASHFREE_ENV", "production").strip().lower(),
         "subtotal": auth_subtotal,
         "discount": auth_discount,
         "shipping": auth_shipping,
         "total": auth_total,
     }
+
+
+async def _sync_cashfree_order(order_id: str, user_id: Optional[str] = None):
+    headers = {
+        **supabase_rest_headers(),
+        "Prefer": "return=representation",
+    }
+    params = {
+        "select": (
+            "order_id,user_id,total,payment_status,status,email,name,items,"
+            "shipping,receipt_email_status,inventory_status,shipping_status"
+        ),
+        "order_id": f"eq.{order_id}",
+        "limit": "1",
+    }
+    if user_id:
+        params["user_id"] = f"eq.{user_id}"
+
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        order_resp = await client_http.get(
+            f"{supabase_rest_url()}/orders",
+            params=params,
+            headers=headers,
+        )
+    if order_resp.status_code >= 400:
+        logger.error("Cashfree local order lookup failed: %s", order_resp.status_code)
+        raise HTTPException(status_code=502, detail="payment_verification_failed")
+
+    local_orders = order_resp.json() or []
+    if not local_orders:
+        raise HTTPException(status_code=404, detail="order_not_found")
+    local_order = local_orders[0]
+    if local_order.get("payment_status") == "PAID":
+        local_order = await _finalize_paid_inventory(local_order)
+        emailed = await _send_paid_order_receipt(local_order)
+        return {
+            "payment_status": "PAID",
+            "order_status": local_order.get("status"),
+            "shipping_status": local_order.get("shipping_status"),
+            "emailed": emailed,
+        }
+
+    try:
+        provider_order = await cashfree_get_order(order_id)
+    except CashfreeError as error:
+        logger.error("Cashfree verification failed for %s: %s", order_id, error)
+        raise HTTPException(status_code=502, detail="payment_verification_failed")
+    if provider_order.get("order_id") != order_id:
+        logger.error("Cashfree order ID mismatch for %s", order_id)
+        raise HTTPException(status_code=502, detail="payment_verification_failed")
+
+    try:
+        payments = await cashfree_get_payments(order_id)
+    except CashfreeError as error:
+        logger.error("Cashfree payment attempts lookup failed for %s: %s", order_id, error)
+        raise HTTPException(status_code=502, detail="payment_verification_failed")
+    payment_records = payments if isinstance(payments, list) else []
+    latest_payment = max(
+        payment_records,
+        key=lambda payment: (
+            payment.get("payment_completion_time")
+            or payment.get("payment_time")
+            or payment.get("payment_initiated_time")
+            or ""
+        ),
+        default={},
+    )
+
+    if cashfree_order_is_paid(provider_order, int(local_order.get("total") or 0)):
+        payment_status = "PAID"
+        update_doc = {
+            "payment_status": payment_status,
+            "status": "placed",
+            "shipping_status": "inventory_pending",
+            "inventory_status": "pending",
+            "payment_updated_at": datetime.now(timezone.utc).isoformat(),
+        }
+        successful_payment = max(
+            (
+                payment for payment in payment_records
+                if str(payment.get("payment_status") or "").upper() == "SUCCESS"
+            ),
+            key=lambda payment: (
+                payment.get("payment_completion_time")
+                or payment.get("payment_time")
+                or ""
+            ),
+            default={},
+        )
+        if successful_payment.get("cf_payment_id"):
+            update_doc["cashfree_payment_id"] = str(successful_payment["cf_payment_id"])
+        order_status = "placed"
+    else:
+        attempt_status = str(latest_payment.get("payment_status") or "").upper()
+        provider_status = str(provider_order.get("order_status") or "").upper()
+        payment_status = {
+            "FAILED": "FAILED",
+            "USER_DROPPED": "CANCELLED",
+            "CANCELLED": "CANCELLED",
+            "EXPIRED": "CANCELLED",
+            "TERMINATED": "CANCELLED",
+        }.get(attempt_status or provider_status, "PENDING")
+        update_doc = {
+            "payment_status": payment_status,
+            "payment_updated_at": datetime.now(timezone.utc).isoformat(),
+        }
+        if latest_payment.get("cf_payment_id"):
+            update_doc["cashfree_payment_id"] = str(latest_payment["cf_payment_id"])
+        order_status = local_order.get("status")
+
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        update_resp = await client_http.patch(
+            f"{supabase_rest_url()}/orders",
+            params={
+                "order_id": f"eq.{order_id}",
+                "payment_status": "neq.PAID",
+            },
+            headers=headers,
+            json=update_doc,
+        )
+    if update_resp.status_code >= 400:
+        logger.error("Cashfree order status update failed: %s", update_resp.status_code)
+        raise HTTPException(status_code=502, detail="payment_status_update_failed")
+
+    updated_orders = update_resp.json() or []
+    emailed = False
+    if payment_status == "PAID" and updated_orders:
+        paid_order = await _finalize_paid_inventory(updated_orders[0])
+        emailed = await _send_paid_order_receipt(paid_order)
+
+    return {
+        "payment_status": payment_status,
+        "order_status": order_status,
+        "shipping_status": (
+            paid_order.get("shipping_status")
+            if payment_status == "PAID" and updated_orders
+            else None
+        ),
+        "emailed": emailed,
+    }
+
+
+async def _finalize_paid_inventory(order: Dict[str, Any]):
+    if order.get("inventory_status") == "reserved":
+        return order
+    order_id = str(order.get("order_id") or "")
+    headers = {
+        **supabase_rest_headers(),
+        "Prefer": "return=representation",
+    }
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        claim = await client_http.patch(
+            f"{supabase_rest_url()}/orders",
+            params={
+                "order_id": f"eq.{order_id}",
+                "payment_status": "eq.PAID",
+                "inventory_status": "eq.pending",
+            },
+            headers=headers,
+            json={"inventory_status": "reserving", "shipping_status": "inventory_pending"},
+        )
+    if claim.status_code >= 400:
+        logger.error("Inventory reservation claim failed for %s", order_id)
+        raise HTTPException(status_code=502, detail="inventory_reservation_failed")
+    if not (claim.json() or []):
+        return order
+
+    try:
+        from catalog_db import catalog_store
+        adjusted = catalog_store.decrement_inventory_for_order(order.get("items") or [])
+        if len(adjusted) != len(order.get("items") or []):
+            raise RuntimeError("One or more order products were not found in the catalog.")
+    except Exception:
+        logger.exception("Paid order inventory reservation needs reconciliation: %s", order_id)
+        inventory_status = "review_required"
+        shipping_status = "inventory_review"
+    else:
+        inventory_status = "reserved"
+        shipping_status = "ready"
+
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        saved = await client_http.patch(
+            f"{supabase_rest_url()}/orders",
+            params={
+                "order_id": f"eq.{order_id}",
+                "inventory_status": "eq.reserving",
+                "shipping_status": "eq.inventory_pending",
+            },
+            headers=headers,
+            json={
+                "inventory_status": inventory_status,
+                "shipping_status": shipping_status,
+            },
+        )
+    if saved.status_code >= 400:
+        logger.error("Inventory reservation status update failed for %s", order_id)
+        raise HTTPException(status_code=502, detail="inventory_reservation_failed")
+    rows = saved.json() or []
+    return rows[0] if rows else order
+
+
+async def _send_paid_order_receipt(order: Dict[str, Any]):
+    if (
+        not RESEND_API_KEY
+        or not order.get("email")
+        or order.get("receipt_email_status") == "sent"
+    ):
+        return order.get("receipt_email_status") == "sent"
+
+    order_id = str(order.get("order_id") or "")
+    headers = {
+        **supabase_rest_headers(),
+        "Prefer": "return=representation",
+    }
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        claim = await client_http.patch(
+            f"{supabase_rest_url()}/orders",
+            params={
+                "order_id": f"eq.{order_id}",
+                "payment_status": "eq.PAID",
+                "receipt_email_status": "in.(pending,failed)",
+            },
+            headers=headers,
+            json={"receipt_email_status": "sending"},
+        )
+    if claim.status_code >= 400:
+        logger.error("Receipt email claim failed for %s", order_id)
+        return False
+    if not (claim.json() or []):
+        return False
+
+    item_rows = "".join(
+        f"<li>{_escape(str(item.get('name') or 'Item'))} "
+        f"× {int(item.get('qty') or 1)} — ₹"
+        f"{int(item.get('price') or 0) * int(item.get('qty') or 1):,}</li>"
+        for item in order.get("items") or []
+    )
+    html = (
+        f"<h1>Payment confirmed — order {_escape(order_id)}</h1>"
+        f"<p>Hi {_escape(str(order.get('name') or 'there'))}, your Cashfree payment "
+        "has been verified.</p>"
+        f"<ul>{item_rows}</ul>"
+        f"<p>Total paid: ₹{int(order.get('total') or 0):,}</p>"
+        "<p>We will send shipping updates as your order moves.</p>"
+    )
+    try:
+        await send_email(
+            to=order["email"],
+            subject=f"Order {order_id} — payment confirmed",
+            html=html,
+        )
+        receipt_status = "sent"
+    except Exception:
+        logger.exception("Paid order receipt email failed for %s", order_id)
+        receipt_status = "failed"
+
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        saved = await client_http.patch(
+            f"{supabase_rest_url()}/orders",
+            params={"order_id": f"eq.{order_id}", "receipt_email_status": "eq.sending"},
+            headers=headers,
+            json={"receipt_email_status": receipt_status},
+        )
+    if saved.status_code >= 400:
+        logger.error("Receipt email status update failed for %s", order_id)
+        return False
+    return receipt_status == "sent"
+
+
+@api_router.post("/orders/{order_id}/verify-payment")
+async def verify_order_payment(
+    order_id: str,
+    nalayak_session: str = Cookie(None),
+):
+    if not nalayak_session:
+        raise HTTPException(status_code=401, detail="not_authenticated")
+
+    headers = supabase_rest_headers()
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        session_resp = await client_http.get(
+            f"{supabase_rest_url()}/member_sessions",
+            params={
+                "select": "member_id,expires_at",
+                "token": f"eq.{nalayak_session}",
+                "limit": "1",
+            },
+            headers=headers,
+        )
+    if session_resp.status_code >= 400:
+        raise HTTPException(status_code=502, detail="session_validation_failed")
+    sessions = session_resp.json() or []
+    if not sessions:
+        raise HTTPException(status_code=401, detail="session_expired")
+    session = sessions[0]
+    expires_at = datetime.fromisoformat(session["expires_at"].replace("Z", "+00:00"))
+    if expires_at <= datetime.now(timezone.utc):
+        raise HTTPException(status_code=401, detail="session_expired")
+
+    return await _sync_cashfree_order(order_id, str(session["member_id"]))
+
+
+@api_router.post("/webhooks/cashfree")
+async def cashfree_webhook(
+    request: Request,
+    x_webhook_timestamp: str = Header(""),
+    x_webhook_signature: str = Header(""),
+):
+    raw_body = await request.body()
+    if not verify_cashfree_webhook_signature(
+        raw_body,
+        x_webhook_timestamp,
+        x_webhook_signature,
+    ):
+        raise HTTPException(status_code=401, detail="invalid_webhook_signature")
+    try:
+        event = await request.json()
+    except ValueError:
+        raise HTTPException(status_code=400, detail="invalid_webhook_payload")
+    if not isinstance(event, dict):
+        raise HTTPException(status_code=400, detail="invalid_webhook_payload")
+
+    data = event.get("data") or {}
+    provider_order = data.get("order") or {}
+    order_id = provider_order.get("order_id") or data.get("order_id")
+    if not order_id:
+        raise HTTPException(status_code=400, detail="webhook_order_id_required")
+    result = await _sync_cashfree_order(str(order_id))
+    return {"received": True, **result}
 
 
 @api_router.get("/orders")
@@ -2367,29 +2737,6 @@ async def list_orders(
 # â”€â”€ Order tracking + shipping status â”€â”€
 @api_router.get("/orders/{order_id}")
 async def get_order(order_id: str, token: str = None):
-    from catalog_db import catalog_store
-
-    # First check catalog_store authoritative / local store
-    local_order = catalog_store.get_order(order_id)
-    if local_order:
-        return {
-            "order_id": local_order.get("order_id"),
-            "name": local_order.get("name"),
-            "status": local_order.get("status"),
-            "tracking_partner": local_order.get("tracking_partner") or "Delhivery Express",
-            "tracking_awb": local_order.get("tracking_awb"),
-            "tracking_url": local_order.get("tracking_url"),
-            "created_at": local_order.get("created_at"),
-            "shipped_at": local_order.get("shipped_at"),
-            "delivered_at": local_order.get("delivered_at"),
-            "items": local_order.get("items", []),
-            "shipping": local_order.get("shipping", 0),
-            "total": local_order.get("total", 0),
-            "payment_method": local_order.get("payment_method"),
-            "payment_status": local_order.get("payment_status"),
-            "address": local_order.get("address", {}),
-        }
-
     if not token or len(token) > 256:
         raise HTTPException(status_code=404, detail="not_found")
     token_hash = hashlib.sha256(
@@ -2405,8 +2752,9 @@ async def get_order(order_id: str, token: str = None):
                 f"{base_url}/orders",
                 params={
                     "select": (
-                        "order_id,name,items,shipping,total,status,"
-                        "created_at,shipped_at,delivered_at"
+                        "order_id,name,items,shipping,total,status,shipping_status,"
+                        "shipping_provider,tracking_partner,tracking_awb,tracking_url,"
+                        "payment_method,payment_status,created_at,shipped_at,delivered_at"
                     ),
                     "order_id": f"eq.{order_id}",
                     "tracking_token_hash": f"eq.{token_hash}",

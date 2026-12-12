@@ -15,9 +15,7 @@ export default function MobileNav({ onClose }) {
     >
       {/* Top header */}
       <div className="h-14 px-4 border-b border-paper/15 flex items-center justify-between">
-        <span className="font-display font-extrabold tracking-tight text-sm">
-          NALAYAK
-        </span>
+        <img src="/brand/nalayak-dark-name.png" alt="NALAYAK" className="h-auto w-36 object-contain" />
 
         <button
           data-testid="mobile-menu-close"

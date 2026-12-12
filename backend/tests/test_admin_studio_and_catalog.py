@@ -5,7 +5,7 @@ Tests:
 2. Product & Variant CRUD operations
 3. Real-time Inventory adjustments
 4. Server-Authoritative Order Pricing (Tamper rejection & coupon validation)
-5. Inventory decrement on order placement
+5. Inventory reservation after verified payment
 6. Strict Razorpay Club Membership isolation
 """
 
@@ -167,6 +167,15 @@ def test_server_authoritative_price_tamper_rejection():
         with (
             patch.object(server, "supabase_rest_headers", return_value={}),
             patch.object(server, "supabase_rest_url", return_value="https://example.invalid"),
+            patch.object(catalog_store, "get_product", return_value={
+                "price": 999,
+                "name": "NALAYAK STANDARD TEE",
+            }),
+            patch.object(
+                server,
+                "cashfree_create_order",
+                new=AsyncMock(return_value={"payment_session_id": "test-payment-session"}),
+            ),
             patch.object(server._httpx, "AsyncClient") as client_class,
         ):
             client_class.return_value.__aenter__.return_value = fake_client
@@ -178,6 +187,9 @@ def test_server_authoritative_price_tamper_rejection():
                 name="Test Customer",
                 phone="9876543210",
                 shipping_address="123 Street",
+                shipping_city="Kolkata",
+                shipping_state="West Bengal",
+                shipping_pincode="700016",
                 items=[{
                     "slug": "nalayak-standard-tee",
                     "name": "NALAYAK STANDARD TEE",
@@ -212,6 +224,54 @@ def test_server_authoritative_price_tamper_rejection():
     asyncio.run(run())
 
 
+def test_checkout_rejects_products_missing_from_authoritative_catalog():
+    async def run():
+        fake_client = AsyncMock()
+        session_resp = MagicMock()
+        session_resp.status_code = 200
+        session_resp.json.return_value = [{
+            "member_id": "test-member-uuid",
+            "expires_at": "2030-01-01T00:00:00Z",
+        }]
+        check_resp = MagicMock()
+        check_resp.status_code = 200
+        check_resp.json.return_value = []
+        fake_client.get.side_effect = [session_resp, check_resp]
+
+        with (
+            patch.object(server, "supabase_rest_headers", return_value={}),
+            patch.object(server, "supabase_rest_url", return_value="https://example.invalid"),
+            patch.object(catalog_store, "get_product", return_value=None),
+            patch.object(server, "cashfree_create_order", new=AsyncMock()) as create_payment,
+            patch.object(server._httpx, "AsyncClient") as client_class,
+        ):
+            client_class.return_value.__aenter__.return_value = fake_client
+            order_input = server.OrderInput(
+                email="test@example.com",
+                name="Test Customer",
+                phone="9876543210",
+                shipping_address="123 Street",
+                shipping_city="Kolkata",
+                shipping_state="West Bengal",
+                shipping_pincode="700016",
+                items=[{
+                    "slug": "unknown-product",
+                    "name": "Forged Product",
+                    "qty": 1,
+                    "price": 1,
+                }],
+            )
+            with pytest.raises(HTTPException) as exc:
+                await server.create_order(order_input, nalayak_session="valid_test_session")
+
+        assert exc.value.status_code == 400
+        assert exc.value.detail == "product_not_available"
+        create_payment.assert_not_awaited()
+        fake_client.post.assert_not_awaited()
+
+    asyncio.run(run())
+
+
 def test_coupon_validation_in_checkout():
     """Verify server applies valid coupons (e.g. WELCOME10) and calculates correct discount."""
     async def run():
@@ -234,6 +294,15 @@ def test_coupon_validation_in_checkout():
         with (
             patch.object(server, "supabase_rest_headers", return_value={}),
             patch.object(server, "supabase_rest_url", return_value="https://example.invalid"),
+            patch.object(catalog_store, "get_product", return_value={
+                "price": 999,
+                "name": "NALAYAK STANDARD TEE",
+            }),
+            patch.object(
+                server,
+                "cashfree_create_order",
+                new=AsyncMock(return_value={"payment_session_id": "test-payment-session"}),
+            ),
             patch.object(server._httpx, "AsyncClient") as client_class,
         ):
             client_class.return_value.__aenter__.return_value = fake_client
@@ -244,6 +313,9 @@ def test_coupon_validation_in_checkout():
                 name="Coupon User",
                 phone="9876543210",
                 shipping_address="Street 42",
+                shipping_city="Kolkata",
+                shipping_state="West Bengal",
+                shipping_pincode="700016",
                 items=[{
                     "slug": "nalayak-standard-tee",
                     "name": "NALAYAK STANDARD TEE",

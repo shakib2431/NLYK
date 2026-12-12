@@ -8,9 +8,9 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Archivo Narrow"', 'sans-serif'],
-        sans: ['"Archivo Narrow"', 'sans-serif'],
-        header: ['"Archivo Narrow"', 'sans-serif'],
+        display: ['"Archivo Narrow"', '"Noto Sans Devanagari"', 'sans-serif'],
+        sans: ['"Archivo Narrow"', '"Noto Sans Devanagari"', 'sans-serif'],
+        header: ['"Archivo Narrow"', '"Noto Sans Devanagari"', 'sans-serif'],
       },
       colors: {
         ink: '#171614',

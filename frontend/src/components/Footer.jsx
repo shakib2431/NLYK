@@ -19,9 +19,9 @@ export default function Footer() {
   <div className="flex items-center gap-4 sm:gap-6 mb-6">
     <Link to="/" aria-label="NALAYAK home" className="inline-block shrink-0">
       <img
-        src="/nalayak-logo-white.png"
+        src="/brand/nalayak-dark-name.png"
         alt="NALAYAK"
-        className="block w-[160px] md:w-[200px] h-auto object-contain"
+        className="block h-auto w-[180px] object-contain md:w-[210px]"
       />
     </Link>
     <div ref={packageRef} className="shrink-0 flex min-h-[95px] min-w-[80px] items-center sm:min-h-[105px] sm:min-w-[90px] md:min-h-[115px] md:min-w-[100px]" data-testid="footer-3d-package">

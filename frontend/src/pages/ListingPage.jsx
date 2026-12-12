@@ -40,7 +40,6 @@ const ALL_COLORS = LAUNCH_COLORS;
 
 export default function ListingPage({ listingKey }) {
   const cfg = listings[listingKey];
-  useSeo(cfg?.title || 'Collection', cfg?.desc);
 
   const [sort, setSort] = useState('featured');
   const [cats, setCats] = useState([]);
@@ -72,6 +71,44 @@ export default function ListingPage({ listingKey }) {
     if (!cfg) return source;
     return source.filter(cfg.filter);
   }, [listingKey, liveProducts]);
+
+  const listingDescriptions = {
+    'new-arrivals': 'Shop the NALAYAK first drop: heavyweight crewnecks, a dragon hoodie and everyday joggers. Indian streetwear, free shipping over ₹999.',
+    men: 'Explore NALAYAK men’s streetwear: relaxed unisex sweatshirts, hoodies and joggers designed in Kolkata.',
+    women: 'Explore NALAYAK women’s streetwear: relaxed unisex sweatshirts, hoodies and joggers designed in Kolkata.',
+    hoodies: 'Shop NALAYAK sweatshirts and hoodies in heavyweight fleece, with bold artwork and relaxed unisex fits.',
+    bottoms: 'Shop NALAYAK sweatpants and joggers in relaxed unisex fits, designed for everyday streetwear.',
+    all: 'Browse all currently available NALAYAK streetwear, from heavyweight sweatshirts to everyday joggers.',
+    shop: 'Browse all currently available NALAYAK streetwear, from heavyweight sweatshirts to everyday joggers.',
+  };
+  const isEmptyListing = base.length === 0;
+  useSeo(
+    cfg?.title || 'NALAYAK Streetwear',
+    listingDescriptions[listingKey] || cfg?.desc,
+    {
+      robots: isEmptyListing ? 'noindex,follow' : undefined,
+      schema: isEmptyListing ? undefined : {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: `NALAYAK ${cfg?.title || 'Streetwear'}`,
+        description: listingDescriptions[listingKey] || cfg?.desc,
+        url: `https://nalayak.store/${listingKey}`,
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: base.map((product, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url: `https://nalayak.store/product/${product.slug}`,
+            name: product.name,
+          })),
+        },
+      },
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: cfg?.title || 'Shop', path: `/${listingKey}` },
+      ],
+    }
+  );
 
   const filtered = useMemo(() => {
     let list = base;

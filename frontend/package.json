@@ -67,7 +67,7 @@
   },
   "scripts": {
     "start": "craco start",
-    "build": "craco build",
+    "build": "node scripts/prepare-assets.cjs && craco build && node scripts/prerender.cjs",
     "test": "craco test"
   },
   "browserslist": {

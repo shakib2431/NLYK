@@ -111,7 +111,7 @@ export default function RotatingPackage3D({ className = 'w-[95px] h-[115px]' }) 
     // 2. High-Resolution Vector-Crisp NALAYAK Logo (1672x941 PNG asset)
     const textureLoader = new THREE.TextureLoader();
     const logoTexture = textureLoader.load(
-      '/NALayak%20Compass%20Gothic%20Logo.png',
+      '/brand/nalayak-mark.png',
       () => {
         const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
         logoTexture.anisotropy = maxAnisotropy;
@@ -130,9 +130,8 @@ export default function RotatingPackage3D({ className = 'w-[95px] h-[115px]' }) 
       depthWrite: false,
     });
 
-    // Logo dimensions matching asset aspect ratio (1672 / 941 = 1.777)
-    const logoW = 1.05;
-    const logoH = logoW / 1.777;
+    const logoW = 0.88;
+    const logoH = logoW;
     const logoGeo = new THREE.PlaneGeometry(logoW, logoH);
 
     // Front Logo Mesh (placed cleanly on front face)

@@ -1,14 +1,16 @@
 import './WhatsAppFloat.css';
-
-const WHATSAPP_URL =
-  'https://wa.me/917980074936?text=Hi%20NALAYAK!%20I%27d%20love%20some%20help%20with%20your%20collection.';
+import { useLocation } from 'react-router-dom';
+import { WHATSAPP_SUPPORT_URL } from '@/services/support';
 
 export default function WhatsAppFloat() {
+  const { pathname } = useLocation();
+  if (pathname === '/cart') return null;
+
   return (
     <div className="whatsapp-dock">
       <a
         className="whatsapp-dock__note"
-        href={WHATSAPP_URL}
+        href={WHATSAPP_SUPPORT_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Start a WhatsApp conversation with NALAYAK at +91 79800 74936"
@@ -27,7 +29,7 @@ export default function WhatsAppFloat() {
       </a>
       <a
         className="whatsapp-orb"
-        href={WHATSAPP_URL}
+        href={WHATSAPP_SUPPORT_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Open WhatsApp with a greeting for NALAYAK"

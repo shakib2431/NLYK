@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -8,6 +8,39 @@ import { useStore } from '@/context/StoreContext';
 import { formatINR, FREE_SHIPPING_THRESHOLD } from '@/data/storeData';
 import { validateCouponApi } from '@/services/catalog';
 import { useSeo } from '@/hooks/useSeo';
+import { trackEvent } from '@/services/analytics';
+import { WHATSAPP_SUPPORT_URL } from '@/services/support';
+
+let cashfreeSdkPromise;
+
+function loadCashfreeSdk() {
+  if (window.Cashfree) return Promise.resolve();
+  if (cashfreeSdkPromise) return cashfreeSdkPromise;
+
+  cashfreeSdkPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://sdk.cashfree.com/js/v3/cashfree.js';
+    script.async = true;
+    script.dataset.cashfreeSdk = 'true';
+    script.onload = () => {
+      if (window.Cashfree) {
+        resolve();
+      } else {
+        cashfreeSdkPromise = null;
+        script.remove();
+        reject(new Error('Cashfree SDK loaded without its checkout API.'));
+      }
+    };
+    script.onerror = () => {
+      cashfreeSdkPromise = null;
+      script.remove();
+      reject(new Error('Cashfree SDK failed to load.'));
+    };
+    document.head.appendChild(script);
+  });
+
+  return cashfreeSdkPromise;
+}
 
 export default function CartPage() {
   useSeo('Bag', 'Review your bag.');
@@ -19,15 +52,88 @@ const [checkoutName, setCheckoutName] = useState('');
 const [checkoutEmail, setCheckoutEmail] = useState('');
 const [checkoutPhone, setCheckoutPhone] = useState('');
 const [checkoutAddress, setCheckoutAddress] = useState('');
+const [checkoutCity, setCheckoutCity] = useState('');
+const [checkoutState, setCheckoutState] = useState('');
+const [checkoutPincode, setCheckoutPincode] = useState('');
   const [couponInput, setCouponInput] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const paymentReturnHandled = useRef(false);
   const discountAmount = appliedCoupon ? appliedCoupon.discount : 0;
   const discountedSubtotal = Math.max(0, cartSubtotal - discountAmount);
   const shipping = discountedSubtotal >= FREE_SHIPPING_THRESHOLD || discountedSubtotal === 0 ? 0 : 99;
   const finalTotal = discountedSubtotal + shipping;
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('cashfree_order_id');
+    if (!orderId || paymentReturnHandled.current) return;
+    paymentReturnHandled.current = true;
+
+    let returnDetails = {};
+    try {
+      returnDetails = JSON.parse(
+        sessionStorage.getItem(`cashfree_order_${orderId}`) || '{}'
+      );
+    } catch {
+      returnDetails = {};
+    }
+
+    fetch(
+      `${process.env.REACT_APP_BACKEND_URL}/api/orders/${encodeURIComponent(orderId)}/verify-payment`,
+      { method: 'POST', credentials: 'include' }
+    )
+      .then(async (res) => {
+        if (!res.ok) throw new Error('payment_verification_failed');
+        return res.json();
+      })
+      .then((payment) => {
+        if (payment.payment_status === 'PAID') {
+          setOrder({
+            id: orderId,
+            trackingToken: returnDetails.trackingToken || '',
+            emailed: payment.emailed || returnDetails.emailed || false,
+            total: returnDetails.total || 0,
+          });
+          trackEvent('purchase', {
+            transaction_id: orderId,
+            currency: 'INR',
+            value: returnDetails.total || 0,
+            items: returnDetails.items || [],
+          });
+          clearCart();
+          sessionStorage.removeItem(`cashfree_order_${orderId}`);
+        } else {
+          toast.error('Payment is not confirmed yet. Check your orders shortly.');
+          sessionStorage.removeItem(`cashfree_order_${orderId}`);
+        }
+      })
+      .catch(() => {
+        toast.error('We could not verify this payment. Please contact support before trying again.');
+      })
+      .finally(() => {
+        params.delete('cashfree_order_id');
+        const query = params.toString();
+        window.history.replaceState(
+          {},
+          '',
+          `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`
+        );
+      });
+  }, [clearCart]);
+
   const checkout = async () => {
   if (!checkoutOpen) {
+    trackEvent('begin_checkout', {
+      currency: 'INR',
+      value: finalTotal,
+      items: cart.map((item) => ({
+        item_id: item.id || item.slug,
+        item_name: item.name,
+        item_variant: [item.size, item.color].filter(Boolean).join(' / '),
+        price: item.price,
+        quantity: item.qty,
+      })),
+    });
     let user = null;
 
     try {
@@ -64,10 +170,14 @@ if (!checkoutAddress.trim()) {
   toast.error('Enter your shipping address.');
   return;
 }
-
+if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPincode.trim())) {
+  toast.error('Enter your city, state and 6-digit PIN code.');
+  return;
+}
   setPlacing(true);
 
   try {
+    await loadCashfreeSdk();
     const res = await fetch(
       `${process.env.REACT_APP_BACKEND_URL}/api/orders`,
      {
@@ -81,6 +191,9 @@ if (!checkoutAddress.trim()) {
           name: checkoutName.trim(),
             phone: checkoutPhone.trim(),
   shipping_address: checkoutAddress.trim(),
+          shipping_city: checkoutCity.trim(),
+          shipping_state: checkoutState.trim(),
+          shipping_pincode: checkoutPincode.trim(),
           items: cart.map((i) => ({
             slug: i.slug,
             name: i.name,
@@ -102,18 +215,37 @@ if (!checkoutAddress.trim()) {
     }
 
     const data = await res.json();
-
-    setOrder({
-      id: data.orderId,
-      trackingToken: data.trackingToken,
-      emailed: data.emailed,
-      total: data.total || finalTotal,
+    if (!window.Cashfree || !data.paymentSessionId) {
+      throw new Error('cashfree_sdk_unavailable');
+    }
+    sessionStorage.setItem(
+      `cashfree_order_${data.orderId}`,
+      JSON.stringify({
+        trackingToken: data.trackingToken,
+        emailed: data.emailed,
+        total: data.total || finalTotal,
+        items: cart.map((item) => ({
+          item_id: item.id || item.slug,
+          item_name: item.name,
+          item_variant: [item.size, item.color].filter(Boolean).join(' / '),
+          price: item.price,
+          quantity: item.qty,
+        })),
+      })
+    );
+    const cashfree = window.Cashfree({ mode: data.paymentEnvironment });
+    await cashfree.checkout({
+      paymentSessionId: data.paymentSessionId,
+      redirectTarget: '_self',
     });
-
     setCheckoutOpen(false);
-    clearCart();
-  } catch {
-    toast.error('Order failed to place. Try again.');
+  } catch (error) {
+    console.error('Cashfree checkout failed:', error);
+    toast.error(
+      error?.message?.includes('Cashfree SDK')
+        ? 'Cashfree checkout is unavailable right now. Please try again shortly.'
+        : 'Payment could not be started. Please try again.'
+    );
   } finally {
     setPlacing(false);
   }
@@ -128,8 +260,8 @@ if (!checkoutAddress.trim()) {
         </h1>
         <p className="mt-6 text-smoke text-sm md:text-base max-w-md mx-auto">
           {order.emailed
-            ? 'Confirmed and receipt sent to your email. It ships from Kolkata within 48 hours.'
-            : 'Confirmed. It ships from Kolkata within 48 hours.'}
+            ? 'Payment confirmed and receipt sent to your email. We are preparing your order.'
+            : 'Payment confirmed. We are preparing your order.'}
         </p>
         <p className="mt-2 text-sm font-semibold">Total — ₹{order.total.toLocaleString('en-IN')}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
@@ -249,59 +381,146 @@ if (!checkoutAddress.trim()) {
                 </button>
               </div>
             </div>
-             {checkoutOpen && (
-  <div className="mt-6 space-y-3 border-t border-line pt-6">
-    <p className="text-[11px] tracking-[0.25em] text-smoke">
-      WHO ARE WE SHIPPING TO?
-    </p>
+            {checkoutOpen && (
+              <section
+                id="checkout-shipping-details"
+                aria-labelledby="checkout-shipping-heading"
+                className="mt-6 border border-line bg-ink/[0.03] p-4 sm:p-5"
+              >
+                <div className="mb-4 flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-[0.2em] text-smoke">SHIPPING · STEP 1</p>
+                    <h3 id="checkout-shipping-heading" className="mt-1 font-display text-xl font-extrabold uppercase tracking-tight">
+                      Delivery details
+                    </h3>
+                  </div>
+                  <span className="mt-1 text-[11px] font-medium text-smoke">India</span>
+                </div>
 
-    <input
-      type="text"
-      value={checkoutName}
-      onChange={(e) => setCheckoutName(e.target.value)}
-      placeholder="Your name"
-      className="w-full border border-line px-4 py-3 text-sm outline-none focus:border-ink"
-      autoComplete="name"
-    />
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label htmlFor="checkout-name" className="block text-xs font-semibold tracking-wide">
+                    Full name
+                    <input
+                      id="checkout-name"
+                      type="text"
+                      value={checkoutName}
+                      onChange={(e) => setCheckoutName(e.target.value)}
+                      autoComplete="name"
+                      placeholder="Name on the order"
+                      className="mt-1.5 min-h-12 w-full border border-line bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
+                    />
+                  </label>
 
-    <input
-      type="email"
-      value={checkoutEmail}
-      onChange={(e) => setCheckoutEmail(e.target.value)}
-      placeholder="Your email"
-      className="w-full border border-line px-4 py-3 text-sm outline-none focus:border-ink"
-      autoComplete="email"
-    />
+                  <label htmlFor="checkout-email" className="block text-xs font-semibold tracking-wide">
+                    Email address
+                    <input
+                      id="checkout-email"
+                      type="email"
+                      value={checkoutEmail}
+                      onChange={(e) => setCheckoutEmail(e.target.value)}
+                      autoComplete="email"
+                      placeholder="you@example.com"
+                      className="mt-1.5 min-h-12 w-full border border-line bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
+                    />
+                  </label>
 
-    <input
-      type="tel"
-      value={checkoutPhone}
-      onChange={(e) => setCheckoutPhone(e.target.value)}
-      placeholder="Your phone number"
-      className="w-full border border-line px-4 py-3 text-sm outline-none focus:border-ink"
-      autoComplete="tel"
-    />
+                  <label htmlFor="checkout-phone" className="block text-xs font-semibold tracking-wide sm:col-span-2">
+                    Mobile number
+                    <input
+                      id="checkout-phone"
+                      type="tel"
+                      value={checkoutPhone}
+                      onChange={(e) => setCheckoutPhone(e.target.value)}
+                      autoComplete="tel"
+                      inputMode="tel"
+                      placeholder="Your phone number"
+                      className="mt-1.5 min-h-12 w-full border border-line bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
+                    />
+                  </label>
 
-    <textarea
-      value={checkoutAddress}
-      onChange={(e) => setCheckoutAddress(e.target.value)}
-      placeholder="Full shipping address"
-      rows={4}
-      className="w-full border border-line px-4 py-3 text-sm outline-none focus:border-ink resize-none"
-      autoComplete="street-address"
-    />
-  </div>
-)}
+                  <label htmlFor="checkout-address" className="block text-xs font-semibold tracking-wide sm:col-span-2">
+                    Street address
+                    <textarea
+                      id="checkout-address"
+                      value={checkoutAddress}
+                      onChange={(e) => setCheckoutAddress(e.target.value)}
+                      rows={3}
+                      autoComplete="street-address"
+                      placeholder="House / flat, street, area"
+                      className="mt-1.5 min-h-24 w-full resize-y border border-line bg-paper px-3 py-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
+                    />
+                  </label>
+
+                  <label htmlFor="checkout-city" className="block text-xs font-semibold tracking-wide">
+                    City
+                    <input
+                      id="checkout-city"
+                      type="text"
+                      value={checkoutCity}
+                      onChange={(e) => setCheckoutCity(e.target.value)}
+                      autoComplete="address-level2"
+                      placeholder="City"
+                      className="mt-1.5 min-h-12 w-full border border-line bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
+                    />
+                  </label>
+
+                  <label htmlFor="checkout-state" className="block text-xs font-semibold tracking-wide">
+                    State
+                    <input
+                      id="checkout-state"
+                      type="text"
+                      value={checkoutState}
+                      onChange={(e) => setCheckoutState(e.target.value)}
+                      autoComplete="address-level1"
+                      placeholder="State"
+                      className="mt-1.5 min-h-12 w-full border border-line bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
+                    />
+                  </label>
+
+                  <label htmlFor="checkout-pincode" className="block text-xs font-semibold tracking-wide sm:col-span-2">
+                    6-digit PIN code
+                    <input
+                      id="checkout-pincode"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={6}
+                      value={checkoutPincode}
+                      onChange={(e) => setCheckoutPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      autoComplete="postal-code"
+                      placeholder="e.g. 700001"
+                      className="mt-1.5 min-h-12 w-full border border-line bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
+                    />
+                  </label>
+                </div>
+
+                <a
+                  href={WHATSAPP_SUPPORT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-rust underline underline-offset-4"
+                >
+                  Need help? Message us on WhatsApp
+                </a>
+              </section>
+            )}
             <button
+              type="button"
               data-testid="summary-checkout-btn"
               disabled={placing}
               onClick={checkout}
-              className="mt-6 w-full bg-ink text-paper py-4 text-[12px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors duration-300 disabled:opacity-50"
+              aria-expanded={checkoutOpen}
+              aria-controls="checkout-shipping-details"
+              aria-busy={placing}
+              className="mt-6 flex min-h-12 w-full items-center justify-center bg-ink px-4 py-4 text-[12px] tracking-[0.2em] font-semibold text-paper hover:bg-ink/85 transition-colors duration-300 disabled:opacity-50"
             >
-              {placing ? 'PLACING ORDER' : 'CHECKOUT'}
+              {placing
+                ? 'CONNECTING TO CASHFREE'
+                : checkoutOpen
+                  ? `CONTINUE TO CASHFREE · ${formatINR(finalTotal)}`
+                  : 'ENTER SHIPPING DETAILS'}
             </button>
-            <p className="mt-3 text-[11px] text-smoke text-center tracking-wide">
-              Mock checkout — Razorpay connects with your keys. Receipt emails are real.
+            <p className="mt-3 text-xs text-smoke text-center tracking-wide">
+              Secure payments powered by Cashfree.
             </p>
             <Link to="/new-arrivals" data-testid="summary-continue-btn" className="block mt-4 text-center text-[11px] tracking-[0.25em] text-smoke hover:text-ink transition-colors">
               CONTINUE SHOPPING

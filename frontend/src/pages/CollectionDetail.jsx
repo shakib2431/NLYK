@@ -44,7 +44,6 @@ export default function CollectionDetail() {
     () => collections.find((c) => c.slug === slug) || getCollectionBySlug(slug),
     [collections, slug]
   );
-  useSeo(col?.title || 'Collection', col?.desc);
 
   const [sort, setSort] = useState('featured');
   const [cats, setCats] = useState([]);
@@ -63,6 +62,35 @@ export default function CollectionDetail() {
       .map((s) => products.find((p) => p.slug === s || p.id === s) || getProductBySlug(s))
       .filter(Boolean);
   }, [col, products]);
+
+  useSeo(
+    col?.title || 'Collection',
+    col?.metaDescription || col?.desc,
+    col ? {
+      image: `/og/collections/${col.slug}.jpg`,
+      schema: {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: col.title,
+        description: col.desc,
+        url: `https://nalayak.store/collections/${col.slug}`,
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: rawItems.map((product, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url: `https://nalayak.store/product/${product.slug}`,
+            name: product.name,
+          })),
+        },
+      },
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Collections', path: '/collections' },
+        { name: col.title, path: `/collections/${col.slug}` },
+      ],
+    } : { robots: 'noindex,follow' }
+  );
 
   const filtered = useMemo(() => {
     let list = rawItems;

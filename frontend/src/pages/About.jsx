@@ -79,9 +79,9 @@ export default function About() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-4 mb-6 md:mb-8">
             <Link to="/" aria-label="NALAYAK Home" className="inline-block">
               <img
-                src="/NALayak%20Compass%20Gothic%20Logo.png"
-                alt="NALAYAK STUDIOS"
-                className="h-12 sm:h-14 md:h-16 w-auto object-contain"
+                src="/brand/nalayak-dark-name.png"
+                alt="NALAYAK"
+                className="h-auto w-40 object-contain sm:w-44 md:w-48"
               />
             </Link>
             <span className="text-[10px] md:text-[11px] tracking-[0.3em] uppercase text-smoke">
@@ -130,9 +130,9 @@ export default function About() {
               </h2>
               <div className="my-6">
                 <img
-                  src="/nalayak-logo-black.png"
+                  src="/brand/nalayak-dark-name.png"
                   alt="NALAYAK"
-                  className="h-7 md:h-9 w-auto object-contain"
+                  className="h-auto w-28 object-contain md:w-36"
                 />
               </div>
               <div className="mt-8 pt-8 border-t border-line">
@@ -177,9 +177,9 @@ export default function About() {
               <div className="mt-10 p-6 md:p-8 border-l-2 border-ink bg-white shadow-sm">
                 <div className="flex items-center gap-3 mb-3">
                   <img
-                    src="/nalayak-icon.png"
-                    alt="NALAYAK Star"
-                    className="h-4 w-4 object-contain"
+                    src="/brand/nalayak-mark.png"
+                    alt=""
+                    className="h-5 w-5 object-contain"
                   />
                   <p className="text-[10px] tracking-[0.3em] text-smoke uppercase">ATELIER ETHOS</p>
                 </div>
@@ -213,16 +213,16 @@ export default function About() {
             {pillars.map((pillar, idx) => {
               return (
                 <Reveal key={pillar.num} delay={idx * 0.08} y={20}>
-                  <div className="h-full border border-line bg-white p-6 md:p-8 flex flex-col justify-between hover:border-ink transition-colors duration-300 group">
+                  <div className="h-full bg-white p-6 md:p-8 flex flex-col justify-between transition-colors duration-300 group">
                     <div>
                       <div className="flex items-center justify-between pb-6 border-b border-line mb-6">
                         <span className="font-mono text-xs tracking-widest text-smoke font-medium">
                           {pillar.num}
                         </span>
                         <img
-                          src="/nalayak-icon.png"
-                          alt="NALAYAK"
-                          className="h-4 w-4 object-contain opacity-70 group-hover:opacity-100 transition-opacity"
+                          src="/brand/nalayak-mark.png"
+                          alt=""
+                          className="h-5 w-5 object-contain opacity-70 group-hover:opacity-100 transition-opacity"
                         />
                       </div>
                       <h3 className="font-display font-black uppercase tracking-tight text-xl md:text-2xl text-ink mb-1">
@@ -274,9 +274,9 @@ export default function About() {
             <Reveal y={16}>
               <div className="flex items-center gap-3 mb-4">
                 <img
-                  src="/nalayak-icon.png"
-                  alt="NALAYAK"
-                  className="h-4 w-4 object-contain"
+                  src="/brand/nalayak-mark.png"
+                  alt=""
+                  className="h-5 w-5 object-contain"
                 />
                 <p className="text-[11px] tracking-[0.3em] text-smoke uppercase">03 — DESIGN PHILOSOPHY</p>
               </div>
@@ -302,9 +302,9 @@ export default function About() {
                       <div className="mt-4 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
                         <span className="text-[10px] tracking-[0.2em] text-smoke uppercase font-mono">OFFICIAL INSIGNIA:</span>
                         <img
-                          src="/NALayak%20Compass%20Gothic%20Logo.png"
-                          alt="NALAYAK Atelier Insignia"
-                          className="h-7 md:h-9 w-auto object-contain"
+                          src="/brand/nalayak-dark-name.png"
+                          alt="NALAYAK"
+                          className="h-auto w-28 object-contain"
                         />
                       </div>
                     )}
@@ -324,9 +324,9 @@ export default function About() {
             <div className="flex justify-center mb-8">
               <Link to="/" aria-label="NALAYAK Home" className="inline-block">
                 <img
-                  src="/nalayak-logo-white.png"
+                  src="/brand/nalayak-dark-name.png"
                   alt="NALAYAK"
-                  className="block w-[180px] md:w-[240px] h-auto object-contain hover:opacity-90 transition-opacity"
+                  className="block h-auto w-[260px] object-contain hover:opacity-90 transition-opacity md:w-[340px]"
                 />
               </Link>
             </div>

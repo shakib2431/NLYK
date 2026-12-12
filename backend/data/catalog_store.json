@@ -1553,8 +1553,965 @@
       }
     ]
   },
-  "admin_sessions": {},
+  "admin_sessions": {
+    "nlyk_adm_08a648a108d649528e8b2ffebf727a54": {
+      "token": "nlyk_adm_08a648a108d649528e8b2ffebf727a54",
+      "admin_identity": "superadmin",
+      "created_at": "2026-12-09T13:03:23.700431+00:00",
+      "expires_at": "2026-12-11T13:03:23.700419+00:00"
+    },
+    "nlyk_adm_9405a8d2045c46719bd256fc6b70c29b": {
+      "token": "nlyk_adm_9405a8d2045c46719bd256fc6b70c29b",
+      "admin_identity": "superadmin",
+      "created_at": "2026-12-09T13:04:46.859038+00:00",
+      "expires_at": "2026-12-11T13:04:46.859025+00:00"
+    },
+    "nlyk_adm_9ff47d8bdae1441290a7ba96d5e877ad": {
+      "token": "nlyk_adm_9ff47d8bdae1441290a7ba96d5e877ad",
+      "admin_identity": "superadmin",
+      "created_at": "2026-12-09T13:08:22.512992+00:00",
+      "expires_at": "2026-12-11T13:08:22.512962+00:00"
+    },
+    "nlyk_adm_b8444b85e10d4359bd53fa9eb8b58034": {
+      "token": "nlyk_adm_b8444b85e10d4359bd53fa9eb8b58034",
+      "admin_identity": "superadmin",
+      "created_at": "2026-12-10T14:04:58.304366+00:00",
+      "expires_at": "2026-12-12T14:04:58.304357+00:00"
+    },
+    "nlyk_adm_3847ebf5cce24a4bb66fb29c4b446ff1": {
+      "token": "nlyk_adm_3847ebf5cce24a4bb66fb29c4b446ff1",
+      "admin_identity": "superadmin",
+      "created_at": "2026-12-10T14:06:13.482880+00:00",
+      "expires_at": "2026-12-12T14:06:13.482869+00:00"
+    },
+    "nlyk_adm_3fccb28f322f4469bb389f7682481047": {
+      "token": "nlyk_adm_3fccb28f322f4469bb389f7682481047",
+      "admin_identity": "superadmin",
+      "created_at": "2026-12-10T14:27:14.064908+00:00",
+      "expires_at": "2026-12-12T14:27:14.064899+00:00"
+    },
+    "nlyk_adm_023e0bbde474453ca8688f5a8463ed14": {
+      "token": "nlyk_adm_023e0bbde474453ca8688f5a8463ed14",
+      "admin_identity": "superadmin",
+      "created_at": "2026-12-12T12:36:56.058073+00:00",
+      "expires_at": "2026-12-14T12:36:56.058064+00:00"
+    }
+  },
   "audit_logs": [
+    {
+      "id": "log_7ffb7f97",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_6ba3e8",
+      "details": {
+        "name": "TEST HOODIE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-12T12:36:56.129850+00:00"
+    },
+    {
+      "id": "log_a915b771",
+      "admin_identity": "test_admin",
+      "action": "update_inventory",
+      "entity_type": "inventory",
+      "entity_id": "batch",
+      "details": {
+        "count": 1
+      },
+      "timestamp": "2026-12-12T12:36:56.116838+00:00"
+    },
+    {
+      "id": "log_c9158acb",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_6ba3e8",
+      "details": {
+        "name": "TEST HOODIE",
+        "price": 2999
+      },
+      "timestamp": "2026-12-12T12:36:56.110844+00:00"
+    },
+    {
+      "id": "log_f49e4e0f",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_407e26",
+      "details": {
+        "name": "UPDATED TEE (COPY)",
+        "permanent": true
+      },
+      "timestamp": "2026-12-12T12:36:56.102482+00:00"
+    },
+    {
+      "id": "log_71d79cf0",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_53a3ba",
+      "details": {
+        "name": "UPDATED TEE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-12T12:36:56.096703+00:00"
+    },
+    {
+      "id": "log_1112b236",
+      "admin_identity": "test_admin",
+      "action": "archive_product",
+      "entity_type": "product",
+      "entity_id": "p_53a3ba",
+      "details": {
+        "status": "archived"
+      },
+      "timestamp": "2026-12-12T12:36:56.090470+00:00"
+    },
+    {
+      "id": "log_e385c74c",
+      "admin_identity": "test_admin",
+      "action": "duplicate_product",
+      "entity_type": "product",
+      "entity_id": "p_407e26",
+      "details": {
+        "cloned_from": "p_53a3ba"
+      },
+      "timestamp": "2026-12-12T12:36:56.084324+00:00"
+    },
+    {
+      "id": "log_55b45a20",
+      "admin_identity": "test_admin",
+      "action": "update_product",
+      "entity_type": "product",
+      "entity_id": "p_53a3ba",
+      "details": {
+        "name": "UPDATED TEE"
+      },
+      "timestamp": "2026-12-12T12:36:56.077362+00:00"
+    },
+    {
+      "id": "log_73dad7bb",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_53a3ba",
+      "details": {
+        "name": "TEST STREETWEAR TEE",
+        "price": 1499
+      },
+      "timestamp": "2026-12-12T12:36:56.070604+00:00"
+    },
+    {
+      "id": "log_343bbbf9",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_ec69b0",
+      "details": {
+        "name": "TEST HOODIE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-10T14:27:14.141426+00:00"
+    },
+    {
+      "id": "log_28b8d146",
+      "admin_identity": "test_admin",
+      "action": "update_inventory",
+      "entity_type": "inventory",
+      "entity_id": "batch",
+      "details": {
+        "count": 1
+      },
+      "timestamp": "2026-12-10T14:27:14.127564+00:00"
+    },
+    {
+      "id": "log_368f128e",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_ec69b0",
+      "details": {
+        "name": "TEST HOODIE",
+        "price": 2999
+      },
+      "timestamp": "2026-12-10T14:27:14.122232+00:00"
+    },
+    {
+      "id": "log_b21a01d9",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_e2a45d",
+      "details": {
+        "name": "UPDATED TEE (COPY)",
+        "permanent": true
+      },
+      "timestamp": "2026-12-10T14:27:14.111692+00:00"
+    },
+    {
+      "id": "log_a532f1aa",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_02f0b9",
+      "details": {
+        "name": "UPDATED TEE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-10T14:27:14.103859+00:00"
+    },
+    {
+      "id": "log_2fc1ffce",
+      "admin_identity": "test_admin",
+      "action": "archive_product",
+      "entity_type": "product",
+      "entity_id": "p_02f0b9",
+      "details": {
+        "status": "archived"
+      },
+      "timestamp": "2026-12-10T14:27:14.095035+00:00"
+    },
+    {
+      "id": "log_f06c25e0",
+      "admin_identity": "test_admin",
+      "action": "duplicate_product",
+      "entity_type": "product",
+      "entity_id": "p_e2a45d",
+      "details": {
+        "cloned_from": "p_02f0b9"
+      },
+      "timestamp": "2026-12-10T14:27:14.086657+00:00"
+    },
+    {
+      "id": "log_72aa4cfb",
+      "admin_identity": "test_admin",
+      "action": "update_product",
+      "entity_type": "product",
+      "entity_id": "p_02f0b9",
+      "details": {
+        "name": "UPDATED TEE"
+      },
+      "timestamp": "2026-12-10T14:27:14.081521+00:00"
+    },
+    {
+      "id": "log_1d95efc9",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_02f0b9",
+      "details": {
+        "name": "TEST STREETWEAR TEE",
+        "price": 1499
+      },
+      "timestamp": "2026-12-10T14:27:14.075051+00:00"
+    },
+    {
+      "id": "log_91e9ef87",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_2f7797",
+      "details": {
+        "name": "TEST HOODIE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-10T14:06:13.564005+00:00"
+    },
+    {
+      "id": "log_1faa8b35",
+      "admin_identity": "test_admin",
+      "action": "update_inventory",
+      "entity_type": "inventory",
+      "entity_id": "batch",
+      "details": {
+        "count": 1
+      },
+      "timestamp": "2026-12-10T14:06:13.551056+00:00"
+    },
+    {
+      "id": "log_c6e9075a",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_2f7797",
+      "details": {
+        "name": "TEST HOODIE",
+        "price": 2999
+      },
+      "timestamp": "2026-12-10T14:06:13.543050+00:00"
+    },
+    {
+      "id": "log_01907e3a",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_52350d",
+      "details": {
+        "name": "UPDATED TEE (COPY)",
+        "permanent": true
+      },
+      "timestamp": "2026-12-10T14:06:13.535327+00:00"
+    },
+    {
+      "id": "log_b89aaaed",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_4d58b3",
+      "details": {
+        "name": "UPDATED TEE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-10T14:06:13.526959+00:00"
+    },
+    {
+      "id": "log_6f5c6c55",
+      "admin_identity": "test_admin",
+      "action": "archive_product",
+      "entity_type": "product",
+      "entity_id": "p_4d58b3",
+      "details": {
+        "status": "archived"
+      },
+      "timestamp": "2026-12-10T14:06:13.520907+00:00"
+    },
+    {
+      "id": "log_f3fe04bc",
+      "admin_identity": "test_admin",
+      "action": "duplicate_product",
+      "entity_type": "product",
+      "entity_id": "p_52350d",
+      "details": {
+        "cloned_from": "p_4d58b3"
+      },
+      "timestamp": "2026-12-10T14:06:13.512915+00:00"
+    },
+    {
+      "id": "log_36decbc7",
+      "admin_identity": "test_admin",
+      "action": "update_product",
+      "entity_type": "product",
+      "entity_id": "p_4d58b3",
+      "details": {
+        "name": "UPDATED TEE"
+      },
+      "timestamp": "2026-12-10T14:06:13.505785+00:00"
+    },
+    {
+      "id": "log_60fa038e",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_4d58b3",
+      "details": {
+        "name": "TEST STREETWEAR TEE",
+        "price": 1499
+      },
+      "timestamp": "2026-12-10T14:06:13.497512+00:00"
+    },
+    {
+      "id": "log_46c1e209",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_a23b42",
+      "details": {
+        "name": "TEST HOODIE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-10T14:04:58.385798+00:00"
+    },
+    {
+      "id": "log_3a5cab62",
+      "admin_identity": "test_admin",
+      "action": "update_inventory",
+      "entity_type": "inventory",
+      "entity_id": "batch",
+      "details": {
+        "count": 1
+      },
+      "timestamp": "2026-12-10T14:04:58.370478+00:00"
+    },
+    {
+      "id": "log_7361f6b9",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_a23b42",
+      "details": {
+        "name": "TEST HOODIE",
+        "price": 2999
+      },
+      "timestamp": "2026-12-10T14:04:58.364306+00:00"
+    },
+    {
+      "id": "log_36cbb936",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_cea949",
+      "details": {
+        "name": "UPDATED TEE (COPY)",
+        "permanent": true
+      },
+      "timestamp": "2026-12-10T14:04:58.356426+00:00"
+    },
+    {
+      "id": "log_d4f381b4",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_938770",
+      "details": {
+        "name": "UPDATED TEE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-10T14:04:58.346986+00:00"
+    },
+    {
+      "id": "log_c408ef3e",
+      "admin_identity": "test_admin",
+      "action": "archive_product",
+      "entity_type": "product",
+      "entity_id": "p_938770",
+      "details": {
+        "status": "archived"
+      },
+      "timestamp": "2026-12-10T14:04:58.337468+00:00"
+    },
+    {
+      "id": "log_b05bdc4c",
+      "admin_identity": "test_admin",
+      "action": "duplicate_product",
+      "entity_type": "product",
+      "entity_id": "p_cea949",
+      "details": {
+        "cloned_from": "p_938770"
+      },
+      "timestamp": "2026-12-10T14:04:58.327874+00:00"
+    },
+    {
+      "id": "log_d2af56da",
+      "admin_identity": "test_admin",
+      "action": "update_product",
+      "entity_type": "product",
+      "entity_id": "p_938770",
+      "details": {
+        "name": "UPDATED TEE"
+      },
+      "timestamp": "2026-12-10T14:04:58.321624+00:00"
+    },
+    {
+      "id": "log_3826d125",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_938770",
+      "details": {
+        "name": "TEST STREETWEAR TEE",
+        "price": 1499
+      },
+      "timestamp": "2026-12-10T14:04:58.314132+00:00"
+    },
+    {
+      "id": "log_c0ffc124",
+      "admin_identity": "test-admin",
+      "action": "delete_irl",
+      "entity_type": "irl",
+      "entity_id": "irl_a3ecb5b3",
+      "details": {},
+      "timestamp": "2026-12-10T14:03:58.092500+00:00"
+    },
+    {
+      "id": "log_55bf22ee",
+      "admin_identity": "test-admin",
+      "action": "update_irl_status",
+      "entity_type": "irl",
+      "entity_id": "irl_a3ecb5b3",
+      "details": {
+        "status": "pending"
+      },
+      "timestamp": "2026-12-10T14:03:58.087172+00:00"
+    },
+    {
+      "id": "log_85860a60",
+      "admin_identity": "admin",
+      "action": "create_irl",
+      "entity_type": "irl",
+      "entity_id": "irl_a3ecb5b3",
+      "details": {
+        "name": "Temporary IRL test"
+      },
+      "timestamp": "2026-12-10T14:03:58.080278+00:00"
+    },
+    {
+      "id": "log_84c3c73e",
+      "admin_identity": "test-admin",
+      "action": "delete_irl",
+      "entity_type": "irl",
+      "entity_id": "irl_28f388ff",
+      "details": {},
+      "timestamp": "2026-12-10T14:02:56.465298+00:00"
+    },
+    {
+      "id": "log_3e44c1d8",
+      "admin_identity": "test-admin",
+      "action": "update_irl_status",
+      "entity_type": "irl",
+      "entity_id": "irl_28f388ff",
+      "details": {
+        "status": "pending"
+      },
+      "timestamp": "2026-12-10T14:02:56.456338+00:00"
+    },
+    {
+      "id": "log_35712cda",
+      "admin_identity": "admin",
+      "action": "create_irl",
+      "entity_type": "irl",
+      "entity_id": "irl_28f388ff",
+      "details": {
+        "name": "Temporary IRL test"
+      },
+      "timestamp": "2026-12-10T14:02:56.447939+00:00"
+    },
+    {
+      "id": "log_5d563a27",
+      "admin_identity": "test-admin",
+      "action": "delete_irl",
+      "entity_type": "irl",
+      "entity_id": "irl_cfa68e91",
+      "details": {},
+      "timestamp": "2026-12-09T13:08:23.936289+00:00"
+    },
+    {
+      "id": "log_4f6b48f5",
+      "admin_identity": "test-admin",
+      "action": "update_irl_status",
+      "entity_type": "irl",
+      "entity_id": "irl_cfa68e91",
+      "details": {
+        "status": "pending"
+      },
+      "timestamp": "2026-12-09T13:08:23.930696+00:00"
+    },
+    {
+      "id": "log_79ba08c9",
+      "admin_identity": "admin",
+      "action": "create_irl",
+      "entity_type": "irl",
+      "entity_id": "irl_cfa68e91",
+      "details": {
+        "name": "Temporary IRL test"
+      },
+      "timestamp": "2026-12-09T13:08:23.921713+00:00"
+    },
+    {
+      "id": "log_f1893f30",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_69af37",
+      "details": {
+        "name": "TEST HOODIE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-09T13:08:22.678708+00:00"
+    },
+    {
+      "id": "log_0f201ee7",
+      "admin_identity": "test_admin",
+      "action": "update_inventory",
+      "entity_type": "inventory",
+      "entity_id": "batch",
+      "details": {
+        "count": 1
+      },
+      "timestamp": "2026-12-09T13:08:22.570107+00:00"
+    },
+    {
+      "id": "log_b47f6d52",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_69af37",
+      "details": {
+        "name": "TEST HOODIE",
+        "price": 2999
+      },
+      "timestamp": "2026-12-09T13:08:22.564929+00:00"
+    },
+    {
+      "id": "log_8010b612",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_cc66e5",
+      "details": {
+        "name": "UPDATED TEE (COPY)",
+        "permanent": true
+      },
+      "timestamp": "2026-12-09T13:08:22.556941+00:00"
+    },
+    {
+      "id": "log_3e4acd1a",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_65a6c2",
+      "details": {
+        "name": "UPDATED TEE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-09T13:08:22.551460+00:00"
+    },
+    {
+      "id": "log_05f597e7",
+      "admin_identity": "test_admin",
+      "action": "archive_product",
+      "entity_type": "product",
+      "entity_id": "p_65a6c2",
+      "details": {
+        "status": "archived"
+      },
+      "timestamp": "2026-12-09T13:08:22.544468+00:00"
+    },
+    {
+      "id": "log_c6416883",
+      "admin_identity": "test_admin",
+      "action": "duplicate_product",
+      "entity_type": "product",
+      "entity_id": "p_cc66e5",
+      "details": {
+        "cloned_from": "p_65a6c2"
+      },
+      "timestamp": "2026-12-09T13:08:22.536837+00:00"
+    },
+    {
+      "id": "log_1f672c16",
+      "admin_identity": "test_admin",
+      "action": "update_product",
+      "entity_type": "product",
+      "entity_id": "p_65a6c2",
+      "details": {
+        "name": "UPDATED TEE"
+      },
+      "timestamp": "2026-12-09T13:08:22.528002+00:00"
+    },
+    {
+      "id": "log_ea876199",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_65a6c2",
+      "details": {
+        "name": "TEST STREETWEAR TEE",
+        "price": 1499
+      },
+      "timestamp": "2026-12-09T13:08:22.521873+00:00"
+    },
+    {
+      "id": "log_b19c7e3a",
+      "admin_identity": "test-admin",
+      "action": "delete_irl",
+      "entity_type": "irl",
+      "entity_id": "irl_bf1c39f7",
+      "details": {},
+      "timestamp": "2026-12-09T13:07:21.122397+00:00"
+    },
+    {
+      "id": "log_43ab905e",
+      "admin_identity": "test-admin",
+      "action": "update_irl_status",
+      "entity_type": "irl",
+      "entity_id": "irl_bf1c39f7",
+      "details": {
+        "status": "pending"
+      },
+      "timestamp": "2026-12-09T13:07:21.117194+00:00"
+    },
+    {
+      "id": "log_c8ed0869",
+      "admin_identity": "admin",
+      "action": "create_irl",
+      "entity_type": "irl",
+      "entity_id": "irl_bf1c39f7",
+      "details": {
+        "name": "Temporary IRL test"
+      },
+      "timestamp": "2026-12-09T13:07:21.111190+00:00"
+    },
+    {
+      "id": "log_e4293fc9",
+      "admin_identity": "test-admin",
+      "action": "delete_irl",
+      "entity_type": "irl",
+      "entity_id": "irl_d18e5699",
+      "details": {},
+      "timestamp": "2026-12-09T13:04:47.565018+00:00"
+    },
+    {
+      "id": "log_962c275a",
+      "admin_identity": "test-admin",
+      "action": "update_irl_status",
+      "entity_type": "irl",
+      "entity_id": "irl_d18e5699",
+      "details": {
+        "status": "pending"
+      },
+      "timestamp": "2026-12-09T13:04:47.559225+00:00"
+    },
+    {
+      "id": "log_78f1c3ee",
+      "admin_identity": "admin",
+      "action": "create_irl",
+      "entity_type": "irl",
+      "entity_id": "irl_d18e5699",
+      "details": {
+        "name": "Temporary IRL test"
+      },
+      "timestamp": "2026-12-09T13:04:47.553180+00:00"
+    },
+    {
+      "id": "log_d759e7cf",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_a7198c",
+      "details": {
+        "name": "TEST HOODIE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-09T13:04:46.926171+00:00"
+    },
+    {
+      "id": "log_2629c4a4",
+      "admin_identity": "test_admin",
+      "action": "update_inventory",
+      "entity_type": "inventory",
+      "entity_id": "batch",
+      "details": {
+        "count": 1
+      },
+      "timestamp": "2026-12-09T13:04:46.911259+00:00"
+    },
+    {
+      "id": "log_b668e6f1",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_a7198c",
+      "details": {
+        "name": "TEST HOODIE",
+        "price": 2999
+      },
+      "timestamp": "2026-12-09T13:04:46.905195+00:00"
+    },
+    {
+      "id": "log_7d883c4b",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_b14771",
+      "details": {
+        "name": "UPDATED TEE (COPY)",
+        "permanent": true
+      },
+      "timestamp": "2026-12-09T13:04:46.895989+00:00"
+    },
+    {
+      "id": "log_d1dfefca",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_389f57",
+      "details": {
+        "name": "UPDATED TEE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-09T13:04:46.890111+00:00"
+    },
+    {
+      "id": "log_6e1c2eac",
+      "admin_identity": "test_admin",
+      "action": "archive_product",
+      "entity_type": "product",
+      "entity_id": "p_389f57",
+      "details": {
+        "status": "archived"
+      },
+      "timestamp": "2026-12-09T13:04:46.885030+00:00"
+    },
+    {
+      "id": "log_e2bf18c6",
+      "admin_identity": "test_admin",
+      "action": "duplicate_product",
+      "entity_type": "product",
+      "entity_id": "p_b14771",
+      "details": {
+        "cloned_from": "p_389f57"
+      },
+      "timestamp": "2026-12-09T13:04:46.878990+00:00"
+    },
+    {
+      "id": "log_e37e2c8e",
+      "admin_identity": "test_admin",
+      "action": "update_product",
+      "entity_type": "product",
+      "entity_id": "p_389f57",
+      "details": {
+        "name": "UPDATED TEE"
+      },
+      "timestamp": "2026-12-09T13:04:46.873820+00:00"
+    },
+    {
+      "id": "log_82ffd435",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_389f57",
+      "details": {
+        "name": "TEST STREETWEAR TEE",
+        "price": 1499
+      },
+      "timestamp": "2026-12-09T13:04:46.868355+00:00"
+    },
+    {
+      "id": "log_9ae23851",
+      "admin_identity": "test-admin",
+      "action": "delete_irl",
+      "entity_type": "irl",
+      "entity_id": "irl_f5cb644a",
+      "details": {},
+      "timestamp": "2026-12-09T13:04:07.353432+00:00"
+    },
+    {
+      "id": "log_fbc29288",
+      "admin_identity": "test-admin",
+      "action": "update_irl_status",
+      "entity_type": "irl",
+      "entity_id": "irl_f5cb644a",
+      "details": {
+        "status": "pending"
+      },
+      "timestamp": "2026-12-09T13:04:07.347770+00:00"
+    },
+    {
+      "id": "log_772bc1ae",
+      "admin_identity": "admin",
+      "action": "create_irl",
+      "entity_type": "irl",
+      "entity_id": "irl_f5cb644a",
+      "details": {
+        "name": "Temporary IRL test"
+      },
+      "timestamp": "2026-12-09T13:04:07.340735+00:00"
+    },
+    {
+      "id": "log_1885847d",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_f1a922",
+      "details": {
+        "name": "TEST HOODIE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-09T13:03:23.774201+00:00"
+    },
+    {
+      "id": "log_f7e36f54",
+      "admin_identity": "test_admin",
+      "action": "update_inventory",
+      "entity_type": "inventory",
+      "entity_id": "batch",
+      "details": {
+        "count": 1
+      },
+      "timestamp": "2026-12-09T13:03:23.762753+00:00"
+    },
+    {
+      "id": "log_c8eb4e7a",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_f1a922",
+      "details": {
+        "name": "TEST HOODIE",
+        "price": 2999
+      },
+      "timestamp": "2026-12-09T13:03:23.756859+00:00"
+    },
+    {
+      "id": "log_265dfb89",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_d8bcf5",
+      "details": {
+        "name": "UPDATED TEE (COPY)",
+        "permanent": true
+      },
+      "timestamp": "2026-12-09T13:03:23.748631+00:00"
+    },
+    {
+      "id": "log_2dd22134",
+      "admin_identity": "test_admin",
+      "action": "delete_product",
+      "entity_type": "product",
+      "entity_id": "p_48c2b3",
+      "details": {
+        "name": "UPDATED TEE",
+        "permanent": true
+      },
+      "timestamp": "2026-12-09T13:03:23.742843+00:00"
+    },
+    {
+      "id": "log_fb9ade0e",
+      "admin_identity": "test_admin",
+      "action": "archive_product",
+      "entity_type": "product",
+      "entity_id": "p_48c2b3",
+      "details": {
+        "status": "archived"
+      },
+      "timestamp": "2026-12-09T13:03:23.736296+00:00"
+    },
+    {
+      "id": "log_268a94fc",
+      "admin_identity": "test_admin",
+      "action": "duplicate_product",
+      "entity_type": "product",
+      "entity_id": "p_d8bcf5",
+      "details": {
+        "cloned_from": "p_48c2b3"
+      },
+      "timestamp": "2026-12-09T13:03:23.730334+00:00"
+    },
+    {
+      "id": "log_b646e05e",
+      "admin_identity": "test_admin",
+      "action": "update_product",
+      "entity_type": "product",
+      "entity_id": "p_48c2b3",
+      "details": {
+        "name": "UPDATED TEE"
+      },
+      "timestamp": "2026-12-09T13:03:23.724096+00:00"
+    },
+    {
+      "id": "log_6a660610",
+      "admin_identity": "test_admin",
+      "action": "create_product",
+      "entity_type": "product",
+      "entity_id": "p_48c2b3",
+      "details": {
+        "name": "TEST STREETWEAR TEE",
+        "price": 1499
+      },
+      "timestamp": "2026-12-09T13:03:23.714482+00:00"
+    },
     {
       "id": "log_6febf7bb",
       "admin_identity": "cleanup",
@@ -2763,7 +3720,8 @@
       "productSlug": null,
       "specs": [],
       "image": null,
-      "created_at": "2026-10-14T11:00:00Z"
+      "created_at": "2026-10-14T11:00:00Z",
+      "is_demo": true
     },
     "google-places_ChIJN1t_tDeuEmsRUsoyG83frY4_reviews_102": {
       "id": "google-places_ChIJN1t_tDeuEmsRUsoyG83frY4_reviews_102",
@@ -2790,7 +3748,8 @@
       "productSlug": null,
       "specs": [],
       "image": null,
-      "created_at": "2026-09-28T14:30:00Z"
+      "created_at": "2026-09-28T14:30:00Z",
+      "is_demo": true
     },
     "rev-cust-6de8a5a745": {
       "id": "rev-cust-6de8a5a745",
@@ -2870,11 +3829,69 @@
           "label": "VERIFICATION",
           "value": "Community Submission"
         }
-      ]
+      ],
+      "is_demo": true
+    },
+    "google-places_ChIJtest123_reviews_r1": {
+      "id": "google-places_ChIJtest123_reviews_r1",
+      "google_review_id": "places/ChIJtest123/reviews/r1",
+      "source": "google",
+      "status": "approved",
+      "is_demo": true,
+      "author": "Aman Verma",
+      "initials": "AV",
+      "avatar_url": "https://lh3.googleusercontent.com/a-/test-photo",
+      "rating": 5,
+      "highlight": "BEST HEAVYWEIGHT BOXY TEE I HAVE EVER BOUGHT IN INDIA",
+      "quote": "Best heavyweight boxy tee I have ever bought in India. The GSM is legitimate and collar doesn't sag.",
+      "date": "2 WEEKS AGO",
+      "publish_time": "2026-10-01T12:00:00Z",
+      "attribution_url": "https://maps.google.com/?cid=12345",
+      "category": "google",
+      "category_label": "GOOGLE REVIEWS",
+      "categoryLabel": "GOOGLE REVIEWS",
+      "is_verified_buyer": false,
+      "verified_badge": null,
+      "verifiedBadge": null,
+      "piece": null,
+      "product_slug": null,
+      "productSlug": null,
+      "specs": [],
+      "image": null,
+      "created_at": "2026-10-01T12:00:00Z"
+    },
+    "google-places_ChIJtest123_reviews_r2": {
+      "id": "google-places_ChIJtest123_reviews_r2",
+      "google_review_id": "places/ChIJtest123/reviews/r2",
+      "source": "google",
+      "status": "approved",
+      "is_demo": true,
+      "author": "Rhea S",
+      "initials": "RS",
+      "avatar_url": null,
+      "rating": 5,
+      "highlight": "BRUTAL STYLING, PROMPT DELIVERY TO BANDRA",
+      "quote": "Brutal styling, prompt delivery to Bandra. Will definitely order the trench coat next.",
+      "date": "A MONTH AGO",
+      "publish_time": "2026-09-15T10:00:00Z",
+      "attribution_url": "https://maps.google.com/?cid=12345",
+      "category": "google",
+      "category_label": "GOOGLE REVIEWS",
+      "categoryLabel": "GOOGLE REVIEWS",
+      "is_verified_buyer": false,
+      "verified_badge": null,
+      "verifiedBadge": null,
+      "piece": null,
+      "product_slug": null,
+      "productSlug": null,
+      "specs": [],
+      "image": null,
+      "created_at": "2026-09-15T10:00:00Z"
     }
   },
   "google_reviews_cache": {
     "data": null,
     "timestamp": 0
-  }
+  },
+  "newsletter_subscribers": {}
 }

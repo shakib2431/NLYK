@@ -1,0 +1,1300 @@
+{
+  "images": {
+    "/og-image.png": {
+      "width": 1200,
+      "height": 630,
+      "avif": [
+        {
+          "src": "/image-variants/og-image-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/og-image-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/og-image-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/og-image-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/og-image-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/og-image-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "/female-jeans-chain.png": {
+      "width": 1536,
+      "height": 1024,
+      "avif": [
+        {
+          "src": "/image-variants/female-jeans-chain-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/female-jeans-chain-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/female-jeans-chain-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/female-jeans-chain-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/female-jeans-chain-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/female-jeans-chain-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/female-jeans-chain-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/female-jeans-chain-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/product-pack/WhatsApp Image 2026-10-08 at 2.25.55 PM (1).jpeg": {
+      "width": 1024,
+      "height": 1536,
+      "avif": [
+        {
+          "src": "/image-variants/product-pack/WhatsApp Image 2026-10-08 at 2.25.55 PM (1)-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/product-pack/WhatsApp Image 2026-10-08 at 2.25.55 PM (1)-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/product-pack/WhatsApp Image 2026-10-08 at 2.25.55 PM (1)-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/product-pack/WhatsApp Image 2026-10-08 at 2.25.55 PM (1)-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/product-pack/WhatsApp Image 2026-10-08 at 2.25.55 PM (1)-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/product-pack/WhatsApp Image 2026-10-08 at 2.25.55 PM (1)-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "/hero/hero-after-hours.jpg": {
+      "width": 1376,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/hero/hero-after-hours-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/hero-after-hours-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/hero-after-hours-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/hero-after-hours-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/hero-after-hours-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/hero-after-hours-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/hero-after-hours-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/hero-after-hours-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/hero/hero-chaos-edit.jpg": {
+      "width": 1376,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/hero/hero-chaos-edit-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/hero-chaos-edit-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/hero-chaos-edit-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/hero-chaos-edit-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/hero-chaos-edit-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/hero-chaos-edit-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/hero-chaos-edit-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/hero-chaos-edit-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/hero/hero-everyday-nalayak.jpg": {
+      "width": 1376,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/hero/hero-everyday-nalayak-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/hero-everyday-nalayak-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/hero-everyday-nalayak-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/hero-everyday-nalayak-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/hero-everyday-nalayak-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/hero-everyday-nalayak-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/hero-everyday-nalayak-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/hero-everyday-nalayak-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/hero/landing-men.jpg": {
+      "width": 1376,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/hero/landing-men-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/landing-men-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/landing-men-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/landing-men-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/landing-men-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/landing-men-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/landing-men-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/landing-men-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/hero/landing-new-arrivals.jpg": {
+      "width": 1376,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/hero/landing-new-arrivals-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/landing-new-arrivals-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/landing-new-arrivals-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/landing-new-arrivals-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/landing-new-arrivals-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/landing-new-arrivals-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/landing-new-arrivals-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/landing-new-arrivals-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/hero/landing-women.jpg": {
+      "width": 1376,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/hero/landing-women-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/landing-women-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/landing-women-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/landing-women-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/landing-women-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/landing-women-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/landing-women-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/landing-women-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/hero/nalayak-hero-01-shadow-mobile.jpg": {
+      "width": 641,
+      "height": 854,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-mobile-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-mobile-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/hero/nalayak-hero-01-shadow.png": {
+      "width": 1846,
+      "height": 852,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-01-shadow-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/hero/nalayak-hero-02-industrial-mobile.jpg": {
+      "width": 641,
+      "height": 854,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-mobile-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-mobile-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/hero/nalayak-hero-02-industrial.png": {
+      "width": 1846,
+      "height": 852,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-02-industrial-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/hero/nalayak-hero-03-spotlight-mobile.jpg": {
+      "width": 641,
+      "height": 854,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-mobile-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-mobile-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/hero/nalayak-hero-03-spotlight-mobile.png": {
+      "width": 1086,
+      "height": 1448,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-mobile-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-mobile-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-mobile-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-mobile-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "/hero/nalayak-hero-03-spotlight.png": {
+      "width": 1914,
+      "height": 822,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-03-spotlight-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/products/after-hours-stealth-hoodie-back.jpg": {
+      "width": 896,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/products/after-hours-stealth-hoodie-back-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/after-hours-stealth-hoodie-back-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/after-hours-stealth-hoodie-back-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/after-hours-stealth-hoodie-back-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/after-hours-stealth-hoodie-front.jpg": {
+      "width": 896,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/products/after-hours-stealth-hoodie-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/after-hours-stealth-hoodie-front-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/after-hours-stealth-hoodie-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/after-hours-stealth-hoodie-front-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/archive-specimen-series-001-back.jpg": {
+      "width": 896,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/products/archive-specimen-series-001-back-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/archive-specimen-series-001-back-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/archive-specimen-series-001-back-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/archive-specimen-series-001-back-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/archive-specimen-series-001-front.jpg": {
+      "width": 896,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/products/archive-specimen-series-001-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/archive-specimen-series-001-front-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/archive-specimen-series-001-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/archive-specimen-series-001-front-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/crimson-dragon-hoodie-back.jpg": {
+      "width": 876,
+      "height": 1024,
+      "avif": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/crimson-dragon-hoodie-front.jpg": {
+      "width": 876,
+      "height": 1024,
+      "avif": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-front-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-front-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/devanagari-chaos-tee-back.jpg": {
+      "width": 896,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/products/devanagari-chaos-tee-back-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/devanagari-chaos-tee-back-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/devanagari-chaos-tee-back-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/devanagari-chaos-tee-back-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/devanagari-chaos-tee-front.jpg": {
+      "width": 896,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/products/devanagari-chaos-tee-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/devanagari-chaos-tee-front-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/devanagari-chaos-tee-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/devanagari-chaos-tee-front-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/everyday-nalayak-essential-tee-back.jpg": {
+      "width": 896,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/products/everyday-nalayak-essential-tee-back-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/everyday-nalayak-essential-tee-back-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/everyday-nalayak-essential-tee-back-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/everyday-nalayak-essential-tee-back-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/everyday-nalayak-essential-tee-front.jpg": {
+      "width": 896,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/products/everyday-nalayak-essential-tee-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/everyday-nalayak-essential-tee-front-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/everyday-nalayak-essential-tee-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/everyday-nalayak-essential-tee-front-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/her-chaos-crop-tee-back.jpg": {
+      "width": 896,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/products/her-chaos-crop-tee-back-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/her-chaos-crop-tee-back-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/her-chaos-crop-tee-back-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/her-chaos-crop-tee-back-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/her-chaos-crop-tee-front.jpg": {
+      "width": 896,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/products/her-chaos-crop-tee-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/her-chaos-crop-tee-front-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/her-chaos-crop-tee-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/her-chaos-crop-tee-front-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/nalayak-chain-front.png": {
+      "width": 1536,
+      "height": 1024,
+      "avif": [
+        {
+          "src": "/image-variants/products/nalayak-chain-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-chain-front-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/products/nalayak-chain-front-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/products/nalayak-chain-front-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/nalayak-chain-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-chain-front-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/products/nalayak-chain-front-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/products/nalayak-chain-front-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/products/nalayak-in-city-sweatshirt-front.jpg": {
+      "width": 1024,
+      "height": 716,
+      "avif": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "/products/nalayak-warrior-sweatshirt-front.jpg": {
+      "width": 1024,
+      "height": 935,
+      "avif": [
+        {
+          "src": "/image-variants/products/nalayak-warrior-sweatshirt-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-warrior-sweatshirt-front-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/products/nalayak-warrior-sweatshirt-front-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/nalayak-warrior-sweatshirt-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-warrior-sweatshirt-front-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/products/nalayak-warrior-sweatshirt-front-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "/products/wrong-crowd-tee-front.jpg": {
+      "width": 896,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/products/wrong-crowd-tee-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/wrong-crowd-tee-front-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/wrong-crowd-tee-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/wrong-crowd-tee-front-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/collections/after-hours.jpg": {
+      "width": 1200,
+      "height": 896,
+      "avif": [
+        {
+          "src": "/image-variants/collections/after-hours-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/after-hours-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/after-hours-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/after-hours-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/after-hours-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/after-hours-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "/collections/everyday-nalayak.jpg": {
+      "width": 1376,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/collections/everyday-nalayak-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/everyday-nalayak-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/everyday-nalayak-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/everyday-nalayak-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/everyday-nalayak-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/everyday-nalayak-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/everyday-nalayak-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/everyday-nalayak-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/collections/limited-drops.jpg": {
+      "width": 1376,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/collections/limited-drops-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/limited-drops-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/limited-drops-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/limited-drops-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/limited-drops-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/limited-drops-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/limited-drops-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/limited-drops-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/collections/the-chaos-edit.jpg": {
+      "width": 1200,
+      "height": 896,
+      "avif": [
+        {
+          "src": "/image-variants/collections/the-chaos-edit-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/the-chaos-edit-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/the-chaos-edit-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/the-chaos-edit-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/the-chaos-edit-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/the-chaos-edit-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "/editorial/about-atelier-craft.jpg": {
+      "width": 1200,
+      "height": 896,
+      "avif": [
+        {
+          "src": "/image-variants/editorial/about-atelier-craft-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/about-atelier-craft-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/about-atelier-craft-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/editorial/about-atelier-craft-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/about-atelier-craft-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/about-atelier-craft-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "/editorial/about-hero-streetwear.jpg": {
+      "width": 1376,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/editorial/about-hero-streetwear-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/about-hero-streetwear-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/about-hero-streetwear-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/editorial/about-hero-streetwear-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/editorial/about-hero-streetwear-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/about-hero-streetwear-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/about-hero-streetwear-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/editorial/about-hero-streetwear-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/editorial/custom-atelier-studio.jpg": {
+      "width": 896,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/editorial/custom-atelier-studio-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/custom-atelier-studio-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/editorial/custom-atelier-studio-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/custom-atelier-studio-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/editorial/department-men.jpg": {
+      "width": 768,
+      "height": 1024,
+      "avif": [
+        {
+          "src": "/image-variants/editorial/department-men-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/department-men-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/editorial/department-men-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/department-men-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/editorial/department-women.jpg": {
+      "width": 768,
+      "height": 1024,
+      "avif": [
+        {
+          "src": "/image-variants/editorial/department-women-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/department-women-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/editorial/department-women-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/department-women-640.webp",
+          "width": 640
+        }
+      ]
+    }
+  }
+}

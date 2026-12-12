@@ -283,9 +283,14 @@ export default function TrackOrder() {
       )}
 
       <div className="mt-4 flex items-center justify-between text-xs font-mono text-smoke">
-        <span>PAYMENT: {order.payment_method || 'Razorpay UPI'}</span>
+        <span>PAYMENT: {order.payment_method || 'Cashfree'}</span>
         <span className="px-2 py-0.5 border border-line text-ink font-bold">{(order.payment_status || 'PAID').toUpperCase()}</span>
       </div>
+      {order.shipping_status && (
+        <p className="mt-2 text-xs font-mono text-smoke">
+          SHIPPING: {order.shipping_status.replace(/_/g, ' ').toUpperCase()}
+        </p>
+      )}
 
       {(order.status || '').toLowerCase() === 'delivered' && trackingToken && (
         <FitUpload order={order} trackingToken={trackingToken} />

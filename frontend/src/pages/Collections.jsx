@@ -36,8 +36,28 @@ const ALL_COLORS = LAUNCH_COLORS;
 
 
 export default function Collections() {
-  useSeo('Collections', 'The Nalayak Edit — curated drops, edits and moods.');
   const { products: allProducts, collections: cols, categories: liveCats } = useLiveCatalog();
+  useSeo('Collections', 'Explore NALAYAK streetwear collections: heavyweight hoodies, sweatshirts and everyday sweatpants, from Kolkata. Free shipping over ₹999.', {
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'NALAYAK Streetwear Collections',
+      url: 'https://nalayak.store/collections',
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: cols.map((collection, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          url: `https://nalayak.store/collections/${collection.slug}`,
+          name: collection.title,
+        })),
+      },
+    },
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Collections', path: '/collections' },
+    ],
+  });
 
   const [sort, setSort] = useState('featured');
   const [cats, setCats] = useState([]);
