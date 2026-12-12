@@ -92,6 +92,7 @@ frontend/node_modules/.cache/default-development/4.pack
 **/.env.*
 .vercel
 .env*
+!backend/.env.example
 supabase/.temp/
 *.bak
 *.backup

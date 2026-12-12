@@ -137,6 +137,38 @@ function StatusButton({ label, onClick, testId }) {
 }
 
 const REQ_NEXT = { received: 'in-progress', 'in-progress': 'completed' };
+const SHIPROCKET_STATUS_LABELS = {
+  ready: 'Ready for Fulfillment',
+  creating: 'Creating Shiprocket Order',
+  shipment_created: 'Shiprocket Order Created',
+  shipment_failed: 'Shipment Failed — Retry Available',
+  creation_uncertain: 'Shipment Needs Reconciliation',
+  awb_assigning: 'Generating AWB',
+  awb_assigned: 'AWB Generated',
+  awb_failed: 'AWB Failed — Retry Available',
+  awb_assignment_uncertain: 'AWB Needs Reconciliation',
+  label_generating: 'Generating Label',
+  label_ready: 'Label Generated',
+  label_failed: 'Label Failed — Retry Available',
+  label_uncertain: 'Label Needs Reconciliation',
+  pickup_scheduling: 'Scheduling Pickup',
+  pickup_scheduled: 'Pickup Scheduled',
+  pickup_failed: 'Pickup Failed — Retry Available',
+  pickup_uncertain: 'Pickup Needs Reconciliation',
+  cancelling: 'Cancelling Shiprocket Order',
+  cancel_failed: 'Cancellation Failed — Retry Available',
+  cancellation_uncertain: 'Cancellation Needs Reconciliation',
+  picked_up: 'Picked Up',
+  in_transit: 'In Transit',
+  out_for_delivery: 'Out for Delivery',
+  delivered: 'Delivered',
+  return_to_origin: 'Return to Origin',
+  cancelled: 'Cancelled',
+};
+
+function shiprocketStatusLabel(status) {
+  return SHIPROCKET_STATUS_LABELS[status] || status?.replace(/_/g, ' ') || 'Not Ready';
+}
 
 export default function Admin() {
   useSeo('Admin Studio', 'NALAYAK Operations & Catalogue Command.');
@@ -184,6 +216,8 @@ export default function Admin() {
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [shiprocketCouriers, setShiprocketCouriers] = useState([]);
   const [shiprocketCourierId, setShiprocketCourierId] = useState('');
+  const [testingShiprocketConnection, setTestingShiprocketConnection] = useState(false);
+  const [shiprocketConnection, setShiprocketConnection] = useState(null);
   const [inventoryBatch, setInventoryBatch] = useState({});
   useEffect(() => {
     setShiprocketCouriers([]);
@@ -451,12 +485,28 @@ export default function Admin() {
         } else {
           toast.success(successMsg);
         }
+      } else if (result.found === false) {
+        toast.info('No exact Shiprocket order was found yet. No duplicate order was created.');
       } else {
         toast.success(successMsg);
       }
       await loadStudio(key);
     } catch (actionError) {
       toast.error(actionError.message || 'Shiprocket action failed.');
+    }
+  };
+
+  const testShiprocketConnection = async () => {
+    setTestingShiprocketConnection(true);
+    setShiprocketConnection(null);
+    try {
+      const result = await adminFetch('/api/admin/shiprocket/connection', key);
+      setShiprocketConnection(result);
+      toast.success('Shiprocket API authentication succeeded.');
+    } catch (actionError) {
+      toast.error(actionError.message || 'Shiprocket connection test failed.');
+    } finally {
+      setTestingShiprocketConnection(false);
     }
   };
 
@@ -3087,26 +3137,62 @@ export default function Admin() {
               <div className="pt-4 border-t border-zinc-800 space-y-3">
                 <p className="text-[10px] tracking-widest text-zinc-400">SHIPROCKET FULFILLMENT</p>
                 <p className="text-[11px] text-zinc-500">
-                  Payment: {selectedOrder.payment_status || 'UNVERIFIED'} · Shipping: {selectedOrder.shipping_status || 'NOT READY'}
+                  Payment: {selectedOrder.payment_status || 'UNVERIFIED'} · Shipping: {shiprocketStatusLabel(selectedOrder.shipping_status)}
                 </p>
+                <button
+                  type="button"
+                  disabled={testingShiprocketConnection}
+                  onClick={testShiprocketConnection}
+                  className="w-full border border-zinc-700 text-zinc-300 px-4 py-2 text-xs font-mono disabled:opacity-50"
+                >
+                  {testingShiprocketConnection ? 'TESTING SHIPROCKET API…' : 'TEST SHIPROCKET API CONNECTION'}
+                </button>
+                {shiprocketConnection?.authenticated && (
+                  <p className="text-[11px] text-emerald-400">
+                    API authentication succeeded · token renews before expiry.
+                  </p>
+                )}
+                {selectedOrder.shiprocket_error && (
+                  <p className="text-xs text-amber-400 border border-amber-900/70 bg-amber-950/20 p-2" role="status">
+                    Shiprocket error: {selectedOrder.shiprocket_error}
+                  </p>
+                )}
                 {selectedOrder.payment_status !== 'PAID' && (
                   <p className="text-xs text-amber-400">Shipment actions unlock only after Cashfree payment is verified.</p>
                 )}
                 {selectedOrder.payment_status === 'PAID' && !selectedOrder.shiprocket_shipment_id && (
-                  <button
-                    type="button"
-                    disabled={['creating', 'creation_uncertain'].includes(selectedOrder.shipping_status)}
-                    onClick={() => runShiprocketAction(
-                      `/api/admin/orders/${encodeURIComponent(selectedOrder.order_id)}/shiprocket/create`,
-                      { method: 'POST' },
-                      'Shiprocket order created.'
-                    )}
-                    className="w-full bg-cyan-700 text-white px-4 py-3 text-xs font-mono font-bold disabled:opacity-50"
-                  >
-                    {selectedOrder.shipping_status === 'creation_uncertain'
-                      ? 'SHIPMENT NEEDS RECONCILIATION'
-                      : 'CREATE SHIPROCKET ORDER'}
-                  </button>
+                  ['creation_uncertain', 'creating'].includes(selectedOrder.shipping_status) ? (
+                    <button
+                      type="button"
+                      onClick={() => runShiprocketAction(
+                        `/api/admin/orders/${encodeURIComponent(selectedOrder.order_id)}/shiprocket/reconcile`,
+                        { method: 'POST' },
+                        'Shiprocket order reconciled.'
+                      )}
+                      className="w-full border border-amber-700 text-amber-300 px-4 py-3 text-xs font-mono font-bold"
+                    >
+                      {selectedOrder.shipping_status === 'creating'
+                        ? 'CHECK SHIPROCKET ORDER STATUS'
+                        : 'RECONCILE SHIPROCKET ORDER'}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={selectedOrder.shipping_status === 'creating'}
+                      onClick={() => runShiprocketAction(
+                        `/api/admin/orders/${encodeURIComponent(selectedOrder.order_id)}/shiprocket/create`,
+                        { method: 'POST' },
+                        selectedOrder.shipping_status === 'shipment_failed'
+                          ? 'Shiprocket order retry succeeded.'
+                          : 'Shiprocket order created.'
+                      )}
+                      className="w-full bg-cyan-700 text-white px-4 py-3 text-xs font-mono font-bold disabled:opacity-50"
+                    >
+                      {selectedOrder.shipping_status === 'shipment_failed'
+                        ? 'RETRY SHIPROCKET ORDER'
+                        : 'CREATE SHIPROCKET ORDER'}
+                    </button>
+                  )
                 )}
                 {selectedOrder.shiprocket_shipment_id &&
                   !selectedOrder.shiprocket_awb &&
@@ -3147,7 +3233,7 @@ export default function Admin() {
                           )}
                           className="bg-white text-black px-3 text-xs font-mono font-bold disabled:opacity-50"
                         >
-                          ASSIGN AWB
+                          {selectedOrder.shipping_status === 'awb_failed' ? 'RETRY AWB' : 'ASSIGN AWB'}
                         </button>
                       </div>
                     )}
@@ -3159,11 +3245,26 @@ export default function Admin() {
                   </p>
                 )}
                 {selectedOrder.shiprocket_awb && (
-                  <p className="text-xs text-cyan-300 font-mono">
-                    {selectedOrder.shiprocket_courier_name || 'Shiprocket'} · AWB {selectedOrder.shiprocket_awb}
-                  </p>
+                  <>
+                    <p className="text-xs text-cyan-300 font-mono">
+                      {selectedOrder.shiprocket_courier_name || 'Shiprocket'} · AWB {selectedOrder.shiprocket_awb}
+                      {selectedOrder.shiprocket_courier_rate != null && ` · ₹${selectedOrder.shiprocket_courier_rate}`}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => runShiprocketAction(
+                        `/api/admin/orders/${encodeURIComponent(selectedOrder.order_id)}/shiprocket/tracking`,
+                        { method: 'POST' },
+                        'Shipment tracking refreshed.'
+                      )}
+                      className="w-full border border-cyan-800 text-cyan-300 px-4 py-2 text-xs font-mono"
+                    >
+                      REFRESH TRACKING
+                    </button>
+                  </>
                 )}
-                {selectedOrder.shiprocket_awb && !selectedOrder.shiprocket_label_url && (
+                {selectedOrder.shiprocket_awb && !selectedOrder.shiprocket_label_url &&
+                  !['label_generating', 'label_uncertain'].includes(selectedOrder.shipping_status) && (
                   <button
                     type="button"
                     onClick={() => runShiprocketAction(
@@ -3173,7 +3274,7 @@ export default function Admin() {
                     )}
                     className="w-full border border-zinc-700 text-white px-4 py-2 text-xs font-mono"
                   >
-                    GENERATE LABEL
+                    {selectedOrder.shipping_status === 'label_failed' ? 'RETRY LABEL GENERATION' : 'GENERATE LABEL'}
                   </button>
                 )}
                 {selectedOrder.shiprocket_label_url && (
@@ -3186,7 +3287,8 @@ export default function Admin() {
                     OPEN SHIPPING LABEL
                   </a>
                 )}
-                {selectedOrder.shiprocket_label_url && selectedOrder.shipping_status === 'label_ready' && (
+                {selectedOrder.shiprocket_label_url &&
+                  ['label_ready', 'pickup_failed'].includes(selectedOrder.shipping_status) && (
                   <button
                     type="button"
                     onClick={() => runShiprocketAction(
@@ -3196,7 +3298,31 @@ export default function Admin() {
                     )}
                     className="w-full bg-cyan-700 text-white px-4 py-3 text-xs font-mono font-bold"
                   >
-                    SCHEDULE PICKUP
+                    {selectedOrder.shipping_status === 'pickup_failed' ? 'RETRY PICKUP REQUEST' : 'SCHEDULE PICKUP'}
+                  </button>
+                )}
+                {['creation_uncertain', 'awb_assignment_uncertain', 'label_uncertain', 'pickup_uncertain', 'cancellation_uncertain'].includes(selectedOrder.shipping_status) && (
+                  <p className="text-xs text-amber-400">
+                    Do not retry an uncertain operation. Reconcile its status in Shiprocket first to avoid duplicate fulfillment actions.
+                  </p>
+                )}
+                {selectedOrder.shiprocket_order_id &&
+                  !selectedOrder.shiprocket_awb &&
+                  ['shipment_created', 'cancel_failed'].includes(selectedOrder.shipping_status) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (window.confirm('Cancel this Shiprocket order? This cannot be undone.')) {
+                        runShiprocketAction(
+                          `/api/admin/orders/${encodeURIComponent(selectedOrder.order_id)}/shiprocket/cancel`,
+                          { method: 'POST' },
+                          'Shiprocket order cancelled.'
+                        );
+                      }
+                    }}
+                    className="w-full border border-red-900 text-red-300 px-4 py-2 text-xs font-mono"
+                  >
+                    {selectedOrder.shipping_status === 'cancel_failed' ? 'RETRY SHIPROCKET CANCELLATION' : 'CANCEL SHIPROCKET ORDER'}
                   </button>
                 )}
               </div>

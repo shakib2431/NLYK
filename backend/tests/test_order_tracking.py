@@ -51,6 +51,9 @@ def test_order_tracking_rejects_invalid_token():
         assert "email" not in params["select"]
         assert "phone" not in params["select"]
         assert "shipping_address" not in params["select"]
+        assert "shiprocket_order_id" not in params["select"]
+        assert "shiprocket_tracking_events" not in params["select"]
+        assert "shiprocket_error" not in params["select"]
 
     asyncio.run(run())
 

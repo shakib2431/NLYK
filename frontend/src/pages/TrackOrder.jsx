@@ -6,6 +6,24 @@ import { formatINR } from '@/data/storeData';
 import { useSeo } from '@/hooks/useSeo';
 
 const STEPS = ['PLACED', 'SHIPPED', 'DELIVERED'];
+const SHIPPING_STATUS_LABELS = {
+  ready: 'Ready for fulfillment',
+  creating: 'Creating shipment',
+  shipment_created: 'Shipment created',
+  shipment_failed: 'Shipment could not be created',
+  awb_assigned: 'Waybill generated',
+  pickup_scheduled: 'Pickup scheduled',
+  picked_up: 'Picked up by courier',
+  in_transit: 'In transit',
+  out_for_delivery: 'Out for delivery',
+  delivered: 'Delivered',
+  return_to_origin: 'Returning to sender',
+  cancelled: 'Shipment cancelled',
+};
+
+function shippingStatusLabel(status) {
+  return SHIPPING_STATUS_LABELS[status] || status?.replace(/_/g, ' ') || '';
+}
 
 function FitUpload({ order, trackingToken }) {
   const [file, setFile] = useState(null);
@@ -249,12 +267,18 @@ export default function TrackOrder() {
     );
   }
 
+  const shippingStatus = (order.shipping_status || '').toLowerCase();
+  const isMoving = ['picked_up', 'in_transit', 'out_for_delivery'].includes(shippingStatus)
+    || (order.status || '').toLowerCase() === 'shipped';
+  const isDelivered = (order.status || '').toLowerCase() === 'delivered'
+    || shippingStatus === 'delivered';
+
   return (
     <main className="px-4 md:px-8 max-w-[900px] mx-auto py-12 md:py-20" data-testid="track-page">
       <Reveal y={16}>
         <p className="text-[11px] tracking-[0.3em] text-smoke mb-2">ORDER {order.order_id}</p>
         <h1 className="font-display font-black uppercase tracking-tighter leading-[0.9] text-5xl md:text-6xl">
-          {(order.status || 'placed').toUpperCase() === 'DELIVERED' ? "IT'S THERE." : (order.status || '').toUpperCase() === 'SHIPPED' ? "IT'S MOVING." : 'IN THE STUDIO.'}
+          {isDelivered ? "IT'S THERE." : isMoving ? "IT'S MOVING." : 'IN THE STUDIO.'}
         </h1>
         <p className="mt-3 text-smoke text-sm">
           Placed {new Date(order.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
@@ -284,11 +308,21 @@ export default function TrackOrder() {
 
       <div className="mt-4 flex items-center justify-between text-xs font-mono text-smoke">
         <span>PAYMENT: {order.payment_method || 'Cashfree'}</span>
-        <span className="px-2 py-0.5 border border-line text-ink font-bold">{(order.payment_status || 'PAID').toUpperCase()}</span>
+        <span className="px-2 py-0.5 border border-line text-ink font-bold">{(order.payment_status || 'UNVERIFIED').toUpperCase()}</span>
       </div>
       {order.shipping_status && (
         <p className="mt-2 text-xs font-mono text-smoke">
-          SHIPPING: {order.shipping_status.replace(/_/g, ' ').toUpperCase()}
+          SHIPPING: {shippingStatusLabel(shippingStatus).toUpperCase()}
+          {order.shipping_updated_at && (
+            <span className="ml-2">
+              · UPDATED {new Date(order.shipping_updated_at).toLocaleString('en-IN', {
+                day: 'numeric',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit',
+              }).toUpperCase()}
+            </span>
+          )}
         </p>
       )}
 

@@ -2696,7 +2696,12 @@ async def list_orders(
             resp = await client_http.get(
                 f"{base_url}/orders",
                 params={
-                    "select": "*",
+                    "select": (
+                        "order_id,name,items,shipping,subtotal,discount_amount,total,"
+                        "status,shipping_status,shipping_provider,tracking_partner,"
+                        "tracking_awb,tracking_url,payment_method,payment_status,"
+                        "created_at,shipped_at,delivered_at,shipping_updated_at"
+                    ),
                     "user_id": f"eq.{member_id}",
                     "order": "created_at.desc",
                     "limit": "50",
@@ -2754,7 +2759,8 @@ async def get_order(order_id: str, token: str = None):
                     "select": (
                         "order_id,name,items,shipping,total,status,shipping_status,"
                         "shipping_provider,tracking_partner,tracking_awb,tracking_url,"
-                        "payment_method,payment_status,created_at,shipped_at,delivered_at"
+                        "payment_method,payment_status,created_at,shipped_at,delivered_at,"
+                        "shipping_updated_at"
                     ),
                     "order_id": f"eq.{order_id}",
                     "tracking_token_hash": f"eq.{token_hash}",

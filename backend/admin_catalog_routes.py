@@ -5,6 +5,7 @@ Complete Shopify-style e-commerce administration and public storefront endpoints
 
 import hmac
 import logging
+import math
 import os
 import re
 import shutil
@@ -774,8 +775,14 @@ async def create_shiprocket_shipment(
         {
             "shipping_status": "creating",
             "shipping_provider": "Shiprocket",
+            "shiprocket_error": None,
         },
-        {"shipping_status": "eq.ready", "payment_status": "eq.PAID"},
+        {
+            "shipping_status": "in.(ready,shipment_failed)",
+            "payment_status": "eq.PAID",
+            "shiprocket_order_id": "is.null",
+            "shiprocket_shipment_id": "is.null",
+        },
     )
     if not claimed:
         raise HTTPException(status_code=409, detail="shipment_already_created_or_in_progress")
@@ -783,18 +790,134 @@ async def create_shiprocket_shipment(
         shipment = await create_order(claimed)
     except ShiprocketError as error:
         logger.error("Shiprocket order creation failed for %s: %s", order_id, error)
-        await _patch_live_order(order_id, {"shipping_status": "creation_uncertain"})
-        raise HTTPException(status_code=502, detail="shiprocket_order_creation_uncertain")
+        status = "creation_uncertain" if error.outcome_uncertain else "shipment_failed"
+        await _patch_live_order(order_id, {
+            "shipping_status": status,
+            "shiprocket_error": str(error),
+        })
+        raise HTTPException(
+            status_code=502,
+            detail=(
+                "shiprocket_order_creation_uncertain"
+                if error.outcome_uncertain
+                else "shiprocket_order_creation_failed"
+            ),
+        )
 
     saved = await _patch_live_order(order_id, {
         "shipping_status": "shipment_created",
         "shiprocket_order_id": shipment["order_id"],
         "shiprocket_shipment_id": shipment["shipment_id"],
+        "shiprocket_error": None,
     })
     if not saved:
         logger.error("Shiprocket order created but database update missed for %s", order_id)
         raise HTTPException(status_code=502, detail="shipment_created_reconciliation_required")
     return {"order": saved}
+
+
+@router.post("/admin/orders/{order_id}/shiprocket/reconcile")
+async def reconcile_shiprocket_order(
+    order_id: str,
+    admin: Dict[str, Any] = Depends(verify_admin),
+):
+    from shiprocket import ShiprocketError, find_order_by_channel_id
+
+    order = await _live_order(order_id)
+    if (
+        order.get("payment_status") != "PAID"
+        or order.get("payment_method") != "Cashfree"
+        or order.get("shipping_status") not in {"creation_uncertain", "creating"}
+        or order.get("shiprocket_order_id")
+        or order.get("shiprocket_shipment_id")
+    ):
+        raise HTTPException(status_code=409, detail="uncertain_shiprocket_order_required")
+    try:
+        matches = await find_order_by_channel_id(order_id)
+    except ShiprocketError as error:
+        logger.error("Shiprocket order reconciliation lookup failed for %s: %s", order_id, error)
+        raise HTTPException(status_code=502, detail="shiprocket_reconciliation_lookup_failed")
+    if not matches:
+        return {"found": False}
+    if len(matches) != 1:
+        raise HTTPException(
+            status_code=409,
+            detail="multiple_shiprocket_orders_match_channel_order_id",
+        )
+
+    shipment_data = matches[0].get("shipments") or []
+    if isinstance(shipment_data, list):
+        shipment_data = shipment_data[0] if shipment_data else {}
+    if not isinstance(shipment_data, dict):
+        shipment_data = {}
+    shiprocket_order_id = matches[0].get("id")
+    shipment_id = shipment_data.get("id")
+    if not shiprocket_order_id or not shipment_id:
+        raise HTTPException(
+            status_code=502,
+            detail="shiprocket_reconciliation_incomplete",
+        )
+
+    awb = str(shipment_data.get("awb") or "").strip() or None
+    courier_name = str(shipment_data.get("courier") or "").strip() or None
+    raw_status = shipment_data.get("status") or matches[0].get("status")
+    shipping_status = _shipping_status_from_provider(raw_status)
+    if awb and shipping_status in {None, "shipment_created"}:
+        shipping_status = "awb_assigned"
+    if not shipping_status:
+        shipping_status = "shipment_created"
+    update = {
+        "shipping_status": shipping_status,
+        "shiprocket_order_id": shiprocket_order_id,
+        "shiprocket_shipment_id": shipment_id,
+        "shiprocket_awb": awb,
+        "shiprocket_courier_name": courier_name,
+        "shiprocket_error": None,
+    }
+    if awb:
+        update.update({
+            "tracking_awb": awb,
+            "tracking_partner": courier_name or "Shiprocket",
+            "tracking_url": f"https://shiprocket.co/tracking/{awb}",
+        })
+    saved = await _patch_live_order(
+        order_id,
+        update,
+        {
+            "shipping_status": f"eq.{order['shipping_status']}",
+            "payment_status": "eq.PAID",
+            "shiprocket_order_id": "is.null",
+            "shiprocket_shipment_id": "is.null",
+        },
+    )
+    if not saved:
+        raise HTTPException(status_code=409, detail="shiprocket_reconciliation_raced")
+    return {"found": True, "order": saved}
+
+
+@router.get("/admin/shiprocket/connection")
+async def test_shiprocket_connection(
+    admin: Dict[str, Any] = Depends(verify_admin),
+):
+    from shiprocket import ShiprocketError, test_connection
+
+    try:
+        token_valid_for_seconds = await test_connection()
+    except ShiprocketError as error:
+        logger.error("Shiprocket connection test failed: %s", error)
+        if error.status_code is not None:
+            raise HTTPException(
+                status_code=502,
+                detail=(
+                    "shiprocket_authentication_failed_check_api_user_credentials_"
+                    "account_status_and_api_permissions"
+                ),
+            )
+        raise HTTPException(status_code=502, detail=str(error))
+    return {
+        "authenticated": True,
+        "token_valid_for_seconds": token_valid_for_seconds,
+    }
 
 
 @router.get("/admin/orders/{order_id}/shiprocket/couriers")
@@ -806,13 +929,19 @@ async def get_shiprocket_couriers(
     from shiprocket import ShiprocketError, list_couriers, shipment_configuration
 
     order = await _live_order(order_id)
-    if order.get("payment_status") != "PAID" or not order.get("shiprocket_shipment_id"):
+    if (
+        order.get("payment_status") != "PAID"
+        or not order.get("shiprocket_shipment_id")
+        or not order.get("shiprocket_order_id")
+    ):
         raise HTTPException(status_code=409, detail="paid_shipment_required")
     try:
         _, _, _, package = shipment_configuration()
         weight = package["item_weight"] * sum(
-            max(1, int(item.get("qty") or 1)) for item in order.get("items", [])
+            int(item.get("qty") or 0) for item in order.get("items", [])
         )
+        if weight <= 0:
+            raise ShiprocketError("Order has no shippable item weight")
         pickup_pincode = os.getenv("SHIPROCKET_PICKUP_PINCODE", "").strip()
         if not re.fullmatch(r"\d{6}", pickup_pincode):
             raise ShiprocketError("Shiprocket pickup PIN code is not configured")
@@ -820,10 +949,13 @@ async def get_shiprocket_couriers(
             pickup_pincode,
             order.get("shipping_pincode", ""),
             weight,
+            shiprocket_order_id=int(order["shiprocket_order_id"]),
+            package=package,
+            declared_value=int(order.get("total") or 0),
         )
     except ShiprocketError as error:
         logger.error("Shiprocket courier lookup failed for %s: %s", order_id, error)
-        raise HTTPException(status_code=502, detail="courier_lookup_failed")
+        raise HTTPException(status_code=502, detail=str(error))
     return {"couriers": couriers}
 
 
@@ -840,12 +972,65 @@ async def assign_shiprocket_awb(
     from shiprocket import ShiprocketError, assign_awb
 
     order = await _live_order(order_id)
-    if order.get("payment_status") != "PAID" or not order.get("shiprocket_shipment_id"):
+    if (
+        order.get("payment_status") != "PAID"
+        or not order.get("shiprocket_shipment_id")
+        or not order.get("shiprocket_order_id")
+    ):
         raise HTTPException(status_code=409, detail="paid_shipment_required")
+    if order.get("shiprocket_awb"):
+        raise HTTPException(status_code=409, detail="awb_already_assigned")
+    import os
+    from shiprocket import list_couriers, shipment_configuration
+
+    try:
+        _, _, _, package = shipment_configuration()
+        weight = package["item_weight"] * sum(
+            int(item.get("qty") or 0) for item in order.get("items", [])
+        )
+        if weight <= 0:
+            raise ShiprocketError("Order has no shippable item weight")
+        pickup_pincode = os.getenv("SHIPROCKET_PICKUP_PINCODE", "").strip()
+        if not re.fullmatch(r"\d{6}", pickup_pincode):
+            raise ShiprocketError("Shiprocket pickup PIN code is not configured")
+        couriers = await list_couriers(
+            pickup_pincode,
+            order.get("shipping_pincode", ""),
+            weight,
+            shiprocket_order_id=int(order["shiprocket_order_id"]),
+            package=package,
+            declared_value=int(order.get("total") or 0),
+        )
+    except ShiprocketError as error:
+        logger.error("Shiprocket courier validation failed for %s: %s", order_id, error)
+        raise HTTPException(status_code=502, detail=str(error))
+    selected_courier = next(
+        (
+            courier for courier in couriers
+            if str(courier.get("courier_company_id")) == str(input.courier_id)
+        ),
+        None,
+    )
+    if selected_courier is None:
+        raise HTTPException(status_code=409, detail="courier_not_currently_serviceable")
+    try:
+        courier_rate = float(selected_courier["rate"])
+    except (KeyError, TypeError, ValueError):
+        raise HTTPException(status_code=502, detail="courier_rate_unavailable")
+    if not math.isfinite(courier_rate):
+        raise HTTPException(status_code=502, detail="courier_rate_unavailable")
+
     claimed = await _patch_live_order(
         order_id,
-        {"shipping_status": "awb_assigning"},
-        {"shipping_status": "eq.shipment_created", "shiprocket_awb": "is.null"},
+        {
+            "shipping_status": "awb_assigning",
+            "shiprocket_error": None,
+        },
+        {
+            "shipping_status": "in.(shipment_created,awb_failed)",
+            "shiprocket_awb": "is.null",
+            "shiprocket_shipment_id": f"eq.{order['shiprocket_shipment_id']}",
+        },
     )
     if not claimed:
         raise HTTPException(status_code=409, detail="awb_already_assigned_or_in_progress")
@@ -853,16 +1038,29 @@ async def assign_shiprocket_awb(
         awb = await assign_awb(int(order["shiprocket_shipment_id"]), input.courier_id)
     except ShiprocketError as error:
         logger.error("Shiprocket AWB assignment failed for %s: %s", order_id, error)
-        await _patch_live_order(order_id, {"shipping_status": "awb_assignment_uncertain"})
-        raise HTTPException(status_code=502, detail="awb_assignment_uncertain")
+        status = "awb_assignment_uncertain" if error.outcome_uncertain else "awb_failed"
+        await _patch_live_order(order_id, {
+            "shipping_status": status,
+            "shiprocket_error": str(error),
+        })
+        raise HTTPException(
+            status_code=502,
+            detail=(
+                "awb_assignment_uncertain"
+                if error.outcome_uncertain
+                else "awb_assignment_failed"
+            ),
+        )
     saved = await _patch_live_order(order_id, {
         "shipping_status": "awb_assigned",
         "shiprocket_awb": awb["awb_code"],
         "shiprocket_courier_id": input.courier_id,
         "shiprocket_courier_name": awb.get("courier_name"),
+        "shiprocket_courier_rate": courier_rate,
         "tracking_awb": awb["awb_code"],
         "tracking_partner": awb.get("courier_name") or "Shiprocket",
         "tracking_url": f"https://shiprocket.co/tracking/{awb['awb_code']}",
+        "shiprocket_error": None,
     })
     if not saved:
         raise HTTPException(status_code=502, detail="awb_reconciliation_required")
@@ -881,14 +1079,34 @@ async def create_shiprocket_label(
         raise HTTPException(status_code=409, detail="assigned_awb_required")
     if order.get("shiprocket_label_url"):
         return {"label_url": order["shiprocket_label_url"]}
+    claimed = await _patch_live_order(
+        order_id,
+        {"shipping_status": "label_generating", "shiprocket_error": None},
+        {
+            "shipping_status": "in.(awb_assigned,label_failed)",
+            "shiprocket_label_url": "is.null",
+            "shiprocket_awb": f"eq.{order['shiprocket_awb']}",
+        },
+    )
+    if not claimed:
+        raise HTTPException(status_code=409, detail="label_already_generated_or_in_progress")
     try:
         label_url = await generate_label(int(order["shiprocket_shipment_id"]))
     except ShiprocketError as error:
         logger.error("Shiprocket label generation failed for %s: %s", order_id, error)
-        raise HTTPException(status_code=502, detail="label_generation_failed")
+        status = "label_uncertain" if error.outcome_uncertain else "label_failed"
+        await _patch_live_order(order_id, {
+            "shipping_status": status,
+            "shiprocket_error": str(error),
+        })
+        raise HTTPException(
+            status_code=502,
+            detail="label_generation_uncertain" if error.outcome_uncertain else "label_generation_failed",
+        )
     saved = await _patch_live_order(order_id, {
         "shipping_status": "label_ready",
         "shiprocket_label_url": label_url,
+        "shiprocket_error": None,
     })
     if not saved:
         raise HTTPException(status_code=502, detail="label_reconciliation_required")
@@ -907,24 +1125,196 @@ async def schedule_shiprocket_pickup(
         raise HTTPException(status_code=409, detail="assigned_awb_required")
     claimed = await _patch_live_order(
         order_id,
-        {"shipping_status": "pickup_scheduling"},
-        {"shipping_status": "eq.label_ready"},
+        {"shipping_status": "pickup_scheduling", "shiprocket_error": None},
+        {
+            "shipping_status": "in.(label_ready,pickup_failed)",
+            "shiprocket_pickup_status": "is.null",
+        },
     )
     if not claimed:
         raise HTTPException(status_code=409, detail="pickup_already_scheduled_or_in_progress")
     try:
-        pickup = await schedule_pickup(int(order["shiprocket_shipment_id"]))
+        pickup = await schedule_pickup(
+            int(order["shiprocket_shipment_id"]),
+            retry=order.get("shipping_status") == "pickup_failed",
+        )
     except ShiprocketError as error:
         logger.error("Shiprocket pickup request failed for %s: %s", order_id, error)
-        await _patch_live_order(order_id, {"shipping_status": "pickup_uncertain"})
-        raise HTTPException(status_code=502, detail="pickup_request_uncertain")
+        status = "pickup_uncertain" if error.outcome_uncertain else "pickup_failed"
+        await _patch_live_order(order_id, {
+            "shipping_status": status,
+            "shiprocket_error": str(error),
+        })
+        raise HTTPException(
+            status_code=502,
+            detail="pickup_request_uncertain" if error.outcome_uncertain else "pickup_request_failed",
+        )
     saved = await _patch_live_order(order_id, {
         "shipping_status": "pickup_scheduled",
         "shiprocket_pickup_status": "scheduled",
+        "shiprocket_error": None,
     })
     if not saved:
         raise HTTPException(status_code=502, detail="pickup_reconciliation_required")
     return {"order": saved, "pickup": pickup}
+
+
+@router.post("/admin/orders/{order_id}/shiprocket/cancel")
+async def cancel_shiprocket_shipment(
+    order_id: str,
+    admin: Dict[str, Any] = Depends(verify_admin),
+):
+    from shiprocket import ShiprocketError, cancel_order
+
+    order = await _live_order(order_id)
+    if (
+        order.get("payment_status") != "PAID"
+        or not order.get("shiprocket_order_id")
+        or order.get("shiprocket_awb")
+    ):
+        raise HTTPException(status_code=409, detail="uncarried_shiprocket_order_required")
+    claimed = await _patch_live_order(
+        order_id,
+        {"shipping_status": "cancelling", "shiprocket_error": None},
+        {
+            "shipping_status": "in.(shipment_created,cancel_failed)",
+            "shiprocket_awb": "is.null",
+            "shiprocket_order_id": f"eq.{order['shiprocket_order_id']}",
+        },
+    )
+    if not claimed:
+        raise HTTPException(status_code=409, detail="shipment_cancellation_not_available")
+    try:
+        await cancel_order(int(order["shiprocket_order_id"]))
+    except ShiprocketError as error:
+        logger.error("Shiprocket cancellation failed for %s: %s", order_id, error)
+        status = "cancellation_uncertain" if error.outcome_uncertain else "cancel_failed"
+        await _patch_live_order(order_id, {
+            "shipping_status": status,
+            "shiprocket_error": str(error),
+        })
+        raise HTTPException(
+            status_code=502,
+            detail="shipment_cancellation_uncertain" if error.outcome_uncertain else "shipment_cancellation_failed",
+        )
+    saved = await _patch_live_order(order_id, {
+        "shipping_status": "cancelled",
+        "shiprocket_error": None,
+    })
+    if not saved:
+        raise HTTPException(status_code=502, detail="shipment_cancellation_reconciliation_required")
+    return {"order": saved}
+
+
+def _shipping_status_from_provider(value: Any):
+    status_key = str(value or "").strip().lower().replace("_", " ").replace("-", " ")
+    status_map = {
+        "new": "shipment_created",
+        "ready to ship": "awb_assigned",
+        "pickup scheduled": "pickup_scheduled",
+        "pickup generated": "pickup_scheduled",
+        "picked up": "picked_up",
+        "in transit": "in_transit",
+        "out for delivery": "out_for_delivery",
+        "delivered": "delivered",
+        "rto": "return_to_origin",
+        "rto initiated": "return_to_origin",
+        "rto delivered": "return_to_origin",
+        "cancelled": "cancelled",
+        "canceled": "cancelled",
+    }
+    return status_map.get(status_key)
+
+
+def _safe_tracking_events(events: Any):
+    if not isinstance(events, list):
+        return []
+    safe_events = []
+    for event in events[:50]:
+        if not isinstance(event, dict):
+            continue
+        safe = {
+            key: str(event.get(source) or "").strip()[:300]
+            for key, source in (
+                ("activity", "activity"),
+                ("date", "date"),
+                ("location", "location"),
+            )
+            if event.get(source)
+        }
+        if safe:
+            safe_events.append(safe)
+    return safe_events
+
+
+def _status_is_regression(current: str, incoming: str) -> bool:
+    ranks = {
+        "shipment_created": 0,
+        "awb_assigned": 1,
+        "label_ready": 1,
+        "pickup_scheduled": 2,
+        "picked_up": 3,
+        "in_transit": 4,
+        "out_for_delivery": 5,
+        "delivered": 6,
+    }
+    if current in {"delivered", "cancelled", "return_to_origin"}:
+        return current != incoming
+    return (
+        current in ranks
+        and incoming in ranks
+        and ranks[incoming] < ranks[current]
+    )
+
+
+@router.post("/admin/orders/{order_id}/shiprocket/tracking")
+async def refresh_shiprocket_tracking(
+    order_id: str,
+    admin: Dict[str, Any] = Depends(verify_admin),
+):
+    from shiprocket import ShiprocketError, track_awb
+
+    order = await _live_order(order_id)
+    if order.get("payment_status") != "PAID" or not order.get("shiprocket_awb"):
+        raise HTTPException(status_code=409, detail="assigned_awb_required")
+    try:
+        response = await track_awb(str(order["shiprocket_awb"]))
+    except ShiprocketError as error:
+        logger.error("Shiprocket tracking refresh failed for %s: %s", order_id, error)
+        raise HTTPException(status_code=502, detail=str(error))
+    tracking_data = response.get("tracking_data") or response.get("data") or {}
+    if isinstance(tracking_data, list):
+        tracking_data = tracking_data[0] if tracking_data else {}
+    if not isinstance(tracking_data, dict):
+        raise HTTPException(status_code=502, detail="invalid_shiprocket_tracking_response")
+    shipment_track = tracking_data.get("shipment_track") or []
+    current = shipment_track[0] if shipment_track and isinstance(shipment_track[0], dict) else {}
+    raw_status = (
+        current.get("current_status")
+        or tracking_data.get("current_status")
+        or tracking_data.get("track_status")
+    )
+    shipping_status = _shipping_status_from_provider(raw_status)
+    if not shipping_status:
+        raise HTTPException(status_code=502, detail="shiprocket_tracking_status_unavailable")
+
+    events = _safe_tracking_events(tracking_data.get("shipment_track_activities"))
+    update = {
+        "shiprocket_tracking_events": events,
+        "shipping_updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    if not _status_is_regression(str(order.get("shipping_status") or ""), shipping_status):
+        update["shipping_status"] = shipping_status
+        if shipping_status in {"picked_up", "in_transit", "out_for_delivery", "delivered"}:
+            update["status"] = "delivered" if shipping_status == "delivered" else "shipped"
+            if not order.get("shipped_at"):
+                update["shipped_at"] = update["shipping_updated_at"]
+        if shipping_status == "delivered" and not order.get("delivered_at"):
+            update["delivered_at"] = update["shipping_updated_at"]
+    saved = await _patch_live_order(order_id, update)
+    if not saved:
+        raise HTTPException(status_code=502, detail="tracking_update_failed")
+    return {"order": saved}
 
 
 @router.post("/webhooks/delivery-status")
@@ -948,15 +1338,20 @@ async def shiprocket_tracking_webhook(
     event = payload.get("data") if isinstance(payload.get("data"), dict) else payload
     awb = str(event.get("awb") or event.get("awb_code") or "").strip()
     shipment_id = event.get("shipment_id")
+    shiprocket_order_id = event.get("sr_order_id") or event.get("shiprocket_order_id")
     own_order_id = str(event.get("channel_order_id") or event.get("order_id") or "").strip()
 
     params = {"select": "order_id", "limit": "1"}
     if awb:
         params["shiprocket_awb"] = f"eq.{awb}"
-    elif shipment_id:
+    elif str(shipment_id or "").isdigit():
         params["shiprocket_shipment_id"] = f"eq.{shipment_id}"
-    elif own_order_id.startswith("NLO-"):
+    elif str(shiprocket_order_id or "").isdigit():
+        params["shiprocket_order_id"] = f"eq.{shiprocket_order_id}"
+    elif re.fullmatch(r"NLO-[A-Za-z0-9-]{1,32}", own_order_id):
         params["order_id"] = f"eq.{own_order_id}"
+    elif own_order_id.isdigit():
+        params["shiprocket_order_id"] = f"eq.{own_order_id}"
     else:
         raise HTTPException(status_code=400, detail="webhook_shipment_reference_required")
 
@@ -978,32 +1373,27 @@ async def shiprocket_tracking_webhook(
         or not matched_order.get("shiprocket_shipment_id")
     ):
         raise HTTPException(status_code=409, detail="paid_shiprocket_shipment_required")
+    if (
+        awb
+        and matched_order.get("shiprocket_awb")
+        and matched_order["shiprocket_awb"] != awb
+    ):
+        raise HTTPException(status_code=409, detail="webhook_awb_does_not_match_order")
 
     raw_status = str(
         event.get("current_status")
         or event.get("status")
         or event.get("shipment_status")
         or ""
-    ).strip().lower()
-    status_key = raw_status.replace("_", " ").replace("-", " ")
-    status_map = {
-        "pickup scheduled": "pickup_scheduled",
-        "pickup generated": "pickup_scheduled",
-        "picked up": "picked_up",
-        "in transit": "in_transit",
-        "out for delivery": "out_for_delivery",
-        "delivered": "delivered",
-        "rto": "return_to_origin",
-        "rto initiated": "return_to_origin",
-        "cancelled": "cancelled",
-        "canceled": "cancelled",
-    }
-    shipping_status = status_map.get(status_key)
+    ).strip()[:100]
+    shipping_status = _shipping_status_from_provider(raw_status)
     if not shipping_status:
         logger.warning("Ignoring unknown Shiprocket tracking status %s", raw_status)
         return {"received": True, "ignored": True}
 
     order_id = matches[0]["order_id"]
+    if _status_is_regression(str(matched_order.get("shipping_status") or ""), shipping_status):
+        return {"received": True, "ignored": True}
     update = {
         "shipping_status": shipping_status,
         "shipping_provider": "Shiprocket",
@@ -1019,7 +1409,14 @@ async def shiprocket_tracking_webhook(
     if shipping_status == "delivered" and not matched_order.get("delivered_at"):
         update["delivered_at"] = update["shipping_updated_at"]
     if event.get("courier_name"):
-        update["tracking_partner"] = str(event["courier_name"])
+        update["tracking_partner"] = str(event["courier_name"]).strip()[:100]
+    activities = _safe_tracking_events(
+        event.get("shipment_track_activities")
+        or event.get("activities")
+        or []
+    )
+    if activities:
+        update["shiprocket_tracking_events"] = activities
     saved = await _patch_live_order(order_id, update)
     if not saved:
         raise HTTPException(status_code=502, detail="tracking_update_failed")
