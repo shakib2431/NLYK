@@ -98,10 +98,15 @@ class CatalogStore:
                     "CATALOG_MONGO_BOOTSTRAP_FROM_FILE", ""
                 ).strip().lower()
                 if allow_bootstrap not in ("1", "true", "yes"):
-                    raise RuntimeError(
-                        "MongoDB catalog is empty; verify the catalog snapshot "
-                        "before enabling CATALOG_MONGO_BOOTSTRAP_FROM_FILE."
+                    logger.error(
+                        "MongoDB catalog is empty and bootstrap is not enabled; "
+                        "falling back to the local catalog."
                     )
+                    self._mongo_collection = None
+                    self._mongo_available = False
+                    if self._mongo_client is not None:
+                        self._mongo_client.close()
+                        self._mongo_client = None
 
             if CATALOG_FILE.exists():
                 try:

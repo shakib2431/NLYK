@@ -136,11 +136,19 @@ def test_empty_mongo_catalog_requires_explicit_bootstrap_opt_in(
     collection = FakeCatalogCollection()
     _configure_store(monkeypatch, tmp_path, collection)
     monkeypatch.setenv("CATALOG_MONGO_BOOTSTRAP_FROM_FILE", "false")
+    catalog_file = tmp_path / "catalog_store.json"
+    catalog_file.write_text(
+        json.dumps({
+            "products": {"p-1": {"id": "p-1", "name": "Local fallback"}},
+        }),
+        encoding="utf-8",
+    )
 
-    with pytest.raises(RuntimeError, match="verify the catalog snapshot"):
-        catalog_db.CatalogStore()
+    store = catalog_db.CatalogStore()
 
     assert collection.document is None
+    assert store._mongo_available is False
+    assert store._store["products"]["p-1"]["name"] == "Local fallback"
 
 
 def test_mongo_connection_failure_falls_back_to_local_store(monkeypatch, tmp_path):
