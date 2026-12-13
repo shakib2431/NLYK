@@ -81,6 +81,14 @@ class CatalogStore:
                 if document:
                     self._load_mongo_document(document)
                     return
+                allow_bootstrap = os.getenv(
+                    "CATALOG_MONGO_BOOTSTRAP_FROM_FILE", ""
+                ).strip().lower()
+                if allow_bootstrap not in ("1", "true", "yes"):
+                    raise RuntimeError(
+                        "MongoDB catalog is empty; verify the catalog snapshot "
+                        "before enabling CATALOG_MONGO_BOOTSTRAP_FROM_FILE."
+                    )
 
             if CATALOG_FILE.exists():
                 try:

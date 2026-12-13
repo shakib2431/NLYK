@@ -55,6 +55,7 @@ def _configure_store(monkeypatch, tmp_path, collection):
     monkeypatch.setattr(catalog_db, "SEED_FILE", tmp_path / "seed_data.json")
     monkeypatch.setenv("MONGO_URL", "mongodb://catalog-test.invalid")
     monkeypatch.setenv("DB_NAME", "catalog_test")
+    monkeypatch.setenv("CATALOG_MONGO_BOOTSTRAP_FROM_FILE", "true")
     monkeypatch.setattr(
         catalog_db,
         "MongoClient",
@@ -95,6 +96,7 @@ def test_mongo_catalog_is_authoritative_and_rejects_stale_snapshot_writes(
         }),
     })
     _configure_store(monkeypatch, tmp_path, collection)
+    monkeypatch.setenv("CATALOG_MONGO_BOOTSTRAP_FROM_FILE", "false")
     store_a = catalog_db.CatalogStore()
     store_b = catalog_db.CatalogStore()
     initial_revision = store_a._mongo_revision
@@ -122,3 +124,17 @@ def test_mongo_configuration_requires_url_and_database_name(monkeypatch, tmp_pat
 
     with pytest.raises(RuntimeError, match="MONGO_URL and DB_NAME"):
         catalog_db.CatalogStore()
+
+
+def test_empty_mongo_catalog_requires_explicit_bootstrap_opt_in(
+    monkeypatch,
+    tmp_path,
+):
+    collection = FakeCatalogCollection()
+    _configure_store(monkeypatch, tmp_path, collection)
+    monkeypatch.setenv("CATALOG_MONGO_BOOTSTRAP_FROM_FILE", "false")
+
+    with pytest.raises(RuntimeError, match="verify the catalog snapshot"):
+        catalog_db.CatalogStore()
+
+    assert collection.document is None
