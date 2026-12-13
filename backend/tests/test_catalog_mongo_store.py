@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 from types import SimpleNamespace
 
@@ -34,25 +35,34 @@ class FakeCatalogCollection:
 
 
 class FakeMongoClient:
-    def __init__(self, collection):
-        self.collection = collection
+    def __init__(self, collections):
+        self.collections = (
+            collections
+            if isinstance(collections, dict)
+            else {"catalog_state": collections}
+        )
 
     def close(self):
         return None
 
     def __getitem__(self, _database_name):
-        return FakeMongoDatabase(self.collection)
+        return FakeMongoDatabase(self.collections)
 
 
 class FakeMongoDatabase:
-    def __init__(self, collection):
-        self.collection = collection
+    def __init__(self, collections):
+        self.collections = collections
 
-    def __getitem__(self, _collection_name):
-        return self.collection
+    def __getitem__(self, collection_name):
+        return self.collections.get(collection_name, FakeCatalogCollection())
 
 
-def _configure_store(monkeypatch, tmp_path, collection):
+def _configure_store(
+    monkeypatch,
+    tmp_path,
+    collection,
+    legacy_collection=None,
+):
     monkeypatch.setattr(catalog_db, "DATA_DIR", tmp_path)
     monkeypatch.setattr(catalog_db, "CATALOG_FILE", tmp_path / "catalog_store.json")
     monkeypatch.setattr(catalog_db, "SEED_FILE", tmp_path / "seed_data.json")
@@ -62,7 +72,10 @@ def _configure_store(monkeypatch, tmp_path, collection):
     monkeypatch.setattr(
         catalog_db,
         "MongoClient",
-        lambda *args, **kwargs: FakeMongoClient(collection),
+        lambda *args, **kwargs: FakeMongoClient({
+            "catalog_state": collection,
+            "catalog_store": legacy_collection or FakeCatalogCollection(),
+        }),
     )
 
 
@@ -117,6 +130,129 @@ def test_mongo_catalog_is_authoritative_and_rejects_stale_snapshot_writes(
     assert collection.document["revision"] == initial_revision + 1
     assert saved_state["products"]["p-1"]["name"] == "Updated by A"
     assert store_b._store["products"]["p-1"]["name"] == "Updated by A"
+
+
+def test_live_snapshot_bootstrap_preserves_legacy_data_and_stock(
+    monkeypatch,
+    tmp_path,
+):
+    active_ids = catalog_db.VERIFIED_ACTIVE_PRODUCT_IDS
+    snapshot_products = {
+        product_id: {
+            "id": product_id,
+            "slug": product_id,
+            "name": f"Live {product_id}",
+            "status": "active",
+            "variants": [{
+                "id": f"{product_id}-M",
+                "sku": f"{product_id}-M",
+                "size": "M",
+                "stock": 7,
+            }],
+        }
+        for product_id in active_ids
+    }
+    stock_snapshot = {
+        product_id: sorted(
+            (variant["sku"], variant["stock"])
+            for variant in product["variants"]
+        )
+        for product_id, product in snapshot_products.items()
+    }
+    stock_json = json.dumps(
+        stock_snapshot,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    monkeypatch.setattr(
+        catalog_db,
+        "VERIFIED_ACTIVE_STOCK_SHA256",
+        hashlib.sha256(stock_json.encode("utf-8")).hexdigest(),
+    )
+    (tmp_path / "catalog_store.json").write_text(
+        json.dumps({"products": snapshot_products}),
+        encoding="utf-8",
+    )
+    legacy_store = {
+        "products": {
+            "legacy-only": {
+                "id": "legacy-only",
+                "status": "active",
+                "variants": [{"id": "legacy-M", "stock": 4}],
+            }
+        },
+        "orders": {"existing-order": {"id": "existing-order"}},
+        "collections": {"existing-collection": {"id": "existing-collection"}},
+        "admin_sessions": {},
+    }
+    legacy_document = {
+        "_id": catalog_db.LEGACY_CATALOG_STATE_ID,
+        "version": 4,
+        "store": copy.deepcopy(legacy_store),
+    }
+    legacy_collection = FakeCatalogCollection(legacy_document)
+    state_collection = FakeCatalogCollection()
+    _configure_store(
+        monkeypatch,
+        tmp_path,
+        state_collection,
+        legacy_collection=legacy_collection,
+    )
+    monkeypatch.setenv("CATALOG_MONGO_BOOTSTRAP_FROM_FILE", "false")
+    monkeypatch.setenv("CATALOG_MONGO_BOOTSTRAP_FROM_LIVE_SNAPSHOT", "true")
+
+    store = catalog_db.CatalogStore()
+
+    assert store._mongo_available is True
+    assert {
+        product_id
+        for product_id, product in store._store["products"].items()
+        if product.get("status") == "active"
+    } == active_ids
+    assert store._store["products"]["legacy-only"]["status"] == "archived"
+    assert store._store["orders"] == legacy_store["orders"]
+    assert store._store["collections"] == legacy_store["collections"]
+    assert state_collection.document["_id"] == catalog_db.CATALOG_STATE_ID
+    saved_state = json.loads(state_collection.document["state_json"])
+    assert saved_state["products"]["p17"]["variants"][0]["stock"] == 7
+    assert legacy_collection.document == legacy_document
+
+    monkeypatch.setenv("CATALOG_MONGO_BOOTSTRAP_FROM_LIVE_SNAPSHOT", "false")
+    restarted_store = catalog_db.CatalogStore()
+
+    assert restarted_store._mongo_available is True
+    assert restarted_store._store["products"]["p17"]["variants"][0]["stock"] == 7
+    assert restarted_store._store["orders"] == legacy_store["orders"]
+
+
+def test_live_snapshot_bootstrap_refuses_unverified_product_set(
+    monkeypatch,
+    tmp_path,
+):
+    (tmp_path / "catalog_store.json").write_text(
+        json.dumps({"products": {"unverified": {"id": "unverified"}}}),
+        encoding="utf-8",
+    )
+    legacy_collection = FakeCatalogCollection({
+        "_id": catalog_db.LEGACY_CATALOG_STATE_ID,
+        "store": {"products": {}},
+    })
+    state_collection = FakeCatalogCollection()
+    _configure_store(
+        monkeypatch,
+        tmp_path,
+        state_collection,
+        legacy_collection=legacy_collection,
+    )
+    monkeypatch.setenv("CATALOG_MONGO_BOOTSTRAP_FROM_FILE", "false")
+    monkeypatch.setenv("CATALOG_MONGO_BOOTSTRAP_FROM_LIVE_SNAPSHOT", "true")
+
+    with pytest.raises(RuntimeError, match="do not match the verified"):
+        catalog_db.CatalogStore()
+
+    assert state_collection.document is None
+    assert legacy_collection.document["_id"] == catalog_db.LEGACY_CATALOG_STATE_ID
 
 
 def test_mongo_configuration_requires_url_and_database_name(monkeypatch, tmp_path):

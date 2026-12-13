@@ -4,6 +4,8 @@ Authoritative backend repository for Products, Variants, Inventory, Collections,
 Discounts, Storefront CMS, Admin Sessions, and Audit Logging.
 """
 
+import copy
+import hashlib
 import json
 import logging
 import os
@@ -24,6 +26,21 @@ DATA_DIR = Path(__file__).parent / "data"
 CATALOG_FILE = DATA_DIR / "catalog_store.json"
 SEED_FILE = DATA_DIR / "seed_data.json"
 CATALOG_STATE_ID = "catalog_state"
+LEGACY_CATALOG_COLLECTION = "catalog_store"
+LEGACY_CATALOG_STATE_ID = "global_catalog"
+VERIFIED_ACTIVE_PRODUCT_IDS = {
+    "p17",
+    "p18",
+    "p20",
+    "p21",
+    "p28",
+    "p_top_01",
+    "p_top_02",
+    "p_top_03",
+}
+VERIFIED_ACTIVE_STOCK_SHA256 = (
+    "b7129e09b2d9a360d8892baffd40a12267b7986b304f0ddb3e78f46c375163f8"
+)
 
 _lock = threading.RLock()
 
@@ -69,6 +86,11 @@ class CatalogStore:
             if self._mongo_client
             else None
         )
+        self._legacy_mongo_collection = (
+            self._mongo_client[db_name][LEGACY_CATALOG_COLLECTION]
+            if self._mongo_client
+            else None
+        )
         self._mongo_revision: Optional[int] = None
         self._mongo_available = self._mongo_collection is not None
         self.load()
@@ -86,6 +108,7 @@ class CatalogStore:
                         type(error).__name__,
                     )
                     self._mongo_collection = None
+                    self._legacy_mongo_collection = None
                     self._mongo_available = False
                     if self._mongo_client is not None:
                         self._mongo_client.close()
@@ -94,6 +117,12 @@ class CatalogStore:
                 if self._mongo_collection is not None:
                     if document:
                         self._load_mongo_document(document)
+                        return
+                    bootstrap_from_snapshot = os.getenv(
+                        "CATALOG_MONGO_BOOTSTRAP_FROM_LIVE_SNAPSHOT", ""
+                    ).strip().lower()
+                    if bootstrap_from_snapshot in ("1", "true", "yes"):
+                        self._bootstrap_from_legacy_and_live_snapshot()
                         return
                     allow_bootstrap = os.getenv(
                         "CATALOG_MONGO_BOOTSTRAP_FROM_FILE", ""
@@ -104,6 +133,7 @@ class CatalogStore:
                             "falling back to the local catalog."
                         )
                         self._mongo_collection = None
+                        self._legacy_mongo_collection = None
                         self._mongo_available = False
                         if self._mongo_client is not None:
                             self._mongo_client.close()
@@ -150,6 +180,127 @@ class CatalogStore:
         logger.info(
             "Loaded catalog store with %d products from MongoDB",
             len(self._store.get("products", {})),
+        )
+
+    def _bootstrap_from_legacy_and_live_snapshot(self):
+        legacy_document = self._legacy_mongo_collection.find_one(
+            {"_id": LEGACY_CATALOG_STATE_ID}
+        )
+        legacy_store = legacy_document.get("store") if legacy_document else None
+        if not isinstance(legacy_store, dict) or not isinstance(
+            legacy_store.get("products"), dict
+        ):
+            raise RuntimeError(
+                "MongoDB legacy catalog is missing or invalid; "
+                "refusing live snapshot bootstrap."
+            )
+
+        try:
+            with open(CATALOG_FILE, "r", encoding="utf-8") as file:
+                snapshot = json.load(file)
+        except (OSError, json.JSONDecodeError) as error:
+            raise RuntimeError(
+                "Verified live catalog snapshot is unavailable; "
+                "refusing MongoDB bootstrap."
+            ) from error
+
+        snapshot_products = snapshot.get("products")
+        if not isinstance(snapshot_products, dict):
+            raise RuntimeError(
+                "Verified live catalog snapshot has no product map."
+            )
+
+        active_products = {
+            product_id: product
+            for product_id, product in snapshot_products.items()
+            if isinstance(product, dict) and product.get("status") == "active"
+        }
+        if set(active_products) != VERIFIED_ACTIVE_PRODUCT_IDS:
+            raise RuntimeError(
+                "Live catalog snapshot product IDs do not match the verified "
+                "production catalog; refusing MongoDB bootstrap."
+            )
+
+        for product_id, product in active_products.items():
+            if product.get("id") != product_id:
+                raise RuntimeError(
+                    "Live catalog snapshot product identity is inconsistent."
+                )
+            variants = product.get("variants")
+            if not isinstance(variants, list) or not variants:
+                raise RuntimeError(
+                    f"Live catalog snapshot has no variants for {product_id}."
+                )
+            for variant in variants:
+                stock = variant.get("stock") if isinstance(variant, dict) else None
+                sku = variant.get("sku") if isinstance(variant, dict) else None
+                if (
+                    isinstance(stock, bool)
+                    or not isinstance(stock, int)
+                    or stock < 0
+                    or not isinstance(sku, str)
+                    or not sku
+                ):
+                    raise RuntimeError(
+                        f"Live catalog snapshot has invalid variant inventory for "
+                        f"{product_id}."
+                    )
+
+        stock_snapshot = {
+            product_id: sorted(
+                (variant["sku"], variant["stock"])
+                for variant in product["variants"]
+            )
+            for product_id, product in active_products.items()
+        }
+        stock_json = json.dumps(
+            stock_snapshot,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        if hashlib.sha256(stock_json.encode("utf-8")).hexdigest() != (
+            VERIFIED_ACTIVE_STOCK_SHA256
+        ):
+            raise RuntimeError(
+                "Live catalog snapshot variant stock does not match the verified "
+                "production inventory; refusing MongoDB bootstrap."
+            )
+
+        migrated_store = copy.deepcopy(legacy_store)
+        migrated_products = migrated_store["products"]
+        for product_id, product in migrated_products.items():
+            if product_id not in active_products and isinstance(product, dict):
+                product["status"] = "archived"
+        migrated_products.update(copy.deepcopy(active_products))
+        migrated_store["admin_sessions"] = {}
+        self._store = migrated_store
+        self._ensure_store_keys(persist=False)
+        self._merge_seed_club_metadata()
+
+        document = {
+            "_id": CATALOG_STATE_ID,
+            "revision": 1,
+            "state_json": json.dumps(self._store, ensure_ascii=False),
+            "updated_at": _now_iso(),
+        }
+        try:
+            self._mongo_collection.insert_one(document)
+        except DuplicateKeyError:
+            current_document = self._mongo_collection.find_one(
+                {"_id": CATALOG_STATE_ID}
+            )
+            if not current_document:
+                raise RuntimeError(
+                    "MongoDB catalog initialization lost a concurrent write."
+                )
+            self._load_mongo_document(current_document)
+            return
+
+        self._mongo_revision = 1
+        logger.info(
+            "Bootstrapped MongoDB from the verified live catalog snapshot; "
+            "the legacy catalog document was left unchanged."
         )
 
     def _merge_seed_club_metadata(self):
