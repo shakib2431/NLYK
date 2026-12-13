@@ -12,12 +12,7 @@ class CashfreeError(Exception):
     pass
 
 
-def _credentials():
-    client_id = os.getenv("CASHFREE_CLIENT_ID", "").strip()
-    client_secret = os.getenv("CASHFREE_CLIENT_SECRET", "").strip()
-    if not client_id or not client_secret:
-        raise CashfreeError("Cashfree credentials are not configured")
-
+def _environment_settings():
     environment = os.getenv("CASHFREE_ENV", "production").strip().lower()
     if environment == "production":
         base_url = "https://api.cashfree.com/pg"
@@ -25,6 +20,18 @@ def _credentials():
         base_url = "https://sandbox.cashfree.com/pg"
     else:
         raise CashfreeError("CASHFREE_ENV must be production or sandbox")
+    return environment, base_url
+
+
+def _credentials():
+    environment, base_url = _environment_settings()
+    prefix = "CASHFREE_SANDBOX_" if environment == "sandbox" else "CASHFREE_"
+    client_id = os.getenv(f"{prefix}CLIENT_ID", "").strip()
+    client_secret = os.getenv(f"{prefix}CLIENT_SECRET", "").strip()
+    if not client_id or not client_secret:
+        raise CashfreeError(
+            f"Cashfree {environment} credentials are not configured"
+        )
 
     return client_id, client_secret, base_url
 
@@ -116,7 +123,12 @@ def order_is_paid(provider_order: Dict[str, Any], expected_amount: int) -> bool:
 
 
 def verify_webhook_signature(raw_body: bytes, timestamp: str, signature: str) -> bool:
-    secret = os.getenv("CASHFREE_CLIENT_SECRET", "").strip()
+    try:
+        environment, _ = _environment_settings()
+    except CashfreeError:
+        return False
+    prefix = "CASHFREE_SANDBOX_" if environment == "sandbox" else "CASHFREE_"
+    secret = os.getenv(f"{prefix}CLIENT_SECRET", "").strip()
     if not secret or not timestamp or not signature:
         return False
 
