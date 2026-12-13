@@ -1064,6 +1064,13 @@ async def assign_shiprocket_awb(
     })
     if not saved:
         raise HTTPException(status_code=502, detail="awb_reconciliation_required")
+    from server import _notify_order_event
+
+    await _notify_order_event(
+        saved,
+        "shipment_created",
+        reference=str(saved.get("shiprocket_awb") or ""),
+    )
     return {"order": saved}
 
 
@@ -1296,6 +1303,27 @@ async def refresh_shiprocket_tracking(
     )
     shipping_status = _shipping_status_from_provider(raw_status)
     if not shipping_status:
+        normalized_raw_status = (
+            str(raw_status or "").strip().lower().replace("_", " ").replace("-", " ")
+        )
+        if normalized_raw_status in {
+            "delivery failed",
+            "failed delivery",
+            "undelivered",
+            "exception",
+            "shipment exception",
+            "cancelled",
+            "canceled",
+        }:
+            from server import _send_transactional_order_email
+
+            await _send_transactional_order_email(
+                order,
+                "shipment_exception",
+                "business",
+                reference=f"{order.get('shiprocket_awb')}:{normalized_raw_status}",
+            )
+            return {"order": order, "exception_status": normalized_raw_status}
         raise HTTPException(status_code=502, detail="shiprocket_tracking_status_unavailable")
 
     events = _safe_tracking_events(tracking_data.get("shipment_track_activities"))
@@ -1314,6 +1342,24 @@ async def refresh_shiprocket_tracking(
     saved = await _patch_live_order(order_id, update)
     if not saved:
         raise HTTPException(status_code=502, detail="tracking_update_failed")
+    from server import _notify_order_event
+
+    await _notify_order_event(
+        saved,
+        "shipment_created",
+        reference=str(saved.get("shiprocket_awb") or ""),
+    )
+    notification_event = {
+        "out_for_delivery": "out_for_delivery",
+        "delivered": "delivered",
+        "return_to_origin": "return_to_origin",
+    }.get(shipping_status)
+    if notification_event:
+        await _notify_order_event(
+            saved,
+            notification_event,
+            reference=str(saved.get("shiprocket_awb") or ""),
+        )
     return {"order": saved}
 
 
@@ -1387,6 +1433,31 @@ async def shiprocket_tracking_webhook(
         or ""
     ).strip()[:100]
     shipping_status = _shipping_status_from_provider(raw_status)
+    normalized_raw_status = (
+        str(raw_status or "").strip().lower().replace("_", " ").replace("-", " ")
+    )
+    if normalized_raw_status in {
+        "delivery failed",
+        "failed delivery",
+        "undelivered",
+        "exception",
+        "shipment exception",
+        "cancelled",
+        "canceled",
+    } and not shipping_status:
+        from server import _send_transactional_order_email
+
+        await _send_transactional_order_email(
+            matched_order,
+            "shipment_exception",
+            "business",
+            reference=f"{awb}:{normalized_raw_status}",
+        )
+        return {
+            "received": True,
+            "order_id": matched_order["order_id"],
+            "exception_status": normalized_raw_status,
+        }
     if not shipping_status:
         logger.warning("Ignoring unknown Shiprocket tracking status %s", raw_status)
         return {"received": True, "ignored": True}
@@ -1420,6 +1491,25 @@ async def shiprocket_tracking_webhook(
     saved = await _patch_live_order(order_id, update)
     if not saved:
         raise HTTPException(status_code=502, detail="tracking_update_failed")
+    from server import _notify_order_event
+
+    await _notify_order_event(
+        saved,
+        "shipment_created",
+        reference=str(awb or saved.get("shiprocket_awb") or ""),
+    )
+    notification_event = {
+        "out_for_delivery": "out_for_delivery",
+        "delivered": "delivered",
+        "return_to_origin": "return_to_origin",
+        "cancelled": "shipment_exception",
+    }.get(shipping_status)
+    if notification_event:
+        await _notify_order_event(
+            saved,
+            notification_event,
+            reference=str(awb or shipping_status),
+        )
     return {"received": True, "order_id": order_id, "shipping_status": shipping_status}
 
 

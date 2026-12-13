@@ -64,6 +64,16 @@ def _patch_supabase(monkeypatch, order, update_rows):
         lambda: "https://supabase.example.invalid/rest/v1",
     )
     monkeypatch.setattr(server._httpx, "AsyncClient", lambda **kwargs: client)
+    monkeypatch.setattr(
+        server,
+        "_notify_order_event",
+        AsyncMock(return_value={"customer": False, "business": False}),
+    )
+    monkeypatch.setattr(
+        server,
+        "_send_transactional_order_email",
+        AsyncMock(return_value=False),
+    )
     return client
 
 
@@ -98,6 +108,7 @@ def test_failed_attempt_does_not_close_active_cashfree_order(monkeypatch):
         assert result["payment_attempt_status"] == "USER_DROPPED"
         assert client.patch_call["json"]["payment_status"] == "PENDING"
         assert client.patch_call["json"]["payment_status"] != "PAID"
+        assert server._notify_order_event.await_args_list[-1].args[1] == "payment_failed"
         finalize.assert_not_awaited()
 
     asyncio.run(run())
@@ -219,13 +230,19 @@ def test_paid_cashfree_order_requires_provider_status_and_exact_inr_amount(monke
             AsyncMock(return_value=[{"payment_status": "SUCCESS"}]),
         )
         finalize = AsyncMock()
+        send_receipt = AsyncMock()
+        send_internal = AsyncMock(return_value=True)
         monkeypatch.setattr(server, "_finalize_paid_inventory", finalize)
+        monkeypatch.setattr(server, "_send_paid_order_receipt", send_receipt)
+        monkeypatch.setattr(server, "_send_transactional_order_email", send_internal)
 
         result = await server._sync_cashfree_order("NLO-1234")
 
         assert result["payment_status"] != "PAID"
         assert client.patch_call["json"]["payment_status"] != "PAID"
         finalize.assert_not_awaited()
+        send_receipt.assert_not_awaited()
+        send_internal.assert_not_awaited()
 
     asyncio.run(run())
 
@@ -236,6 +253,7 @@ def test_verified_paid_cashfree_order_is_placed_and_inventory_finalized(monkeypa
         paid_order = {
             **local_order,
             "payment_status": "PAID",
+            "cashfree_payment_id": "cf-payment-1",
             "status": "placed",
             "shipping_status": "inventory_pending",
             "inventory_status": "pending",
@@ -262,8 +280,10 @@ def test_verified_paid_cashfree_order_is_placed_and_inventory_finalized(monkeypa
         finalized = {**paid_order, "inventory_status": "reserved", "shipping_status": "ready"}
         finalize = AsyncMock(return_value=finalized)
         send_receipt = AsyncMock(return_value=True)
+        send_internal = AsyncMock(return_value=True)
         monkeypatch.setattr(server, "_finalize_paid_inventory", finalize)
         monkeypatch.setattr(server, "_send_paid_order_receipt", send_receipt)
+        monkeypatch.setattr(server, "_send_transactional_order_email", send_internal)
 
         result = await server._sync_cashfree_order("NLO-1234")
 
@@ -273,6 +293,12 @@ def test_verified_paid_cashfree_order_is_placed_and_inventory_finalized(monkeypa
         assert client.patch_call["json"]["cashfree_payment_id"] == "cf-payment-1"
         finalize.assert_awaited_once_with(paid_order)
         send_receipt.assert_awaited_once_with(finalized)
+        send_internal.assert_awaited_once_with(
+            finalized,
+            "payment_succeeded",
+            "business",
+            reference="cf-payment-1",
+        )
 
     asyncio.run(run())
 

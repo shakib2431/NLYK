@@ -1212,7 +1212,14 @@ def _assert_safe_email(subject: str, html: str) -> None:
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "").strip()
 EMAIL_FROM_NAME = os.environ.get("EMAIL_FROM_NAME", "NALAYAK").strip()
 EMAIL_FROM_ADDRESS = os.environ.get("EMAIL_FROM_ADDRESS", "").strip()
-CONTACT_NOTIFICATION_EMAIL = os.environ.get("CONTACT_NOTIFICATION_EMAIL", "khanshakib0000@gmail.com").strip()
+BUSINESS_NOTIFICATION_EMAIL = os.environ.get(
+    "BUSINESS_NOTIFICATION_EMAIL",
+    "nalayak.store.info@gmail.com",
+).strip()
+CONTACT_NOTIFICATION_EMAIL = os.environ.get(
+    "CONTACT_NOTIFICATION_EMAIL",
+    "nalayak.store.info@gmail.com",
+).strip()
 GOOGLE_PLACES_API_KEY = os.environ.get("GOOGLE_PLACES_API_KEY", "").strip()
 GOOGLE_PLACE_ID = os.environ.get("GOOGLE_PLACE_ID", "").strip()
 REVIEWS_CACHE_TTL_SECONDS = int(os.environ.get("REVIEWS_CACHE_TTL_SECONDS", "86400") or "86400")
@@ -1227,6 +1234,7 @@ async def send_email(
     html: str,
     safe_error_logging: bool = False,
     reply_to: str | None = None,
+    idempotency_key: str | None = None,
 ) -> str | None:
 
     _assert_safe_email(subject, html)
@@ -1252,41 +1260,23 @@ async def send_email(
     if reply_to:
         payload["reply_to"] = reply_to
 
+    headers = {
+        "Authorization": f"Bearer {RESEND_API_KEY}",
+        "Content-Type": "application/json",
+    }
+    if idempotency_key:
+        headers["Idempotency-Key"] = idempotency_key
 
     try:
         async with _httpx.AsyncClient(timeout=30) as client_http:
             resp = await client_http.post(
                 "https://api.resend.com/emails",
-                headers={
-                    "Authorization": f"Bearer {RESEND_API_KEY}",
-                    "Content-Type": "application/json",
-                },
+                headers=headers,
                 json=payload,
             )
 
         if resp.status_code >= 400:
-            if safe_error_logging:
-                try:
-                    provider_error = resp.json()
-                    provider_code = provider_error.get("name") or provider_error.get("statusCode")
-                    provider_message = provider_error.get("message", "")
-                    if not isinstance(provider_message, str):
-                        provider_message = ""
-                    provider_message = provider_message[:200]
-                except (ValueError, AttributeError):
-                    provider_code = None
-                    provider_message = ""
-                logger.error(
-                    "Resend email send failed status=%s code=%s message=%s",
-                    resp.status_code,
-                    provider_code or "unknown",
-                    provider_message,
-                )
-            else:
-                logger.error(
-                    f"Resend email send failed: "
-                    f"{resp.status_code} {resp.text}"
-                )
+            logger.error("Resend email send failed status=%s", resp.status_code)
             raise HTTPException(
                 status_code=502,
                 detail="Failed to send email",
@@ -1305,14 +1295,393 @@ async def send_email(
         raise
 
     except Exception as e:
-        if safe_error_logging:
-            logger.error("Resend email send failed (%s)", type(e).__name__)
-        else:
-            logger.exception("Email send failed: %s", e)
+        logger.error("Resend email send failed (%s)", type(e).__name__)
         raise HTTPException(
             status_code=502,
             detail="Failed to send email",
         )
+
+
+def _transactional_email_event_key(
+    order_id: str,
+    event_type: str,
+    audience: str,
+    reference: str = "",
+) -> str:
+    event = "\x1f".join((order_id, event_type, audience, reference))
+    return f"nly-{hashlib.sha256(event.encode('utf-8')).hexdigest()}"
+
+
+async def _claim_transactional_email_event(
+    *,
+    event_key: str,
+    order_id: str,
+    event_type: str,
+    audience: str,
+) -> bool:
+    base_url = supabase_rest_url()
+    headers = {
+        **supabase_rest_headers(),
+        "Prefer": "resolution=ignore-duplicates,return=representation",
+    }
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        created = await client_http.post(
+            f"{base_url}/transactional_email_events",
+            params={"on_conflict": "event_key"},
+            headers=headers,
+            json={
+                "event_key": event_key,
+                "order_id": order_id,
+                "event_type": event_type,
+                "audience": audience,
+                "status": "sending",
+                "attempts": 1,
+            },
+        )
+        if created.status_code >= 400:
+            raise RuntimeError("email_event_claim_failed")
+        if created.json():
+            return True
+
+        existing = await client_http.get(
+            f"{base_url}/transactional_email_events",
+            params={
+                "select": "status,attempts,updated_at",
+                "event_key": f"eq.{event_key}",
+                "limit": "1",
+            },
+            headers=supabase_rest_headers(),
+        )
+        if existing.status_code >= 400:
+            raise RuntimeError("email_event_lookup_failed")
+        rows = existing.json() or []
+        if not rows:
+            return False
+
+        prior = rows[0]
+        previous_attempts = int(prior.get("attempts") or 1)
+        retry_filters = {
+            "event_key": f"eq.{event_key}",
+        }
+        if prior.get("status") == "failed":
+            retry_filters["status"] = "eq.failed"
+        elif prior.get("status") == "sending":
+            try:
+                updated_at = datetime.fromisoformat(
+                    str(prior.get("updated_at") or "").replace("Z", "+00:00")
+                )
+            except ValueError as error:
+                raise RuntimeError("email_event_timestamp_invalid") from error
+            if updated_at.tzinfo is None:
+                updated_at = updated_at.replace(tzinfo=timezone.utc)
+            age = datetime.now(timezone.utc) - updated_at
+            if not timedelta(minutes=5) <= age < timedelta(hours=24):
+                return False
+            retry_filters["status"] = "eq.sending"
+            retry_filters["updated_at"] = f"lt.{(updated_at + timedelta(seconds=1)).isoformat()}"
+        else:
+            return False
+
+        retry = await client_http.patch(
+            f"{base_url}/transactional_email_events",
+            params=retry_filters,
+            headers={
+                **supabase_rest_headers(),
+                "Prefer": "return=representation",
+            },
+            json={
+                "status": "sending",
+                "attempts": previous_attempts + 1,
+                "last_error_code": None,
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+            },
+        )
+        if retry.status_code >= 400:
+            raise RuntimeError("email_event_retry_claim_failed")
+        return bool(retry.json())
+
+
+async def _finish_transactional_email_event(
+    *,
+    event_key: str,
+    status: str,
+    provider_message_id: str | None = None,
+    error_code: str | None = None,
+) -> None:
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        response = await client_http.patch(
+            f"{supabase_rest_url()}/transactional_email_events",
+            params={
+                "event_key": f"eq.{event_key}",
+                "status": "eq.sending",
+            },
+            headers={
+                **supabase_rest_headers(),
+                "Prefer": "return=representation",
+            },
+            json={
+                "status": status,
+                "provider_message_id": provider_message_id,
+                "last_error_code": error_code,
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+            },
+        )
+    if response.status_code >= 400 or not response.json():
+        raise RuntimeError("email_event_status_update_failed")
+
+
+def _transactional_email_content(
+    order: Dict[str, Any],
+    event_type: str,
+    audience: str,
+) -> tuple[str, str]:
+    order_id = _escape(str(order.get("order_id") or ""))
+    name = _escape(str(order.get("name") or "there"))
+    email = _escape(str(order.get("email") or ""))
+    items = order.get("items") or []
+    item_rows = "".join(
+        "<tr>"
+        f"<td>{_escape(str(item.get('name') or 'Item'))} "
+        f"{_escape(str(item.get('size') or ''))} × "
+        f"{int(item.get('qty') or 1)}</td>"
+        f"<td>₹{int(item.get('price') or 0) * int(item.get('qty') or 1):,}</td>"
+        "</tr>"
+        for item in items
+        if isinstance(item, dict)
+    )
+    total = int(order.get("total") or 0)
+    awb = _escape(str(order.get("shiprocket_awb") or order.get("tracking_awb") or ""))
+    courier = _escape(
+        str(order.get("shiprocket_courier_name") or order.get("tracking_partner") or "Shiprocket")
+    )
+    tracking_url = str(order.get("tracking_url") or "").strip()
+    if not tracking_url.startswith("https://"):
+        tracking_url = ""
+    tracking_link = (
+        f'<p><a href="{_escape(tracking_url)}">Track your shipment</a></p>'
+        if tracking_url
+        else ""
+    )
+    address = ", ".join(
+        str(order.get(field) or "").strip()
+        for field in ("shipping_address", "shipping_city", "shipping_state", "shipping_pincode")
+        if str(order.get(field) or "").strip()
+    )
+    payment_reference = _escape(
+        str(order.get("cashfree_payment_id") or order.get("order_id") or "")
+    )
+    shipping_status = _escape(str(order.get("shipping_status") or "not yet shipped"))
+
+    if audience == "business":
+        subject_by_event = {
+            "order_placed": f"New order {order_id}",
+            "payment_succeeded": f"Payment verified for {order_id}",
+            "payment_failed": f"Payment failed for {order_id}",
+            "order_cancelled": f"Order cancelled: {order_id}",
+            "shipment_created": f"Shipment assigned for {order_id}",
+            "out_for_delivery": f"Out for delivery: {order_id}",
+            "delivered": f"Delivered: {order_id}",
+            "shipment_exception": f"Shipping exception: {order_id}",
+            "return_to_origin": f"Return to origin: {order_id}",
+            "club_activated": f"NALAYAK CLUB activated: {order_id}",
+        }
+        subject = subject_by_event.get(event_type, f"Order update {order_id}")
+        details = (
+            f"<p>Order: {order_id}<br>Customer: {name} ({email})<br>"
+            f"Value: ₹{total:,}<br>Payment: "
+            f"{_escape(str(order.get('payment_status') or 'PENDING'))}<br>"
+            f"{'Attempt: ' + _escape(str(order.get('payment_attempt_status') or 'unknown')) + '<br>' if event_type == 'payment_failed' else ''}"
+            f"{'Payment reference: ' + payment_reference + '<br>' if event_type == 'payment_succeeded' else ''}"
+            f"Shipping: {shipping_status}<br>AWB: {awb or 'Not assigned'}<br>"
+            f"Courier: {courier}</p>{tracking_link}"
+        )
+        return subject, f"<h1>{_escape(subject)}</h1>{details}"
+
+    customer_subjects = {
+        "order_placed": f"Order {order_id} received",
+        "payment_succeeded": f"Payment confirmed — order {order_id}",
+        "payment_failed": f"Payment issue — order {order_id}",
+        "order_cancelled": f"Order {order_id} cancelled",
+        "shipment_created": f"Your order {order_id} is on its way",
+        "out_for_delivery": f"Your order {order_id} is out for delivery",
+        "delivered": f"Your order {order_id} has been delivered",
+        "return_to_origin": f"Shipping update for order {order_id}",
+        "club_activated": "Your NALAYAK CLUB membership is active",
+    }
+    subject = customer_subjects.get(event_type, f"Order update {order_id}")
+    if event_type == "order_placed":
+        message = "We received your order. Payment status: " + _escape(
+            str(order.get("payment_status") or "PENDING")
+        ) + "."
+    elif event_type == "payment_succeeded":
+        message = f"Your Cashfree payment was verified. Reference: {payment_reference}."
+    elif event_type == "payment_failed":
+        message = (
+            "Cashfree did not confirm this payment. Your order has not been marked paid. "
+            f'<a href="{_escape(SITE_URL.rstrip("/") + "/cart")}">Return to checkout to retry</a>.'
+        )
+    elif event_type == "order_cancelled":
+        message = "Your order has been cancelled. Contact NALAYAK support if you need help."
+    elif event_type == "shipment_created":
+        message = f"Your package is with {courier}. AWB: {awb}."
+    elif event_type == "out_for_delivery":
+        message = f"Your package (AWB {awb}) is out for delivery with {courier}."
+    elif event_type == "delivered":
+        message = f"Your package (AWB {awb}) has been delivered."
+    elif event_type == "return_to_origin":
+        message = "The carrier has reported that your package is being returned to origin. Please contact support."
+    elif event_type == "club_activated":
+        message = "Your NALAYAK CLUB lifetime membership is active. It does not expire."
+    else:
+        message = "There is an update to your NALAYAK order."
+
+    item_section = (
+        f"<table>{item_rows}</table><p>Total: ₹{total:,}</p>"
+        if item_rows
+        else (
+            f"<p>Membership value: ₹{total:,}</p>"
+            if event_type == "club_activated"
+            else f"<p>Total: ₹{total:,}</p>"
+        )
+    )
+    address_section = (
+        f"<p>Delivery address: {_escape(address)}</p>"
+        if event_type == "order_placed" and address
+        else ""
+    )
+    return subject, f"<h1>{_escape(subject)}</h1><p>Hi {name},</p><p>{message}</p>{item_section}{address_section}{tracking_link}"
+
+
+async def _send_transactional_order_email(
+    order: Dict[str, Any],
+    event_type: str,
+    audience: str,
+    *,
+    reference: str = "",
+) -> bool:
+    order_id = str(order.get("order_id") or "")
+    recipient = (
+        str(order.get("email") or "").strip()
+        if audience == "customer"
+        else BUSINESS_NOTIFICATION_EMAIL
+    )
+    if not recipient or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", recipient):
+        logger.warning(
+            "Transactional email skipped for order=%s event=%s audience=%s reason=invalid_recipient",
+            order_id,
+            event_type,
+            audience,
+        )
+        return False
+    if event_type in {"shipment_created", "out_for_delivery", "delivered"} and not (
+        order.get("shiprocket_awb") or order.get("tracking_awb")
+    ):
+        logger.warning(
+            "Transactional email skipped for order=%s event=%s reason=awb_missing",
+            order_id,
+            event_type,
+        )
+        return False
+
+    event_key = _transactional_email_event_key(
+        order_id,
+        event_type,
+        audience,
+        reference,
+    )
+    try:
+        claimed = await _claim_transactional_email_event(
+            event_key=event_key,
+            order_id=order_id,
+            event_type=event_type,
+            audience=audience,
+        )
+    except Exception as error:
+        logger.error(
+            "Transactional email claim failed for order=%s event=%s error=%s",
+            order_id,
+            event_type,
+            type(error).__name__,
+        )
+        return False
+    if not claimed:
+        return False
+
+    try:
+        subject, html = _transactional_email_content(order, event_type, audience)
+        provider_message_id = await send_email(
+            to=recipient,
+            subject=subject,
+            html=html,
+            safe_error_logging=True,
+            idempotency_key=event_key,
+        )
+    except Exception as error:
+        try:
+            await _finish_transactional_email_event(
+                event_key=event_key,
+                status="failed",
+                error_code=type(error).__name__,
+            )
+        except Exception as status_error:
+            logger.error(
+                "Transactional email failure status update failed for order=%s event=%s error=%s",
+                order_id,
+                event_type,
+                type(status_error).__name__,
+            )
+        logger.error(
+            "Transactional email delivery failed for order=%s event=%s audience=%s error=%s",
+            order_id,
+            event_type,
+            audience,
+            type(error).__name__,
+        )
+        return False
+
+    try:
+        await _finish_transactional_email_event(
+            event_key=event_key,
+            status="sent",
+            provider_message_id=provider_message_id,
+        )
+    except Exception as error:
+        logger.error(
+            "Transactional email sent but status update failed for order=%s event=%s error=%s",
+            order_id,
+            event_type,
+            type(error).__name__,
+        )
+        return False
+    return True
+
+
+async def _notify_order_event(
+    order: Dict[str, Any],
+    event_type: str,
+    *,
+    reference: str = "",
+) -> Dict[str, bool]:
+    results: Dict[str, bool] = {}
+    for audience in ("customer", "business"):
+        try:
+            results[audience] = await _send_transactional_order_email(
+                order,
+                event_type,
+                audience,
+                reference=reference,
+            )
+        except Exception as error:
+            logger.error(
+                "Transactional email notification failed for order=%s event=%s audience=%s error=%s",
+                str(order.get("order_id") or ""),
+                event_type,
+                audience,
+                type(error).__name__,
+            )
+            results[audience] = False
+    return results
+
 
 class WelcomeEmailInput(BaseModel):
     email: str
@@ -2464,117 +2833,8 @@ async def create_order(
             detail="Failed to create order",
         )
 
-    emailed = False
-
-    if RESEND_API_KEY and doc.get("payment_status") == "PAID":
-        rows = "".join(
-            f'<tr>'
-            f'<td style="padding:8px 0;font-size:13px;color:#333">'
-            f'{_escape(str(i.get("name", "")))} '
-            f'<span style="color:#8C8C8C">'
-            f'Â· {_escape(str(i.get("size", "")))} Ã— '
-            f'{int(i.get("qty", 1))}'
-            f'</span>'
-            f'</td>'
-            f'<td style="padding:8px 0;font-size:13px;color:#333;text-align:right">'
-            f'â‚¹{int(i.get("price", 0)) * int(i.get("qty", 1)):,}'
-            f'</td>'
-            f'</tr>'
-            for i in input.items
-        )
-
-        subject = f"Order {order_id} â€” confirmed."
-
-        html = (
-            '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
-            '<tr><td style="padding:32px 24px;font-family:Arial,sans-serif;background:#0A0A0A">'
-            '<p style="color:#F7F7F5;font-size:28px;font-weight:800;letter-spacing:-1px;margin:0">'
-            'NALAYAK'
-            '</p>'
-            '</td></tr>'
-
-            '<tr><td style="padding:40px 24px;font-family:Arial,sans-serif">'
-
-            '<p style="font-size:11px;letter-spacing:3px;color:#8C8C8C;margin:0 0 12px">'
-            'ORDER CONFIRMED'
-            '</p>'
-
-            f'<h1 style="font-size:32px;font-weight:800;letter-spacing:-1px;margin:0 0 16px">'
-            f'GOOD CHOICE, {_escape((input.name or "").split()[0] or "NALAYAK").upper()}.'
-            '</h1>'
-
-            f'<p style="font-size:14px;color:#444;line-height:1.6;margin:0 0 24px">'
-            f'Order <strong>{order_id}</strong> is in. '
-            'It ships from Kolkata within 48 hours.'
-            '</p>'
-
-            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
-            f'style="border-top:1px solid #E5E5E5">'
-            f'{rows}'
-
-            f'<tr>'
-            f'<td style="padding:12px 0;font-size:13px;color:#8C8C8C;border-top:1px solid #E5E5E5">'
-            'Shipping'
-            '</td>'
-
-            f'<td style="padding:12px 0;font-size:13px;text-align:right;border-top:1px solid #E5E5E5">'
-            f'{"FREE" if input.shipping == 0 else f"â‚¹{input.shipping:,}"}'
-            '</td>'
-            '</tr>'
-
-            f'<tr>'
-            f'<td style="padding:4px 0 12px;font-size:15px;font-weight:700">'
-            'Total'
-            '</td>'
-
-            f'<td style="padding:4px 0 12px;font-size:15px;font-weight:700;text-align:right">'
-            f'â‚¹{input.total:,}'
-            '</td>'
-            '</tr>'
-
-            '</table>'
-
-            f'<a href="{SITE_URL.rstrip("/")}/track/{order_id}?token={tracking_token}" '
-            'style="display:inline-block;background:#0A0A0A;color:#F7F7F5;'
-            'font-size:11px;letter-spacing:3px;text-decoration:none;'
-            'padding:14px 28px;margin-top:8px">'
-            'TRACK YOUR ORDER'
-            '</a>'
-
-            f'<p style="font-size:11px;color:#8C8C8C;margin:32px 0 0">'
-            f'Sent by {EMAIL_FROM_NAME}. '
-            'We never ask for your password or card details by email.'
-            '</p>'
-
-            '</td></tr></table>'
-        )
-
-        try:
-            await send_email(
-                to=input.email,
-                subject=subject,
-                html=html,
-            )
-
-            emailed = True
-
-        except HTTPException as e:
-            logger.error(
-                "Order confirmation email failed for %s: %s",
-                order_id,
-                e.detail,
-            )
-
-            emailed = False
-
-        except Exception as e:
-            logger.exception(
-                "Order confirmation email failed for %s: %s",
-                order_id,
-                e,
-            )
-
-            emailed = False
+    email_results = await _notify_order_event(doc, "order_placed")
+    emailed = email_results["customer"]
 
     return {
         "orderId": order_id,
@@ -2597,7 +2857,8 @@ async def _sync_cashfree_order(order_id: str, user_id: Optional[str] = None):
     params = {
         "select": (
             "order_id,user_id,total,payment_status,status,email,name,items,"
-            "shipping,receipt_email_status,inventory_status,shipping_status"
+            "shipping,receipt_email_status,inventory_status,shipping_status,"
+            "cashfree_payment_id"
         ),
         "order_id": f"eq.{order_id}",
         "limit": "1",
@@ -2619,9 +2880,16 @@ async def _sync_cashfree_order(order_id: str, user_id: Optional[str] = None):
     if not local_orders:
         raise HTTPException(status_code=404, detail="order_not_found")
     local_order = local_orders[0]
+    await _notify_order_event(local_order, "order_placed")
     if local_order.get("payment_status") == "PAID":
         local_order = await _finalize_paid_inventory(local_order)
         emailed = await _send_paid_order_receipt(local_order)
+        await _send_transactional_order_email(
+            local_order,
+            "payment_succeeded",
+            "business",
+            reference=str(local_order.get("cashfree_payment_id") or ""),
+        )
         return {
             "payment_status": "PAID",
             "order_status": local_order.get("status"),
@@ -2715,6 +2983,27 @@ async def _sync_cashfree_order(order_id: str, user_id: Optional[str] = None):
     if payment_status == "PAID" and updated_orders:
         paid_order = await _finalize_paid_inventory(updated_orders[0])
         emailed = await _send_paid_order_receipt(paid_order)
+        await _send_transactional_order_email(
+            paid_order,
+            "payment_succeeded",
+            "business",
+            reference=str(paid_order.get("cashfree_payment_id") or ""),
+        )
+    elif (
+        payment_status == "FAILED"
+        or attempt_status in {"FAILED", "USER_DROPPED", "CANCELLED"}
+    ) and updated_orders:
+        failed_order = updated_orders[0]
+        failed_order["payment_attempt_status"] = attempt_status
+        await _notify_order_event(
+            failed_order,
+            "payment_failed",
+            reference=str(
+                latest_payment.get("cf_payment_id")
+                or attempt_status
+                or payment_status
+            ),
+        )
 
     return {
         "payment_status": payment_status,
@@ -2834,6 +3123,7 @@ async def _send_paid_order_receipt(order: Dict[str, Any]):
         f"<h1>Payment confirmed — order {_escape(order_id)}</h1>"
         f"<p>Hi {_escape(str(order.get('name') or 'there'))}, your Cashfree payment "
         "has been verified.</p>"
+        f"<p>Payment reference: {_escape(str(order.get('cashfree_payment_id') or order_id))}</p>"
         f"<ul>{item_rows}</ul>"
         f"<p>Total paid: ₹{int(order.get('total') or 0):,}</p>"
         "<p>We will send shipping updates as your order moves.</p>"
@@ -2843,6 +3133,13 @@ async def _send_paid_order_receipt(order: Dict[str, Any]):
             to=order["email"],
             subject=f"Order {order_id} — payment confirmed",
             html=html,
+            safe_error_logging=True,
+            idempotency_key=_transactional_email_event_key(
+                order_id,
+                "payment_succeeded",
+                "customer",
+                str(order.get("cashfree_payment_id") or ""),
+            ),
         )
         receipt_status = "sent"
     except Exception:
@@ -3183,6 +3480,8 @@ async def update_order_status(
             )
 
         updated_order = result.get("order") or {}
+        if status == "cancelled":
+            await _notify_order_event(updated_order, "order_cancelled")
 
         return {
             "order_id": order_id,
@@ -4095,7 +4394,7 @@ async def dispatch_contact_email_notification(doc_id, doc: dict) -> bool:
     Updates the MongoDB document with delivery results.
     Never raises an exception, ensuring customer submission remains successful.
     """
-    recipient = CONTACT_NOTIFICATION_EMAIL or "khanshakib0000@gmail.com"
+    recipient = CONTACT_NOTIFICATION_EMAIL or BUSINESS_NOTIFICATION_EMAIL
     if not recipient:
         logger.warning("No notification recipient configured for contact %s", doc.get("ref"))
         return False
@@ -4247,7 +4546,7 @@ async def create_contact_message(input: ContactMessageInput):
         ref = f"NLC-{random.randint(1000, 9999)}"
 
     now = datetime.now(timezone.utc).isoformat()
-    recipient_email = CONTACT_NOTIFICATION_EMAIL or "khanshakib0000@gmail.com"
+    recipient_email = CONTACT_NOTIFICATION_EMAIL or BUSINESS_NOTIFICATION_EMAIL
     doc = {
         "ref": ref,
         "name": name,
@@ -5843,6 +6142,35 @@ async def _club_get_member(member_id: str):
     return members[0]
 
 
+async def _notify_club_activation(
+    order_id: str,
+    member_id: str,
+    plan: Dict[str, Any],
+    payment_id: str,
+) -> None:
+    try:
+        member = await _club_get_member(member_id)
+        await _notify_order_event(
+            {
+                "order_id": order_id,
+                "name": member.get("name"),
+                "email": member.get("email"),
+                "total": plan.get("amount"),
+                "payment_status": "PAID",
+                "cashfree_payment_id": payment_id,
+                "shipping_status": "not_applicable",
+            },
+            "club_activated",
+            reference=payment_id,
+        )
+    except Exception as error:
+        logger.error(
+            "Club activation email notification failed for order=%s error=%s",
+            order_id,
+            type(error).__name__,
+        )
+
+
 class CreateOrderInput(BaseModel):
     plan: str
 
@@ -5996,6 +6324,12 @@ async def _sync_club_cashfree_order(
     ):
         raise HTTPException(status_code=409, detail="order_amount_mismatch")
     if order_record.get("status") == "paid":
+        await _notify_club_activation(
+            order_id,
+            member_id,
+            plan,
+            str(order_record.get("cashfree_payment_id") or ""),
+        )
         return {"verified": True, "plan": plan_key}
     if order_record.get("status") not in (
         "created", "activation_failed", "processing",
@@ -6146,6 +6480,12 @@ async def _sync_club_cashfree_order(
             latest_order
             and latest_order.get("status") == "paid"
         ):
+            await _notify_club_activation(
+                order_id,
+                member_id,
+                plan,
+                payment_id,
+            )
             return {"verified": True, "plan": plan_key}
 
         raise HTTPException(
