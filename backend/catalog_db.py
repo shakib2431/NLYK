@@ -15,11 +15,15 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from pymongo import MongoClient
+from pymongo.errors import DuplicateKeyError
+
 logger = logging.getLogger("nalayak.catalog")
 
 DATA_DIR = Path(__file__).parent / "data"
 CATALOG_FILE = DATA_DIR / "catalog_store.json"
 SEED_FILE = DATA_DIR / "seed_data.json"
+CATALOG_STATE_ID = "catalog_state"
 
 _lock = threading.RLock()
 
@@ -47,18 +51,49 @@ class CatalogStore:
             "audit_logs": [],
             "newsletter_subscribers": {},
         }
+        mongo_url = os.getenv("MONGO_URL", "").strip()
+        db_name = os.getenv("DB_NAME", "").strip()
+        if bool(mongo_url) != bool(db_name):
+            raise RuntimeError("MONGO_URL and DB_NAME must both be configured.")
+        self._mongo_client = (
+            MongoClient(
+                mongo_url,
+                serverSelectionTimeoutMS=5000,
+                connectTimeoutMS=5000,
+            )
+            if mongo_url
+            else None
+        )
+        self._mongo_collection = (
+            self._mongo_client[db_name]["catalog_state"]
+            if self._mongo_client
+            else None
+        )
+        self._mongo_revision: Optional[int] = None
         self.load()
 
     def load(self):
         with _lock:
+            if self._mongo_collection is not None:
+                document = self._mongo_collection.find_one(
+                    {"_id": CATALOG_STATE_ID}
+                )
+                if document:
+                    self._load_mongo_document(document)
+                    return
+
             if CATALOG_FILE.exists():
                 try:
                     with open(CATALOG_FILE, "r", encoding="utf-8") as f:
                         data = json.load(f)
                         self._store = data
-                        self._ensure_store_keys()
+                        self._ensure_store_keys(persist=False)
                         self._merge_seed_club_metadata()
                         logger.info("Loaded catalog store with %d products", len(self._store.get("products", {})))
+                        if self._mongo_collection is not None:
+                            # Do not migrate file-backed admin sessions into durable storage.
+                            self._store["admin_sessions"] = {}
+                        self.save()
                         return
                 except Exception as e:
                     logger.error("Failed to load catalog_store.json: %s. Creating backup.", e)
@@ -66,8 +101,29 @@ class CatalogStore:
 
             # Seed from seed_data.json or build initial catalog
             self._seed_initial_data()
-            self._ensure_store_keys()
+            self._ensure_store_keys(persist=False)
+            self._merge_seed_club_metadata()
             self.save()
+
+    def _load_mongo_document(self, document: Dict[str, Any]):
+        try:
+            data = json.loads(document.get("state_json") or "")
+        except (TypeError, json.JSONDecodeError) as error:
+            raise RuntimeError("MongoDB catalog state is invalid.") from error
+        if not isinstance(data, dict):
+            raise RuntimeError("MongoDB catalog state is invalid.")
+
+        original_state = json.dumps(data, sort_keys=True, default=str)
+        self._store = data
+        self._mongo_revision = int(document.get("revision") or 0)
+        self._ensure_store_keys(persist=False)
+        self._merge_seed_club_metadata()
+        if json.dumps(self._store, sort_keys=True, default=str) != original_state:
+            self.save()
+        logger.info(
+            "Loaded catalog store with %d products from MongoDB",
+            len(self._store.get("products", {})),
+        )
 
     def _merge_seed_club_metadata(self):
         if not SEED_FILE.exists():
@@ -101,6 +157,10 @@ class CatalogStore:
 
     def save(self):
         with _lock:
+            if self._mongo_collection is not None:
+                self._save_mongo_state()
+                return
+
             temp_file = DATA_DIR / f"catalog_store.tmp.{uuid.uuid4().hex[:8]}"
             try:
                 with open(temp_file, "w", encoding="utf-8") as f:
@@ -124,6 +184,52 @@ class CatalogStore:
                     except Exception:
                         pass
                 raise
+
+    def _save_mongo_state(self):
+        state_json = json.dumps(self._store, ensure_ascii=False)
+        if self._mongo_revision is None:
+            document = {
+                "_id": CATALOG_STATE_ID,
+                "revision": 1,
+                "state_json": state_json,
+                "updated_at": _now_iso(),
+            }
+            try:
+                self._mongo_collection.insert_one(document)
+            except DuplicateKeyError:
+                existing = self._mongo_collection.find_one(
+                    {"_id": CATALOG_STATE_ID}
+                )
+                if not existing:
+                    raise RuntimeError("MongoDB catalog state initialization failed.")
+                self._load_mongo_document(existing)
+                return
+            self._mongo_revision = 1
+            return
+
+        next_revision = self._mongo_revision + 1
+        result = self._mongo_collection.replace_one(
+            {
+                "_id": CATALOG_STATE_ID,
+                "revision": self._mongo_revision,
+            },
+            {
+                "_id": CATALOG_STATE_ID,
+                "revision": next_revision,
+                "state_json": state_json,
+                "updated_at": _now_iso(),
+            },
+        )
+        if result.matched_count != 1:
+            current = self._mongo_collection.find_one(
+                {"_id": CATALOG_STATE_ID}
+            )
+            if current:
+                self._load_mongo_document(current)
+            raise RuntimeError(
+                "Catalog changed in another instance; retry the operation."
+            )
+        self._mongo_revision = next_revision
 
     def _seed_initial_data(self):
         logger.info("Seeding initial catalog from seed_data.json...")
@@ -2114,7 +2220,7 @@ class CatalogStore:
                 
         return (False, None)
 
-    def _ensure_store_keys(self):
+    def _ensure_store_keys(self, persist: bool = True):
         self._store.setdefault("orders", {})
         self._store.setdefault("customers", {})
         self._store.setdefault("irl", {})
@@ -2144,7 +2250,8 @@ class CatalogStore:
             self._seed_categories()
         if not self._store.get("reviews") or len(self._store["reviews"]) == 0:
             self._seed_reviews()
-        self.save()
+        if persist:
+            self.save()
 
 
 # Singleton instance
