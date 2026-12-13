@@ -22,6 +22,7 @@ export default function CartPage() {
   const [placing, setPlacing] = useState(false);
 const [order, setOrder] = useState(null);
 const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [checkoutAuthRequired, setCheckoutAuthRequired] = useState(false);
 const [checkoutName, setCheckoutName] = useState('');
 const [checkoutEmail, setCheckoutEmail] = useState('');
 const [checkoutPhone, setCheckoutPhone] = useState('');
@@ -230,10 +231,16 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
       }
     );
 
+    if (res.status === 401) {
+      setCheckoutAuthRequired(true);
+      throw new Error('checkout_requires_sign_in');
+    }
+
     if (!res.ok) {
       throw new Error('order_failed');
     }
 
+    setCheckoutAuthRequired(false);
     const data = await res.json();
     if (!window.Cashfree || !data.paymentSessionId) {
       throw new Error('cashfree_sdk_unavailable');
@@ -261,11 +268,18 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
     setCheckoutOpen(false);
   } catch (error) {
     console.error('Cashfree checkout failed:', error);
-    toast.error(
-      error?.message?.includes('Cashfree SDK')
-        ? 'Cashfree checkout is unavailable right now. Please try again shortly.'
-        : 'Payment could not be started. Please try again.'
-    );
+    if (error?.message === 'checkout_requires_sign_in') {
+      toast.error(
+        'Sign in before placing your order.',
+        { description: 'Your bag is saved. Sign in with email OTP, then return here and retry.' }
+      );
+    } else {
+      toast.error(
+        error?.message?.includes('Cashfree SDK')
+          ? 'Cashfree checkout is unavailable right now. Please try again shortly.'
+          : 'Payment could not be started. Please try again.'
+      );
+    }
   } finally {
     setPlacing(false);
   }
@@ -522,6 +536,24 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
                   Need help? Message us on WhatsApp
                 </a>
               </section>
+            )}
+            {checkoutAuthRequired && (
+              <p
+                role="alert"
+                className="mt-4 border border-rust/40 bg-rust/5 p-3 text-xs leading-relaxed text-ink"
+                data-testid="checkout-auth-required"
+              >
+                A NALAYAK account is required to place an order.{' '}
+                <Link
+                  to="/account"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-rust underline underline-offset-4"
+                >
+                  Sign in with email OTP
+                </Link>{' '}
+                in a new tab, then return here and retry. Your bag and delivery details will stay open.
+              </p>
             )}
             <button
               type="button"

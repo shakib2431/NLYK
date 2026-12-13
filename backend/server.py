@@ -359,8 +359,23 @@ async def send_otp(payload: SendOTPRequest):
     }
 
 
+def _member_session_cookie_settings(request: Request) -> Dict[str, Any]:
+    secure = (
+        request.url.scheme.lower() == "https"
+        or bool(os.environ.get("RENDER_EXTERNAL_URL"))
+    )
+    return {
+        "secure": secure,
+        "samesite": "none" if secure else "lax",
+    }
+
+
 @api_router.post("/auth/verify-otp")
-async def verify_otp(payload: VerifyOTPRequest, response: Response):
+async def verify_otp(
+    payload: VerifyOTPRequest,
+    request: Request,
+    response: Response,
+):
     if not TWILIO_ACCOUNT_SID or not TWILIO_AUTH_TOKEN:
         logging.getLogger(__name__).error(
             "OTP configuration missing variable names=%s",
@@ -573,8 +588,7 @@ async def verify_otp(payload: VerifyOTPRequest, response: Response):
         value=session_token,
         max_age=60 * 60 * 24 * 30,
         httponly=True,
-        secure=False,
-        samesite="lax",
+        **_member_session_cookie_settings(request),
         path="/",
     )
 
@@ -736,7 +750,11 @@ async def send_email_otp(payload: SendEmailOTPRequest):
 
 
 @api_router.post("/auth/verify-email-otp")
-async def verify_email_otp(payload: VerifyEmailOTPRequest, response: Response):
+async def verify_email_otp(
+    payload: VerifyEmailOTPRequest,
+    request: Request,
+    response: Response,
+):
     try:
         email = normalize_login_email(payload.email)
     except ValueError:
@@ -991,8 +1009,7 @@ async def verify_email_otp(payload: VerifyEmailOTPRequest, response: Response):
         value=session_token,
         max_age=60 * 60 * 24 * 30,
         httponly=True,
-        secure=False,
-        samesite="lax",
+        **_member_session_cookie_settings(request),
         path="/",
     )
 
@@ -1100,10 +1117,11 @@ async def get_current_member(
 
 
 @api_router.post("/auth/logout")
-async def logout(response: Response):
+async def logout(request: Request, response: Response):
     response.delete_cookie(
         key="nalayak_session",
         path="/",
+        **_member_session_cookie_settings(request),
     )
 
     return {
