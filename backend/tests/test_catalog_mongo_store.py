@@ -3,7 +3,7 @@ import json
 from types import SimpleNamespace
 
 import pytest
-from pymongo.errors import DuplicateKeyError
+from pymongo.errors import DuplicateKeyError, ServerSelectionTimeoutError
 
 import catalog_db
 
@@ -36,6 +36,9 @@ class FakeCatalogCollection:
 class FakeMongoClient:
     def __init__(self, collection):
         self.collection = collection
+
+    def close(self):
+        return None
 
     def __getitem__(self, _database_name):
         return FakeMongoDatabase(self.collection)
@@ -138,3 +141,25 @@ def test_empty_mongo_catalog_requires_explicit_bootstrap_opt_in(
         catalog_db.CatalogStore()
 
     assert collection.document is None
+
+
+def test_mongo_connection_failure_falls_back_to_local_store(monkeypatch, tmp_path):
+    class UnavailableCatalogCollection(FakeCatalogCollection):
+        def find_one(self, query):
+            raise ServerSelectionTimeoutError("TLS handshake failed")
+
+    collection = UnavailableCatalogCollection()
+    _configure_store(monkeypatch, tmp_path, collection)
+    catalog_file = tmp_path / "catalog_store.json"
+    catalog_file.write_text(
+        json.dumps({
+            "products": {"p-1": {"id": "p-1", "name": "Local fallback"}},
+        }),
+        encoding="utf-8",
+    )
+
+    store = catalog_db.CatalogStore()
+
+    assert store._mongo_available is False
+    assert store._mongo_collection is None
+    assert store._store["products"]["p-1"]["name"] == "Local fallback"

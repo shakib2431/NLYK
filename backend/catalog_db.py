@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from pymongo import MongoClient
-from pymongo.errors import DuplicateKeyError
+from pymongo.errors import DuplicateKeyError, PyMongoError
 
 logger = logging.getLogger("nalayak.catalog")
 
@@ -70,14 +70,27 @@ class CatalogStore:
             else None
         )
         self._mongo_revision: Optional[int] = None
+        self._mongo_available = self._mongo_collection is not None
         self.load()
 
     def load(self):
         with _lock:
             if self._mongo_collection is not None:
-                document = self._mongo_collection.find_one(
-                    {"_id": CATALOG_STATE_ID}
-                )
+                try:
+                    document = self._mongo_collection.find_one(
+                        {"_id": CATALOG_STATE_ID}
+                    )
+                except PyMongoError as error:
+                    logger.error(
+                        "MongoDB catalog unavailable; falling back to local catalog: %s",
+                        type(error).__name__,
+                    )
+                    self._mongo_collection = None
+                    self._mongo_available = False
+                    if self._mongo_client is not None:
+                        self._mongo_client.close()
+                        self._mongo_client = None
+                    document = None
                 if document:
                     self._load_mongo_document(document)
                     return
