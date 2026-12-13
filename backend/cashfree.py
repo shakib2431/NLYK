@@ -3,7 +3,7 @@ import hashlib
 import hmac
 import os
 from decimal import Decimal, InvalidOperation
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 import httpx
 
@@ -29,7 +29,12 @@ def _credentials():
     return client_id, client_secret, base_url
 
 
-async def cashfree_request(method: str, path: str, payload=None):
+async def cashfree_request(
+    method: str,
+    path: str,
+    payload=None,
+    idempotency_key: Optional[str] = None,
+):
     client_id, client_secret, base_url = _credentials()
     headers = {
         "x-client-id": client_id,
@@ -37,6 +42,8 @@ async def cashfree_request(method: str, path: str, payload=None):
         "x-api-version": os.getenv("CASHFREE_API_VERSION", "2026-01-01"),
         "accept": "application/json",
     }
+    if idempotency_key:
+        headers["x-idempotency-key"] = idempotency_key
 
     try:
         async with httpx.AsyncClient(timeout=20) as client:
@@ -60,7 +67,14 @@ async def cashfree_request(method: str, path: str, payload=None):
         raise CashfreeError("Cashfree returned an invalid response") from error
 
 
-async def create_order(order_id: str, amount: int, customer: Dict[str, Any], return_url: str):
+async def create_order(
+    order_id: str,
+    amount: int,
+    customer: Dict[str, Any],
+    return_url: str,
+    idempotency_key: Optional[str] = None,
+    order_tags: Optional[Dict[str, str]] = None,
+):
     payload = {
         "order_id": order_id,
         "order_amount": amount,
@@ -73,7 +87,14 @@ async def create_order(order_id: str, amount: int, customer: Dict[str, Any], ret
         },
         "order_meta": {"return_url": return_url},
     }
-    return await cashfree_request("POST", "/orders", payload)
+    if order_tags:
+        payload["order_tags"] = order_tags
+    return await cashfree_request(
+        "POST",
+        "/orders",
+        payload,
+        idempotency_key=idempotency_key,
+    )
 
 
 async def get_order(order_id: str):

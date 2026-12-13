@@ -57,6 +57,7 @@ class CatalogStore:
                         data = json.load(f)
                         self._store = data
                         self._ensure_store_keys()
+                        self._merge_seed_club_metadata()
                         logger.info("Loaded catalog store with %d products", len(self._store.get("products", {})))
                         return
                 except Exception as e:
@@ -67,6 +68,36 @@ class CatalogStore:
             self._seed_initial_data()
             self._ensure_store_keys()
             self.save()
+
+    def _merge_seed_club_metadata(self):
+        if not SEED_FILE.exists():
+            return
+
+        try:
+            with open(SEED_FILE, "r", encoding="utf-8") as f:
+                seeded_products = json.load(f).get("products", [])
+        except (OSError, json.JSONDecodeError) as error:
+            logger.warning("Could not load seed Club metadata: %s", error)
+            return
+
+        seed_by_slug = {
+            product.get("slug"): product
+            for product in seeded_products
+            if product.get("slug")
+        }
+        fields = (
+            "clubEarlyAccess",
+            "clubOnly",
+            "clubReleaseAt",
+            "publicReleaseAt",
+        )
+        for product in self._store.get("products", {}).values():
+            seeded = seed_by_slug.get(product.get("slug"))
+            if not seeded:
+                continue
+            for field in fields:
+                if field not in product and field in seeded:
+                    product[field] = seeded[field]
 
     def save(self):
         with _lock:
@@ -170,6 +201,9 @@ class CatalogStore:
                 "bestSeller": bool(p.get("bestSeller")),
                 "featured": bool(p.get("featured")),
                 "clubEarlyAccess": bool(p.get("clubEarlyAccess")),
+                "clubOnly": bool(p.get("clubOnly")),
+                "clubReleaseAt": p.get("clubReleaseAt"),
+                "publicReleaseAt": p.get("publicReleaseAt"),
                 "tags": p.get("tags") or [p.get("category", "streetwear"), p.get("gender", "unisex")],
                 "created_at": _now_iso(),
                 "updated_at": _now_iso(),
@@ -432,6 +466,10 @@ class CatalogStore:
                 "newArrival": bool(data.get("newArrival", True)),
                 "bestSeller": bool(data.get("bestSeller", False)),
                 "featured": bool(data.get("featured", False)),
+                "clubEarlyAccess": bool(data.get("clubEarlyAccess", False)),
+                "clubOnly": bool(data.get("clubOnly", False)),
+                "clubReleaseAt": data.get("clubReleaseAt"),
+                "publicReleaseAt": data.get("publicReleaseAt"),
                 "tags": data.get("tags") or [],
                 "created_at": _now_iso(),
                 "updated_at": _now_iso(),
@@ -462,7 +500,8 @@ class CatalogStore:
                 "name", "kicker", "price", "compareAt", "cost_price", "category",
                 "gender", "badge", "desc", "fit", "composition", "care", "story",
                 "images", "modelUrl", "spinImages", "colorImages", "colors", "sizes", "status", "newArrival",
-                "bestSeller", "featured", "tags"
+                "bestSeller", "featured", "clubEarlyAccess", "clubOnly",
+                "clubReleaseAt", "publicReleaseAt", "tags"
             ]
 
             for f in updatable_fields:
@@ -636,25 +675,40 @@ class CatalogStore:
                             break
 
                     if matched_variant:
-                        matched_variant["stock"] = max(0, matched_variant["stock"] - qty)
+                        available = max(0, int(matched_variant.get("stock") or 0))
+                        shortage = available < qty
+                        matched_variant["stock"] = max(0, available - qty)
                         adjusted.append({
                             "product": product["name"],
                             "sku": matched_variant.get("sku"),
                             "size": size,
                             "color": color,
-                            "remaining": matched_variant["stock"]
+                            "remaining": matched_variant["stock"],
+                            "inventory_shortage": shortage,
                         })
-                    else:
+                    elif product.get("stock") is not None:
                         # Fallback decrement product level stock
-                        product["stock"] = max(0, product.get("stock", 0) - qty)
+                        available = max(0, int(product.get("stock") or 0))
+                        shortage = available < qty
+                        product["stock"] = max(0, available - qty)
                         adjusted.append({
                             "product": product["name"],
                             "size": size,
                             "color": color,
-                            "remaining": product["stock"]
+                            "remaining": product["stock"],
+                            "inventory_shortage": shortage,
+                        })
+                    else:
+                        adjusted.append({
+                            "product": product["name"],
+                            "size": size,
+                            "color": color,
+                            "remaining": None,
+                            "inventory_shortage": False,
                         })
 
-                    product["stock"] = sum(int(v.get("stock") or 0) for v in product.get("variants", []))
+                    if product.get("variants"):
+                        product["stock"] = sum(int(v.get("stock") or 0) for v in product["variants"])
                     product["updated_at"] = _now_iso()
 
             self.save()

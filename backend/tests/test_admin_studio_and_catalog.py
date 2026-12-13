@@ -6,7 +6,7 @@ Tests:
 3. Real-time Inventory adjustments
 4. Server-Authoritative Order Pricing (Tamper rejection & coupon validation)
 5. Inventory reservation after verified payment
-6. Strict Razorpay Club Membership isolation
+6. Cashfree Club Membership checkout
 """
 
 import asyncio
@@ -17,6 +17,15 @@ from fastapi import HTTPException
 
 import server
 from catalog_db import catalog_store
+
+
+def test_catalog_keeps_seeded_club_release_metadata():
+    product = catalog_store.get_product("off-script-denim")
+
+    assert product is not None
+    assert product["clubEarlyAccess"] is True
+    assert product["clubReleaseAt"] == "2026-10-18T14:17:10.522Z"
+    assert product["publicReleaseAt"] == "2026-10-22T14:17:10.522Z"
 
 
 def test_admin_authentication_and_sessions():
@@ -129,9 +138,16 @@ def test_inventory_adjustment_and_atomic_decrement():
     ])
     assert len(adjusted) == 1
     assert adjusted[0]["remaining"] == 47
+    assert adjusted[0]["inventory_shortage"] is False
+
+    shortage = catalog_store.decrement_inventory_for_order([
+        {"slug": "test-inventory-hoodie", "size": "M", "color": "GREY", "qty": 100}
+    ])
+    assert shortage[0]["remaining"] == 0
+    assert shortage[0]["inventory_shortage"] is True
 
     fetched_after = catalog_store.get_product(pid)
-    assert fetched_after["stock"] == 47
+    assert fetched_after["stock"] == 0
 
     # Clean up
     catalog_store.delete_product(pid, permanent=True, admin_identity=admin_identity)
@@ -272,6 +288,147 @@ def test_checkout_rejects_products_missing_from_authoritative_catalog():
     asyncio.run(run())
 
 
+def test_checkout_uses_storefront_shipping_fee_below_free_shipping_threshold():
+    async def run():
+        fake_client = AsyncMock()
+        session_resp = MagicMock()
+        session_resp.status_code = 200
+        session_resp.json.return_value = [{
+            "member_id": "test-member-uuid",
+            "expires_at": "2030-01-01T00:00:00Z",
+        }]
+        check_resp = MagicMock()
+        check_resp.status_code = 200
+        check_resp.json.return_value = []
+        insert_resp = MagicMock()
+        insert_resp.status_code = 201
+        insert_resp.json.return_value = [{"order_id": "NLO-5555"}]
+        fake_client.get.side_effect = [session_resp, check_resp]
+        fake_client.post.return_value = insert_resp
+        create_payment = AsyncMock(return_value={
+            "payment_session_id": "test-payment-session",
+        })
+
+        with (
+            patch.object(server, "supabase_rest_headers", return_value={}),
+            patch.object(server, "supabase_rest_url", return_value="https://example.invalid"),
+            patch.object(catalog_store, "get_product", return_value={
+                "price": 500,
+                "name": "NALAYAK TEST PRODUCT",
+            }),
+            patch.object(server, "cashfree_create_order", new=create_payment),
+            patch.object(server._httpx, "AsyncClient") as client_class,
+        ):
+            client_class.return_value.__aenter__.return_value = fake_client
+            order_input = server.OrderInput(
+                email="test@example.com",
+                name="Test Customer",
+                phone="9876543210",
+                shipping_address="123 Street",
+                shipping_city="Kolkata",
+                shipping_state="West Bengal",
+                shipping_pincode="700016",
+                items=[{
+                    "slug": "nalayak-test-product",
+                    "qty": 1,
+                    "price": 1,
+                }],
+            )
+
+            result = await server.create_order(
+                order_input,
+                nalayak_session="valid_test_session",
+            )
+
+        assert result["subtotal"] == 500
+        assert result["shipping"] == 99
+        assert result["total"] == 599
+        assert create_payment.await_args.kwargs["amount"] == 599
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize(
+    "club_member,should_checkout",
+    [
+        ({"membership_type": "free", "is_founding_member": False}, False),
+        ({"membership_type": "club", "is_founding_member": False}, True),
+        ({"membership_type": "free", "is_founding_member": True}, True),
+    ],
+)
+def test_checkout_enforces_club_product_access(club_member, should_checkout):
+    async def run():
+        fake_client = AsyncMock()
+        session_resp = MagicMock()
+        session_resp.status_code = 200
+        session_resp.json.return_value = [{
+            "member_id": "test-member-uuid",
+            "expires_at": "2030-01-01T00:00:00Z",
+        }]
+        check_resp = MagicMock()
+        check_resp.status_code = 200
+        check_resp.json.return_value = []
+        insert_resp = MagicMock()
+        insert_resp.status_code = 201
+        insert_resp.json.return_value = [{"order_id": "NLO-5556"}]
+        fake_client.get.side_effect = [session_resp, check_resp]
+        fake_client.post.return_value = insert_resp
+        create_payment = AsyncMock(return_value={
+            "payment_session_id": "test-payment-session",
+        })
+
+        with (
+            patch.object(server, "supabase_rest_headers", return_value={}),
+            patch.object(server, "supabase_rest_url", return_value="https://example.invalid"),
+            patch.object(catalog_store, "get_product", return_value={
+                "price": 500,
+                "name": "NALAYAK CLUB TEST PRODUCT",
+                "status": "active",
+                "stock": 10,
+                "clubOnly": True,
+            }),
+            patch.object(server, "_club_get_member", new=AsyncMock(return_value=club_member)),
+            patch.object(server, "cashfree_create_order", new=create_payment),
+            patch.object(server._httpx, "AsyncClient") as client_class,
+        ):
+            client_class.return_value.__aenter__.return_value = fake_client
+            order_input = server.OrderInput(
+                email="test@example.com",
+                name="Test Customer",
+                phone="9876543210",
+                shipping_address="123 Street",
+                shipping_city="Kolkata",
+                shipping_state="West Bengal",
+                shipping_pincode="700016",
+                items=[{
+                    "slug": "club-test-product",
+                    "size": "M",
+                    "color": "Black",
+                    "qty": 1,
+                    "price": 1,
+                }],
+            )
+
+            if should_checkout:
+                result = await server.create_order(
+                    order_input,
+                    nalayak_session="valid_test_session",
+                )
+                assert result["total"] == 599
+                create_payment.assert_awaited_once()
+            else:
+                with pytest.raises(HTTPException) as exc:
+                    await server.create_order(
+                        order_input,
+                        nalayak_session="valid_test_session",
+                    )
+                assert exc.value.status_code == 403
+                assert exc.value.detail == "club_membership_required"
+                create_payment.assert_not_awaited()
+
+    asyncio.run(run())
+
+
 def test_coupon_validation_in_checkout():
     """Verify server applies valid coupons (e.g. WELCOME10) and calculates correct discount."""
     async def run():
@@ -341,19 +498,10 @@ def test_coupon_validation_in_checkout():
     asyncio.run(run())
 
 
-def test_razorpay_club_membership_isolated_and_untouched():
-    """Verify Club membership Razorpay checkout endpoints remain intact and registered."""
-    import inspect
+def test_cashfree_club_membership_routes_are_registered_without_razorpay():
     routes = server.app.openapi()["paths"]
 
-    # Membership Razorpay routes must be present
-    assert "/api/razorpay/create-order" in routes
-    assert "/api/razorpay/verify" in routes
-
-    # Functions must exist and accept input
-    assert callable(server.create_razorpay_order)
-    assert callable(server.verify_razorpay_payment)
-
-    # Check that Razorpay functions have not been repurposed for catalog
-    sig = inspect.signature(server.create_razorpay_order)
-    assert "nalayak_session" in sig.parameters
+    assert "/api/club/cashfree/create-order" in routes
+    assert "/api/club/verify-payment" in routes
+    assert "/api/razorpay/create-order" not in routes
+    assert "/api/razorpay/verify" not in routes

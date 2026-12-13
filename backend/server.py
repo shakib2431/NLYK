@@ -7,6 +7,7 @@ import os
 import logging
 import hashlib
 import hmac
+import json
 import secrets
 import re
 from pathlib import Path
@@ -16,6 +17,7 @@ from typing import Optional, List, Dict, Any
 import uuid
 from datetime import datetime, timezone, timedelta
 from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo.errors import DuplicateKeyError, PyMongoError
 from cashfree import (
     CashfreeError,
     create_order as cashfree_create_order,
@@ -55,8 +57,11 @@ class _LazyDatabase:
             try:
                 self._client = AsyncIOMotorClient(self._url, serverSelectionTimeoutMS=2000)
                 self._db = self._client[self._name]
-            except Exception as e:
-                logger.warning("MongoDB connection could not be established: %s", e)
+            except Exception as error:
+                logger.error(
+                    "MongoDB connection could not be established (%s)",
+                    type(error).__name__,
+                )
                 raise
         return self._db
 
@@ -73,6 +78,12 @@ client = getattr(db, "_client", None)
 
 # Create the main app without a prefix
 app = FastAPI()
+
+
+@app.get("/health", include_in_schema=False)
+def health_check():
+    return {"status": "ok"}
+
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
@@ -1921,7 +1932,7 @@ async def update_custom_request_status(
         "emailed": emailed,
     }
 
-# â”€â”€ Orders (mock checkout, real receipts) â”€â”€
+# â”€â”€ Orders (Cashfree checkout and payment receipts) â”€â”€
 class OrderInput(BaseModel):
     email: str
     name: str = ""
@@ -1935,6 +1946,131 @@ class OrderInput(BaseModel):
     shipping: int = 0
     total: int = 0
     discount_code: Optional[str] = None
+    checkout_attempt_id: Optional[str] = Field(None, min_length=36, max_length=36)
+    tracking_token: Optional[str] = Field(None, min_length=64, max_length=64)
+
+
+_CHECKOUT_FINGERPRINT_FIELDS = (
+    "user_id",
+    "email",
+    "name",
+    "phone",
+    "shipping_address",
+    "shipping_city",
+    "shipping_state",
+    "shipping_pincode",
+    "items",
+    "subtotal",
+    "discount_code",
+    "discount_amount",
+    "shipping",
+    "total",
+)
+
+
+def _checkout_fingerprint(order: Dict[str, Any]) -> str:
+    payload = {
+        field: order.get(field)
+        for field in _CHECKOUT_FINGERPRINT_FIELDS
+    }
+    return hashlib.sha256(
+        json.dumps(
+            payload,
+            sort_keys=True,
+            separators=(",", ":"),
+            default=str,
+        ).encode("utf-8")
+    ).hexdigest()
+
+
+async def _find_existing_cashfree_checkout(
+    order_id: str,
+    member_id: str,
+    expected_fingerprint: str,
+    tracking_token: str,
+):
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        response = await client_http.get(
+            f"{supabase_rest_url()}/orders",
+            params={
+                "select": (
+                    "order_id,user_id,total,payment_status,status,email,name,phone,"
+                    "shipping_address,shipping_city,shipping_state,shipping_pincode,"
+                    "items,subtotal,discount_code,discount_amount,shipping,"
+                    "tracking_token_hash,cashfree_payment_session_id,"
+                    "receipt_email_status"
+                ),
+                "order_id": f"eq.{order_id}",
+                "limit": "1",
+            },
+            headers=supabase_rest_headers(),
+        )
+    if response.status_code >= 400:
+        logger.error(
+            "Cashfree idempotency lookup failed with status %s",
+            response.status_code,
+        )
+        raise HTTPException(status_code=502, detail="payment_order_lookup_failed")
+
+    orders = response.json() or []
+    if not orders:
+        return None
+
+    existing_order = orders[0]
+    token_hash = hashlib.sha256(tracking_token.encode("utf-8")).hexdigest()
+    if (
+        str(existing_order.get("user_id") or "") != member_id
+        or _checkout_fingerprint(existing_order) != expected_fingerprint
+        or not hmac.compare_digest(
+            str(existing_order.get("tracking_token_hash") or ""),
+            token_hash,
+        )
+    ):
+        raise HTTPException(status_code=409, detail="checkout_attempt_mismatch")
+
+    if existing_order.get("payment_status") == "PAID":
+        raise HTTPException(status_code=409, detail="checkout_already_paid")
+    if (
+        existing_order.get("payment_status") != "PENDING"
+        or existing_order.get("status") != "pending_payment"
+    ):
+        raise HTTPException(status_code=409, detail="checkout_attempt_not_reusable")
+    payment_session_id = existing_order.get("cashfree_payment_session_id")
+    if not payment_session_id:
+        raise HTTPException(
+            status_code=409,
+            detail="payment_order_reconciliation_required",
+        )
+
+    return {
+        "orderId": order_id,
+        "trackingToken": tracking_token,
+        "emailed": existing_order.get("receipt_email_status") == "sent",
+        "paymentSessionId": payment_session_id,
+        "paymentEnvironment": os.getenv(
+            "CASHFREE_ENV", "production"
+        ).strip().lower(),
+        "subtotal": existing_order.get("subtotal"),
+        "discount": existing_order.get("discount_amount"),
+        "shipping": existing_order.get("shipping"),
+        "total": existing_order.get("total"),
+    }
+
+
+def _parse_product_release_at(value: Any) -> Optional[datetime]:
+    if not value:
+        return None
+    try:
+        release_at = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError as error:
+        raise HTTPException(
+            status_code=503,
+            detail="product_release_configuration_invalid",
+        ) from error
+    if release_at.tzinfo is None:
+        release_at = release_at.replace(tzinfo=timezone.utc)
+    return release_at.astimezone(timezone.utc)
+
 
 @api_router.post("/orders")
 async def create_order(
@@ -2027,44 +2163,69 @@ async def create_order(
         "Prefer": "return=representation",
     }
 
-    # Generate a unique Nalayak order number.
-    import random
+    if bool(input.checkout_attempt_id) != bool(input.tracking_token):
+        raise HTTPException(status_code=400, detail="invalid_checkout_attempt")
 
-    order_id = None
-
-    for _ in range(20):
-        candidate = f"NLO-{random.randint(1000, 9999)}"
-
-        async with _httpx.AsyncClient(timeout=30) as client_http:
-            check = await client_http.get(
-                f"{base_url}/orders",
-                params={
-                    "select": "order_id",
-                    "order_id": f"eq.{candidate}",
-                    "limit": "1",
-                },
-                headers=headers,
-            )
-
-        if check.status_code >= 400:
-            logger.error(
-                "Supabase order lookup failed: "
-                f"{check.status_code} {check.text}"
-            )
+    checkout_attempt_uuid = None
+    tracking_token = secrets.token_urlsafe(32)
+    if input.checkout_attempt_id:
+        try:
+            checkout_attempt_uuid = uuid.UUID(input.checkout_attempt_id)
+        except ValueError as error:
             raise HTTPException(
-                status_code=502,
-                detail="Failed to create order",
+                status_code=400,
+                detail="invalid_checkout_attempt",
+            ) from error
+        if not _re.fullmatch(r"[a-fA-F0-9]{64}", input.tracking_token or ""):
+            raise HTTPException(
+                status_code=400,
+                detail="invalid_checkout_attempt",
             )
-
-        if not check.json():
-            order_id = candidate
-            break
-
-    if not order_id:
-        raise HTTPException(
-            status_code=500,
-            detail="Could not generate unique order ID",
+        tracking_token = input.tracking_token.lower()
+        provider_idempotency_uuid = uuid.uuid5(
+            uuid.NAMESPACE_URL,
+            f"NALAYAK order:{member_id}:{checkout_attempt_uuid}",
         )
+        idempotency_key = str(provider_idempotency_uuid)
+        order_id = f"NLO-{provider_idempotency_uuid.hex.upper()}"
+    else:
+        idempotency_key = str(uuid.uuid4())
+        import random
+
+        order_id = None
+        for _ in range(20):
+            candidate = f"NLO-{random.randint(1000, 9999)}"
+
+            async with _httpx.AsyncClient(timeout=30) as client_http:
+                check = await client_http.get(
+                    f"{base_url}/orders",
+                    params={
+                        "select": "order_id",
+                        "order_id": f"eq.{candidate}",
+                        "limit": "1",
+                    },
+                    headers=headers,
+                )
+
+            if check.status_code >= 400:
+                logger.error(
+                    "Supabase order lookup failed with status %s",
+                    check.status_code,
+                )
+                raise HTTPException(
+                    status_code=502,
+                    detail="Failed to create order",
+                )
+
+            if not check.json():
+                order_id = candidate
+                break
+
+        if not order_id:
+            raise HTTPException(
+                status_code=500,
+                detail="Could not generate unique order ID",
+            )
 
     now = datetime.now(timezone.utc).isoformat()
 
@@ -2073,14 +2234,87 @@ async def create_order(
 
     auth_subtotal = 0
     verified_items = []
+    club_member = None
+    checkout_time = datetime.now(timezone.utc)
     for raw_item in input.items:
+        if not isinstance(raw_item, dict):
+            raise HTTPException(status_code=400, detail="invalid_order_item")
         slug = raw_item.get("slug")
-        item_qty = max(1, int(raw_item.get("qty", 1)))
+        item_qty = raw_item.get("qty", 1)
+        if isinstance(item_qty, bool) or not isinstance(item_qty, int):
+            raise HTTPException(status_code=400, detail="invalid_item_quantity")
+        if item_qty < 1:
+            raise HTTPException(status_code=400, detail="invalid_item_quantity")
         prod = catalog_store.get_product(slug) if slug else None
 
         if not prod:
             raise HTTPException(status_code=400, detail="product_not_available")
-        unit_price = int(prod.get("price") or 0)
+        if prod.get("status", "active") != "active":
+            raise HTTPException(status_code=400, detail="product_not_available")
+
+        club_release_at = _parse_product_release_at(prod.get("clubReleaseAt"))
+        if club_release_at and checkout_time < club_release_at:
+            raise HTTPException(status_code=409, detail="product_not_released")
+
+        public_release_at = _parse_product_release_at(prod.get("publicReleaseAt"))
+        requires_club_access = bool(prod.get("clubOnly")) or (
+            bool(prod.get("clubEarlyAccess"))
+            and public_release_at is not None
+            and checkout_time < public_release_at
+        )
+        if requires_club_access:
+            if club_member is None:
+                club_member = await _club_get_member(str(member_id))
+            if not (
+                club_member.get("is_founding_member") is True
+                or club_member.get("membership_type") == "club"
+            ):
+                raise HTTPException(
+                    status_code=403,
+                    detail="club_membership_required",
+                )
+
+        variants = prod.get("variants")
+        selected_variant = None
+        if isinstance(variants, list) and variants:
+            requested_size = str(raw_item.get("size") or "").strip().casefold()
+            requested_color = str(raw_item.get("color") or "").strip().casefold()
+            selected_variant = next(
+                (
+                    variant for variant in variants
+                    if isinstance(variant, dict)
+                    if str(variant.get("size") or "").strip().casefold() == requested_size
+                    and str(variant.get("color_name") or "").strip().casefold() == requested_color
+                ),
+                None,
+            )
+            if not selected_variant:
+                raise HTTPException(status_code=400, detail="product_variant_not_available")
+            try:
+                available_stock = int(selected_variant.get("stock") or 0)
+            except (TypeError, ValueError):
+                raise HTTPException(status_code=400, detail="product_variant_not_available")
+            if available_stock < item_qty:
+                raise HTTPException(status_code=409, detail="insufficient_stock")
+        elif prod.get("stock") is not None:
+            try:
+                available_stock = int(prod["stock"])
+            except (TypeError, ValueError):
+                raise HTTPException(status_code=400, detail="product_not_available")
+            if available_stock < item_qty:
+                raise HTTPException(status_code=409, detail="insufficient_stock")
+
+        try:
+            unit_price = int(
+                selected_variant.get("price_override")
+                if selected_variant
+                and selected_variant.get("price_override") is not None
+                else prod.get("price") or 0
+            )
+        except (TypeError, ValueError):
+            raise HTTPException(status_code=400, detail="product_not_available")
+        if unit_price <= 0:
+            raise HTTPException(status_code=400, detail="product_not_available")
         item_name = prod.get("name", raw_item.get("name", "Piece"))
 
         line_total = unit_price * item_qty
@@ -2101,10 +2335,9 @@ async def create_order(
             applied_coupon = input.discount_code.strip().upper()
 
     qualifying_subtotal = max(0, auth_subtotal - auth_discount)
-    auth_shipping = 0 if qualifying_subtotal >= 999 else 199
+    auth_shipping = 0 if qualifying_subtotal >= 999 else 99
     auth_total = qualifying_subtotal + auth_shipping
 
-    tracking_token = secrets.token_urlsafe(32)
     tracking_token_hash = hashlib.sha256(
         tracking_token.encode("utf-8")
     ).hexdigest()
@@ -2114,10 +2347,10 @@ async def create_order(
         "tracking_token_hash": tracking_token_hash,
         "user_id": member_id,
 
-        "email": input.email,
-        "name": input.name,
-        "phone": input.phone,
-        "shipping_address": input.shipping_address,
+        "email": input.email.strip(),
+        "name": input.name.strip(),
+        "phone": customer_phone,
+        "shipping_address": input.shipping_address.strip(),
         "shipping_city": input.shipping_city.strip(),
         "shipping_state": input.shipping_state.strip(),
         "shipping_pincode": input.shipping_pincode.strip(),
@@ -2135,6 +2368,17 @@ async def create_order(
         "receipt_email_status": "pending",
         "created_at": now,
     }
+    checkout_fingerprint = _checkout_fingerprint(doc)
+
+    if checkout_attempt_uuid:
+        existing_result = await _find_existing_cashfree_checkout(
+            order_id,
+            str(member_id),
+            checkout_fingerprint,
+            tracking_token,
+        )
+        if existing_result:
+            return existing_result
 
     return_url_base = SITE_URL.rstrip("/") or "https://www.nalayak.store"
     try:
@@ -2151,6 +2395,8 @@ async def create_order(
                 f"{return_url_base}/cart"
                 f"?cashfree_order_id={order_id}"
             ),
+            idempotency_key=idempotency_key,
+            order_tags={"checkout_fingerprint": checkout_fingerprint},
         )
     except CashfreeError as error:
         logger.error("Cashfree order creation failed for %s: %s", order_id, error)
@@ -2160,6 +2406,17 @@ async def create_order(
     if not payment_session_id:
         logger.error("Cashfree response omitted payment session for %s", order_id)
         raise HTTPException(status_code=502, detail="payment_initialization_failed")
+    if checkout_attempt_uuid:
+        order_tags = cashfree_order.get("order_tags")
+        if (
+            not isinstance(order_tags, dict)
+            or order_tags.get("checkout_fingerprint") != checkout_fingerprint
+        ):
+            logger.error("Cashfree order fingerprint mismatch for %s", order_id)
+            raise HTTPException(
+                status_code=502,
+                detail="payment_initialization_failed",
+            )
     doc["cashfree_order_id"] = order_id
     doc["cashfree_payment_session_id"] = payment_session_id
 
@@ -2170,6 +2427,15 @@ async def create_order(
             json=doc,
         )
 
+    if resp.status_code == 409 and checkout_attempt_uuid:
+        existing_result = await _find_existing_cashfree_checkout(
+            order_id,
+            str(member_id),
+            checkout_fingerprint,
+            tracking_token,
+        )
+        if existing_result:
+            return existing_result
     if resp.status_code >= 400:
         logger.error(
             "Supabase order insert failed: "
@@ -2400,11 +2666,10 @@ async def _sync_cashfree_order(order_id: str, user_id: Optional[str] = None):
         provider_status = str(provider_order.get("order_status") or "").upper()
         payment_status = {
             "FAILED": "FAILED",
-            "USER_DROPPED": "CANCELLED",
             "CANCELLED": "CANCELLED",
             "EXPIRED": "CANCELLED",
             "TERMINATED": "CANCELLED",
-        }.get(attempt_status or provider_status, "PENDING")
+        }.get(provider_status, "PENDING")
         update_doc = {
             "payment_status": payment_status,
             "payment_updated_at": datetime.now(timezone.utc).isoformat(),
@@ -2435,6 +2700,9 @@ async def _sync_cashfree_order(order_id: str, user_id: Optional[str] = None):
 
     return {
         "payment_status": payment_status,
+        "payment_attempt_status": (
+            attempt_status if payment_status != "PAID" else None
+        ),
         "order_status": order_status,
         "shipping_status": (
             paid_order.get("shipping_status")
@@ -2475,13 +2743,17 @@ async def _finalize_paid_inventory(order: Dict[str, Any]):
         adjusted = catalog_store.decrement_inventory_for_order(order.get("items") or [])
         if len(adjusted) != len(order.get("items") or []):
             raise RuntimeError("One or more order products were not found in the catalog.")
+        if any(item.get("inventory_shortage") for item in adjusted):
+            logger.error("Paid order inventory shortage requires review: %s", order_id)
+            inventory_status = "review_required"
+            shipping_status = "inventory_review"
+        else:
+            inventory_status = "reserved"
+            shipping_status = "ready"
     except Exception:
         logger.exception("Paid order inventory reservation needs reconciliation: %s", order_id)
         inventory_status = "review_required"
         shipping_status = "inventory_review"
-    else:
-        inventory_status = "reserved"
-        shipping_status = "ready"
 
     async with _httpx.AsyncClient(timeout=30) as client_http:
         saved = await client_http.patch(
@@ -2625,11 +2897,19 @@ async def cashfree_webhook(
         raise HTTPException(status_code=400, detail="invalid_webhook_payload")
 
     data = event.get("data") or {}
+    if not isinstance(data, dict):
+        raise HTTPException(status_code=400, detail="invalid_webhook_payload")
     provider_order = data.get("order") or {}
+    if not isinstance(provider_order, dict):
+        raise HTTPException(status_code=400, detail="invalid_webhook_payload")
     order_id = provider_order.get("order_id") or data.get("order_id")
     if not order_id:
         raise HTTPException(status_code=400, detail="webhook_order_id_required")
-    result = await _sync_cashfree_order(str(order_id))
+    order_id = str(order_id)
+    if order_id.startswith("NLC-"):
+        result = await _sync_club_cashfree_order(order_id)
+    else:
+        result = await _sync_cashfree_order(order_id)
     return {"received": True, **result}
 
 
@@ -5460,7 +5740,7 @@ async def admin_irl_file(
             detail="Failed to fetch IRL file",
         )
 
-# â”€â”€ Razorpay membership checkout â”€â”€
+# â”€â”€ Cashfree membership checkout â”€â”€
 # One-time membership purchase. Recurring Club subscriptions come later via
 
 # NALAYAK CLUB — one-time lifetime membership.
@@ -5469,7 +5749,7 @@ async def admin_irl_file(
 
 CLUB_PLANS = {
     "club-yearly": {
-        "amount": 99900,
+        "amount": 999,
         "description": "NALAYAK CLUB — Lifetime Membership",
     },
     # Deliberately disabled until a database-level atomic 500-member
@@ -5477,14 +5757,39 @@ CLUB_PLANS = {
 }
 
 
-def razorpay_client():
-    key_id = os.environ.get("RAZORPAY_KEY_ID")
-    key_secret = os.environ.get("RAZORPAY_KEY_SECRET")
-    if not key_id or not key_secret:
-        return None, key_id
+CLUB_ORDER_PREFIX = "NLC-"
 
-    import razorpay
-    return razorpay.Client(auth=(key_id, key_secret)), key_id
+
+async def _ensure_active_club_checkout_index():
+    try:
+        await db.membership_orders.create_index(
+            "_active_member_id",
+            unique=True,
+            partialFilterExpression={"_active_member_id": {"$exists": True}},
+            name="membership_orders_one_active_checkout_per_member",
+        )
+    except PyMongoError as error:
+        logger.error(
+            "Could not ensure Club checkout uniqueness (%s)",
+            type(error).__name__,
+        )
+        raise HTTPException(
+            status_code=503,
+            detail="membership_checkout_unavailable",
+        ) from error
+
+
+def _club_checkout_response(order, plan):
+    return {
+        "orderId": order["order_id"],
+        "paymentSessionId": order["payment_session_id"],
+        "paymentEnvironment": os.getenv(
+            "CASHFREE_ENV", "production"
+        ).strip().lower(),
+        "amount": plan["amount"],
+        "currency": "INR",
+        "description": plan["description"],
+    }
 
 
 async def _club_get_member(member_id: str):
@@ -5495,7 +5800,10 @@ async def _club_get_member(member_id: str):
         response = await client_http.get(
             f"{base_url}/members",
             params={
-                "select": "id,membership_type,is_founding_member,joined_at,club_payment_order_id",
+                "select": (
+                    "id,name,email,phone,membership_type,is_founding_member,"
+                    "joined_at,club_payment_order_id"
+                ),
                 "id": f"eq.{member_id}",
                 "limit": "1",
             },
@@ -5521,8 +5829,8 @@ class CreateOrderInput(BaseModel):
     plan: str
 
 
-@api_router.post("/razorpay/create-order")
-async def create_razorpay_order(
+@api_router.post("/club/cashfree/create-order")
+async def create_cashfree_club_order(
     input: CreateOrderInput,
     nalayak_session: str = Cookie(None),
 ):
@@ -5537,129 +5845,258 @@ async def create_razorpay_order(
     if member.get("membership_type") not in (None, "", "free"):
         raise HTTPException(status_code=409, detail="membership_already_active")
 
-    rzp, key_id = razorpay_client()
-    if not rzp:
-        raise HTTPException(status_code=503, detail="razorpay_not_configured")
+    if not (
+        os.environ.get("CASHFREE_CLIENT_ID", "").strip()
+        and os.environ.get("CASHFREE_CLIENT_SECRET", "").strip()
+    ):
+        raise HTTPException(status_code=503, detail="cashfree_not_configured")
 
-    try:
-        order = await _asyncio.to_thread(
-            rzp.order.create,
-            {
-                "amount": plan["amount"],
-                "currency": "INR",
-                "payment_capture": 1,
-                "notes": {
-                    "plan": input.plan,
-                    "member_id": member_id,
-                },
-            },
+    await _ensure_active_club_checkout_index()
+    active_order = await db.membership_orders.find_one({
+        "_active_member_id": member_id,
+    })
+    if active_order:
+        if (
+            active_order.get("status") == "created"
+            and active_order.get("plan") == input.plan
+            and active_order.get("payment_session_id")
+        ):
+            return _club_checkout_response(active_order, plan)
+        raise HTTPException(
+            status_code=409,
+            detail="membership_payment_pending_reconciliation",
         )
-    except Exception:
-        logger.exception("Razorpay order creation failed")
-        raise HTTPException(status_code=502, detail="order_creation_failed")
+
+    pending_order = await db.membership_orders.find_one({
+        "member_id": member_id,
+        "plan": input.plan,
+        "status": {"$in": ["created", "processing", "activation_failed"]},
+    })
+    if pending_order:
+        if (
+            pending_order.get("status") == "created"
+            and pending_order.get("payment_session_id")
+        ):
+            return _club_checkout_response(pending_order, plan)
+        raise HTTPException(
+            status_code=409,
+            detail="membership_payment_pending_reconciliation",
+        )
+
+    email = str(member.get("email") or "").strip()
+    phone = str(member.get("phone") or "").strip()
+    if not email or not phone:
+        raise HTTPException(status_code=409, detail="member_contact_details_required")
+
+    order_id = f"{CLUB_ORDER_PREFIX}{uuid.uuid4().hex[:24].upper()}"
+    return_url_base = SITE_URL.rstrip("/") or "https://nalayak.store"
+    try:
+        order = await cashfree_create_order(
+            order_id,
+            plan["amount"],
+            {
+                "id": member_id,
+                "name": str(member.get("name") or "NALAYAK").strip(),
+                "email": email,
+                "phone": phone,
+            },
+            f"{return_url_base}/club?cashfree_club_order_id={order_id}",
+        )
+    except CashfreeError as error:
+        logger.error("Cashfree Club order creation failed: %s", error)
+        raise HTTPException(status_code=502, detail="payment_order_creation_failed")
+
+    payment_session_id = order.get("payment_session_id")
+    if not isinstance(payment_session_id, str) or not payment_session_id:
+        logger.error("Cashfree Club order response omitted payment session")
+        raise HTTPException(status_code=502, detail="payment_session_missing")
 
     try:
         await db.membership_orders.insert_one({
-            "order_id": order["id"],
+            "order_id": order_id,
             "member_id": member_id,
+            "_active_member_id": member_id,
             "plan": input.plan,
             "amount": plan["amount"],
             "currency": "INR",
             "status": "created",
+            "provider": "Cashfree",
+            "payment_session_id": payment_session_id,
             "created_at": datetime.now(timezone.utc).isoformat(),
         })
-    except Exception:
-        logger.exception("Could not persist Club payment order")
-        # Do not expose an order that the backend cannot verify later.
-        raise HTTPException(status_code=502, detail="order_record_creation_failed")
+    except DuplicateKeyError:
+        existing_order = await db.membership_orders.find_one({
+            "_active_member_id": member_id,
+        })
+        if (
+            existing_order
+            and existing_order.get("status") == "created"
+            and existing_order.get("plan") == input.plan
+            and existing_order.get("payment_session_id")
+        ):
+            return _club_checkout_response(existing_order, plan)
+        raise HTTPException(
+            status_code=409,
+            detail="membership_payment_pending_reconciliation",
+        )
+    except PyMongoError as error:
+        logger.error(
+            "Could not persist Cashfree Club payment order (%s)",
+            type(error).__name__,
+        )
+        raise HTTPException(status_code=502, detail="payment_order_record_creation_failed")
 
-    return {
-        "id": order["id"],
-        "amount": order["amount"],
-        "currency": "INR",
-        "keyId": key_id,
-        "description": plan["description"],
-    }
+    return _club_checkout_response({
+        "order_id": order_id,
+        "payment_session_id": payment_session_id,
+    }, plan)
 
 
-class VerifyPaymentInput(BaseModel):
-    razorpay_order_id: str
-    razorpay_payment_id: str
-    razorpay_signature: str
-    plan: str
+class VerifyClubPaymentInput(BaseModel):
+    order_id: str = Field(..., min_length=1, max_length=64)
 
 
-@api_router.post("/razorpay/verify")
-async def verify_razorpay_payment(
-    input: VerifyPaymentInput,
-    nalayak_session: str = Cookie(None),
+async def _sync_club_cashfree_order(
+    order_id: str,
+    member_id: Optional[str] = None,
 ):
-    member_id = str(await get_authenticated_member_id(nalayak_session))
-
-    plan = CLUB_PLANS.get(input.plan)
-    if not plan:
-        raise HTTPException(status_code=409, detail="plan_unavailable")
-
-    order_record = await db.membership_orders.find_one({
-        "order_id": input.razorpay_order_id,
-        "member_id": member_id,
-        "plan": input.plan,
-    })
-
+    order_filter = {"order_id": order_id}
+    if member_id is not None:
+        order_filter["member_id"] = member_id
+    order_record = await db.membership_orders.find_one(order_filter)
     if not order_record:
         raise HTTPException(status_code=404, detail="order_not_found")
 
+    member_id = str(order_record.get("member_id") or "")
+    plan_key = str(order_record.get("plan") or "")
+    plan = CLUB_PLANS.get(plan_key)
+    if not member_id or not plan:
+        raise HTTPException(status_code=409, detail="invalid_membership_order")
     if (
         order_record.get("amount") != plan["amount"]
         or order_record.get("currency") != "INR"
     ):
-        raise HTTPException(status_code=400, detail="order_amount_mismatch")
-
+        raise HTTPException(status_code=409, detail="order_amount_mismatch")
     if order_record.get("status") == "paid":
-        if order_record.get("payment_id") == input.razorpay_payment_id:
-            return {"verified": True, "plan": input.plan}
-        raise HTTPException(status_code=409, detail="order_already_paid")
-
+        return {"verified": True, "plan": plan_key}
     if order_record.get("status") not in (
-        "created", "activation_failed", "processing"
+        "created", "activation_failed", "processing",
     ):
         raise HTTPException(status_code=409, detail="order_not_payable")
 
-    rzp, _ = razorpay_client()
-    if not rzp:
-        raise HTTPException(status_code=503, detail="razorpay_not_configured")
-
-    # Verify Razorpay's signature and independently retrieve the payment.
     try:
-        await _asyncio.to_thread(
-            rzp.utility.verify_payment_signature,
+        provider_order = await cashfree_get_order(order_id)
+    except CashfreeError as error:
+        logger.error("Cashfree Club payment verification failed: %s", error)
+        raise HTTPException(status_code=502, detail="payment_verification_failed")
+
+    if provider_order.get("order_id") != order_id:
+        raise HTTPException(status_code=502, detail="payment_verification_failed")
+
+    try:
+        payments = await cashfree_get_payments(order_id)
+    except CashfreeError as error:
+        logger.error("Cashfree Club payment attempt lookup failed: %s", error)
+        raise HTTPException(status_code=502, detail="payment_verification_failed")
+
+    payment_records = (
+        [payment for payment in payments if isinstance(payment, dict)]
+        if isinstance(payments, list)
+        else []
+    )
+    latest_payment = max(
+        payment_records,
+        key=lambda payment: (
+            payment.get("payment_completion_time")
+            or payment.get("payment_time")
+            or payment.get("payment_initiated_time")
+            or ""
+        ),
+        default={},
+    )
+    provider_status = str(provider_order.get("order_status") or "").upper()
+    attempt_status = str(latest_payment.get("payment_status") or "").upper()
+
+    if provider_status != "PAID":
+        terminal_order_status = {
+            "FAILED": ("failed", "FAILED"),
+            "CANCELLED": ("cancelled", "CANCELLED"),
+            "EXPIRED": ("cancelled", "CANCELLED"),
+            "TERMINATED": ("cancelled", "CANCELLED"),
+        }.get(provider_status)
+        if terminal_order_status:
+            status, payment_status = terminal_order_status
+            await db.membership_orders.update_one(
+                {
+                    "order_id": order_id,
+                    "member_id": member_id,
+                    "status": "created",
+                },
+                {
+                    "$set": {
+                        "status": status,
+                        "payment_status": payment_status,
+                        "updated_at": datetime.now(timezone.utc).isoformat(),
+                    },
+                    "$unset": {"_active_member_id": ""},
+                },
+            )
+        return {
+            "verified": False,
+            "payment_status": (
+                terminal_order_status[1] if terminal_order_status else "PENDING"
+            ),
+            "payment_attempt_status": attempt_status or None,
+        }
+
+    if not cashfree_order_is_paid(provider_order, plan["amount"]):
+        logger.error("Cashfree Club order amount mismatch for %s", order_id)
+        await db.membership_orders.update_one(
             {
-                "razorpay_order_id": input.razorpay_order_id,
-                "razorpay_payment_id": input.razorpay_payment_id,
-                "razorpay_signature": input.razorpay_signature,
+                "order_id": order_id,
+                "member_id": member_id,
+                "status": {"$in": ["created", "activation_failed"]},
+            },
+            {
+                "$set": {
+                    "status": "payment_review",
+                    "payment_review_reason": "cashfree_order_amount_mismatch",
+                    "payment_review_at": datetime.now(timezone.utc).isoformat(),
+                }
             },
         )
+        return {"verified": False, "payment_status": "REVIEW_REQUIRED"}
 
-        payment = await _asyncio.to_thread(
-            rzp.payment.fetch,
-            input.razorpay_payment_id,
+    successful_payment = max(
+        (
+            payment for payment in payment_records
+            if str(payment.get("payment_status") or "").upper() == "SUCCESS"
+        ),
+        key=lambda payment: (
+            payment.get("payment_completion_time")
+            or payment.get("payment_time")
+            or ""
+        ),
+        default={},
+    )
+    payment_id = str(successful_payment.get("cf_payment_id") or "")
+    if not payment_id:
+        logger.error("Cashfree Club order has no successful payment record: %s", order_id)
+        await db.membership_orders.update_one(
+            {
+                "order_id": order_id,
+                "member_id": member_id,
+                "status": {"$in": ["created", "activation_failed"]},
+            },
+            {
+                "$set": {
+                    "status": "payment_review",
+                    "payment_review_reason": "cashfree_success_payment_missing",
+                    "payment_review_at": datetime.now(timezone.utc).isoformat(),
+                }
+            },
         )
-
-        if payment.get("order_id") != input.razorpay_order_id:
-            raise ValueError("Payment order mismatch")
-        if payment.get("amount") != plan["amount"]:
-            raise ValueError("Payment amount mismatch")
-        if payment.get("currency") != "INR":
-            raise ValueError("Payment currency mismatch")
-        if payment.get("status") != "captured":
-            raise ValueError("Payment is not captured")
-
-    except Exception:
-        logger.exception("Razorpay payment verification failed")
-        raise HTTPException(
-            status_code=400,
-            detail="payment_verification_failed",
-        )
+        return {"verified": False, "payment_status": "REVIEW_REQUIRED"}
 
     now = datetime.now(timezone.utc).isoformat()
 
@@ -5668,14 +6105,14 @@ async def verify_razorpay_payment(
     # request must be reconciled safely rather than raced by another one.
     claim = await db.membership_orders.update_one(
         {
-            "order_id": input.razorpay_order_id,
+            "order_id": order_id,
             "member_id": member_id,
             "status": {"$in": ["created", "activation_failed"]},
         },
         {
             "$set": {
                 "status": "processing",
-                "payment_id": input.razorpay_payment_id,
+                "cashfree_payment_id": payment_id,
                 "verified_at": now,
             }
         },
@@ -5683,16 +6120,15 @@ async def verify_razorpay_payment(
 
     if claim.modified_count != 1:
         latest_order = await db.membership_orders.find_one({
-            "order_id": input.razorpay_order_id,
+            "order_id": order_id,
             "member_id": member_id,
         })
 
         if (
             latest_order
             and latest_order.get("status") == "paid"
-            and latest_order.get("payment_id") == input.razorpay_payment_id
         ):
-            return {"verified": True, "plan": input.plan}
+            return {"verified": True, "plan": plan_key}
 
         raise HTTPException(
             status_code=409,
@@ -5706,25 +6142,26 @@ async def verify_razorpay_payment(
         # Recover only when Supabase links membership to this exact order.
         if current_type == "club":
             if (
-                member.get("club_payment_order_id") == input.razorpay_order_id
+                member.get("club_payment_order_id") == order_id
                 and not member.get("is_founding_member")
             ):
                 final_update = await db.membership_orders.update_one(
                     {
-                        "order_id": input.razorpay_order_id,
+                        "order_id": order_id,
                         "member_id": member_id,
                         "status": "processing",
-                        "payment_id": input.razorpay_payment_id,
+                        "cashfree_payment_id": payment_id,
                     },
                     {
                         "$set": {
                             "status": "paid",
                             "activated_at": datetime.now(timezone.utc).isoformat(),
-                        }
+                        },
+                        "$unset": {"_active_member_id": ""},
                     },
                 )
                 latest_order = await db.membership_orders.find_one({
-                    "order_id": input.razorpay_order_id,
+                    "order_id": order_id,
                     "member_id": member_id,
                 })
                 if (
@@ -5732,10 +6169,9 @@ async def verify_razorpay_payment(
                     or (
                         latest_order
                         and latest_order.get("status") == "paid"
-                        and latest_order.get("payment_id") == input.razorpay_payment_id
                     )
                 ):
-                    return {"verified": True, "plan": input.plan}
+                    return {"verified": True, "plan": plan_key}
                 raise RuntimeError("payment_record_reconciliation_failed")
 
             raise HTTPException(
@@ -5749,27 +6185,13 @@ async def verify_razorpay_payment(
                 detail="membership_already_active",
             )
 
-        membership_update = {
-            "membership_type": "club",
-            "is_founding_member": False,
-            "updated_at": now,
-        }
-        if not member.get("joined_at"):
-            membership_update["joined_at"] = now
-
-        headers = {
-            **supabase_rest_headers(),
-            "Prefer": "return=representation",
-        }
-
-        # Activate atomically and bind membership to this exact order.
         async with _httpx.AsyncClient(timeout=30) as client_http:
             activation_response = await client_http.post(
                 f"{supabase_rest_url()}/rpc/activate_lifetime_club_membership",
                 headers=supabase_rest_headers(),
                 json={
                     "p_member_id": member_id,
-                    "p_order_id": input.razorpay_order_id,
+                    "p_order_id": order_id,
                 },
             )
 
@@ -5794,16 +6216,17 @@ async def verify_razorpay_payment(
 
         final_update = await db.membership_orders.update_one(
             {
-                "order_id": input.razorpay_order_id,
+                "order_id": order_id,
                 "member_id": member_id,
                 "status": "processing",
-                "payment_id": input.razorpay_payment_id,
+                "cashfree_payment_id": payment_id,
             },
             {
                 "$set": {
                     "status": "paid",
                     "activated_at": datetime.now(timezone.utc).isoformat(),
-                }
+                },
+                "$unset": {"_active_member_id": ""},
             },
         )
 
@@ -5813,10 +6236,10 @@ async def verify_razorpay_payment(
     except HTTPException:
         await db.membership_orders.update_one(
             {
-                "order_id": input.razorpay_order_id,
+                "order_id": order_id,
                 "member_id": member_id,
                 "status": "processing",
-                "payment_id": input.razorpay_payment_id,
+                "cashfree_payment_id": payment_id,
             },
             {
                 "$set": {
@@ -5831,10 +6254,10 @@ async def verify_razorpay_payment(
         logger.exception("Club activation failed after payment")
         await db.membership_orders.update_one(
             {
-                "order_id": input.razorpay_order_id,
+                "order_id": order_id,
                 "member_id": member_id,
                 "status": "processing",
-                "payment_id": input.razorpay_payment_id,
+                "cashfree_payment_id": payment_id,
             },
             {
                 "$set": {
@@ -5848,7 +6271,16 @@ async def verify_razorpay_payment(
             detail="payment_verified_activation_pending",
         )
 
-    return {"verified": True, "plan": input.plan}
+    return {"verified": True, "plan": plan_key}
+
+
+@api_router.post("/club/verify-payment")
+async def verify_cashfree_club_payment(
+    input: VerifyClubPaymentInput,
+    nalayak_session: str = Cookie(None),
+):
+    member_id = str(await get_authenticated_member_id(nalayak_session))
+    return await _sync_club_cashfree_order(input.order_id, member_id)
 
 
 # Include the router in the main app

@@ -139,6 +139,7 @@ function StatusButton({ label, onClick, testId }) {
 const REQ_NEXT = { received: 'in-progress', 'in-progress': 'completed' };
 const SHIPROCKET_STATUS_LABELS = {
   ready: 'Ready for Fulfillment',
+  inventory_review: 'Inventory Review Required',
   creating: 'Creating Shiprocket Order',
   shipment_created: 'Shiprocket Order Created',
   shipment_failed: 'Shipment Failed — Retry Available',
@@ -3161,7 +3162,11 @@ export default function Admin() {
                   <p className="text-xs text-amber-400">Shipment actions unlock only after Cashfree payment is verified.</p>
                 )}
                 {selectedOrder.payment_status === 'PAID' && !selectedOrder.shiprocket_shipment_id && (
-                  ['creation_uncertain', 'creating'].includes(selectedOrder.shipping_status) ? (
+                  selectedOrder.shipping_status === 'inventory_review' ? (
+                    <p className="text-xs text-amber-300 border border-amber-800 bg-amber-950/30 p-3" role="status">
+                      Inventory could not be confirmed for this paid order. Shipment creation is blocked; reconcile stock and arrange a customer resolution before fulfillment.
+                    </p>
+                  ) : ['creation_uncertain', 'creating'].includes(selectedOrder.shipping_status) ? (
                     <button
                       type="button"
                       onClick={() => runShiprocketAction(
@@ -3175,7 +3180,7 @@ export default function Admin() {
                         ? 'CHECK SHIPROCKET ORDER STATUS'
                         : 'RECONCILE SHIPROCKET ORDER'}
                     </button>
-                  ) : (
+                  ) : ['ready', 'shipment_failed'].includes(selectedOrder.shipping_status) ? (
                     <button
                       type="button"
                       disabled={selectedOrder.shipping_status === 'creating'}
@@ -3192,6 +3197,10 @@ export default function Admin() {
                         ? 'RETRY SHIPROCKET ORDER'
                         : 'CREATE SHIPROCKET ORDER'}
                     </button>
+                  ) : (
+                    <p className="text-xs text-amber-400" role="status">
+                      Shipment creation is unavailable until inventory checks finish. Current status: {shiprocketStatusLabel(selectedOrder.shipping_status)}.
+                    </p>
                   )
                 )}
                 {selectedOrder.shiprocket_shipment_id &&

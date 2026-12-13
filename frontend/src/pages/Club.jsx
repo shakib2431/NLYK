@@ -6,16 +6,18 @@ import { toast } from 'sonner';
 import { Reveal, MaskedLines } from '@/components/Reveal';
 import { useStore } from '@/context/StoreContext';
 import { membership, formatINR } from '@/data/storeData';
+import { loadCashfreeSdk } from '@/services/cashfree';
 import {
   hasClubAccess,
   getMembershipDisplay,
 } from '@/services/membership';
 import { useSeo } from '@/hooks/useSeo';
 
-function PaywallModal({ onClose }) {
+function PaywallModal({ onClose, returnOrderId }) {
   const { refreshMember } = useStore();
   const [stage, setStage] = useState('summary');
   const closeRef = useRef(null);
+  const returnVerificationStarted = useRef(false);
 
   useEffect(() => {
     const onKey = (event) => {
@@ -28,10 +30,77 @@ function PaywallModal({ onClose }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose, stage]);
 
+  useEffect(() => {
+    if (!returnOrderId || returnVerificationStarted.current) return;
+    returnVerificationStarted.current = true;
+    setStage('processing');
+
+    const verifyClubPayment = async () => {
+      const response = await fetch(
+        `${process.env.REACT_APP_BACKEND_URL}/api/club/verify-payment`,
+        {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ order_id: returnOrderId }),
+        }
+      );
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || !result.verified) {
+        if (result.payment_status === 'REVIEW_REQUIRED') {
+          throw new Error(
+            'Your payment needs manual confirmation. Please contact support and do not pay again.'
+          );
+        }
+        if (['FAILED', 'CANCELLED', 'USER_DROPPED'].includes(result.payment_status)) {
+          throw new Error(
+            'Payment failed or was cancelled. Your membership was not activated; you can try again.'
+          );
+        }
+        if (
+          result.payment_status === 'PENDING' &&
+          ['FAILED', 'USER_DROPPED', 'CANCELLED'].includes(result.payment_attempt_status)
+        ) {
+          throw new Error(
+            'That payment attempt did not complete, but the membership payment order is still active. Retry checkout to reuse it; do not start a separate payment.'
+          );
+        }
+        if (result.detail === 'membership_payment_pending_reconciliation') {
+          throw new Error(
+            'A previous membership payment needs review. Please contact support before trying again.'
+          );
+        }
+        throw new Error('Payment is not confirmed yet. Please wait and try again.');
+      }
+
+      const refreshedMember = await refreshMember();
+      if (!refreshedMember) {
+        throw new Error(
+          'Payment was verified, but membership could not be refreshed. Please sign in again.'
+        );
+      }
+
+      setStage('done');
+      const params = new URLSearchParams(window.location.search);
+      params.delete('cashfree_club_order_id');
+      const query = params.toString();
+      window.history.replaceState(
+        {},
+        '',
+        `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`
+      );
+    };
+
+    verifyClubPayment().catch((error) => {
+      toast.error(error.message || 'Payment verification failed.');
+      setStage('summary');
+    });
+  }, [returnOrderId, refreshMember]);
+
   const pay = async () => {
     setStage('processing');
 
-    // Legacy backend plan identifier. The plan is ₹999 one-time lifetime access.
     const plan = 'club-yearly';
     const base = process.env.REACT_APP_BACKEND_URL;
 
@@ -42,7 +111,8 @@ function PaywallModal({ onClose }) {
     }
 
     try {
-      const response = await fetch(`${base}/api/razorpay/create-order`, {
+      await loadCashfreeSdk();
+      const response = await fetch(`${base}/api/club/cashfree/create-order`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -52,7 +122,7 @@ function PaywallModal({ onClose }) {
       const order = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        if (response.status === 503) {
+        if (response.status === 503 || order.detail === 'cashfree_not_configured') {
           throw new Error(
             'Payments are not configured yet. Please try again later.'
           );
@@ -65,74 +135,17 @@ function PaywallModal({ onClose }) {
         throw new Error(order.detail || 'Could not create payment order.');
       }
 
-      await new Promise((resolve, reject) => {
-        if (window.Razorpay) {
-          resolve();
-          return;
-        }
-
-        const script = document.createElement('script');
-        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-        script.onload = resolve;
-        script.onerror = () =>
-          reject(new Error('Could not load secure checkout.'));
-        document.body.appendChild(script);
-      });
-
-      if (!window.Razorpay) {
-        throw new Error('Secure checkout is unavailable. Please try again.');
+      if (!window.Cashfree || !order.paymentSessionId) {
+        throw new Error('Cashfree checkout is unavailable. Please try again.');
       }
 
-      const checkout = new window.Razorpay({
-        key: order.keyId,
-        amount: order.amount,
-        currency: order.currency,
-        order_id: order.id,
-        name: 'NALAYAK',
-        description: order.description,
-        theme: { color: '#171614' },
-        modal: {
-          ondismiss: () => setStage('summary'),
-        },
-        handler: async (paymentResponse) => {
-          setStage('processing');
-
-          try {
-            const verification = await fetch(`${base}/api/razorpay/verify`, {
-              method: 'POST',
-              credentials: 'include',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ ...paymentResponse, plan }),
-            });
-
-            const result = await verification.json().catch(() => ({}));
-
-            if (!verification.ok || !result.verified) {
-              throw new Error(
-                result.detail ||
-                  'Payment verification is pending. Please contact support before trying again.'
-              );
-            }
-
-            const refreshedMember = await refreshMember();
-
-            if (!refreshedMember) {
-              throw new Error(
-                'Payment was verified, but your membership status could not be refreshed. Please sign in again.'
-              );
-            }
-
-            setStage('done');
-          } catch (error) {
-            toast.error(
-              error.message || 'Payment verification failed.'
-            );
-            setStage('summary');
-          }
-        },
+      const cashfree = window.Cashfree({
+        mode: order.paymentEnvironment,
       });
-
-      checkout.open();
+      await cashfree.checkout({
+        paymentSessionId: order.paymentSessionId,
+        redirectTarget: '_self',
+      });
     } catch (error) {
       toast.error(error.message || 'Checkout is unavailable. Please try again.');
       setStage('summary');
@@ -281,8 +294,19 @@ export default function Club() {
 
   const { member } = useStore();
   const [paywallOpen, setPaywallOpen] = useState(false);
+  const [cashfreeReturnOrderId, setCashfreeReturnOrderId] = useState(null);
   const access = hasClubAccess(member);
   const display = getMembershipDisplay(member);
+
+  useEffect(() => {
+    const orderId = new URLSearchParams(window.location.search).get(
+      'cashfree_club_order_id'
+    );
+    if (orderId) {
+      setCashfreeReturnOrderId(orderId);
+      setPaywallOpen(true);
+    }
+  }, []);
 
   return (
     <main data-testid="club-page">
@@ -432,6 +456,7 @@ export default function Club() {
         {paywallOpen && (
           <PaywallModal
             key="club-paywall"
+            returnOrderId={cashfreeReturnOrderId}
             onClose={() => setPaywallOpen(false)}
           />
         )}

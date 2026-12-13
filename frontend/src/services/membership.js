@@ -108,7 +108,12 @@ export const getMembershipDisplay = (member) => {
     };
   }
   if (member.membershipType === 'club' && member.membershipStatus === 'active') {
-    return { title: 'NALAYAK CLUB', sub: `ACTIVE UNTIL ${formatDate(member.clubExpiresAt)}` };
+    return {
+      title: 'NALAYAK CLUB',
+      sub: member.clubExpiresAt
+        ? `ACTIVE UNTIL ${formatDate(member.clubExpiresAt)}`
+        : 'LIFETIME MEMBERSHIP',
+    };
   }
   return { title: 'NALAYAK MEMBER', sub: `MEMBER SINCE ${member.since}` };
 };

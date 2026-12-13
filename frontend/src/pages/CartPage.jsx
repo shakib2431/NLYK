@@ -10,37 +10,11 @@ import { validateCouponApi } from '@/services/catalog';
 import { useSeo } from '@/hooks/useSeo';
 import { trackEvent } from '@/services/analytics';
 import { WHATSAPP_SUPPORT_URL } from '@/services/support';
-
-let cashfreeSdkPromise;
-
-function loadCashfreeSdk() {
-  if (window.Cashfree) return Promise.resolve();
-  if (cashfreeSdkPromise) return cashfreeSdkPromise;
-
-  cashfreeSdkPromise = new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = 'https://sdk.cashfree.com/js/v3/cashfree.js';
-    script.async = true;
-    script.dataset.cashfreeSdk = 'true';
-    script.onload = () => {
-      if (window.Cashfree) {
-        resolve();
-      } else {
-        cashfreeSdkPromise = null;
-        script.remove();
-        reject(new Error('Cashfree SDK loaded without its checkout API.'));
-      }
-    };
-    script.onerror = () => {
-      cashfreeSdkPromise = null;
-      script.remove();
-      reject(new Error('Cashfree SDK failed to load.'));
-    };
-    document.head.appendChild(script);
-  });
-
-  return cashfreeSdkPromise;
-}
+import {
+  createCheckoutAttempt,
+  fingerprintCheckout,
+  loadCashfreeSdk,
+} from '@/services/cashfree';
 
 export default function CartPage() {
   useSeo('Bag', 'Review your bag.');
@@ -58,6 +32,7 @@ const [checkoutPincode, setCheckoutPincode] = useState('');
   const [couponInput, setCouponInput] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const paymentReturnHandled = useRef(false);
+  const checkoutAttemptRef = useRef(null);
   const discountAmount = appliedCoupon ? appliedCoupon.discount : 0;
   const discountedSubtotal = Math.max(0, cartSubtotal - discountAmount);
   const shipping = discountedSubtotal >= FREE_SHIPPING_THRESHOLD || discountedSubtotal === 0 ? 0 : 99;
@@ -102,8 +77,25 @@ const [checkoutPincode, setCheckoutPincode] = useState('');
           });
           clearCart();
           sessionStorage.removeItem(`cashfree_order_${orderId}`);
+          sessionStorage.removeItem('nalayak_cashfree_checkout_attempt');
+          checkoutAttemptRef.current = null;
         } else {
-          toast.error('Payment is not confirmed yet. Check your orders shortly.');
+          if (['FAILED', 'CANCELLED', 'USER_DROPPED'].includes(payment.payment_status)) {
+            toast.error('Payment failed or was cancelled. No order was placed; you can try again.');
+            sessionStorage.removeItem('nalayak_cashfree_checkout_attempt');
+            checkoutAttemptRef.current = null;
+          } else if (
+            payment.payment_status === 'PENDING' &&
+            ['FAILED', 'USER_DROPPED', 'CANCELLED'].includes(payment.payment_attempt_status)
+          ) {
+            toast.error(
+              'That payment attempt did not complete, but its Cashfree order is still active. Retry checkout to reuse it; do not start a separate order.'
+            );
+          } else if (payment.payment_status === 'REVIEW_REQUIRED') {
+            toast.error('Payment needs manual confirmation. Contact support and do not pay again.');
+          } else {
+            toast.error('Payment is not confirmed yet. Check your orders shortly.');
+          }
           sessionStorage.removeItem(`cashfree_order_${orderId}`);
         }
       })
@@ -178,6 +170,50 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
 
   try {
     await loadCashfreeSdk();
+    const checkoutPayload = {
+      email: checkoutEmail.trim(),
+      name: checkoutName.trim(),
+      phone: checkoutPhone.trim(),
+      shipping_address: checkoutAddress.trim(),
+      shipping_city: checkoutCity.trim(),
+      shipping_state: checkoutState.trim(),
+      shipping_pincode: checkoutPincode.trim(),
+      items: cart.map((i) => ({
+        slug: i.slug,
+        name: i.name,
+        size: i.size,
+        color: i.color,
+        qty: i.qty,
+        price: i.price,
+      })),
+      subtotal: cartSubtotal,
+      shipping,
+      total: finalTotal,
+      discount_code: appliedCoupon ? appliedCoupon.code : null,
+    };
+    const checkoutSignature = await fingerprintCheckout(checkoutPayload);
+    let checkoutAttempt = checkoutAttemptRef.current;
+    if (!checkoutAttempt) {
+      try {
+        checkoutAttempt = JSON.parse(
+          sessionStorage.getItem('nalayak_cashfree_checkout_attempt') || 'null'
+        );
+      } catch {
+        checkoutAttempt = null;
+      }
+    }
+    if (!checkoutAttempt || checkoutAttempt.signature !== checkoutSignature) {
+      checkoutAttempt = {
+        ...createCheckoutAttempt(),
+        signature: checkoutSignature,
+      };
+    }
+    checkoutAttemptRef.current = checkoutAttempt;
+    sessionStorage.setItem(
+      'nalayak_cashfree_checkout_attempt',
+      JSON.stringify(checkoutAttempt)
+    );
+
     const res = await fetch(
       `${process.env.REACT_APP_BACKEND_URL}/api/orders`,
      {
@@ -187,25 +223,9 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          email: checkoutEmail.trim(),
-          name: checkoutName.trim(),
-            phone: checkoutPhone.trim(),
-  shipping_address: checkoutAddress.trim(),
-          shipping_city: checkoutCity.trim(),
-          shipping_state: checkoutState.trim(),
-          shipping_pincode: checkoutPincode.trim(),
-          items: cart.map((i) => ({
-            slug: i.slug,
-            name: i.name,
-            size: i.size,
-            color: i.color,
-            qty: i.qty,
-            price: i.price,
-          })),
-          subtotal: cartSubtotal,
-          shipping,
-          total: finalTotal,
-          discount_code: appliedCoupon ? appliedCoupon.code : null,
+          ...checkoutPayload,
+          checkout_attempt_id: checkoutAttempt.id,
+          tracking_token: checkoutAttempt.trackingToken,
         }),
       }
     );
