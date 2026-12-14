@@ -234,6 +234,7 @@ def test_server_authoritative_price_tamper_rejection():
             inserted_doc = order_call.kwargs["json"]
             assert inserted_doc["subtotal"] == 1998
             assert inserted_doc["total"] == 1998
+            assert inserted_doc["status"] == "pending_payment"
             assert inserted_doc["payment_status"] == "PENDING"
             assert inserted_doc["items"][0]["price"] == 999
             assert inserted_doc["items"][0]["line_total"] == 1998
