@@ -3,7 +3,24 @@ import { X, UserRound, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { nav } from '@/data/storeData';
 
+function getCachedAccountName() {
+  if (typeof window === 'undefined') return '';
+
+  try {
+    const user = JSON.parse(window.localStorage.getItem('nalayak_user') || 'null');
+    if (typeof user?.name === 'string' && user.name.trim()) return user.name.trim();
+    if (typeof user?.email === 'string') return user.email.split('@')[0];
+  } catch {
+    return '';
+  }
+
+  return '';
+}
+
 export default function MobileNav({ onClose }) {
+  const accountName = getCachedAccountName();
+  const accountLabel = accountName ? `MY ACCOUNT · ${accountName}` : 'LOGIN / ACCOUNT';
+
   return (
     <motion.div
       className="fixed inset-0 z-50 bg-ink text-paper flex flex-col font-header"
@@ -33,10 +50,11 @@ export default function MobileNav({ onClose }) {
           to="/account"
           onClick={onClose}
           data-testid="mobile-nav-account"
+          aria-label={accountName ? `Account: ${accountName}` : 'Login / Account'}
           className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide"
         >
           <UserRound size={19} strokeWidth={1.6} />
-          <span>Login / Account</span>
+          <span>{accountLabel}</span>
         </Link>
       </div>
 
