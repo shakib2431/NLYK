@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { X, Minus, Plus, Trash2 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { toast } from 'sonner';
 import { useStore } from '@/context/StoreContext';
 import { formatINR, FREE_SHIPPING_THRESHOLD } from '@/data/storeData';
 import { useLiveCatalog } from '@/services/catalog';
@@ -29,7 +28,6 @@ export default function CartDrawer() {
     const defaultSize = acc.sizes?.[0] || 'OS';
     const defaultColor = acc.colors?.[0] || { name: 'Default', hex: '#111111' };
     addToCart(acc, defaultSize, defaultColor, 1);
-    toast.success('Added to bag', { description: `${acc.name} — ${defaultSize}` });
   };
 
   return (

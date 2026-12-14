@@ -422,9 +422,6 @@ export default function RackHero({ products = [] }) {
     if (!selectedProduct || !selectedSize) return;
     const color = selectedProduct.colors?.[0] || { name: 'Standard', hex: '#111111' };
     addToCart(selectedProduct, selectedSize, color, 1, selectedProduct.images?.[0]);
-    toast.success(`${selectedProduct.name} — added to bag`, {
-      description: `Size ${selectedSize} · ${color.name}`,
-    });
   };
 
   return (
