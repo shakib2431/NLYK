@@ -267,7 +267,6 @@ export default function ProductDetail() {
       toast.success('Proceeding to checkout.', { description: `${product.name} — ${size}` });
       navigate('/cart');
     } else {
-      toast.success('Added to bag', { description: `${product.name} — ${size}` });
       setCartOpen(true);
     }
   };

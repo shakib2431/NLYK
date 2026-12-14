@@ -2824,9 +2824,19 @@ async def create_order(
         if existing_result:
             return existing_result
     if resp.status_code >= 400:
+        try:
+            response_body = resp.json()
+        except ValueError:
+            response_body = {}
+        error_code = (
+            response_body.get("code")
+            if isinstance(response_body, dict)
+            else None
+        )
         logger.error(
-            "Supabase order insert failed: "
-            f"{resp.status_code} {resp.text}"
+            "Supabase order insert failed (status=%s, code=%s)",
+            resp.status_code,
+            error_code or "unknown",
         )
         raise HTTPException(
             status_code=502,
