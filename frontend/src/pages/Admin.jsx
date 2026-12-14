@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { Reveal } from '@/components/Reveal';
 import { refreshCatalog, markProductArchivedLocally, markCategoryDeletedLocally, unmarkCategoryDeletedLocally } from '@/services/catalog';
 import { useSeo } from '@/hooks/useSeo';
+import { backendBaseUrl } from '@/services/backend';
 import {
   LayoutDashboard,
   LayoutGrid,
@@ -44,7 +45,7 @@ import {
   MessageSquareQuote,
 } from 'lucide-react';
 
-const API = () => process.env.REACT_APP_BACKEND_URL || '';
+const API = () => backendBaseUrl();
 
 async function adminFetch(path, key, options = {}) {
   const token = localStorage.getItem('nalayak_admin_session') || '';

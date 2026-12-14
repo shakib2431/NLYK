@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import SafeImg from '@/components/SafeImg';
 import { Reveal } from '@/components/Reveal';
 import { useSeo } from '@/hooks/useSeo';
+import { backendBaseUrl } from '@/services/backend';
 
 function PageShell({ kicker, title, children, testId }) {
   return (
@@ -109,7 +110,7 @@ export function Contact() {
       return;
     }
 
-    const apiBase = process.env.REACT_APP_BACKEND_URL;
+    const apiBase = backendBaseUrl();
     if (!apiBase) {
       toast.error('Configuration error', { description: 'Backend service URL is not configured.' });
       return;

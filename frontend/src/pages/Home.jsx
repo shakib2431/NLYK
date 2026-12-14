@@ -13,6 +13,7 @@ import {
 } from '@/data/storeData';
 import CustomerReviews from '@/components/CustomerReviews';
 import { useSeo } from '@/hooks/useSeo';
+import { backendBaseUrl } from '@/services/backend';
 
 function StandardHero() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -463,7 +464,7 @@ function IrlGrid() {
 
   useEffect(() => {
     const controller = new AbortController();
-    const apiBase = process.env.REACT_APP_BACKEND_URL || '';
+    const apiBase = backendBaseUrl();
 
     fetch(`${apiBase}/api/irl/approved`, { signal: controller.signal })
       .then((response) => {
@@ -489,7 +490,7 @@ function IrlGrid() {
     return () => controller.abort();
   }, []);
 
-  const apiBase = process.env.REACT_APP_BACKEND_URL || '';
+  const apiBase = backendBaseUrl();
   const tiles = uploads
     .filter((upload) => !failedUploads[upload.id])
     .slice(0, 6)
@@ -574,7 +575,7 @@ function Newsletter() {
     setSubmitting(true);
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL || ''}/api/newsletter/subscribe`, {
+      const response = await fetch(`${backendBaseUrl()}/api/newsletter/subscribe`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim(), consent }),
@@ -607,7 +608,7 @@ function Newsletter() {
     setSubmitting(true);
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL || ''}/api/newsletter/unsubscribe`, {
+      const response = await fetch(`${backendBaseUrl()}/api/newsletter/unsubscribe`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(subscription),

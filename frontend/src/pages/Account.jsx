@@ -1,15 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { toast } from 'sonner';
 import { Reveal } from '@/components/Reveal';
 import { useStore } from '@/context/StoreContext';
 import { membership, membershipConfig, formatINR } from '@/data/storeData';
-import { membershipTypeOf, getMembershipDisplay, getStatusProgress, hasClubAccess, getDropState } from '@/services/membership';
+import {
+  membershipTypeOf,
+  getMembershipDisplay,
+  getStatusProgress,
+  hasClubAccess,
+  getDropState,
+  mapBackendMember,
+} from '@/services/membership';
 import { getProductBySlug } from '@/services/catalog';
 import { Timeline } from '@/pages/TrackOrder';
 import SafeImg from '@/components/SafeImg';
 import { useSeo } from '@/hooks/useSeo';
+import { backendBaseUrl } from '@/services/backend';
 
 const TABS = ['PROFILE', 'MEMBERSHIP', 'ORDERS', 'WISHLIST', 'ALERTS', 'ADDRESSES'];
 
@@ -35,6 +43,15 @@ const OTP_ERROR_MESSAGES = {
   provider_unavailable: 'The login service may be waking up. Wait a moment and try again.',
   provider_error: 'We could not complete OTP login. Please try again later.',
 };
+
+function readCachedAccountUser() {
+  try {
+    const user = JSON.parse(localStorage.getItem('nalayak_user') || 'null');
+    return user && typeof user.email === 'string' ? user : null;
+  } catch {
+    return null;
+  }
+}
 
 async function readOtpResponse(response) {
   try {
@@ -149,7 +166,7 @@ function TicketForm({ order, onClose, onSubmitted }) {
 
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_BACKEND_URL}/api/support/tickets`,
+        `${backendBaseUrl()}/api/support/tickets`,
         {
           method: 'POST',
           credentials: 'include',
@@ -354,7 +371,7 @@ const [ticket, setTicket] = useState(null);
 
 useEffect(() => {
   fetch(
-    `${process.env.REACT_APP_BACKEND_URL}/api/support/tickets`,
+    `${backendBaseUrl()}/api/support/tickets`,
     {
       credentials: 'include',
     }
@@ -536,7 +553,7 @@ function MemberFaces({ email }) {
   const [items, setItems] = useState([]);
 
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/api/irl/mine?email=${encodeURIComponent(email)}`)
+    fetch(`${backendBaseUrl()}/api/irl/mine?email=${encodeURIComponent(email)}`)
       .then((r) => r.json())
       .then((d) => setItems(d.items || []))
       .catch(() => {});
@@ -551,7 +568,7 @@ function MemberFaces({ email }) {
         {items.map((u) => (
           <img
             key={u.id}
-            src={`${process.env.REACT_APP_BACKEND_URL}/api/irl/file/${u.id}`}
+            src={`${backendBaseUrl()}/api/irl/file/${u.id}`}
             alt="Your fit featured in Nalayak IRL"
             className="h-28 w-20 object-cover border border-line"
             loading="lazy"
@@ -567,7 +584,7 @@ function OrdersPanel() {
   const [orders, setOrders] = useState(null);
 
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/api/orders`, {
+    fetch(`${backendBaseUrl()}/api/orders`, {
       method: 'GET',
       credentials: 'include',
     })
@@ -705,34 +722,48 @@ function MemberPanel({ member }) {
 
 export default function Account() {
   useSeo('Account', 'Your Nalayak account.');
-  const { wishlistProducts, member, joinMember } = useStore();
+  const { wishlistProducts, member, setMember } = useStore();
   const display = getMembershipDisplay(member);
 
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(readCachedAccountUser);
   const [tab, setTab] = useState('PROFILE');
   const [form, setForm] = useState({ name: '', email: '' });
   const [otp, setOtp] = useState('');
   const [otpSent, setOtpSent] = useState(false);
-  const [loading, setLoading] = useState(true);
   const [sendingOtp, setSendingOtp] = useState(false);
   const [verifyingOtp, setVerifyingOtp] = useState(false);
+  const authRequestVersion = useRef(0);
 
   useEffect(() => {
+    const requestVersion = ++authRequestVersion.current;
+    let cancelled = false;
+
     const loadSession = async () => {
       try {
         const response = await fetch(
-          `${process.env.REACT_APP_BACKEND_URL}/api/auth/me`,
+          `${backendBaseUrl()}/api/auth/me`,
           {
             method: 'GET',
             credentials: 'include',
           }
         );
 
+        if (cancelled || requestVersion !== authRequestVersion.current) return;
+
+        if (response.status === 401) {
+          setUser(null);
+          setMember(null);
+          localStorage.removeItem('nalayak_user');
+          return;
+        }
+
         if (!response.ok) {
           throw new Error('Not authenticated.');
         }
 
         const data = await response.json();
+
+        if (cancelled || requestVersion !== authRequestVersion.current) return;
 
         if (!data.authenticated || !data.member) {
           throw new Error('Invalid session.');
@@ -754,17 +785,20 @@ export default function Account() {
 
         setUser(u);
         localStorage.setItem('nalayak_user', JSON.stringify(u));
-        joinMember();
+        setMember(mapBackendMember(memberData));
       } catch (error) {
-        console.log('NO ACTIVE NALAYAK SESSION');
-        setUser(null);
-      } finally {
-        setLoading(false);
+        if (!cancelled && requestVersion === authRequestVersion.current) {
+          console.error('ACCOUNT SESSION CHECK FAILED:', error);
+        }
       }
     };
 
     loadSession();
-  }, [joinMember]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [setMember]);
 
   const sendOtp = async (e) => {
     e.preventDefault();
@@ -781,7 +815,7 @@ export default function Account() {
   
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_BACKEND_URL}/api/auth/send-email-otp`,
+        `${backendBaseUrl()}/api/auth/send-email-otp`,
         {
           method: 'POST',
           headers: {
@@ -850,7 +884,7 @@ export default function Account() {
   
     try {
        const response = await fetch(
-        `${process.env.REACT_APP_BACKEND_URL}/api/auth/verify-email-otp`,
+        `${backendBaseUrl()}/api/auth/verify-email-otp`,
         {
           method: 'POST',
           credentials: 'include',
@@ -885,7 +919,7 @@ export default function Account() {
 
       const u = {
         id: memberData.id,
-        name: memberData.name || form.name.trim() || 'NALAYAK',
+        name: memberData.name || form.name.trim() || email.split('@')[0],
         phone: memberData.phone || '',
         email: memberData.email || data.email || email,
         verified: true,
@@ -895,9 +929,10 @@ export default function Account() {
         joinedAt: memberData.joined_at,
       };
 
+      authRequestVersion.current += 1;
       setUser(u);
       localStorage.setItem('nalayak_user', JSON.stringify(u));
-      joinMember();
+      setMember(mapBackendMember(memberData));
 
       toast.success(
         `Welcome to the wrong crowd, ${u.name.split(' ')[0]}.`
@@ -917,9 +952,11 @@ export default function Account() {
   };
 
   const signOut = async () => {
+    authRequestVersion.current += 1;
+
     try {
       await fetch(
-        `${process.env.REACT_APP_BACKEND_URL}/api/auth/logout`,
+        `${backendBaseUrl()}/api/auth/logout`,
         {
           method: 'POST',
           credentials: 'include',
@@ -930,21 +967,15 @@ export default function Account() {
     }
 
     setUser(null);
+    setMember(null);
     localStorage.removeItem('nalayak_user');
+    localStorage.removeItem('nalayak_member');
     setOtp('');
     setOtpSent(false);
     setForm({ name: '', email: '' });
 
     toast('Logged out. The clothes will remember you.');
   };
-
-  if (loading) {
-    return (
-      <main className="px-4 md:px-8 max-w-[480px] mx-auto py-16 md:py-28">
-        <p className="text-[11px] tracking-[0.3em] text-smoke text-center animate-pulse">LOADING ACCOUNT</p>
-      </main>
-    );
-  }
 
   if (!user) {
     return (

@@ -6,6 +6,7 @@ import SafeImg from '@/components/SafeImg';
 import { Reveal } from '@/components/Reveal';
 import { customDesign } from '@/data/storeData';
 import { useSeo } from '@/hooks/useSeo';
+import { backendBaseUrl } from '@/services/backend';
 import './CustomDesign.css';
 
 const EMPTY = {
@@ -130,7 +131,7 @@ export default function CustomDesign() {
   const submit = async () => {
     let ref = `NL-${Math.floor(1000 + Math.random() * 9000)}`;
     try {
-      const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/custom-requests`, {
+      const res = await fetch(`${backendBaseUrl()}/api/custom-requests`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...form, images: files.map((f) => f.name) }),

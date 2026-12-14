@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { useStore } from '@/context/StoreContext';
 import { supabase } from '@/services/supabase';
 import { trackEvent } from '@/services/analytics';
+import { backendBaseUrl } from '@/services/backend';
 
 export default function WelcomePopup() {
   const { member, joinMember } = useStore();
@@ -91,7 +92,7 @@ if (!member) {
 // Send the welcome email directly to the address entered in the popup.
 try {
   const response = await fetch(
-    `${process.env.REACT_APP_BACKEND_URL}/api/email/welcome`,
+    `${backendBaseUrl()}/api/email/welcome`,
     {
       method: 'POST',
       headers: {

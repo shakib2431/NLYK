@@ -7,8 +7,9 @@
 
 import { products as fallbackProducts, collections as fallbackCollections, listings as defaultListings } from '@/data/storeData';
 import { useEffect, useState } from 'react';
+import { backendBaseUrl } from '@/services/backend';
 
-const API_BASE = () => process.env.REACT_APP_BACKEND_URL || '';
+const API_BASE = () => backendBaseUrl();
 
 export const fallbackCategories = [
   {

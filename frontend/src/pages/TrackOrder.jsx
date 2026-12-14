@@ -4,6 +4,7 @@ import SafeImg from '@/components/SafeImg';
 import { Reveal } from '@/components/Reveal';
 import { formatINR } from '@/data/storeData';
 import { useSeo } from '@/hooks/useSeo';
+import { backendBaseUrl } from '@/services/backend';
 
 const STEPS = ['PLACED', 'SHIPPED', 'DELIVERED'];
 const SHIPPING_STATUS_LABELS = {
@@ -67,7 +68,7 @@ function FitUpload({ order, trackingToken }) {
       fd.append('token', trackingToken);
       fd.append('consent', 'true');
       const res = await fetch(
-        `${process.env.REACT_APP_BACKEND_URL || ''}/api/irl/upload`,
+        `${backendBaseUrl()}/api/irl/upload`,
         { method: 'POST', body: fd }
       );
       if (!res.ok) {
@@ -207,7 +208,7 @@ export default function TrackOrder() {
   useEffect(() => {
     if (!orderId) return;
     setOrder(undefined);
-    const backendUrl = process.env.REACT_APP_BACKEND_URL || '';
+    const backendUrl = backendBaseUrl();
     const query = trackingToken ? `?token=${encodeURIComponent(trackingToken)}` : '';
     fetch(`${backendUrl}/api/orders/${encodeURIComponent(orderId.trim().toUpperCase())}${query}`)
       .then((r) => (r.ok ? r.json() : null))

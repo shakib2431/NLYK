@@ -16,6 +16,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/:path*",
+      "destination": "https://nalayak-24zv.onrender.com/api/:path*"
+    },
+    {
       "source": "/track/:path*",
       "destination": "/track"
     }

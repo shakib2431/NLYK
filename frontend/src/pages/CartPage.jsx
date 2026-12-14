@@ -10,6 +10,7 @@ import { validateCouponApi } from '@/services/catalog';
 import { useSeo } from '@/hooks/useSeo';
 import { trackEvent } from '@/services/analytics';
 import { WHATSAPP_SUPPORT_URL } from '@/services/support';
+import { backendBaseUrl } from '@/services/backend';
 import {
   createCheckoutAttempt,
   fingerprintCheckout,
@@ -55,7 +56,7 @@ const [checkoutPincode, setCheckoutPincode] = useState('');
     }
 
     fetch(
-      `${process.env.REACT_APP_BACKEND_URL}/api/orders/${encodeURIComponent(orderId)}/verify-payment`,
+      `${backendBaseUrl()}/api/orders/${encodeURIComponent(orderId)}/verify-payment`,
       { method: 'POST', credentials: 'include' }
     )
       .then(async (res) => {
@@ -216,7 +217,7 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
     );
 
     const res = await fetch(
-      `${process.env.REACT_APP_BACKEND_URL}/api/orders`,
+      `${backendBaseUrl()}/api/orders`,
      {
   method: 'POST',
   credentials: 'include',

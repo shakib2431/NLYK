@@ -12,6 +12,7 @@ import {
   getMembershipDisplay,
 } from '@/services/membership';
 import { useSeo } from '@/hooks/useSeo';
+import { backendBaseUrl } from '@/services/backend';
 
 function PaywallModal({ onClose, returnOrderId }) {
   const { refreshMember } = useStore();
@@ -37,7 +38,7 @@ function PaywallModal({ onClose, returnOrderId }) {
 
     const verifyClubPayment = async () => {
       const response = await fetch(
-        `${process.env.REACT_APP_BACKEND_URL}/api/club/verify-payment`,
+        `${backendBaseUrl()}/api/club/verify-payment`,
         {
           method: 'POST',
           credentials: 'include',
@@ -102,7 +103,7 @@ function PaywallModal({ onClose, returnOrderId }) {
     setStage('processing');
 
     const plan = 'club-yearly';
-    const base = process.env.REACT_APP_BACKEND_URL;
+    const base = backendBaseUrl();
 
     if (!base) {
       toast.error('Checkout is unavailable. Please try again later.');

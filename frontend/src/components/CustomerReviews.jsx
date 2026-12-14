@@ -20,6 +20,7 @@ import {
 import { Reveal } from '@/components/Reveal';
 import SafeImg from '@/components/SafeImg';
 import { useLiveCatalog } from '@/services/catalog';
+import { backendBaseUrl } from '@/services/backend';
 
 export default function CustomerReviews() {
   const { products } = useLiveCatalog();
@@ -61,7 +62,7 @@ export default function CustomerReviews() {
 
   // Re-usable review fetching logic from persistent backend API
   const fetchReviews = useCallback(() => {
-    const apiBase = process.env.REACT_APP_BACKEND_URL || '';
+    const apiBase = backendBaseUrl();
     setLoading(true);
     setFetchError(null);
 
@@ -277,7 +278,7 @@ export default function CustomerReviews() {
     }
 
     setSubmitting(true);
-    const apiBase = process.env.REACT_APP_BACKEND_URL || '';
+    const apiBase = backendBaseUrl();
 
     try {
       const res = await fetch(`${apiBase}/api/reviews/submit`, {

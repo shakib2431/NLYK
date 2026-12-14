@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { getProductBySlug } from '@/services/catalog';
 import { createFreeMembership, createFoundingMembership, startClubSubscription, mapBackendMember } from '@/services/membership';
 import { sendWelcomeEmail, registerDropAlert } from '@/services/email';
+import { backendBaseUrl } from '@/services/backend';
 
 const StoreContext = createContext(null);
 
@@ -120,7 +121,7 @@ export function StoreProvider({ children }) {
   );
 
   const refreshMember = async () => {
-    const base = process.env.REACT_APP_BACKEND_URL;
+    const base = backendBaseUrl();
     const response = await fetch(`${base}/api/auth/me`, {
       method: 'GET',
       credentials: 'include',
