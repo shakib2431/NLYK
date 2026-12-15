@@ -19,7 +19,7 @@ export default function Footer() {
   <div className="flex items-center gap-4 sm:gap-6 mb-6">
     <Link to="/" aria-label="NALAYAK home" className="inline-block shrink-0">
       <img
-        src="/brand/nalayak-dark-name.png"
+        src="/brand/nalayak-header-name-slogan.png"
         alt="NALAYAK"
         className="block h-auto w-[180px] object-contain md:w-[210px]"
       />

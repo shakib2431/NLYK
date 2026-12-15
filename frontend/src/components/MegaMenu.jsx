@@ -33,7 +33,6 @@ export default function MegaMenu({ activeMenu, onClose, onMouseEnter, onMouseLea
   const items = activeMenu === 'COLLECTIONS'
     ? collections.map((collection) => ({
         title: collection.title,
-        subtitle: collection.desc,
         image: collection.image,
         to: `/collections/${collection.slug}`,
       }))

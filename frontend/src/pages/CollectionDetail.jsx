@@ -181,7 +181,6 @@ export default function CollectionDetail() {
             <h1 className="font-display font-black uppercase tracking-tighter leading-[0.85] text-paper text-[13vw] md:text-[6.5vw]">
               {col.title}
             </h1>
-            <p className="mt-3 text-paper/80 text-sm md:text-base max-w-md">{col.desc}</p>
           </Reveal>
         </div>
       </section>

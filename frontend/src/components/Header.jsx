@@ -95,7 +95,7 @@ export default function Header() {
               aria-label="NALAYAK Home"
             >
               <img
-                src="/brand/nalayak-header-name-slogan.png"
+                src="/brand/nalayak-dark-name.png"
                 alt="NALAYAK"
                 className="h-auto w-[clamp(118px,42vw,210px)] object-contain"
               />
