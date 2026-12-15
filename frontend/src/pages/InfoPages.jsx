@@ -593,41 +593,110 @@ export function Contact() {
 export function SizeGuide() {
   useSeo(
     'Size Guide',
-    'Check NALAYAK relaxed-fit garment measurements for chest, waist and length before choosing your streetwear size.',
+    'Compare NALAYAK garment measurements for tops and bottoms before choosing a size.',
     { breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Size Guide', path: '/size-guide' }] }
   );
   const rows = [
-    ['XS', '36"', '26"', '25.5"'],
-    ['S', '38"', '28"', '26"'],
-    ['M', '40"', '30"', '26.5"'],
-    ['L', '42"', '32"', '27"'],
-    ['XL', '44"', '34"', '27.5"'],
+    { size: 'XS', chest: 36, waist: 26, length: 25.5 },
+    { size: 'S', chest: 38, waist: 28, length: 26 },
+    { size: 'M', chest: 40, waist: 30, length: 26.5 },
+    { size: 'L', chest: 42, waist: 32, length: 27 },
+    { size: 'XL', chest: 44, waist: 34, length: 27.5 },
+    { size: 'XXL', chest: 46, waist: 36, length: 28 },
   ];
+  const toCm = (inches) => `${(inches * 2.54).toFixed(1)} cm`;
+
   return (
-    <PageShell kicker="FIT CHECK" title="SIZE GUIDE" testId="size-guide-page">
-      <p>Our fits run relaxed. If you like it closer, size down. If you like drama, size up. Measurements below are garment measurements, not body.</p>
-      <div className="overflow-x-auto pt-4">
-        <table className="w-full text-sm border border-line" data-testid="size-table">
-          <thead>
-            <tr className="bg-ink text-paper text-[11px] tracking-[0.2em]">
-              <th className="px-4 py-3 text-left">SIZE</th>
-              <th className="px-4 py-3 text-left">CHEST</th>
-              <th className="px-4 py-3 text-left">WAIST</th>
-              <th className="px-4 py-3 text-left">LENGTH</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r[0]} className="border-t border-line">
-                {r.map((c, i) => (
-                  <td key={i} className={`px-4 py-3 ${i === 0 ? 'font-semibold' : ''}`}>{c}</td>
+    <main className="px-4 md:px-8 max-w-[1200px] mx-auto py-10 md:py-16" data-testid="size-guide-page">
+      <nav className="text-[10px] tracking-[0.25em] text-smoke mb-8" aria-label="Breadcrumb">
+        <Link to="/" className="hover:text-ink transition-colors">HOME</Link>
+        <span className="mx-2">/</span>
+        <span className="text-ink">SIZE GUIDE</span>
+      </nav>
+      <Reveal y={16}>
+        <header className="border-b border-line pb-8 mb-8">
+          <p className="text-[11px] tracking-[0.35em] text-smoke uppercase mb-3">FIT CHECK // GARMENT SPECS</p>
+          <h1 className="font-display font-black uppercase tracking-tighter leading-[0.88] text-5xl sm:text-7xl text-ink">SIZE GUIDE</h1>
+          <p className="mt-5 max-w-2xl text-sm md:text-base text-smoke leading-relaxed">
+            Compare a similar garment you already own with the measurements below. These are garment dimensions, not body measurements. Product fit and available sizes can vary—check each product page before ordering.
+          </p>
+        </header>
+      </Reveal>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="border border-line bg-white">
+          <div className="border-b border-line p-5 md:p-6">
+            <p className="text-[10px] tracking-[0.25em] text-smoke uppercase">01 // TEES, HOODIES & CREWNECKS</p>
+            <h2 className="mt-1 font-display font-black uppercase text-2xl text-ink">TOPWEAR</h2>
+            <p className="mt-2 text-xs text-smoke">Chest is measured around the garment; length is shoulder to hem.</p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm" data-testid="size-table">
+              <thead>
+                <tr className="bg-ink text-paper text-[10px] tracking-[0.18em]">
+                  <th className="px-4 py-3 text-left">SIZE</th>
+                  <th className="px-4 py-3 text-left">CHEST</th>
+                  <th className="px-4 py-3 text-left">LENGTH</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {rows.map((row) => (
+                  <tr key={row.size} className="hover:bg-paper/60">
+                    <td className="px-4 py-3 font-semibold text-ink">{row.size}</td>
+                    <td className="px-4 py-3 text-ink/80">{row.chest}" <span className="text-xs text-smoke">({toCm(row.chest)})</span></td>
+                    <td className="px-4 py-3 text-ink/80">{row.length}" <span className="text-xs text-smoke">({toCm(row.length)})</span></td>
+                  </tr>
                 ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="border border-line bg-white">
+          <div className="border-b border-line p-5 md:p-6">
+            <p className="text-[10px] tracking-[0.25em] text-smoke uppercase">02 // TROUSERS, CARGOS & JOGGERS</p>
+            <h2 className="mt-1 font-display font-black uppercase text-2xl text-ink">BOTTOMS</h2>
+            <p className="mt-2 text-xs text-smoke">Waist is measured around the garment waistband.</p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm" data-testid="bottom-size-table">
+              <thead>
+                <tr className="bg-ink text-paper text-[10px] tracking-[0.18em]">
+                  <th className="px-4 py-3 text-left">SIZE</th>
+                  <th className="px-4 py-3 text-left">WAIST</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {rows.map((row) => (
+                  <tr key={row.size} className="hover:bg-paper/60">
+                    <td className="px-4 py-3 font-semibold text-ink">{row.size}</td>
+                    <td className="px-4 py-3 text-ink/80">{row.waist}" <span className="text-xs text-smoke">({toCm(row.waist)})</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
-    </PageShell>
+
+      <section className="mt-6 grid gap-4 md:grid-cols-3">
+        {[
+          ['01', 'Lay it flat', 'Use a similar garment that fits you well. Smooth it flat without stretching the fabric.'],
+          ['02', 'Measure the garment', 'Measure chest across the garment and double it. Measure the waistband around its circumference.'],
+          ['03', 'Choose your fit', 'Our silhouettes are generally relaxed. For a closer look, consider sizing down where the product fit allows.'],
+        ].map(([number, title, copy]) => (
+          <article key={number} className="border border-line bg-paper p-5">
+            <p className="text-[10px] tracking-[0.2em] text-smoke">{number} / FIT NOTES</p>
+            <h3 className="mt-2 font-display font-bold uppercase text-base text-ink">{title}</h3>
+            <p className="mt-2 text-xs leading-relaxed text-smoke">{copy}</p>
+          </article>
+        ))}
+      </section>
+
+      <p className="mt-6 border-l-2 border-ink pl-4 text-xs leading-relaxed text-smoke">
+        Size measurements are supplied in inches with centimetre conversions. Sizes currently offered are shown on each product page; XXL measurement references do not mean every item is currently available in XXL.
+      </p>
+    </main>
   );
 }
 
@@ -906,7 +975,7 @@ export function FaqPage() {
     ['How much does shipping cost?', 'Shipping is free on orders above ₹999. Orders below ₹999 have a flat ₹99 shipping charge.'],
     ['How long does delivery take?', 'Orders dispatch within 48 hours. Metro cities usually receive orders in 2–4 working days; other destinations in India take 4–7 working days.'],
     ['What is the exchange window?', 'You have 7 calendar days from delivery to request an eligible exchange. Items must be unworn, unwashed, unused and returned with original tags and packaging.'],
-    ['How do I choose my size?', 'The size guide lists garment measurements for chest, waist and length. NALAYAK fits are relaxed; size down for a closer fit.'],
+    ['How do I choose my size?', 'Compare the topwear chest and length or bottoms waist measurements with a similar garment you own. Fit and available sizes vary by product; check the product page before ordering.'],
     ['Is NALAYAK membership free?', 'Yes. Membership is free and gives members access to drops and perks.'],
   ];
   useSeo(

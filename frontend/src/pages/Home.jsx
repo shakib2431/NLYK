@@ -670,9 +670,6 @@ function Newsletter() {
             />
             <span>I agree to receive NALAYAK drop and launch emails. No noise; unsubscribe instructions will be included in campaign emails.</span>
           </label>
-          <p className="mt-3 text-[10px] tracking-wide text-smoke">
-            SIGNUPS ARE SAVED; AUTOMATED CAMPAIGN DELIVERY IS NOT CONNECTED YET.
-          </p>
           {subscription && (
             <button
               type="button"

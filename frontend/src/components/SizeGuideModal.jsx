@@ -107,7 +107,7 @@ export default function SizeGuideModal({
 
   const fitGuidance = getFitGuidance(product);
 
-  // Filter available rows according to product's actual sizes when defined
+  const isBottoms = (product?.category || '').toLowerCase() === 'bottoms';
   const availableProductSizes = product?.sizes || [];
   const displayRows = SIZE_SPECS.filter((row) => {
     if (availableProductSizes.length === 0) return true;
@@ -115,7 +115,7 @@ export default function SizeGuideModal({
     return availableProductSizes.includes(row.size);
   });
 
-  const inToCm = (val) => Math.round(val * 2.54);
+  const inToCm = (val) => (val * 2.54).toFixed(1);
 
   return (
     <AnimatePresence>
@@ -237,9 +237,14 @@ export default function SizeGuideModal({
                   <thead>
                     <tr className="bg-ink text-paper text-[10px] tracking-[0.2em]">
                       <th className="px-4 py-3">SIZE</th>
-                      <th className="px-4 py-3">CHEST ({unit.toUpperCase()})</th>
-                      <th className="px-4 py-3">WAIST ({unit.toUpperCase()})</th>
-                      <th className="px-4 py-3">LENGTH ({unit.toUpperCase()})</th>
+                      {isBottoms ? (
+                        <th className="px-4 py-3">GARMENT WAIST ({unit.toUpperCase()})</th>
+                      ) : (
+                        <>
+                          <th className="px-4 py-3">GARMENT CHEST ({unit.toUpperCase()})</th>
+                          <th className="px-4 py-3">GARMENT LENGTH ({unit.toUpperCase()})</th>
+                        </>
+                      )}
                       <th className="px-4 py-3 text-right">SELECTION</th>
                     </tr>
                   </thead>
@@ -267,9 +272,14 @@ export default function SizeGuideModal({
                           <td className="px-4 py-3 font-bold text-ink">
                             {r.size}
                           </td>
-                          <td className="px-4 py-3 text-ink/80">{chestVal}</td>
-                          <td className="px-4 py-3 text-ink/80">{waistVal}</td>
-                          <td className="px-4 py-3 text-ink/80">{lengthVal}</td>
+                          {isBottoms ? (
+                            <td className="px-4 py-3 text-ink/80">{waistVal}</td>
+                          ) : (
+                            <>
+                              <td className="px-4 py-3 text-ink/80">{chestVal}</td>
+                              <td className="px-4 py-3 text-ink/80">{lengthVal}</td>
+                            </>
+                          )}
                           <td className="px-4 py-3 text-right">
                             {isSelected ? (
                               <span className="inline-flex items-center gap-1 text-[10px] tracking-[0.15em] text-ink font-bold">
@@ -305,14 +315,16 @@ export default function SizeGuideModal({
 
             {/* Measuring notes */}
             <div className="mt-5 space-y-2 text-[11px] text-smoke border-t border-line pt-4 leading-relaxed">
-              <p>
-                <strong className="text-ink">CHEST:</strong> Measured flat from armpit to armpit seam, doubled.
-              </p>
-              <p>
-                <strong className="text-ink">LENGTH:</strong> Measured from highest shoulder point down to bottom hem.
-              </p>
+              {isBottoms ? (
+                <p><strong className="text-ink">WAIST:</strong> Measure around the garment waistband.</p>
+              ) : (
+                <>
+                  <p><strong className="text-ink">CHEST:</strong> Measure flat from armpit to armpit and double the result.</p>
+                  <p><strong className="text-ink">LENGTH:</strong> Measure from the highest shoulder point to the bottom hem.</p>
+                </>
+              )}
               <p className="text-[10px] tracking-wide text-smoke/70 italic pt-1">
-                Measurements are garment dimensions, not body. For questions about fit, reach us at support@nalayak.in.
+                Measurements are garment dimensions, not body measurements. Compare with a similar garment you own; size availability is shown on this product page.
               </p>
             </div>
           </motion.div>
