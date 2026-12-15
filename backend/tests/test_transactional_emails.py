@@ -165,6 +165,14 @@ def test_business_notice_uses_configured_inbox_and_contains_operational_fields()
     assert not re.search(r"\b(?:password|otp|api key|cvv)\b", html, re.IGNORECASE)
 
 
+def test_contact_inquiries_route_to_the_correct_inboxes():
+    assert server.STORE_SUPPORT_NOTIFICATION_EMAIL == "nalayakstoresupport@gmail.com"
+    assert server.FOUNDERS_NOTIFICATION_EMAIL == "nalayakfounders@gmail.com"
+    assert server.contact_recipient_for_topic("orders") == "nalayakstoresupport@gmail.com"
+    assert server.contact_recipient_for_topic("custom") == "nalayakfounders@gmail.com"
+    assert server.contact_recipient_for_topic("general") == "nalayakfounders@gmail.com"
+
+
 def test_email_otp_still_uses_existing_sender(monkeypatch):
     class Collection:
         def __init__(self):

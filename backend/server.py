@@ -1220,6 +1220,14 @@ CONTACT_NOTIFICATION_EMAIL = os.environ.get(
     "CONTACT_NOTIFICATION_EMAIL",
     "nalayak.store.info@gmail.com",
 ).strip()
+STORE_SUPPORT_NOTIFICATION_EMAIL = os.environ.get(
+    "STORE_SUPPORT_NOTIFICATION_EMAIL",
+    "nalayakstoresupport@gmail.com",
+).strip()
+FOUNDERS_NOTIFICATION_EMAIL = os.environ.get(
+    "FOUNDERS_NOTIFICATION_EMAIL",
+    "nalayakfounders@gmail.com",
+).strip()
 GOOGLE_PLACES_API_KEY = os.environ.get("GOOGLE_PLACES_API_KEY", "").strip()
 GOOGLE_PLACE_ID = os.environ.get("GOOGLE_PLACE_ID", "").strip()
 REVIEWS_CACHE_TTL_SECONDS = int(os.environ.get("REVIEWS_CACHE_TTL_SECONDS", "86400") or "86400")
@@ -4531,13 +4539,21 @@ def build_contact_notification_email(doc: dict) -> tuple[str, str, str | None]:
     return subject, html, reply_to
 
 
+def contact_recipient_for_topic(topic: str) -> str:
+    if topic == "orders":
+        return STORE_SUPPORT_NOTIFICATION_EMAIL or CONTACT_NOTIFICATION_EMAIL or BUSINESS_NOTIFICATION_EMAIL
+    if topic in {"custom", "general"}:
+        return FOUNDERS_NOTIFICATION_EMAIL or CONTACT_NOTIFICATION_EMAIL or BUSINESS_NOTIFICATION_EMAIL
+    return CONTACT_NOTIFICATION_EMAIL or BUSINESS_NOTIFICATION_EMAIL
+
+
 async def dispatch_contact_email_notification(doc_id, doc: dict) -> bool:
     """
     Dispatch email notification for a saved contact message to the studio desk.
     Updates the MongoDB document with delivery results.
     Never raises an exception, ensuring customer submission remains successful.
     """
-    recipient = CONTACT_NOTIFICATION_EMAIL or BUSINESS_NOTIFICATION_EMAIL
+    recipient = contact_recipient_for_topic(str(doc.get("topic") or ""))
     if not recipient:
         logger.warning("No notification recipient configured for contact %s", doc.get("ref"))
         return False
@@ -4689,7 +4705,7 @@ async def create_contact_message(input: ContactMessageInput):
         ref = f"NLC-{random.randint(1000, 9999)}"
 
     now = datetime.now(timezone.utc).isoformat()
-    recipient_email = CONTACT_NOTIFICATION_EMAIL or BUSINESS_NOTIFICATION_EMAIL
+    recipient_email = contact_recipient_for_topic(topic)
     doc = {
         "ref": ref,
         "name": name,
