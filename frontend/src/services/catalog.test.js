@@ -19,6 +19,8 @@ test('keeps the supplied In City gallery when live catalog returns its previous 
           products: [{
             id: 'p_top_03',
             slug: 'nalayak-in-city-crewneck',
+            price: 2499,
+            compareAt: 2999,
             images: ['/products/nalayak-in-city-sweatshirt-front.jpg'],
           }],
         }
@@ -32,5 +34,8 @@ test('keeps the supplied In City gallery when live catalog returns its previous 
 
   await refreshCatalog();
 
-  expect(getProductBySlug('nalayak-in-city-crewneck').images).toEqual(inCityGallery);
+  const inCity = getProductBySlug('nalayak-in-city-crewneck');
+  expect(inCity.images).toEqual(inCityGallery);
+  expect(inCity.price).toBe(2999);
+  expect(inCity.compareAt).toBeNull();
 });

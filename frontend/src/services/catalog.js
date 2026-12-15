@@ -163,9 +163,14 @@ const _subscribers = new Set();
 
 const launchCollections = fallbackCollections;
 const inCityProduct = fallbackProducts.find((product) => product.slug === 'nalayak-in-city-crewneck');
-const withStorefrontImageOverrides = (product) =>
-  product.slug === 'nalayak-in-city-crewneck' && inCityProduct?.images?.length
-    ? { ...product, images: inCityProduct.images }
+const withStorefrontOverrides = (product) =>
+  product.slug === 'nalayak-in-city-crewneck'
+    ? {
+        ...product,
+        price: 2999,
+        compareAt: null,
+        ...(inCityProduct?.images?.length ? { images: inCityProduct.images } : {}),
+      }
     : product;
 
 // Try to hydrate from localStorage if available
@@ -290,7 +295,7 @@ if (typeof window !== 'undefined') {
 export const getProducts = () =>
   _cachedProducts
     .filter((product) => isProductActive(product) && isLaunchProduct(product))
-    .map(withStorefrontImageOverrides)
+    .map(withStorefrontOverrides)
     .sort((a, b) => (launchProductOrder.get(a.slug) ?? Infinity) - (launchProductOrder.get(b.slug) ?? Infinity));
 
 export const getProductBySlug = (slug) => {
