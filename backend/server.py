@@ -12,7 +12,7 @@ import secrets
 import re
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, Literal
 
 import uuid
 from datetime import datetime, timezone, timedelta
@@ -1488,7 +1488,8 @@ def _transactional_email_content(
         subject = subject_by_event.get(event_type, f"Order update {order_id}")
         details = (
             f"<p>Order: {order_id}<br>Customer: {name} ({email})<br>"
-            f"Value: ₹{total:,}<br>Payment: "
+            f"Value: ₹{total:,}<br>Payment method: "
+            f"{_escape(str(order.get('payment_method') or 'Unknown'))}<br>Payment: "
             f"{_escape(str(order.get('payment_status') or 'PENDING'))}<br>"
             f"{'Attempt: ' + _escape(str(order.get('payment_attempt_status') or 'unknown')) + '<br>' if event_type == 'payment_failed' else ''}"
             f"{'Payment reference: ' + payment_reference + '<br>' if event_type == 'payment_succeeded' else ''}"
@@ -1510,9 +1511,21 @@ def _transactional_email_content(
     }
     subject = customer_subjects.get(event_type, f"Order update {order_id}")
     if event_type == "order_placed":
-        message = "We received your order. Payment status: " + _escape(
-            str(order.get("payment_status") or "PENDING")
-        ) + "."
+        if order.get("payment_method") == "Cash on Delivery (COD)":
+            if order.get("inventory_status") == "review_required":
+                message = (
+                    "We received your Cash on Delivery order and are confirming "
+                    "stock availability. We will contact you if anything needs attention."
+                )
+            else:
+                message = (
+                    "Your order is confirmed. Please pay "
+                    f"₹{total:,} in cash when it is delivered."
+                )
+        else:
+            message = "We received your order. Payment status: " + _escape(
+                str(order.get("payment_status") or "PENDING")
+            ) + "."
     elif event_type == "payment_succeeded":
         message = f"Your Cashfree payment was verified. Reference: {payment_reference}."
     elif event_type == "payment_failed":
@@ -2321,6 +2334,7 @@ async def update_custom_request_status(
 
 # â”€â”€ Orders (Cashfree checkout and payment receipts) â”€â”€
 class OrderInput(BaseModel):
+    payment_method: Literal["Cashfree", "Cash on Delivery (COD)"] = "Cashfree"
     email: str
     name: str = ""
     phone: str = ""
@@ -2352,6 +2366,7 @@ _CHECKOUT_FINGERPRINT_FIELDS = (
     "discount_amount",
     "shipping",
     "total",
+    "payment_method",
 )
 
 
@@ -2370,11 +2385,12 @@ def _checkout_fingerprint(order: Dict[str, Any]) -> str:
     ).hexdigest()
 
 
-async def _find_existing_cashfree_checkout(
+async def _find_existing_checkout(
     order_id: str,
     member_id: str,
     expected_fingerprint: str,
     tracking_token: str,
+    payment_method: str,
 ):
     async with _httpx.AsyncClient(timeout=30) as client_http:
         response = await client_http.get(
@@ -2385,7 +2401,7 @@ async def _find_existing_cashfree_checkout(
                     "shipping_address,shipping_city,shipping_state,shipping_pincode,"
                     "items,subtotal,discount_code,discount_amount,shipping,"
                     "tracking_token_hash,cashfree_payment_session_id,"
-                    "receipt_email_status"
+                    "receipt_email_status,payment_method,inventory_status"
                 ),
                 "order_id": f"eq.{order_id}",
                 "limit": "1",
@@ -2394,7 +2410,7 @@ async def _find_existing_cashfree_checkout(
         )
     if response.status_code >= 400:
         logger.error(
-            "Cashfree idempotency lookup failed with status %s",
+            "Checkout idempotency lookup failed with status %s",
             response.status_code,
         )
         raise HTTPException(status_code=502, detail="payment_order_lookup_failed")
@@ -2417,6 +2433,29 @@ async def _find_existing_cashfree_checkout(
 
     if existing_order.get("payment_status") == "PAID":
         raise HTTPException(status_code=409, detail="checkout_already_paid")
+    if existing_order.get("payment_method") != payment_method:
+        raise HTTPException(status_code=409, detail="checkout_attempt_mismatch")
+    if payment_method == "Cash on Delivery (COD)":
+        if (
+            existing_order.get("payment_status") != "PENDING"
+            or existing_order.get("status") != "placed"
+        ):
+            raise HTTPException(status_code=409, detail="checkout_attempt_not_reusable")
+        if existing_order.get("inventory_status") == "pending":
+            existing_order = await _finalize_cod_inventory(existing_order)
+        email_results = await _notify_order_event(existing_order, "order_placed")
+        return {
+            "orderId": order_id,
+            "trackingToken": tracking_token,
+            "emailed": email_results["customer"],
+            "paymentMethod": payment_method,
+            "paymentStatus": existing_order.get("payment_status"),
+            "inventoryStatus": existing_order.get("inventory_status"),
+            "subtotal": existing_order.get("subtotal"),
+            "discount": existing_order.get("discount_amount"),
+            "shipping": existing_order.get("shipping"),
+            "total": existing_order.get("total"),
+        }
     if (
         existing_order.get("payment_status") != "PENDING"
         or existing_order.get("status") != "pending_payment"
@@ -2433,6 +2472,7 @@ async def _find_existing_cashfree_checkout(
         "orderId": order_id,
         "trackingToken": tracking_token,
         "emailed": existing_order.get("receipt_email_status") == "sent",
+        "paymentMethod": payment_method,
         "paymentSessionId": payment_session_id,
         "paymentEnvironment": os.getenv(
             "CASHFREE_ENV", "production"
@@ -2747,65 +2787,79 @@ async def create_order(
         "discount_amount": auth_discount,
         "shipping": auth_shipping,
         "total": auth_total,
-        "status": "pending_payment",
+        "status": (
+            "placed"
+            if input.payment_method == "Cash on Delivery (COD)"
+            else "pending_payment"
+        ),
         "payment_status": "PENDING",
-        "payment_method": "Cashfree",
-        "shipping_status": "not_ready",
-        "inventory_status": "pending_payment",
+        "payment_method": input.payment_method,
+        "shipping_status": (
+            "inventory_pending"
+            if input.payment_method == "Cash on Delivery (COD)"
+            else "not_ready"
+        ),
+        "inventory_status": (
+            "pending"
+            if input.payment_method == "Cash on Delivery (COD)"
+            else "pending_payment"
+        ),
         "receipt_email_status": "pending",
         "created_at": now,
     }
     checkout_fingerprint = _checkout_fingerprint(doc)
 
     if checkout_attempt_uuid:
-        existing_result = await _find_existing_cashfree_checkout(
+        existing_result = await _find_existing_checkout(
             order_id,
             str(member_id),
             checkout_fingerprint,
             tracking_token,
+            input.payment_method,
         )
         if existing_result:
             return existing_result
 
     return_url_base = SITE_URL.rstrip("/") or "https://www.nalayak.store"
-    try:
-        cashfree_order = await cashfree_create_order(
-            order_id=order_id,
-            amount=auth_total,
-            customer={
-                "id": member_id,
-                "name": input.name.strip(),
-                "email": input.email.strip(),
-                "phone": customer_phone,
-            },
-            return_url=(
-                f"{return_url_base}/cart"
-                f"?cashfree_order_id={order_id}"
-            ),
-            idempotency_key=idempotency_key,
-            order_tags={"checkout_fingerprint": checkout_fingerprint},
-        )
-    except CashfreeError as error:
-        logger.error("Cashfree order creation failed for %s: %s", order_id, error)
-        raise HTTPException(status_code=502, detail="payment_initialization_failed")
-
-    payment_session_id = cashfree_order.get("payment_session_id")
-    if not payment_session_id:
-        logger.error("Cashfree response omitted payment session for %s", order_id)
-        raise HTTPException(status_code=502, detail="payment_initialization_failed")
-    if checkout_attempt_uuid:
-        order_tags = cashfree_order.get("order_tags")
-        if (
-            not isinstance(order_tags, dict)
-            or order_tags.get("checkout_fingerprint") != checkout_fingerprint
-        ):
-            logger.error("Cashfree order fingerprint mismatch for %s", order_id)
-            raise HTTPException(
-                status_code=502,
-                detail="payment_initialization_failed",
+    if input.payment_method == "Cashfree":
+        try:
+            cashfree_order = await cashfree_create_order(
+                order_id=order_id,
+                amount=auth_total,
+                customer={
+                    "id": member_id,
+                    "name": input.name.strip(),
+                    "email": input.email.strip(),
+                    "phone": customer_phone,
+                },
+                return_url=(
+                    f"{return_url_base}/cart"
+                    f"?cashfree_order_id={order_id}"
+                ),
+                idempotency_key=idempotency_key,
+                order_tags={"checkout_fingerprint": checkout_fingerprint},
             )
-    doc["cashfree_order_id"] = order_id
-    doc["cashfree_payment_session_id"] = payment_session_id
+        except CashfreeError as error:
+            logger.error("Cashfree order creation failed for %s: %s", order_id, error)
+            raise HTTPException(status_code=502, detail="payment_initialization_failed")
+
+        payment_session_id = cashfree_order.get("payment_session_id")
+        if not payment_session_id:
+            logger.error("Cashfree response omitted payment session for %s", order_id)
+            raise HTTPException(status_code=502, detail="payment_initialization_failed")
+        if checkout_attempt_uuid:
+            order_tags = cashfree_order.get("order_tags")
+            if (
+                not isinstance(order_tags, dict)
+                or order_tags.get("checkout_fingerprint") != checkout_fingerprint
+            ):
+                logger.error("Cashfree order fingerprint mismatch for %s", order_id)
+                raise HTTPException(
+                    status_code=502,
+                    detail="payment_initialization_failed",
+                )
+        doc["cashfree_order_id"] = order_id
+        doc["cashfree_payment_session_id"] = payment_session_id
 
     async with _httpx.AsyncClient(timeout=30) as client_http:
         resp = await client_http.post(
@@ -2815,11 +2869,12 @@ async def create_order(
         )
 
     if resp.status_code == 409 and checkout_attempt_uuid:
-        existing_result = await _find_existing_cashfree_checkout(
+        existing_result = await _find_existing_checkout(
             order_id,
             str(member_id),
             checkout_fingerprint,
             tracking_token,
+            input.payment_method,
         )
         if existing_result:
             return existing_result
@@ -2843,20 +2898,32 @@ async def create_order(
             detail="Failed to create order",
         )
 
+    if input.payment_method == "Cash on Delivery (COD)":
+        doc = await _finalize_cod_inventory(doc)
+        if doc.get("inventory_status") == "review_required":
+            logger.error("COD order inventory requires review: %s", order_id)
+
     email_results = await _notify_order_event(doc, "order_placed")
     emailed = email_results["customer"]
 
-    return {
+    result = {
         "orderId": order_id,
         "trackingToken": tracking_token,
         "emailed": emailed,
-        "paymentSessionId": payment_session_id,
-        "paymentEnvironment": os.getenv("CASHFREE_ENV", "production").strip().lower(),
+        "paymentMethod": input.payment_method,
+        "paymentStatus": doc.get("payment_status"),
+        "inventoryStatus": doc.get("inventory_status"),
         "subtotal": auth_subtotal,
         "discount": auth_discount,
         "shipping": auth_shipping,
         "total": auth_total,
     }
+    if input.payment_method == "Cashfree":
+        result.update({
+            "paymentSessionId": payment_session_id,
+            "paymentEnvironment": os.getenv("CASHFREE_ENV", "production").strip().lower(),
+        })
+    return result
 
 
 async def _sync_cashfree_order(order_id: str, user_id: Optional[str] = None):
@@ -3088,6 +3155,72 @@ async def _finalize_paid_inventory(order: Dict[str, Any]):
         )
     if saved.status_code >= 400:
         logger.error("Inventory reservation status update failed for %s", order_id)
+        raise HTTPException(status_code=502, detail="inventory_reservation_failed")
+    rows = saved.json() or []
+    return rows[0] if rows else order
+
+
+async def _finalize_cod_inventory(order: Dict[str, Any]):
+    if order.get("inventory_status") == "reserved":
+        return order
+    order_id = str(order.get("order_id") or "")
+    headers = {
+        **supabase_rest_headers(),
+        "Prefer": "return=representation",
+    }
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        claim = await client_http.patch(
+            f"{supabase_rest_url()}/orders",
+            params={
+                "order_id": f"eq.{order_id}",
+                "payment_status": "eq.PENDING",
+                "payment_method": "eq.Cash on Delivery (COD)",
+                "inventory_status": "eq.pending",
+            },
+            headers=headers,
+            json={"inventory_status": "reserving", "shipping_status": "inventory_pending"},
+        )
+    if claim.status_code >= 400:
+        logger.error("COD inventory reservation claim failed for %s", order_id)
+        raise HTTPException(status_code=502, detail="inventory_reservation_failed")
+    if not (claim.json() or []):
+        return order
+
+    try:
+        from catalog_db import catalog_store
+        adjusted = catalog_store.decrement_inventory_for_order(order.get("items") or [])
+        if len(adjusted) != len(order.get("items") or []):
+            raise RuntimeError("One or more order products were not found in the catalog.")
+        if any(item.get("inventory_shortage") for item in adjusted):
+            logger.error("COD order inventory shortage requires review: %s", order_id)
+            inventory_status = "review_required"
+            shipping_status = "inventory_review"
+        else:
+            inventory_status = "reserved"
+            shipping_status = "ready"
+    except Exception:
+        logger.exception("COD order inventory reservation needs reconciliation: %s", order_id)
+        inventory_status = "review_required"
+        shipping_status = "inventory_review"
+
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        saved = await client_http.patch(
+            f"{supabase_rest_url()}/orders",
+            params={
+                "order_id": f"eq.{order_id}",
+                "payment_status": "eq.PENDING",
+                "payment_method": "eq.Cash on Delivery (COD)",
+                "inventory_status": "eq.reserving",
+                "shipping_status": "eq.inventory_pending",
+            },
+            headers=headers,
+            json={
+                "inventory_status": inventory_status,
+                "shipping_status": shipping_status,
+            },
+        )
+    if saved.status_code >= 400:
+        logger.error("COD inventory reservation status update failed for %s", order_id)
         raise HTTPException(status_code=502, detail="inventory_reservation_failed")
     rows = saved.json() or []
     return rows[0] if rows else order

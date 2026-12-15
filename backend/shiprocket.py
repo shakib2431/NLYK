@@ -268,7 +268,11 @@ async def create_order(order: Dict[str, Any]) -> Dict[str, Any]:
         "billing_phone": _phone_number(order["phone"]),
         "shipping_is_billing": True,
         "order_items": items,
-        "payment_method": "Prepaid",
+        "payment_method": (
+            "COD"
+            if order.get("payment_method") == "Cash on Delivery (COD)"
+            else "Prepaid"
+        ),
         "shipping_charges": shipping,
         "total_discount": discount,
         "sub_total": subtotal,

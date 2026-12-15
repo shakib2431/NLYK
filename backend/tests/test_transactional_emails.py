@@ -35,6 +35,31 @@ def test_order_placed_email_is_not_a_payment_confirmation():
     assert "₹2,499" in html
 
 
+def test_cod_order_email_explains_cash_payment_on_delivery():
+    subject, html = server._transactional_email_content(
+        {
+            "order_id": "NLO-COD-1234",
+            "name": "Test Buyer",
+            "email": "buyer@example.com",
+            "payment_method": "Cash on Delivery (COD)",
+            "payment_status": "PENDING",
+            "items": [{"name": "Test Hoodie", "size": "M", "qty": 1, "price": 1200}],
+            "total": 1299,
+            "shipping_address": "12 Main Street",
+            "shipping_city": "Kolkata",
+            "shipping_state": "West Bengal",
+            "shipping_pincode": "700016",
+        },
+        "order_placed",
+        "customer",
+    )
+
+    assert subject == "Order NLO-COD-1234 received"
+    assert "order is confirmed" in html.lower()
+    assert "₹1,299 in cash when it is delivered" in html
+    assert "payment confirmed" not in html.lower()
+
+
 def test_duplicate_order_email_event_sends_only_once(monkeypatch):
     async def run():
         claimed_keys = set()

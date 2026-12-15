@@ -242,6 +242,92 @@ def test_server_authoritative_price_tamper_rejection():
     asyncio.run(run())
 
 
+def test_cod_checkout_persists_order_and_reserves_inventory_without_cashfree():
+    async def run():
+        fake_client = AsyncMock()
+        session_resp = MagicMock()
+        session_resp.status_code = 200
+        session_resp.json.return_value = [{
+            "member_id": "test-member-uuid",
+            "expires_at": "2030-01-01T00:00:00Z",
+        }]
+        existing_resp = MagicMock()
+        existing_resp.status_code = 200
+        existing_resp.json.return_value = []
+        insert_resp = MagicMock()
+        insert_resp.status_code = 201
+        insert_resp.json.return_value = [{"order_id": "NLO-COD-TEST"}]
+        claim_resp = MagicMock()
+        claim_resp.status_code = 200
+        claim_resp.json.return_value = [{"inventory_status": "reserving"}]
+        save_inventory_resp = MagicMock()
+        save_inventory_resp.status_code = 200
+        save_inventory_resp.json.return_value = [{
+            "order_id": "NLO-COD-TEST",
+            "payment_method": "Cash on Delivery (COD)",
+            "payment_status": "PENDING",
+            "status": "placed",
+            "inventory_status": "reserved",
+            "shipping_status": "ready",
+        }]
+        fake_client.get.side_effect = [session_resp, existing_resp]
+        fake_client.post.return_value = insert_resp
+        fake_client.patch.side_effect = [claim_resp, save_inventory_resp]
+        notify = AsyncMock(return_value={"customer": True, "business": True})
+        checkout_input = server.OrderInput(
+            payment_method="Cash on Delivery (COD)",
+            email="test@example.com",
+            name="Test Customer",
+            phone="9876543210",
+            shipping_address="123 Street",
+            shipping_city="Kolkata",
+            shipping_state="West Bengal",
+            shipping_pincode="700016",
+            items=[{
+                "slug": "nalayak-test-product",
+                "size": "M",
+                "color": "Black",
+                "qty": 1,
+                "price": 1,
+            }],
+            checkout_attempt_id="12345678-1234-4234-8234-123456789012",
+            tracking_token="a" * 64,
+        )
+
+        with (
+            patch.object(server, "supabase_rest_headers", return_value={}),
+            patch.object(server, "supabase_rest_url", return_value="https://example.invalid"),
+            patch.object(catalog_store, "get_product", return_value={
+                "price": 500,
+                "name": "NALAYAK TEST PRODUCT",
+            }),
+            patch.object(catalog_store, "decrement_inventory_for_order", return_value=[
+                {"inventory_shortage": False},
+            ]) as reserve_inventory,
+            patch.object(server, "cashfree_create_order", new=AsyncMock()) as create_payment,
+            patch.object(server, "_notify_order_event", new=notify),
+            patch.object(server._httpx, "AsyncClient") as client_class,
+        ):
+            client_class.return_value.__aenter__.return_value = fake_client
+            result = await server.create_order(
+                checkout_input,
+                nalayak_session="valid_test_session",
+            )
+
+        inserted_order = fake_client.post.call_args.kwargs["json"]
+        assert inserted_order["payment_method"] == "Cash on Delivery (COD)"
+        assert inserted_order["payment_status"] == "PENDING"
+        assert inserted_order["status"] == "placed"
+        assert result["paymentMethod"] == "Cash on Delivery (COD)"
+        assert result["inventoryStatus"] == "reserved"
+        assert "paymentSessionId" not in result
+        create_payment.assert_not_awaited()
+        reserve_inventory.assert_called_once_with(inserted_order["items"])
+        notify.assert_awaited_once()
+
+    asyncio.run(run())
+
+
 def test_checkout_rejects_products_missing_from_authoritative_catalog():
     async def run():
         fake_client = AsyncMock()

@@ -45,6 +45,7 @@ def _pending_order():
         "total": 599,
         "payment_status": "PENDING",
         "status": "pending_payment",
+        "payment_method": "Cashfree",
         "email": "member@example.com",
         "name": "Test Member",
         "items": [],
@@ -344,6 +345,7 @@ def test_checkout_retry_reuses_matching_unpaid_supabase_order(monkeypatch):
             "total": 599,
             "payment_status": "PENDING",
             "status": "pending_payment",
+            "payment_method": "Cashfree",
             "email": "member@example.com",
             "name": "Test Member",
             "phone": "+919876543210",
@@ -390,23 +392,94 @@ def test_checkout_retry_reuses_matching_unpaid_supabase_order(monkeypatch):
             lambda **kwargs: ExistingOrderClient(),
         )
 
-        result = await server._find_existing_cashfree_checkout(
+        result = await server._find_existing_checkout(
             "NLO-TEST",
             "member-7",
             server._checkout_fingerprint(existing_order),
             tracking_token,
+            "Cashfree",
         )
 
         assert result["orderId"] == "NLO-TEST"
         assert result["paymentSessionId"] == "existing-payment-session"
         assert result["trackingToken"] == tracking_token
         with pytest.raises(HTTPException) as exc:
-            await server._find_existing_cashfree_checkout(
+            await server._find_existing_checkout(
                 "NLO-TEST",
                 "member-7",
                 "f" * 64,
                 tracking_token,
+                "Cashfree",
             )
         assert exc.value.status_code == 409
+
+    asyncio.run(run())
+
+
+def test_cod_checkout_retry_reuses_the_existing_order(monkeypatch):
+    async def run():
+        tracking_token = "b" * 64
+        existing_order = {
+            "order_id": "NLO-COD-TEST",
+            "user_id": "member-7",
+            "total": 599,
+            "payment_status": "PENDING",
+            "status": "placed",
+            "payment_method": "Cash on Delivery (COD)",
+            "email": "member@example.com",
+            "name": "Test Member",
+            "phone": "+919876543210",
+            "shipping_address": "123 Street",
+            "shipping_city": "Kolkata",
+            "shipping_state": "West Bengal",
+            "shipping_pincode": "700016",
+            "items": [{"slug": "test-item", "qty": 1, "price": 500, "line_total": 500}],
+            "subtotal": 500,
+            "discount_code": None,
+            "discount_amount": 0,
+            "shipping": 99,
+            "tracking_token_hash": hashlib.sha256(
+                tracking_token.encode("utf-8")
+            ).hexdigest(),
+            "inventory_status": "reserved",
+        }
+
+        class ExistingOrderClient:
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *args):
+                return False
+
+            async def get(self, *args, **kwargs):
+                return SupabaseResponse([existing_order])
+
+        notify = AsyncMock(return_value={"customer": True, "business": True})
+        monkeypatch.setattr(server, "supabase_rest_headers", lambda: {})
+        monkeypatch.setattr(
+            server,
+            "supabase_rest_url",
+            lambda: "https://supabase.example.invalid/rest/v1",
+        )
+        monkeypatch.setattr(
+            server._httpx,
+            "AsyncClient",
+            lambda **kwargs: ExistingOrderClient(),
+        )
+        monkeypatch.setattr(server, "_notify_order_event", notify)
+
+        result = await server._find_existing_checkout(
+            "NLO-COD-TEST",
+            "member-7",
+            server._checkout_fingerprint(existing_order),
+            tracking_token,
+            "Cash on Delivery (COD)",
+        )
+
+        assert result["orderId"] == "NLO-COD-TEST"
+        assert result["inventoryStatus"] == "reserved"
+        assert result["paymentMethod"] == "Cash on Delivery (COD)"
+        assert "paymentSessionId" not in result
+        notify.assert_awaited_once_with(existing_order, "order_placed")
 
     asyncio.run(run())

@@ -11,6 +11,25 @@ import server
 import shiprocket
 
 
+def test_cod_shiprocket_fulfillment_requires_reserved_inventory():
+    pending_cod_order = {
+        "payment_method": "Cash on Delivery (COD)",
+        "payment_status": "PENDING",
+        "inventory_status": "reserved",
+    }
+
+    assert admin_catalog_routes._shiprocket_payment_eligible(pending_cod_order)
+    assert admin_catalog_routes._shiprocket_payment_filters(pending_cod_order) == {
+        "payment_method": "eq.Cash on Delivery (COD)",
+        "payment_status": "in.(PENDING,PAID)",
+        "inventory_status": "eq.reserved",
+    }
+    assert not admin_catalog_routes._shiprocket_payment_eligible({
+        **pending_cod_order,
+        "inventory_status": "review_required",
+    })
+
+
 def test_shiprocket_configuration_requires_real_parcel_values(monkeypatch):
     monkeypatch.setenv("SHIPROCKET_EMAIL", "api@example.com")
     monkeypatch.setenv("SHIPROCKET_PASSWORD", "configured-only-in-test")
@@ -21,7 +40,15 @@ def test_shiprocket_configuration_requires_real_parcel_values(monkeypatch):
         shiprocket.shipment_configuration()
 
 
-def test_shiprocket_order_payload_uses_paid_order_totals_and_package_weight(monkeypatch):
+@pytest.mark.parametrize(
+    "payment_method,shiprocket_payment_method",
+    [(None, "Prepaid"), ("Cash on Delivery (COD)", "COD")],
+)
+def test_shiprocket_order_payload_uses_order_payment_method(
+    monkeypatch,
+    payment_method,
+    shiprocket_payment_method,
+):
     async def run():
         monkeypatch.setenv("SHIPROCKET_EMAIL", "api@example.com")
         monkeypatch.setenv("SHIPROCKET_PASSWORD", "configured-only-in-test")
@@ -47,6 +74,7 @@ def test_shiprocket_order_payload_uses_paid_order_totals_and_package_weight(monk
                 "shipping_pincode": "700016",
                 "email": "buyer@example.com",
                 "phone": "+919876543210",
+                "payment_method": payment_method,
                 "items": [
                     {"name": "Tee", "slug": "tee", "size": "M", "color": "Black", "qty": 2, "price": 999},
                 ],
@@ -60,7 +88,7 @@ def test_shiprocket_order_payload_uses_paid_order_totals_and_package_weight(monk
         assert captured["method"] == "POST"
         assert captured["path"] == "/orders/create/adhoc"
         payload = captured["payload"]
-        assert payload["payment_method"] == "Prepaid"
+        assert payload["payment_method"] == shiprocket_payment_method
         assert payload["sub_total"] == 1798
         assert payload["total_discount"] == 200
         assert payload["shipping_charges"] == 199
@@ -216,6 +244,7 @@ def test_shiprocket_tracking_refresh_saves_public_progress_and_sanitized_activit
     async def run():
         order = {
             "order_id": "NLO-5555",
+            "payment_method": "Cashfree",
             "payment_status": "PAID",
             "shiprocket_awb": "AWB123",
             "shipping_status": "pickup_scheduled",
@@ -499,6 +528,7 @@ def test_shiprocket_tracking_webhook_updates_shipping_only():
             "status_code": 200,
             "json": lambda self: [{
                 "order_id": "NLO-5555",
+                "payment_method": "Cashfree",
                 "payment_status": "PAID",
                 "shiprocket_shipment_id": 41,
             }],

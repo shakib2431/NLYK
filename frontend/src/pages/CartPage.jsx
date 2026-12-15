@@ -31,6 +31,7 @@ const [checkoutAddress, setCheckoutAddress] = useState('');
 const [checkoutCity, setCheckoutCity] = useState('');
 const [checkoutState, setCheckoutState] = useState('');
 const [checkoutPincode, setCheckoutPincode] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState('Cashfree');
   const [couponInput, setCouponInput] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const paymentReturnHandled = useRef(false);
@@ -79,12 +80,12 @@ const [checkoutPincode, setCheckoutPincode] = useState('');
           });
           clearCart();
           sessionStorage.removeItem(`cashfree_order_${orderId}`);
-          sessionStorage.removeItem('nalayak_cashfree_checkout_attempt');
+          sessionStorage.removeItem('nalayak_checkout_attempt');
           checkoutAttemptRef.current = null;
         } else {
           if (['FAILED', 'CANCELLED', 'USER_DROPPED'].includes(payment.payment_status)) {
             toast.error('Payment failed or was cancelled. No order was placed; you can try again.');
-            sessionStorage.removeItem('nalayak_cashfree_checkout_attempt');
+            sessionStorage.removeItem('nalayak_checkout_attempt');
             checkoutAttemptRef.current = null;
           } else if (
             payment.payment_status === 'PENDING' &&
@@ -171,8 +172,11 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
   setPlacing(true);
 
   try {
-    await loadCashfreeSdk();
+    if (paymentMethod === 'Cashfree') {
+      await loadCashfreeSdk();
+    }
     const checkoutPayload = {
+      payment_method: paymentMethod,
       email: checkoutEmail.trim(),
       name: checkoutName.trim(),
       phone: checkoutPhone.trim(),
@@ -198,7 +202,7 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
     if (!checkoutAttempt) {
       try {
         checkoutAttempt = JSON.parse(
-          sessionStorage.getItem('nalayak_cashfree_checkout_attempt') || 'null'
+          sessionStorage.getItem('nalayak_checkout_attempt') || 'null'
         );
       } catch {
         checkoutAttempt = null;
@@ -212,7 +216,7 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
     }
     checkoutAttemptRef.current = checkoutAttempt;
     sessionStorage.setItem(
-      'nalayak_cashfree_checkout_attempt',
+      'nalayak_checkout_attempt',
       JSON.stringify(checkoutAttempt)
     );
 
@@ -243,6 +247,33 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
 
     setCheckoutAuthRequired(false);
     const data = await res.json();
+    if (paymentMethod === 'Cash on Delivery (COD)') {
+      setOrder({
+        id: data.orderId,
+        trackingToken: data.trackingToken,
+        emailed: data.emailed,
+        total: data.total || finalTotal,
+        paymentMethod,
+        inventoryStatus: data.inventoryStatus,
+      });
+      trackEvent('purchase', {
+        transaction_id: data.orderId,
+        currency: 'INR',
+        value: data.total || finalTotal,
+        items: cart.map((item) => ({
+          item_id: item.id || item.slug,
+          item_name: item.name,
+          item_variant: [item.size, item.color].filter(Boolean).join(' / '),
+          price: item.price,
+          quantity: item.qty,
+        })),
+      });
+      clearCart();
+      sessionStorage.removeItem('nalayak_checkout_attempt');
+      checkoutAttemptRef.current = null;
+      setCheckoutOpen(false);
+      return;
+    }
     if (!window.Cashfree || !data.paymentSessionId) {
       throw new Error('cashfree_sdk_unavailable');
     }
@@ -268,7 +299,7 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
     });
     setCheckoutOpen(false);
   } catch (error) {
-    console.error('Cashfree checkout failed:', error);
+    console.error(`${paymentMethod} checkout failed:`, error);
     if (error?.message === 'checkout_requires_sign_in') {
       toast.error(
         'Sign in before placing your order.',
@@ -276,7 +307,9 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
       );
     } else {
       toast.error(
-        error?.message?.includes('Cashfree SDK')
+        paymentMethod === 'Cash on Delivery (COD)'
+          ? 'Could not place your COD order. Please try again.'
+          : error?.message?.includes('Cashfree SDK')
           ? 'Cashfree checkout is unavailable right now. Please try again shortly.'
           : 'Payment could not be started. Please try again.'
       );
@@ -294,9 +327,13 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
           GOOD CHOICE.
         </h1>
         <p className="mt-6 text-smoke text-sm md:text-base max-w-md mx-auto">
-          {order.emailed
-            ? 'Payment confirmed and receipt sent to your email. We are preparing your order.'
-            : 'Payment confirmed. We are preparing your order.'}
+          {order.paymentMethod === 'Cash on Delivery (COD)'
+            ? order.inventoryStatus === 'review_required'
+              ? `We received your Cash on Delivery order and are confirming stock availability.${order.emailed ? ' Details sent to your email.' : ''}`
+              : `Order confirmed with Cash on Delivery. Please pay ₹${order.total.toLocaleString('en-IN')} when it arrives.${order.emailed ? ' Confirmation sent to your email.' : ''}`
+            : order.emailed
+              ? 'Payment confirmed and receipt sent to your email. We are preparing your order.'
+              : 'Payment confirmed. We are preparing your order.'}
         </p>
         <p className="mt-2 text-sm font-semibold">Total — ₹{order.total.toLocaleString('en-IN')}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
@@ -536,6 +573,38 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
                 >
                   Need help? Message us on WhatsApp
                 </a>
+
+                <fieldset className="mt-5 border-t border-line pt-4">
+                  <legend className="text-xs font-semibold tracking-wide">Payment method</legend>
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                    <label className="flex min-h-12 cursor-pointer items-center gap-3 border border-line bg-paper px-3 py-2 text-sm">
+                      <input
+                        type="radio"
+                        name="checkout-payment-method"
+                        value="Cashfree"
+                        checked={paymentMethod === 'Cashfree'}
+                        onChange={() => setPaymentMethod('Cashfree')}
+                      />
+                      <span>
+                        <span className="block font-semibold">Pay online</span>
+                        <span className="text-xs text-smoke">Secure payment by Cashfree</span>
+                      </span>
+                    </label>
+                    <label className="flex min-h-12 cursor-pointer items-center gap-3 border border-line bg-paper px-3 py-2 text-sm">
+                      <input
+                        type="radio"
+                        name="checkout-payment-method"
+                        value="Cash on Delivery (COD)"
+                        checked={paymentMethod === 'Cash on Delivery (COD)'}
+                        onChange={() => setPaymentMethod('Cash on Delivery (COD)')}
+                      />
+                      <span>
+                        <span className="block font-semibold">Cash on Delivery</span>
+                        <span className="text-xs text-smoke">Pay in cash when your order arrives</span>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
               </section>
             )}
             {checkoutAuthRequired && (
@@ -567,13 +636,17 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
               className="mt-6 flex min-h-12 w-full items-center justify-center bg-ink px-4 py-4 text-[12px] tracking-[0.2em] font-semibold text-paper hover:bg-ink/85 transition-colors duration-300 disabled:opacity-50"
             >
               {placing
-                ? 'CONNECTING TO CASHFREE'
+                ? paymentMethod === 'Cash on Delivery (COD)' ? 'PLACING YOUR ORDER' : 'CONNECTING TO CASHFREE'
                 : checkoutOpen
-                  ? `CONTINUE TO CASHFREE · ${formatINR(finalTotal)}`
+                  ? paymentMethod === 'Cash on Delivery (COD)'
+                    ? `PLACE COD ORDER · ${formatINR(finalTotal)}`
+                    : `CONTINUE TO CASHFREE · ${formatINR(finalTotal)}`
                   : 'ENTER SHIPPING DETAILS'}
             </button>
             <p className="mt-3 text-xs text-smoke text-center tracking-wide">
-              Secure payments powered by Cashfree.
+              {paymentMethod === 'Cash on Delivery (COD)'
+                ? 'Pay cash to the courier when your order is delivered.'
+                : 'Secure payments powered by Cashfree.'}
             </p>
             <Link to="/new-arrivals" data-testid="summary-continue-btn" className="block mt-4 text-center text-[11px] tracking-[0.25em] text-smoke hover:text-ink transition-colors">
               CONTINUE SHOPPING

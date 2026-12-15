@@ -72,6 +72,17 @@ async function adminFetch(path, key, options = {}) {
   return res.json();
 }
 
+function canCreateShiprocketShipment(order) {
+  if (order?.payment_method === 'Cashfree') {
+    return order.payment_status === 'PAID';
+  }
+  return (
+    order?.payment_method === 'Cash on Delivery (COD)' &&
+    ['PENDING', 'PAID'].includes(order.payment_status) &&
+    order.inventory_status === 'reserved'
+  );
+}
+
 function AdminIrlImage({ item, adminKey }) {
   const [src, setSrc] = useState('');
   const [failed, setFailed] = useState(false);
@@ -216,6 +227,7 @@ export default function Admin() {
   const [editingCollection, setEditingCollection] = useState(null);
   const [editingDiscount, setEditingDiscount] = useState(null);
   const [selectedOrder, setSelectedOrder] = useState(null);
+  const selectedOrderCanShiprocket = canCreateShiprocketShipment(selectedOrder);
   const [shiprocketCouriers, setShiprocketCouriers] = useState([]);
   const [shiprocketCourierId, setShiprocketCourierId] = useState('');
   const [testingShiprocketConnection, setTestingShiprocketConnection] = useState(false);
@@ -3159,13 +3171,17 @@ export default function Admin() {
                     Shiprocket error: {selectedOrder.shiprocket_error}
                   </p>
                 )}
-                {selectedOrder.payment_status !== 'PAID' && (
-                  <p className="text-xs text-amber-400">Shipment actions unlock only after Cashfree payment is verified.</p>
+                {!selectedOrderCanShiprocket && (
+                  <p className="text-xs text-amber-400">
+                    {selectedOrder.payment_method === 'Cash on Delivery (COD)'
+                      ? 'Shipment actions unlock after COD order inventory is reserved.'
+                      : 'Shipment actions unlock only after Cashfree payment is verified.'}
+                  </p>
                 )}
-                {selectedOrder.payment_status === 'PAID' && !selectedOrder.shiprocket_shipment_id && (
+                {selectedOrderCanShiprocket && !selectedOrder.shiprocket_shipment_id && (
                   selectedOrder.shipping_status === 'inventory_review' ? (
                     <p className="text-xs text-amber-300 border border-amber-800 bg-amber-950/30 p-3" role="status">
-                      Inventory could not be confirmed for this paid order. Shipment creation is blocked; reconcile stock and arrange a customer resolution before fulfillment.
+                      Inventory could not be confirmed for this order. Shipment creation is blocked; reconcile stock and arrange a customer resolution before fulfillment.
                     </p>
                   ) : ['creation_uncertain', 'creating'].includes(selectedOrder.shipping_status) ? (
                     <button

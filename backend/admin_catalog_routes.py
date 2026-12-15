@@ -736,6 +736,32 @@ async def _patch_live_order(order_id: str, values: Dict[str, Any], filters=None)
     return rows[0]
 
 
+def _shiprocket_payment_eligible(order: Dict[str, Any]) -> bool:
+    payment_method = order.get("payment_method")
+    payment_status = order.get("payment_status")
+    if payment_method == "Cashfree":
+        return payment_status == "PAID"
+    if payment_method == "Cash on Delivery (COD)":
+        return (
+            payment_status in {"PENDING", "PAID"}
+            and order.get("inventory_status") == "reserved"
+        )
+    return False
+
+
+def _shiprocket_payment_filters(order: Dict[str, Any]) -> Dict[str, str]:
+    if order.get("payment_method") == "Cash on Delivery (COD)":
+        return {
+            "payment_method": "eq.Cash on Delivery (COD)",
+            "payment_status": "in.(PENDING,PAID)",
+            "inventory_status": "eq.reserved",
+        }
+    return {
+        "payment_method": "eq.Cashfree",
+        "payment_status": "eq.PAID",
+    }
+
+
 @router.post("/admin/orders/{order_id}/shiprocket/create")
 async def create_shiprocket_shipment(
     order_id: str,
@@ -745,8 +771,8 @@ async def create_shiprocket_shipment(
     from shiprocket import ShiprocketError, create_order
 
     order = await _live_order(order_id)
-    if order.get("payment_status") != "PAID" or order.get("payment_method") != "Cashfree":
-        raise HTTPException(status_code=409, detail="verified_cashfree_payment_required")
+    if not _shiprocket_payment_eligible(order):
+        raise HTTPException(status_code=409, detail="fulfillment_payment_requirements_not_met")
     if not all(
         str(order.get(field) or "").strip()
         for field in (
@@ -759,16 +785,17 @@ async def create_shiprocket_shipment(
         )
     ):
         raise HTTPException(status_code=409, detail="complete_shipping_address_required")
-    try:
-        provider_order = await get_order(str(order.get("cashfree_order_id") or order_id))
-    except CashfreeError as error:
-        logger.error("Cashfree re-verification failed for %s: %s", order_id, error)
-        raise HTTPException(status_code=502, detail="payment_reverification_failed")
-    if (
-        provider_order.get("order_id") != str(order.get("cashfree_order_id") or order_id)
-        or not order_is_paid(provider_order, int(order.get("total") or 0))
-    ):
-        raise HTTPException(status_code=409, detail="cashfree_payment_not_confirmed")
+    if order.get("payment_method") == "Cashfree":
+        try:
+            provider_order = await get_order(str(order.get("cashfree_order_id") or order_id))
+        except CashfreeError as error:
+            logger.error("Cashfree re-verification failed for %s: %s", order_id, error)
+            raise HTTPException(status_code=502, detail="payment_reverification_failed")
+        if (
+            provider_order.get("order_id") != str(order.get("cashfree_order_id") or order_id)
+            or not order_is_paid(provider_order, int(order.get("total") or 0))
+        ):
+            raise HTTPException(status_code=409, detail="cashfree_payment_not_confirmed")
 
     claimed = await _patch_live_order(
         order_id,
@@ -779,9 +806,9 @@ async def create_shiprocket_shipment(
         },
         {
             "shipping_status": "in.(ready,shipment_failed)",
-            "payment_status": "eq.PAID",
             "shiprocket_order_id": "is.null",
             "shiprocket_shipment_id": "is.null",
+            **_shiprocket_payment_filters(order),
         },
     )
     if not claimed:
@@ -825,8 +852,7 @@ async def reconcile_shiprocket_order(
 
     order = await _live_order(order_id)
     if (
-        order.get("payment_status") != "PAID"
-        or order.get("payment_method") != "Cashfree"
+        not _shiprocket_payment_eligible(order)
         or order.get("shipping_status") not in {"creation_uncertain", "creating"}
         or order.get("shiprocket_order_id")
         or order.get("shiprocket_shipment_id")
@@ -885,9 +911,9 @@ async def reconcile_shiprocket_order(
         update,
         {
             "shipping_status": f"eq.{order['shipping_status']}",
-            "payment_status": "eq.PAID",
             "shiprocket_order_id": "is.null",
             "shiprocket_shipment_id": "is.null",
+            **_shiprocket_payment_filters(order),
         },
     )
     if not saved:
@@ -930,11 +956,11 @@ async def get_shiprocket_couriers(
 
     order = await _live_order(order_id)
     if (
-        order.get("payment_status") != "PAID"
+        not _shiprocket_payment_eligible(order)
         or not order.get("shiprocket_shipment_id")
         or not order.get("shiprocket_order_id")
     ):
-        raise HTTPException(status_code=409, detail="paid_shipment_required")
+        raise HTTPException(status_code=409, detail="eligible_shipment_required")
     try:
         _, _, _, package = shipment_configuration()
         weight = package["item_weight"] * sum(
@@ -973,11 +999,11 @@ async def assign_shiprocket_awb(
 
     order = await _live_order(order_id)
     if (
-        order.get("payment_status") != "PAID"
+        not _shiprocket_payment_eligible(order)
         or not order.get("shiprocket_shipment_id")
         or not order.get("shiprocket_order_id")
     ):
-        raise HTTPException(status_code=409, detail="paid_shipment_required")
+        raise HTTPException(status_code=409, detail="eligible_shipment_required")
     if order.get("shiprocket_awb"):
         raise HTTPException(status_code=409, detail="awb_already_assigned")
     import os
@@ -1082,7 +1108,7 @@ async def create_shiprocket_label(
     from shiprocket import ShiprocketError, generate_label
 
     order = await _live_order(order_id)
-    if order.get("payment_status") != "PAID" or not order.get("shiprocket_awb"):
+    if not _shiprocket_payment_eligible(order) or not order.get("shiprocket_awb"):
         raise HTTPException(status_code=409, detail="assigned_awb_required")
     if order.get("shiprocket_label_url"):
         return {"label_url": order["shiprocket_label_url"]}
@@ -1128,7 +1154,7 @@ async def schedule_shiprocket_pickup(
     from shiprocket import ShiprocketError, schedule_pickup
 
     order = await _live_order(order_id)
-    if order.get("payment_status") != "PAID" or not order.get("shiprocket_awb"):
+    if not _shiprocket_payment_eligible(order) or not order.get("shiprocket_awb"):
         raise HTTPException(status_code=409, detail="assigned_awb_required")
     claimed = await _patch_live_order(
         order_id,
@@ -1175,7 +1201,7 @@ async def cancel_shiprocket_shipment(
 
     order = await _live_order(order_id)
     if (
-        order.get("payment_status") != "PAID"
+        not _shiprocket_payment_eligible(order)
         or not order.get("shiprocket_order_id")
         or order.get("shiprocket_awb")
     ):
@@ -1282,7 +1308,7 @@ async def refresh_shiprocket_tracking(
     from shiprocket import ShiprocketError, track_awb
 
     order = await _live_order(order_id)
-    if order.get("payment_status") != "PAID" or not order.get("shiprocket_awb"):
+    if not _shiprocket_payment_eligible(order) or not order.get("shiprocket_awb"):
         raise HTTPException(status_code=409, detail="assigned_awb_required")
     try:
         response = await track_awb(str(order["shiprocket_awb"]))
@@ -1415,10 +1441,10 @@ async def shiprocket_tracking_webhook(
         raise HTTPException(status_code=404, detail="webhook_order_not_found")
     matched_order = await _live_order(matches[0]["order_id"])
     if (
-        matched_order.get("payment_status") != "PAID"
+        not _shiprocket_payment_eligible(matched_order)
         or not matched_order.get("shiprocket_shipment_id")
     ):
-        raise HTTPException(status_code=409, detail="paid_shiprocket_shipment_required")
+        raise HTTPException(status_code=409, detail="eligible_shiprocket_shipment_required")
     if (
         awb
         and matched_order.get("shiprocket_awb")
