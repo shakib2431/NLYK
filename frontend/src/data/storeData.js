@@ -152,7 +152,12 @@ export const products = [
     price: 2499, compareAt: 2999, category: 'hoodies', gender: 'unisex',
     metaDescription: 'The NALAYAK In City Crewneck pairs 450 GSM cobalt fleece with neon skyline artwork. Contemporary Indian streetwear, ₹2,499.',
     desc: 'A city uniform without the uniform rules. The In City Crewneck pairs a relaxed shape with 450 GSM fleece in bold cobalt blue. NALAYAK IN CITY typography sits across the front, while a neon skyline wraps over the body and sleeves. The artwork gives the sweatshirt its energy; the straightforward crewneck cut keeps it easy to wear on repeat. Style it with relaxed trousers or layer it under a jacket when the evening turns colder. Part of the first NALAYAK drop, this unisex piece brings a bright hit of colour to everyday streetwear without asking you to dress like anyone else.',
-    images: ['/products/nalayak-in-city-sweatshirt-front.jpg'],
+    images: [
+      '/products/nalayak-in-city-sweatshirt-front.jpg',
+      '/products/nalayak-in-city-sweatshirt-back.jpg',
+      '/products/nalayak-in-city-sweatshirt-front-angle.jpg',
+      '/products/nalayak-in-city-sweatshirt-front-back.jpg',
+    ],
     sizes: APPAREL_SIZES, colors: [COBALT], badge: 'NEW',
     stock: 25, newArrival: true, bestSeller: true, featured: true,
     clubEarlyAccess: false,

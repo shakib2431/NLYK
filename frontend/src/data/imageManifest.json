@@ -921,8 +921,8 @@
       ]
     },
     "/products/nalayak-in-city-sweatshirt-front.jpg": {
-      "width": 1024,
-      "height": 716,
+      "width": 768,
+      "height": 797,
       "avif": [
         {
           "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-320.avif",
@@ -931,10 +931,6 @@
         {
           "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-640.avif",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-960.avif",
-          "width": 960
         }
       ],
       "webp": [
@@ -945,9 +941,85 @@
         {
           "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-640.webp",
           "width": 640
+        }
+      ]
+    },
+    "/products/nalayak-in-city-sweatshirt-back.jpg": {
+      "width": 768,
+      "height": 797,
+      "avif": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-320.avif",
+          "width": 320
         },
         {
-          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-960.webp",
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/nalayak-in-city-sweatshirt-front-angle.jpg": {
+      "width": 768,
+      "height": 797,
+      "avif": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-angle-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-angle-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-angle-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-angle-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/nalayak-in-city-sweatshirt-front-back.jpg": {
+      "width": 1152,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-back-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-back-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-back-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-back-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-back-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-back-960.webp",
           "width": 960
         }
       ]
