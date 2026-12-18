@@ -208,6 +208,7 @@ export default function Admin() {
   const [tickets, setTickets] = useState([]);
   const [customers, setCustomers] = useState([]);
   const [accounts, setAccounts] = useState([]);
+  const [customerDataError, setCustomerDataError] = useState('');
   const [customerSearch, setCustomerSearch] = useState('');
   const [customerSubView, setCustomerSubView] = useState('customers'); // 'customers' | 'accounts'
   const [viewingCustomer, setViewingCustomer] = useState(null);
@@ -331,15 +332,23 @@ export default function Admin() {
           : `Could not load IRL submissions (${irlLoadError.message}).`);
       }
 
+      const customerErrors = [];
       try {
         const custData = await adminFetch('/api/admin/customers', activeKey);
         setCustomers(custData.customers || []);
-      } catch { setCustomers([]); }
+      } catch (customerError) {
+        setCustomers([]);
+        customerErrors.push(`profiles: ${customerError.message}`);
+      }
 
       try {
         const accData = await adminFetch('/api/admin/accounts', activeKey);
         setAccounts(accData.accounts || []);
-      } catch { setAccounts([]); }
+      } catch (accountError) {
+        setAccounts([]);
+        customerErrors.push(`sign-in accounts: ${accountError.message}`);
+      }
+      setCustomerDataError(customerErrors.join('; '));
 
       try {
         const t = await adminFetch('/api/admin/support/tickets', activeKey);
@@ -1696,6 +1705,11 @@ export default function Admin() {
         ══════════════════════════════════════════════════════ */}
         {tab === 'customers' && (
           <div className="space-y-6" data-testid="admin-customers">
+            {customerDataError && (
+              <p className="border border-red-900 bg-red-950/30 p-3 text-xs font-mono text-red-300" role="alert">
+                Customer data could not be loaded ({customerDataError}). Refresh or sign in again.
+              </p>
+            )}
             {/* Customer KPIs */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
               <div className="p-3 border border-zinc-800 bg-zinc-900/60">
@@ -1849,7 +1863,7 @@ export default function Admin() {
                         </td>
                         <td className="p-3 text-zinc-300">{acc.role || 'Customer'}</td>
                         <td className="p-3 text-zinc-400 text-[11px]">
-                          {acc.last_sign_in ? new Date(acc.last_sign_in).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Recent'}
+                          {acc.last_sign_in ? new Date(acc.last_sign_in).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—'}
                         </td>
                         <td className="p-3 text-right">
                           <span className="text-[9px] px-2 py-0.5 bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold uppercase">

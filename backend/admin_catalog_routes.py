@@ -1590,7 +1590,134 @@ async def list_admin_customers(
     search: Optional[str] = None,
     admin: Dict[str, Any] = Depends(verify_admin),
 ):
-    customers = catalog_store.list_customers(search=search)
+    import httpx
+    from server import supabase_rest_headers, supabase_rest_url
+
+    base_url = supabase_rest_url()
+    headers = supabase_rest_headers()
+    async with httpx.AsyncClient(timeout=30) as client:
+        members_response = await client.get(
+            f"{base_url}/members",
+            params={"select": "*", "order": "created_at.desc", "limit": "1000"},
+            headers=headers,
+        )
+        orders_response = await client.get(
+            f"{base_url}/orders",
+            params={"select": "*", "order": "created_at.desc", "limit": "1000"},
+            headers=headers,
+        )
+
+    if members_response.status_code >= 400:
+        logger.error(
+            "Admin customer lookup failed status=%s",
+            members_response.status_code,
+        )
+        raise HTTPException(status_code=502, detail="customers_lookup_failed")
+    if orders_response.status_code >= 400:
+        logger.error(
+            "Admin customer order lookup failed status=%s",
+            orders_response.status_code,
+        )
+        raise HTTPException(status_code=502, detail="customer_orders_lookup_failed")
+
+    customer_map: Dict[str, Dict[str, Any]] = {}
+    member_keys: Dict[str, str] = {}
+    email_keys: Dict[str, str] = {}
+
+    for member in members_response.json() or []:
+        email = str(member.get("email") or "").strip().lower()
+        member_id = str(member.get("id") or "")
+        key = f"email:{email}" if email else f"member:{member_id}"
+        tier = (
+            "FOUNDING MEMBER"
+            if member.get("is_founding_member")
+            else "CLUB MEMBER"
+            if str(member.get("membership_type") or "").lower() == "club"
+            else "MEMBER"
+        )
+        customer_map[key] = {
+            "id": member_id or key,
+            "name": member.get("name") or (email.split("@", 1)[0] if email else "CUSTOMER"),
+            "email": email or "—",
+            "phone": member.get("phone") or "—",
+            "city": "—",
+            "state": "—",
+            "pincode": "—",
+            "membership_tier": tier,
+            "auth_provider": "Email OTP" if email else "Phone OTP",
+            "total_orders": 0,
+            "total_spent": 0,
+            "orders": [],
+            "first_order_at": member.get("joined_at") or member.get("created_at"),
+            "last_order_at": None,
+            "email_verified": bool(email),
+        }
+        if member_id:
+            member_keys[member_id] = key
+        if email:
+            email_keys[email] = key
+
+    for order in orders_response.json() or []:
+        email = str(order.get("email") or "").strip().lower()
+        member_id = str(order.get("user_id") or "")
+        key = member_keys.get(member_id) or email_keys.get(email)
+        if not key:
+            key = f"email:{email}" if email else f"order:{order.get('order_id', 'unknown')}"
+            customer_map.setdefault(key, {
+                "id": key,
+                "name": order.get("name") or "GUEST CUSTOMER",
+                "email": email or "—",
+                "phone": order.get("phone") or "—",
+                "city": "—",
+                "state": "—",
+                "pincode": "—",
+                "membership_tier": "GUEST",
+                "auth_provider": "Checkout Guest",
+                "total_orders": 0,
+                "total_spent": 0,
+                "orders": [],
+                "first_order_at": order.get("created_at"),
+                "last_order_at": order.get("created_at"),
+                "email_verified": False,
+            })
+
+        customer = customer_map[key]
+        address = order.get("address")
+        if not isinstance(address, dict):
+            address = {}
+        customer["total_orders"] += 1
+        customer["total_spent"] += int(order.get("total") or 0)
+        customer["orders"].append({
+            "order_id": order.get("order_id"),
+            "date": order.get("created_at"),
+            "total": order.get("total"),
+            "status": order.get("status"),
+            "items_count": len(order.get("items") or []),
+        })
+        if customer["phone"] == "—" and order.get("phone"):
+            customer["phone"] = order["phone"]
+        if customer["city"] == "—" and address.get("city"):
+            customer["city"] = address["city"]
+            customer["state"] = address.get("state") or "—"
+            customer["pincode"] = address.get("pincode") or "—"
+        created_at = order.get("created_at")
+        if created_at:
+            if not customer.get("first_order_at") or created_at < customer["first_order_at"]:
+                customer["first_order_at"] = created_at
+            if not customer.get("last_order_at") or created_at > customer["last_order_at"]:
+                customer["last_order_at"] = created_at
+
+    customers = list(customer_map.values())
+    customers.sort(key=lambda customer: customer["total_spent"], reverse=True)
+    if search:
+        query = search.strip().lower()
+        customers = [
+            customer for customer in customers
+            if any(
+                query in str(customer.get(field) or "").lower()
+                for field in ("name", "email", "phone", "city")
+            )
+        ]
     return {"customers": customers}
 
 
@@ -1598,5 +1725,31 @@ async def list_admin_customers(
 async def list_admin_accounts(
     admin: Dict[str, Any] = Depends(verify_admin),
 ):
-    accounts = catalog_store.list_sign_in_accounts()
+    import httpx
+    from server import supabase_rest_headers, supabase_rest_url
+
+    async with httpx.AsyncClient(timeout=30) as client:
+        response = await client.get(
+            f"{supabase_rest_url()}/members",
+            params={"select": "*", "order": "created_at.desc", "limit": "1000"},
+            headers=supabase_rest_headers(),
+        )
+    if response.status_code >= 400:
+        logger.error("Admin account lookup failed status=%s", response.status_code)
+        raise HTTPException(status_code=502, detail="accounts_lookup_failed")
+
+    accounts = []
+    for member in response.json() or []:
+        email = str(member.get("email") or "").strip().lower()
+        phone = str(member.get("phone") or "").strip()
+        accounts.append({
+            "id": member.get("id"),
+            "email": email or phone or "—",
+            "name": member.get("name"),
+            "auth_provider": "Email OTP" if email else "Phone OTP",
+            "role": "Customer",
+            "last_sign_in": member.get("last_sign_in"),
+            "created_at": member.get("created_at") or member.get("joined_at"),
+            "status": member.get("status") or "active",
+        })
     return {"accounts": accounts}
