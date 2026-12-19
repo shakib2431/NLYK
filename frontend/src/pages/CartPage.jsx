@@ -16,12 +16,95 @@ import {
   fingerprintCheckout,
   loadCashfreeSdk,
 } from '@/services/cashfree';
+import { validateCheckoutDetails } from '@/services/checkoutValidation';
+
+const INDIAN_STATES_AND_UTS = [
+  'Andaman and Nicobar Islands',
+  'Andhra Pradesh',
+  'Arunachal Pradesh',
+  'Assam',
+  'Bihar',
+  'Chandigarh',
+  'Chhattisgarh',
+  'Dadra and Nagar Haveli and Daman and Diu',
+  'Delhi',
+  'Goa',
+  'Gujarat',
+  'Haryana',
+  'Himachal Pradesh',
+  'Jammu and Kashmir',
+  'Jharkhand',
+  'Karnataka',
+  'Kerala',
+  'Ladakh',
+  'Lakshadweep',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Manipur',
+  'Meghalaya',
+  'Mizoram',
+  'Nagaland',
+  'Odisha',
+  'Puducherry',
+  'Punjab',
+  'Rajasthan',
+  'Sikkim',
+  'Tamil Nadu',
+  'Telangana',
+  'Tripura',
+  'Uttar Pradesh',
+  'Uttarakhand',
+  'West Bengal',
+];
+
+function OrderCelebration() {
+  return (
+    <div className="order-celebration" aria-hidden="true">
+      <svg className="order-celebration-burst" viewBox="0 0 400 400" fill="none">
+        <g strokeLinecap="round" strokeWidth="3">
+          <path d="M200 188V34" stroke="var(--brand-rust)" />
+          <path d="M210 191L280 55" stroke="var(--brand-paper)" />
+          <path d="M216 198L346 106" stroke="var(--brand-rust)" />
+          <path d="M218 207L370 177" stroke="var(--brand-paper)" />
+          <path d="M212 216L350 286" stroke="var(--brand-rust)" />
+          <path d="M205 220L260 365" stroke="var(--brand-paper)" />
+          <path d="M194 220L125 355" stroke="var(--brand-rust)" />
+          <path d="M187 214L55 294" stroke="var(--brand-paper)" />
+          <path d="M182 204L28 185" stroke="var(--brand-rust)" />
+          <path d="M188 194L68 78" stroke="var(--brand-paper)" />
+        </g>
+        <path
+          d="m200 150 12 33 34-10-23 27 25 25-35-6-10 34-11-34-34 10 23-28-25-24 35 5 9-32Z"
+          fill="var(--brand-rust)"
+        />
+        <circle cx="200" cy="200" r="8" fill="var(--brand-paper)" />
+        <circle cx="280" cy="55" r="5" fill="var(--brand-rust)" />
+        <circle cx="55" cy="294" r="5" fill="var(--brand-rust)" />
+        <circle cx="370" cy="177" r="4" fill="var(--brand-paper)" />
+        <circle cx="125" cy="355" r="4" fill="var(--brand-paper)" />
+      </svg>
+    </div>
+  );
+}
 
 export default function CartPage() {
   useSeo('Bag', 'Review your bag.');
   const { cart, cartSubtotal, updateQty, removeFromCart, clearCart } = useStore();
   const [placing, setPlacing] = useState(false);
-const [order, setOrder] = useState(null);
+  const [order, setOrder] = useState(() => {
+    const codPreview = process.env.NODE_ENV === 'development'
+      && new URLSearchParams(window.location.search).get('preview') === 'cod-success';
+    return codPreview
+      ? {
+          id: 'DEMO-COD-001',
+          trackingToken: 'preview-only-token',
+          emailed: false,
+          total: 2999,
+          paymentMethod: 'Cash on Delivery (COD)',
+          inventoryStatus: 'reserved',
+        }
+      : null;
+  });
 const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [checkoutAuthRequired, setCheckoutAuthRequired] = useState(false);
 const [checkoutName, setCheckoutName] = useState('');
@@ -31,6 +114,7 @@ const [checkoutAddress, setCheckoutAddress] = useState('');
 const [checkoutCity, setCheckoutCity] = useState('');
 const [checkoutState, setCheckoutState] = useState('');
 const [checkoutPincode, setCheckoutPincode] = useState('');
+  const [shippingErrors, setShippingErrors] = useState({});
   const [paymentMethod, setPaymentMethod] = useState('Cashfree');
   const [couponInput, setCouponInput] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
@@ -40,6 +124,24 @@ const [checkoutPincode, setCheckoutPincode] = useState('');
   const discountedSubtotal = Math.max(0, cartSubtotal - discountAmount);
   const shipping = discountedSubtotal >= FREE_SHIPPING_THRESHOLD || discountedSubtotal === 0 ? 0 : 99;
   const finalTotal = discountedSubtotal + shipping;
+
+  const [shippingValidationAttempted, setShippingValidationAttempted] = useState(false);
+
+  const updateShippingField = (field, setter, value) => {
+    setter(value);
+    if (shippingValidationAttempted) {
+      setShippingErrors(validateCheckoutDetails({
+        name: checkoutName,
+        email: checkoutEmail,
+        phone: checkoutPhone,
+        address: checkoutAddress,
+        city: checkoutCity,
+        state: checkoutState,
+        pincode: checkoutPincode,
+        [field]: value,
+      }));
+    }
+  };
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -71,6 +173,7 @@ const [checkoutPincode, setCheckoutPincode] = useState('');
             trackingToken: returnDetails.trackingToken || '',
             emailed: payment.emailed || returnDetails.emailed || false,
             total: returnDetails.total || 0,
+            paymentMethod: 'Cashfree',
           });
           trackEvent('purchase', {
             transaction_id: orderId,
@@ -143,32 +246,30 @@ const [checkoutPincode, setCheckoutPincode] = useState('');
 setCheckoutEmail(user?.email || '');
 setCheckoutPhone(user?.phone || '');
 setCheckoutAddress(user?.shipping_address || '');
+setShippingErrors({});
+setShippingValidationAttempted(false);
 setCheckoutOpen(true);
 return;
   }
 
-  if (!checkoutName.trim()) {
-    toast.error('Enter your name.');
+  setShippingValidationAttempted(true);
+  const validationErrors = validateCheckoutDetails({
+    name: checkoutName,
+    email: checkoutEmail,
+    phone: checkoutPhone,
+    address: checkoutAddress,
+    city: checkoutCity,
+    state: checkoutState,
+    pincode: checkoutPincode,
+  });
+  setShippingErrors(validationErrors);
+  if (Object.keys(validationErrors).length) {
+    const firstInvalidField = Object.keys(validationErrors)[0];
+    document.getElementById(`checkout-${firstInvalidField}`)?.focus();
+    toast.error('Check the highlighted delivery details.');
     return;
   }
-
-  if (!checkoutEmail.trim()) {
-    toast.error('Enter your email.');
-    return;
-  }
-  if (!checkoutPhone.trim()) {
-  toast.error('Enter your phone number.');
-  return;
-}
-
-if (!checkoutAddress.trim()) {
-  toast.error('Enter your shipping address.');
-  return;
-}
-if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPincode.trim())) {
-  toast.error('Enter your city, state and 6-digit PIN code.');
-  return;
-}
+  setShippingErrors({});
   setPlacing(true);
 
   try {
@@ -321,32 +422,38 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
 
   if (order) {
     return (
-      <main className="px-4 md:px-8 py-32 md:py-40 max-w-[900px] mx-auto text-center" data-testid="order-success">
-        <p className="text-[11px] tracking-[0.35em] text-smoke mb-4">ORDER {order.id}</p>
-        <h1 className="font-display font-black uppercase tracking-tighter leading-[0.85] text-[12vw] md:text-[6vw]">
-          GOOD CHOICE.
-        </h1>
-        <p className="mt-6 text-smoke text-sm md:text-base max-w-md mx-auto">
-          {order.paymentMethod === 'Cash on Delivery (COD)'
-            ? order.inventoryStatus === 'review_required'
-              ? `We received your Cash on Delivery order and are confirming stock availability.${order.emailed ? ' Details sent to your email.' : ''}`
-              : `Order confirmed with Cash on Delivery. Please pay ₹${order.total.toLocaleString('en-IN')} when it arrives.${order.emailed ? ' Confirmation sent to your email.' : ''}`
-            : order.emailed
-              ? 'Payment confirmed and receipt sent to your email. We are preparing your order.'
-              : 'Payment confirmed. We are preparing your order.'}
-        </p>
-        <p className="mt-2 text-sm font-semibold">Total — ₹{order.total.toLocaleString('en-IN')}</p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Link
+      <main className="relative isolate max-w-[900px] mx-auto overflow-hidden px-4 py-32 text-center md:px-8 md:py-40" data-testid="order-success">
+        <OrderCelebration />
+        <div className="relative z-10">
+          <p className="text-[11px] tracking-[0.35em] text-smoke mb-4">ORDER {order.id}</p>
+          <h1 className="font-display font-black uppercase tracking-tighter leading-[0.85] text-[12vw] md:text-[6vw]">
+            GOOD CHOICE.
+          </h1>
+          <p className="mt-4 font-display text-sm font-bold uppercase tracking-[0.18em] text-rust">
+            Thanks for being NALAYAK.
+          </p>
+          <p className="mt-4 text-smoke text-sm md:text-base max-w-md mx-auto">
+            {order.paymentMethod === 'Cash on Delivery (COD)'
+              ? order.inventoryStatus === 'review_required'
+                ? `We received your Cash on Delivery order and are confirming stock availability.${order.emailed ? ' Details sent to your email.' : ''}`
+                : `Order confirmed with Cash on Delivery. Please pay ₹${order.total.toLocaleString('en-IN')} when it arrives.${order.emailed ? ' Confirmation sent to your email.' : ''}`
+              : order.emailed
+                ? 'Payment confirmed and receipt sent to your email. We are preparing your order.'
+                : 'Payment confirmed. We are preparing your order.'}
+          </p>
+          <p className="mt-2 text-sm font-semibold">Total — ₹{order.total.toLocaleString('en-IN')}</p>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <Link
   to={`/track/${order.id}?token=${encodeURIComponent(order.trackingToken)}`}
   data-testid="order-track-btn"
   className="bg-ink text-paper px-8 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors"
 >
   TRACK YOUR ORDER
 </Link>
-          <Link to="/new-arrivals" data-testid="order-continue-btn" className="border border-ink px-8 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink hover:text-paper transition-colors">
-            CONTINUE SHOPPING
-          </Link>
+            <Link to="/new-arrivals" data-testid="order-continue-btn" className="border border-ink px-8 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink hover:text-paper transition-colors">
+              CONTINUE SHOPPING
+            </Link>
+          </div>
         </div>
       </main>
     );
@@ -476,11 +583,17 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
                       id="checkout-name"
                       type="text"
                       value={checkoutName}
-                      onChange={(e) => setCheckoutName(e.target.value)}
+                      onChange={(e) => updateShippingField('name', setCheckoutName, e.target.value)}
                       autoComplete="name"
+                      minLength={2}
+                      maxLength={100}
+                      required
+                      aria-invalid={Boolean(shippingErrors.name)}
+                      aria-describedby={shippingErrors.name ? 'checkout-name-error' : undefined}
                       placeholder="Name on the order"
-                      className="mt-1.5 min-h-12 w-full border border-line bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
+                      className={`mt-1.5 min-h-12 w-full border ${shippingErrors.name ? 'border-red-600' : 'border-line'} bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25`}
                     />
+                    {shippingErrors.name && <span id="checkout-name-error" role="alert" className="mt-1 block text-xs font-normal text-red-700">{shippingErrors.name}</span>}
                   </label>
 
                   <label htmlFor="checkout-email" className="block text-xs font-semibold tracking-wide">
@@ -489,11 +602,16 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
                       id="checkout-email"
                       type="email"
                       value={checkoutEmail}
-                      onChange={(e) => setCheckoutEmail(e.target.value)}
+                      onChange={(e) => updateShippingField('email', setCheckoutEmail, e.target.value)}
                       autoComplete="email"
+                      maxLength={254}
+                      required
+                      aria-invalid={Boolean(shippingErrors.email)}
+                      aria-describedby={shippingErrors.email ? 'checkout-email-error' : undefined}
                       placeholder="you@example.com"
-                      className="mt-1.5 min-h-12 w-full border border-line bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
+                      className={`mt-1.5 min-h-12 w-full border ${shippingErrors.email ? 'border-red-600' : 'border-line'} bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25`}
                     />
+                    {shippingErrors.email && <span id="checkout-email-error" role="alert" className="mt-1 block text-xs font-normal text-red-700">{shippingErrors.email}</span>}
                   </label>
 
                   <label htmlFor="checkout-phone" className="block text-xs font-semibold tracking-wide sm:col-span-2">
@@ -502,12 +620,17 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
                       id="checkout-phone"
                       type="tel"
                       value={checkoutPhone}
-                      onChange={(e) => setCheckoutPhone(e.target.value)}
+                      onChange={(e) => updateShippingField('phone', setCheckoutPhone, e.target.value)}
                       autoComplete="tel"
                       inputMode="tel"
+                      maxLength={20}
+                      required
+                      aria-invalid={Boolean(shippingErrors.phone)}
+                      aria-describedby={shippingErrors.phone ? 'checkout-phone-error' : undefined}
                       placeholder="Your phone number"
-                      className="mt-1.5 min-h-12 w-full border border-line bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
+                      className={`mt-1.5 min-h-12 w-full border ${shippingErrors.phone ? 'border-red-600' : 'border-line'} bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25`}
                     />
+                    {shippingErrors.phone && <span id="checkout-phone-error" role="alert" className="mt-1 block text-xs font-normal text-red-700">{shippingErrors.phone}</span>}
                   </label>
 
                   <label htmlFor="checkout-address" className="block text-xs font-semibold tracking-wide sm:col-span-2">
@@ -515,12 +638,18 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
                     <textarea
                       id="checkout-address"
                       value={checkoutAddress}
-                      onChange={(e) => setCheckoutAddress(e.target.value)}
+                      onChange={(e) => updateShippingField('address', setCheckoutAddress, e.target.value)}
                       rows={3}
                       autoComplete="street-address"
+                      minLength={8}
+                      maxLength={250}
+                      required
+                      aria-invalid={Boolean(shippingErrors.address)}
+                      aria-describedby={shippingErrors.address ? 'checkout-address-error' : undefined}
                       placeholder="House / flat, street, area"
-                      className="mt-1.5 min-h-24 w-full resize-y border border-line bg-paper px-3 py-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
+                      className={`mt-1.5 min-h-24 w-full resize-y border ${shippingErrors.address ? 'border-red-600' : 'border-line'} bg-paper px-3 py-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25`}
                     />
+                    {shippingErrors.address && <span id="checkout-address-error" role="alert" className="mt-1 block text-xs font-normal text-red-700">{shippingErrors.address}</span>}
                   </label>
 
                   <label htmlFor="checkout-city" className="block text-xs font-semibold tracking-wide">
@@ -529,24 +658,34 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
                       id="checkout-city"
                       type="text"
                       value={checkoutCity}
-                      onChange={(e) => setCheckoutCity(e.target.value)}
+                      onChange={(e) => updateShippingField('city', setCheckoutCity, e.target.value)}
                       autoComplete="address-level2"
+                      minLength={2}
+                      maxLength={80}
+                      required
+                      aria-invalid={Boolean(shippingErrors.city)}
+                      aria-describedby={shippingErrors.city ? 'checkout-city-error' : undefined}
                       placeholder="City"
-                      className="mt-1.5 min-h-12 w-full border border-line bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
+                      className={`mt-1.5 min-h-12 w-full border ${shippingErrors.city ? 'border-red-600' : 'border-line'} bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25`}
                     />
+                    {shippingErrors.city && <span id="checkout-city-error" role="alert" className="mt-1 block text-xs font-normal text-red-700">{shippingErrors.city}</span>}
                   </label>
 
                   <label htmlFor="checkout-state" className="block text-xs font-semibold tracking-wide">
                     State
-                    <input
+                    <select
                       id="checkout-state"
-                      type="text"
                       value={checkoutState}
-                      onChange={(e) => setCheckoutState(e.target.value)}
-                      autoComplete="address-level1"
-                      placeholder="State"
-                      className="mt-1.5 min-h-12 w-full border border-line bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
-                    />
+                      onChange={(e) => updateShippingField('state', setCheckoutState, e.target.value)}
+                      required
+                      aria-invalid={Boolean(shippingErrors.state)}
+                      aria-describedby={shippingErrors.state ? 'checkout-state-error' : undefined}
+                      className={`mt-1.5 min-h-12 w-full border ${shippingErrors.state ? 'border-red-600' : 'border-line'} bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25`}
+                    >
+                      <option value="">Select state or union territory</option>
+                      {INDIAN_STATES_AND_UTS.map((state) => <option key={state} value={state}>{state}</option>)}
+                    </select>
+                    {shippingErrors.state && <span id="checkout-state-error" role="alert" className="mt-1 block text-xs font-normal text-red-700">{shippingErrors.state}</span>}
                   </label>
 
                   <label htmlFor="checkout-pincode" className="block text-xs font-semibold tracking-wide sm:col-span-2">
@@ -556,12 +695,17 @@ if (!checkoutCity.trim() || !checkoutState.trim() || !/^\d{6}$/.test(checkoutPin
                       type="text"
                       inputMode="numeric"
                       maxLength={6}
+                      pattern="[1-9][0-9]{5}"
+                      required
                       value={checkoutPincode}
-                      onChange={(e) => setCheckoutPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      onChange={(e) => updateShippingField('pincode', setCheckoutPincode, e.target.value.replace(/\D/g, '').slice(0, 6))}
                       autoComplete="postal-code"
+                      aria-invalid={Boolean(shippingErrors.pincode)}
+                      aria-describedby={shippingErrors.pincode ? 'checkout-pincode-error' : undefined}
                       placeholder="e.g. 700001"
-                      className="mt-1.5 min-h-12 w-full border border-line bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25"
+                      className={`mt-1.5 min-h-12 w-full border ${shippingErrors.pincode ? 'border-red-600' : 'border-line'} bg-paper px-3 text-base text-ink outline-none placeholder:text-smoke focus:border-rust focus:ring-2 focus:ring-rust/25`}
                     />
+                    {shippingErrors.pincode && <span id="checkout-pincode-error" role="alert" className="mt-1 block text-xs font-normal text-red-700">{shippingErrors.pincode}</span>}
                   </label>
                 </div>
 

@@ -376,6 +376,45 @@ def test_checkout_rejects_products_missing_from_authoritative_catalog():
     asyncio.run(run())
 
 
+def test_checkout_rejects_incomplete_shipping_address_before_payment():
+    async def run():
+        fake_client = AsyncMock()
+        session_resp = MagicMock()
+        session_resp.status_code = 200
+        session_resp.json.return_value = [{
+            "member_id": "test-member-uuid",
+            "expires_at": "2030-01-01T00:00:00Z",
+        }]
+        fake_client.get.return_value = session_resp
+
+        with (
+            patch.object(server, "supabase_rest_headers", return_value={}),
+            patch.object(server, "supabase_rest_url", return_value="https://example.invalid"),
+            patch.object(server, "cashfree_create_order", new=AsyncMock()) as create_payment,
+            patch.object(server._httpx, "AsyncClient") as client_class,
+        ):
+            client_class.return_value.__aenter__.return_value = fake_client
+            order_input = server.OrderInput(
+                email="test@example.com",
+                name="Test Customer",
+                phone="9876543210",
+                shipping_address="Flat 1",
+                shipping_city="Kolkata",
+                shipping_state="West Bengal",
+                shipping_pincode="700016",
+                items=[{"slug": "test-product", "qty": 1, "price": 1000}],
+            )
+            with pytest.raises(HTTPException) as exc:
+                await server.create_order(order_input, nalayak_session="valid_test_session")
+
+        assert exc.value.status_code == 400
+        assert exc.value.detail == "invalid_shipping_address"
+        create_payment.assert_not_awaited()
+        fake_client.post.assert_not_awaited()
+
+    asyncio.run(run())
+
+
 def test_checkout_uses_storefront_shipping_fee_below_free_shipping_threshold():
     async def run():
         fake_client = AsyncMock()

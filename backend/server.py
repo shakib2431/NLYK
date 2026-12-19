@@ -2344,12 +2344,12 @@ async def update_custom_request_status(
 class OrderInput(BaseModel):
     payment_method: Literal["Cashfree", "Cash on Delivery (COD)"] = "Cashfree"
     email: str
-    name: str = ""
-    phone: str = ""
-    shipping_address: str = ""
-    shipping_city: str = ""
-    shipping_state: str = ""
-    shipping_pincode: str = ""
+    name: str = Field("", max_length=100)
+    phone: str = Field("", max_length=32)
+    shipping_address: str = Field("", max_length=250)
+    shipping_city: str = Field("", max_length=80)
+    shipping_state: str = Field("", max_length=80)
+    shipping_pincode: str = Field("", max_length=6)
     items: list = []
     subtotal: int = 0
     shipping: int = 0
@@ -2579,15 +2579,18 @@ async def create_order(
             status_code=400,
             detail="empty_order",
         )
-    if (
-        not input.name.strip()
-        or not input.phone.strip()
-        or not input.shipping_address.strip()
-        or not input.shipping_city.strip()
-        or not input.shipping_state.strip()
-        or not _re.fullmatch(r"\d{6}", input.shipping_pincode.strip())
-    ):
-        raise HTTPException(status_code=400, detail="shipping_details_required")
+    if not 2 <= len(input.name.strip()) <= 100:
+        raise HTTPException(status_code=400, detail="invalid_name")
+    if not input.phone.strip():
+        raise HTTPException(status_code=400, detail="invalid_phone")
+    if not 8 <= len(input.shipping_address.strip()) <= 250:
+        raise HTTPException(status_code=400, detail="invalid_shipping_address")
+    if not 2 <= len(input.shipping_city.strip()) <= 80:
+        raise HTTPException(status_code=400, detail="invalid_shipping_city")
+    if not 2 <= len(input.shipping_state.strip()) <= 80:
+        raise HTTPException(status_code=400, detail="invalid_shipping_state")
+    if not _re.fullmatch(r"[1-9]\d{5}", input.shipping_pincode.strip()):
+        raise HTTPException(status_code=400, detail="invalid_shipping_pincode")
     try:
         customer_phone = normalize_phone(input.phone)
     except ValueError:
