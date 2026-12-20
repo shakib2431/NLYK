@@ -145,6 +145,7 @@ def test_storefront_release_migration_updates_products_once(monkeypatch, tmp_pat
             "price": 2999,
             "compareAt": None,
             "images": ["/products/warrior-new.jpg"],
+            "status": "archived",
         },
         "p_top_03": {
             "id": "p_top_03",
@@ -198,6 +199,7 @@ def test_storefront_release_migration_updates_products_once(monkeypatch, tmp_pat
     assert store._store["products"]["p_top_03"]["images"] == [
         "/products/city-new.jpg"
     ]
+    assert store._store["products"]["p_top_02"]["status"] == "archived"
     assert store._store["products"]["p34"]["price"] == 1999
     assert store._store["collections"]["everyday-nalayak"]["products"] == [
         "shadow-scale-wide-leg-sweatpants"

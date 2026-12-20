@@ -18,7 +18,7 @@ export const fallbackCategories = [
     name: 'SWEATSHIRTS & HOODIES',
     title: 'SWEATSHIRTS & HOODIES',
     subtitle: 'HEAVYWEIGHT FLEECE',
-    desc: 'Three heavyweight layers from the first NALAYAK drop.',
+    desc: 'Two heavyweight layers from the first NALAYAK drop.',
     image: '/products/crimson-dragon-hoodie-front.jpg',
     to: '/hoodies',
     display_order: 1,
@@ -39,7 +39,6 @@ export const fallbackCategories = [
 ];
 
 export const LAUNCH_PRODUCT_SLUGS = [
-  'nalayak-warrior-crewneck',
   'nalayak-in-city-crewneck',
   'crimson-dragon-hoodie',
   'shadow-scale-wide-leg-sweatpants',
@@ -49,7 +48,6 @@ const launchProductOrder = new Map(LAUNCH_PRODUCT_SLUGS.map((slug, index) => [sl
 const launchProductIdentifiers = new Set([
   ...LAUNCH_PRODUCT_SLUGS,
   'p_top_01',
-  'p_top_02',
   'p_top_03',
   'p34',
 ]);

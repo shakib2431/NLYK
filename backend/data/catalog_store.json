@@ -1278,7 +1278,7 @@
         }
       ],
       "stock": 25,
-      "status": "active",
+      "status": "archived",
       "newArrival": true,
       "bestSeller": true,
       "featured": true,
@@ -1508,7 +1508,6 @@
       "desc": "For the plans that start after midnight.",
       "image": "/collections/after-hours.jpg",
       "products": [
-        "nalayak-warrior-crewneck",
         "nalayak-in-city-crewneck"
       ],
       "isActive": true,

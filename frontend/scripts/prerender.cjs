@@ -9,10 +9,9 @@ const buildDir = path.resolve(__dirname, '../build');
 const publicDir = path.resolve(__dirname, '../public');
 const siteUrl = 'https://nalayak.store';
 const launchProductSlugs = new Set([
-  'nalayak-warrior-crewneck',
   'nalayak-in-city-crewneck',
   'crimson-dragon-hoodie',
-  'daily-chaos-joggers',
+  'shadow-scale-wide-leg-sweatpants',
 ]);
 const publicPages = [
   '/',
@@ -28,6 +27,7 @@ const publicPages = [
   '/contact',
   '/size-guide',
   '/shipping',
+  '/pre-order-policy',
   '/returns',
   '/faq',
   '/membership',

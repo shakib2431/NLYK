@@ -145,7 +145,7 @@ export const products = [
     clubEarlyAccess: false,
   },
   {
-    id: 'p_top_02', slug: 'nalayak-warrior-crewneck', name: 'NAलAYAK WARRIOR CREWNECK',
+    id: 'p_top_02', slug: 'nalayak-warrior-crewneck', name: 'NAलAYAK WARRIOR CREWNECK', status: 'archived',
     price: 2999, compareAt: null, category: 'hoodies', gender: 'unisex',
     metaDescription: 'Meet the NALAYAK Warrior Crewneck: 450 GSM violet fleece, a boxy cropped fit and moon-warrior artwork. ₹2,999.',
     desc: 'The Warrior Crewneck makes heavyweight fleece feel sharp, not ordinary. Its 450 GSM fabric holds a cropped, boxy silhouette, while contrast white seam piping draws clean lines across the deep violet body. Moon-warrior artwork moves across the front and sleeves, finished with the NALAYAK warrior emblem at the chest. The details do the talking, so the rest of the fit can stay simple: denim, cargos or whatever you already reach for. Designed as a unisex layer in the first NALAYAK drop, this sweatshirt is for people who like their everyday uniform with a little defiance built in.',
@@ -235,23 +235,22 @@ export const products = [
 export const collections = [
   {
     slug: 'limited-drops', title: 'THE FIRST DROP',
-    metaDescription: 'Explore NALAYAK’s first Indian streetwear drop: two crewnecks and the Crimson Dragon Hoodie. Free shipping over ₹999.',
-    summary: 'Three pieces. One point of view.',
-    desc: 'Three pieces. One point of view, and no interest in blending in. The First Drop brings together the NALAYAK Warrior and In City crewnecks and the Crimson Dragon Hoodie. Heavyweight fleece, considered artwork and relaxed silhouettes make the collection easy to wear together or break apart into your own uniform. Start with one statement layer or build the full look; each piece holds its own. This is contemporary Indian streetwear from a Kolkata-rooted label, made for people who would rather set the tone than follow one.',
+    metaDescription: 'Explore NALAYAK’s first Indian streetwear drop: the In City Crewneck and Crimson Dragon Hoodie. Free shipping over ₹999.',
+    summary: 'Two pieces. One point of view.',
+    desc: 'Two pieces. One point of view, and no interest in blending in. The First Drop pairs the cobalt In City Crewneck with the Crimson Dragon Hoodie. Heavyweight fleece, considered artwork and relaxed silhouettes make the collection easy to wear together or break apart into your own uniform. Start with one statement layer or build the full look; each piece holds its own. This is contemporary Indian streetwear from a Kolkata-rooted label, made for people who would rather set the tone than follow one.',
     image: '/collections/limited-drops.jpg',
     products: [
-      'nalayak-warrior-crewneck',
       'nalayak-in-city-crewneck',
       'crimson-dragon-hoodie',
     ],
   },
   {
     slug: 'after-hours', title: 'SWEATSHIRTS & HOODIES',
-    metaDescription: 'Shop three heavyweight 450 GSM NALAYAK hoodies and sweatshirts, built around bold artwork and boxy streetwear fits.',
-    summary: 'Three heavyweight layers. Made to stand out.',
-    desc: 'Three heavyweight fleece layers, each with a different way of taking up space. The After Hours edit brings together the violet Warrior Crewneck, the cobalt In City Crewneck and the Crimson Dragon Hoodie. At 450 GSM, these first-drop pieces hold a boxy or relaxed silhouette and let their artwork do the talking. Wear one over a simple base, or make it the centre of the outfit. This is NALAYAK streetwear for late plans, colder evenings and the people who never needed permission to dress differently.',
+    metaDescription: 'Shop two heavyweight 450 GSM NALAYAK layers: the In City Crewneck and Crimson Dragon Hoodie.',
+    summary: 'Two heavyweight layers. Made to stand out.',
+    desc: 'Two heavyweight fleece layers, each with a different way of taking up space. The After Hours edit pairs the cobalt In City Crewneck with the Crimson Dragon Hoodie. At 450 GSM, these first-drop pieces hold a boxy or relaxed silhouette and let their artwork do the talking. Wear one over a simple base, or make it the centre of the outfit. This is NALAYAK streetwear for late plans, colder evenings and the people who never needed permission to dress differently.',
     image: '/collections/after-hours.jpg',
-    products: ['nalayak-warrior-crewneck', 'nalayak-in-city-crewneck', 'crimson-dragon-hoodie'],
+    products: ['nalayak-in-city-crewneck', 'crimson-dragon-hoodie'],
   },
   {
     slug: 'everyday-nalayak', title: 'SWEATPANTS',

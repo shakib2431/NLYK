@@ -41,7 +41,7 @@ test('keeps the supplied In City gallery when live catalog returns its previous 
   expect(inCity.compareAt).toBeNull();
 });
 
-test('uses the updated Warrior and Crimson Dragon prices over stale live catalog prices', async () => {
+test('hides the archived Warrior and keeps the Crimson Dragon price over stale live data', async () => {
   localStorage.clear();
   global.fetch = jest.fn((url) => {
     const data = url.endsWith('/api/catalog/products')
@@ -61,9 +61,8 @@ test('uses the updated Warrior and Crimson Dragon prices over stale live catalog
 
   await refreshCatalog();
 
-  for (const slug of ['nalayak-warrior-crewneck', 'crimson-dragon-hoodie']) {
-    expect(getProductBySlug(slug)).toMatchObject({ price: 2999, compareAt: null });
-  }
+  expect(getProductBySlug('nalayak-warrior-crewneck')).toBeNull();
+  expect(getProductBySlug('crimson-dragon-hoodie')).toMatchObject({ price: 2999, compareAt: null });
 });
 
 test('keeps the supplied Crimson Dragon gallery and price over stale live data', async () => {

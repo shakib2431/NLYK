@@ -35,13 +35,12 @@ VERIFIED_ACTIVE_PRODUCT_IDS = {
     "p28",
     "p34",
     "p_top_01",
-    "p_top_02",
     "p_top_03",
 }
 VERIFIED_ACTIVE_STOCK_SHA256 = (
-    "aa5db04184d39b38fbb1f197cc2ab5c4e6b289ba1e32ccaba5e1f65c9a08f2aa"
+    "107814825885553c41ddb18f10525a2eed16dd8e7870bd0684b69562f886d656"
 )
-STOREFRONT_RELEASE_MIGRATION = "launch-products-2026-12-v1"
+STOREFRONT_RELEASE_MIGRATION = "launch-products-2026-12-v2"
 
 _lock = threading.RLock()
 
@@ -384,6 +383,14 @@ class CatalogStore:
                 continue
 
             existing = products.get(product_id)
+            if product_id == "p_top_02":
+                if not existing:
+                    products[product_id] = copy.deepcopy(source)
+                else:
+                    existing["price"] = source["price"]
+                    existing["compareAt"] = source["compareAt"]
+                    existing["status"] = "archived"
+                continue
             if not existing:
                 products[product_id] = copy.deepcopy(source)
                 continue
@@ -431,7 +438,9 @@ class CatalogStore:
             if not isinstance(collection_products, list):
                 continue
             collection["products"] = [
-                slug for slug in collection_products if slug != "daily-chaos-joggers"
+                slug
+                for slug in collection_products
+                if slug not in ("daily-chaos-joggers", "nalayak-warrior-crewneck")
             ]
             if (
                 collection.get("slug") == "everyday-nalayak"
