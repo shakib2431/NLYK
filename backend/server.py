@@ -1552,7 +1552,10 @@ def _transactional_email_content(
     elif event_type == "return_to_origin":
         message = "The carrier has reported that your package is being returned to origin. Please contact support."
     elif event_type == "club_activated":
-        message = "Your NALAYAK CLUB lifetime membership is active. It does not expire."
+        membership_description = _escape(
+            str(order.get("membership_description") or "NALAYAK CLUB membership")
+        )
+        message = f"Your {membership_description} is active. It does not expire."
     else:
         message = "There is an update to your NALAYAK order."
 
@@ -6219,24 +6222,83 @@ async def admin_irl_file(
             detail="Failed to fetch IRL file",
         )
 
-# â”€â”€ Cashfree membership checkout â”€â”€
-# One-time membership purchase. Recurring Club subscriptions come later via
-
-# NALAYAK CLUB — one-time lifetime membership.
-# No renewals or expiry. Founding 500 remains disabled until its
-# atomic database cap is configured.
+# Cashfree membership checkout.
 
 CLUB_PLANS = {
     "club-yearly": {
         "amount": 999,
         "description": "NALAYAK CLUB — Lifetime Membership",
     },
-    # Deliberately disabled until a database-level atomic 500-member
-    # limit is implemented and verified.
+    "founding-500": {
+        "amount": 299,
+        "description": "NALAYAK CLUB — Founding 500 Membership",
+    },
 }
 
 
 CLUB_ORDER_PREFIX = "NLC-"
+
+
+async def _get_founding_membership_status():
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        response = await client_http.post(
+            f"{supabase_rest_url()}/rpc/get_founding_membership_status",
+            headers=supabase_rest_headers(),
+            json={},
+        )
+
+    if response.status_code >= 400:
+        logger.error(
+            "Founding membership status lookup failed: %s %s",
+            response.status_code,
+            response.text,
+        )
+        raise HTTPException(
+            status_code=503,
+            detail="founding_membership_status_unavailable",
+        )
+
+    try:
+        status = response.json()
+    except Exception as error:
+        logger.error("Founding membership status RPC returned invalid JSON")
+        raise HTTPException(
+            status_code=502,
+            detail="founding_membership_status_invalid",
+        ) from error
+
+    if not isinstance(status, dict):
+        raise HTTPException(
+            status_code=502,
+            detail="founding_membership_status_invalid",
+        )
+
+    claimed = status.get("claimed")
+    limit = status.get("limit")
+    if (
+        not isinstance(claimed, int)
+        or isinstance(claimed, bool)
+        or not isinstance(limit, int)
+        or isinstance(limit, bool)
+        or limit != 500
+        or claimed < 0
+        or claimed > limit
+    ):
+        raise HTTPException(
+            status_code=502,
+            detail="founding_membership_status_invalid",
+        )
+
+    return {
+        "claimed": claimed,
+        "limit": limit,
+        "available": claimed < limit,
+    }
+
+
+@api_router.get("/club/founding-status")
+async def get_founding_membership_status():
+    return await _get_founding_membership_status()
 
 
 async def _ensure_active_club_checkout_index():
@@ -6318,6 +6380,7 @@ async def _notify_club_activation(
                 "name": member.get("name"),
                 "email": member.get("email"),
                 "total": plan.get("amount"),
+                "membership_description": plan.get("description"),
                 "payment_status": "PAID",
                 "cashfree_payment_id": payment_id,
                 "shipping_status": "not_applicable",
@@ -6344,7 +6407,6 @@ async def create_cashfree_club_order(
 ):
     member_id = str(await get_authenticated_member_id(nalayak_session))
 
-    # Only the normal lifetime Club plan is enabled for now.
     plan = CLUB_PLANS.get(input.plan)
     if not plan:
         raise HTTPException(status_code=409, detail="plan_unavailable")
@@ -6391,6 +6453,11 @@ async def create_cashfree_club_order(
             detail="membership_payment_pending_reconciliation",
         )
 
+    if input.plan == "founding-500":
+        founding_status = await _get_founding_membership_status()
+        if not founding_status["available"]:
+            raise HTTPException(status_code=409, detail="founding_membership_sold_out")
+
     email = str(member.get("email") or "").strip()
     phone = str(member.get("phone") or "").strip()
     if not email or not phone:
@@ -6408,7 +6475,10 @@ async def create_cashfree_club_order(
                 "email": email,
                 "phone": phone,
             },
-            f"{return_url_base}/club?cashfree_club_order_id={order_id}",
+            (
+                f"{return_url_base}/club?cashfree_club_order_id={order_id}"
+                f"&plan={input.plan}"
+            ),
         )
     except CashfreeError as error:
         logger.error("Cashfree Club order creation failed: %s", error)
@@ -6661,9 +6731,10 @@ async def _sync_club_cashfree_order(
 
         # Recover only when Supabase links membership to this exact order.
         if current_type == "club":
+            is_founding_plan = plan_key == "founding-500"
             if (
                 member.get("club_payment_order_id") == order_id
-                and not member.get("is_founding_member")
+                and bool(member.get("is_founding_member")) is is_founding_plan
             ):
                 final_update = await db.membership_orders.update_one(
                     {
@@ -6705,9 +6776,14 @@ async def _sync_club_cashfree_order(
                 detail="membership_already_active",
             )
 
+        activation_rpc = (
+            "activate_founding_membership"
+            if plan_key == "founding-500"
+            else "activate_lifetime_club_membership"
+        )
         async with _httpx.AsyncClient(timeout=30) as client_http:
             activation_response = await client_http.post(
-                f"{supabase_rest_url()}/rpc/activate_lifetime_club_membership",
+                f"{supabase_rest_url()}/rpc/{activation_rpc}",
                 headers=supabase_rest_headers(),
                 json={
                     "p_member_id": member_id,
@@ -6728,6 +6804,31 @@ async def _sync_club_cashfree_order(
             raise RuntimeError("invalid_activation_rpc_response") from exc
 
         if not isinstance(activation_result, dict) or activation_result.get("activated") is not True:
+            if (
+                plan_key == "founding-500"
+                and isinstance(activation_result, dict)
+                and activation_result.get("reason") == "sold_out"
+            ):
+                await db.membership_orders.update_one(
+                    {
+                        "order_id": order_id,
+                        "member_id": member_id,
+                        "status": "processing",
+                        "cashfree_payment_id": payment_id,
+                    },
+                    {
+                        "$set": {
+                            "status": "payment_review",
+                            "payment_review_reason": "founding_500_sold_out",
+                            "payment_review_at": datetime.now(timezone.utc).isoformat(),
+                        },
+                        "$unset": {"_active_member_id": ""},
+                    },
+                )
+                raise HTTPException(
+                    status_code=409,
+                    detail="founding_membership_capacity_review",
+                )
             logger.warning("Club activation RPC returned a non-activated result")
             raise HTTPException(
                 status_code=409,

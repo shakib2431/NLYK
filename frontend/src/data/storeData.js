@@ -386,15 +386,6 @@ export const membership = {
       perks: ['Private drops', 'Special experiences and invitations', 'Pieces held before they sell out'],
     },
   ],
-  offers: [
-    { title: 'MEMBER PRICING — THE FIRST DROP', desc: 'Selected pieces, quieter prices. This week only.', to: '/collections/limited-drops' },
-    { title: 'EARLY ACCESS — AW26 PREVIEW', desc: 'The next drop opens to members 48 hours early.', to: '/new-arrivals' },
-  ],
-  activity: [
-    ['AUG 2026', 'Membership activated'],
-    ['AUG 2026', 'First look — AW26 preview unlocked'],
-    ['SEP 2026', 'Early access — private drop window'],
-  ],
   freeBenefits: [
     ['FIRST LOOKS', "See what's coming."],
     ['RESTOCK ACCESS', 'Know when the pieces return.'],
@@ -426,11 +417,10 @@ export const membership = {
 export const membershipConfig = {
   foundingActive: true,
   foundingMemberLimit: 500,
-  foundingMemberPrice: 999,
-  foundingMemberClaimed: 13,
-  clubYearlyPrice: 999,
+  foundingMemberPrice: 299,
+  clubPrice: 999,
   clubCurrency: 'INR',
-  clubBillingPeriod: 'year',
+  clubBillingPeriod: 'one-time',
 };
 
 export const statusLevels = [

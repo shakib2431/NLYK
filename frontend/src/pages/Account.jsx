@@ -641,7 +641,7 @@ function MemberPanel({ member }) {
                 data-testid="panel-join-club-btn"
                 className="inline-block mt-6 bg-ink text-paper px-6 py-3.5 text-[11px] tracking-[0.25em] font-medium hover:bg-ink/85 transition-colors"
               >
-                JOIN THE CLUB — {formatINR(999)} ONE-TIME
+                JOIN THE CLUB — {formatINR(membershipConfig.clubPrice)} ONE-TIME
               </Link>
               <p className="text-[10px] tracking-[0.2em] text-smoke mt-3">
                 LIFETIME ACCESS · NO RENEWALS
@@ -693,28 +693,17 @@ function MemberPanel({ member }) {
         </ul>
       </div>
 
-      <div>
-        <p className="text-[11px] tracking-[0.25em] text-smoke mb-4">MEMBER OFFERS</p>
-        <div className="grid md:grid-cols-2 gap-px bg-line border border-line">
-          {membership.offers.map((o) => (
-            <Link key={o.title} to={o.to} data-testid={`offer-${o.title.slice(0, 12).toLowerCase().replace(/[^a-z]+/g, '-')}`} className="bg-paper p-6 group">
-              <p className="font-display font-bold uppercase tracking-tight text-base group-hover:text-smoke transition-colors">{o.title}</p>
-              <p className="text-sm text-smoke mt-1">{o.desc}</p>
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <p className="text-[11px] tracking-[0.25em] text-smoke mb-4">RECENT ACTIVITY</p>
-        <ul className="divide-y divide-line border-y border-line">
-          {membership.activity.map(([when, what]) => (
-            <li key={what} className="py-3 flex justify-between gap-4 text-sm">
-              <span>{what}</span>
-              <span className="text-[10px] tracking-[0.2em] text-smoke shrink-0">{when}</span>
-            </li>
-          ))}
-        </ul>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Link to="/membership" className="border border-line p-5 transition-colors hover:border-ink" data-testid="membership-options-link">
+          <p className="text-[10px] tracking-[0.22em] text-smoke">YOUR NEXT MOVE</p>
+          <p className="mt-2 font-display font-bold uppercase tracking-tight">Explore membership options →</p>
+        </Link>
+        {hasClubAccess(member) && (
+          <Link to="/club/drops" className="border border-line p-5 transition-colors hover:border-ink" data-testid="member-drops-link">
+            <p className="text-[10px] tracking-[0.22em] text-smoke">CLUB ACCESS</p>
+            <p className="mt-2 font-display font-bold uppercase tracking-tight">See current Club drops →</p>
+          </Link>
+        )}
       </div>
     </div>
   );

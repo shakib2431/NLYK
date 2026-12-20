@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { getProductBySlug } from '@/services/catalog';
-import { createFreeMembership, createFoundingMembership, startClubSubscription, mapBackendMember } from '@/services/membership';
+import { createFreeMembership, startClubSubscription, mapBackendMember } from '@/services/membership';
 import { sendWelcomeEmail, registerDropAlert } from '@/services/email';
 import { backendBaseUrl } from '@/services/backend';
 
@@ -92,11 +92,6 @@ export function StoreProvider({ children }) {
     setMember((prev) => prev || createFreeMembership());
   };
 
-  const joinFounding = () => {
-    if (!member?.isFoundingMember) sendWelcomeEmail('club');
-    setMember((prev) => (prev?.isFoundingMember ? prev : createFoundingMembership()));
-  };
-
   const activateClub = () => {
     sendWelcomeEmail('club');
     setMember((prev) => startClubSubscription(prev));
@@ -141,7 +136,7 @@ export function StoreProvider({ children }) {
     wishlist, wishlistProducts, toggleWishlist,
     recentSearches, addRecentSearch, recentlyViewedProducts, addRecentlyViewed,
     cartOpen, setCartOpen, searchOpen, setSearchOpen, menuOpen, setMenuOpen,
-    member, setMember, refreshMember, joinMember, joinFounding, activateClub, dropAlerts, toggleDropAlert,
+    member, setMember, refreshMember, joinMember, activateClub, dropAlerts, toggleDropAlert,
   };
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

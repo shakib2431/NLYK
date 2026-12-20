@@ -142,7 +142,7 @@ export default function FoundingCard() {
           <div className="max-w-sm">
             <p className="text-[11px] tracking-[0.25em] text-smoke mb-4">FOUNDING MEMBER {formatMemberNo(member.foundingNumber)}</p>
             <p className="text-sm text-ink/70 leading-relaxed">
-              This number is yours permanently — issued once, never reused. When the database goes live, it becomes the official record.
+              This number is permanently linked to your verified NALAYAK account and is never reused.
             </p>
             <div className="mt-8 space-y-2">
               <button onClick={share} data-testid="share-card-btn" className="w-full flex items-center justify-center gap-2 bg-ink text-paper py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors duration-300">

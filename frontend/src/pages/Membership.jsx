@@ -1,13 +1,13 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Check } from 'lucide-react';
-import { toast } from 'sonner';
+import { useEffect, useState } from 'react';
 import SafeImg from '@/components/SafeImg';
 import { Reveal, MaskedLines } from '@/components/Reveal';
 import { useStore } from '@/context/StoreContext';
 import { membership, membershipConfig } from '@/data/storeData';
 import { formatMemberNo, membershipTypeOf, hasClubAccess } from '@/services/membership';
 import { useSeo } from '@/hooks/useSeo';
-import { trackEvent } from '@/services/analytics';
+import { backendBaseUrl } from '@/services/backend';
 
 export default function Membership() {
   useSeo(
@@ -15,16 +15,74 @@ export default function Membership() {
     'Join NALAYAK for free to unlock member-first streetwear drops and perks. No membership fee.',
     { breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Free Membership', path: '/membership' }] }
   );
-  const { member, joinMember } = useStore();
+  const { member } = useStore();
+  const navigate = useNavigate();
   const type = member ? membershipTypeOf(member) : null;
-  const { foundingMemberLimit, foundingMemberPrice, foundingMemberClaimed, clubYearlyPrice } = membershipConfig;
-  const claimedPct = (foundingMemberClaimed / foundingMemberLimit) * 100;
+  const { foundingMemberLimit, foundingMemberPrice, clubPrice } = membershipConfig;
+  const [foundingStatus, setFoundingStatus] = useState({
+    claimed: null,
+    limit: foundingMemberLimit,
+    available: false,
+    loading: true,
+    error: false,
+  });
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${backendBaseUrl()}/api/club/founding-status`)
+      .then(async (response) => {
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.detail || 'founding_status_unavailable');
+        return result;
+      })
+      .then((result) => {
+        if (!active) return;
+        const claimed = result.claimed;
+        const limit = result.limit;
+        if (
+          !Number.isInteger(claimed)
+          || !Number.isInteger(limit)
+          || limit !== foundingMemberLimit
+          || typeof result.available !== 'boolean'
+        ) {
+          throw new Error('invalid_founding_status');
+        }
+        setFoundingStatus({
+          claimed: Math.min(Math.max(claimed, 0), limit),
+          limit,
+          available: result.available === true && claimed < limit,
+          loading: false,
+          error: false,
+        });
+      })
+      .catch(() => {
+        if (active) {
+          setFoundingStatus({
+            claimed: null,
+            limit: foundingMemberLimit,
+            available: false,
+            loading: false,
+            error: true,
+          });
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [foundingMemberLimit]);
+
+  const claimedPct = foundingStatus.claimed === null
+    ? 0
+    : (foundingStatus.claimed / foundingStatus.limit) * 100;
+  const foundingClaimLabel = foundingStatus.loading
+    ? 'CHECKING CLAIMS'
+    : foundingStatus.error
+      ? 'CLAIMS UNAVAILABLE'
+      : `${foundingStatus.claimed} OF ${foundingStatus.limit} CLAIMED`;
 
   const joinFree = () => {
-    joinMember();
-    trackEvent('membership_signup', { membership_type: 'free' });
-    toast.success("YOU'RE IN.", { description: 'Nalayak Member — free, always.' });
-    document.getElementById('levels')?.scrollIntoView({ behavior: 'smooth' });
+    navigate('/account');
   };
 
   return (
@@ -103,7 +161,7 @@ export default function Membership() {
           <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.9] text-4xl md:text-6xl mb-3">
             EARNED, NOT BOUGHT
           </h2>
-          <p className="text-smoke text-sm md:text-base mb-14">Club access can be bought. Status can't.</p>
+          <p className="text-smoke text-sm md:text-base mb-14">Order status is earned. Club access is a separate key.</p>
         </Reveal>
         <div className="grid md:grid-cols-3 gap-px bg-line border border-line">
           {membership.levels.map((level, i) => {
@@ -157,7 +215,7 @@ export default function Membership() {
           </div>
           <Reveal>
             <p className="mt-14 text-[11px] tracking-[0.25em] text-paper/50">
-              AFTER THE FOUNDING 500 — ₹{clubYearlyPrice}/YEAR. FOUNDING MEMBERS KEEP CLUB ACCESS.
+              AFTER THE FOUNDING 500 — ₹{clubPrice} ONE-TIME. FOUNDING MEMBERS KEEP CLUB ACCESS.
             </p>
             {!hasClubAccess(member) && (
               <Link
@@ -198,6 +256,22 @@ export default function Membership() {
                   <p className="mt-3 text-[11px] tracking-[0.25em] text-smoke">FOUNDING STATUS: PERMANENT</p>
                   <p className="mt-6 font-display font-bold uppercase tracking-tight text-xl">FIRST IN. ALWAYS IN.</p>
                 </>
+              ) : type === 'club' ? (
+                <>
+                  <p className="text-[11px] tracking-[0.3em] text-smoke mb-3">NALAYAK CLUB</p>
+                  <p className="font-display font-black uppercase tracking-tight text-4xl md:text-5xl">
+                    LIFETIME MEMBER
+                  </p>
+                  <p className="mt-3 text-[11px] tracking-[0.25em] text-smoke">
+                    CLUB ACCESS: ACTIVE
+                  </p>
+                  <Link
+                    to="/club/drops"
+                    className="mt-6 inline-block text-[11px] tracking-[0.25em] underline underline-offset-4"
+                  >
+                    VIEW CLUB DROPS →
+                  </Link>
+                </>
               ) : (
                 <>
                   <p className="font-display font-black tracking-tighter text-6xl md:text-7xl">₹{foundingMemberPrice}</p>
@@ -206,23 +280,31 @@ export default function Membership() {
                   <div className="mt-10">
                     <div className="flex items-baseline justify-between mb-2">
                       <span className="text-[11px] tracking-[0.25em] text-smoke" data-testid="founding-progress">
-                        {foundingMemberClaimed} OF {foundingMemberLimit} CLAIMED
+                        {foundingClaimLabel}
                       </span>
                       <span className="text-[11px] tracking-[0.25em] text-smoke">GET THERE FIRST.</span>
                     </div>
                     <div className="h-[3px] bg-line w-full">
-                      <div className="h-full bg-ink" style={{ width: `${claimedPct}%` }} />
+                      <div className="h-full bg-ink transition-[width] duration-500" style={{ width: `${claimedPct}%` }} />
                     </div>
                   </div>
-                  <Link
-                    to="/club"
+                    <button
+                      type="button"
+                      onClick={() => navigate('/club?plan=founding-500')}
                     data-testid="become-founding-btn"
-                    className="mt-10 block w-full text-center bg-ink text-paper py-4 text-[12px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors duration-300"
+                      disabled={!foundingStatus.available}
+                      className="mt-10 block w-full text-center bg-ink text-paper py-4 text-[12px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    BECOME A FOUNDING MEMBER
-                  </Link>
+                      {foundingStatus.error
+                        ? 'FOUNDING CHECKOUT UNAVAILABLE'
+                        : foundingStatus.loading
+                          ? 'CHECKING FOUNDING ACCESS'
+                          : foundingStatus.available
+                            ? 'BECOME A FOUNDING MEMBER'
+                            : 'FOUNDING 500 COMPLETE'}
+                    </button>
                   <p className="mt-4 text-[10px] tracking-[0.2em] text-smoke">
-                    Limited to the first 500 members.
+                      ₹{foundingMemberPrice} ONE-TIME · NUMBERED CARD · LIFETIME CLUB ACCESS
                   </p>
                 </>
               )}
@@ -244,7 +326,7 @@ export default function Membership() {
               <span />
               {[
                 ['NALAYAK', 'FREE'],
-                ['CLUB', `₹${clubYearlyPrice} / YEAR`],
+                ['CLUB', `₹${clubPrice} ONE-TIME`],
                 ['FOUNDING 500', `₹${foundingMemberPrice} ONE-TIME`],
               ].map(([name, price]) => (
                 <div key={name}>

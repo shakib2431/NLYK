@@ -5,7 +5,7 @@ import { X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Reveal, MaskedLines } from '@/components/Reveal';
 import { useStore } from '@/context/StoreContext';
-import { membership, formatINR } from '@/data/storeData';
+import { membership, membershipConfig, formatINR } from '@/data/storeData';
 import { loadCashfreeSdk } from '@/services/cashfree';
 import {
   hasClubAccess,
@@ -14,11 +14,16 @@ import {
 import { useSeo } from '@/hooks/useSeo';
 import { backendBaseUrl } from '@/services/backend';
 
-function PaywallModal({ onClose, returnOrderId }) {
+function PaywallModal({ onClose, returnOrderId, selectedPlan }) {
   const { refreshMember } = useStore();
   const [stage, setStage] = useState('summary');
+  const [completedPlan, setCompletedPlan] = useState(null);
   const closeRef = useRef(null);
   const returnVerificationStarted = useRef(false);
+  const isFoundingPlan = selectedPlan === 'founding-500';
+  const price = isFoundingPlan
+    ? membershipConfig.foundingMemberPrice
+    : membershipConfig.clubPrice;
 
   useEffect(() => {
     const onKey = (event) => {
@@ -49,6 +54,11 @@ function PaywallModal({ onClose, returnOrderId }) {
       const result = await response.json().catch(() => ({}));
 
       if (!response.ok || !result.verified) {
+        if (result.detail === 'founding_membership_capacity_review') {
+          throw new Error(
+            'Your payment was received but founding capacity needs manual review. Please contact support and do not pay again.'
+          );
+        }
         if (result.payment_status === 'REVIEW_REQUIRED') {
           throw new Error(
             'Your payment needs manual confirmation. Please contact support and do not pay again.'
@@ -83,8 +93,10 @@ function PaywallModal({ onClose, returnOrderId }) {
       }
 
       setStage('done');
+      setCompletedPlan(result.plan);
       const params = new URLSearchParams(window.location.search);
       params.delete('cashfree_club_order_id');
+      params.delete('plan');
       const query = params.toString();
       window.history.replaceState(
         {},
@@ -102,7 +114,7 @@ function PaywallModal({ onClose, returnOrderId }) {
   const pay = async () => {
     setStage('processing');
 
-    const plan = 'club-yearly';
+    const plan = selectedPlan;
     const base = backendBaseUrl();
 
     if (!base) {
@@ -207,21 +219,21 @@ function PaywallModal({ onClose, returnOrderId }) {
               <div className="flex justify-between gap-4 py-3">
                 <span className="text-smoke">Membership</span>
                 <span className="font-medium text-right">
-                  Lifetime Club Membership
+                  {isFoundingPlan ? 'Founding 500 Membership' : 'Lifetime Club Membership'}
                 </span>
               </div>
 
               <div className="flex justify-between gap-4 py-3">
                 <span className="text-smoke">Price</span>
                 <span className="font-medium" data-testid="paywall-price">
-                  {formatINR(999)}
+                  {formatINR(price)}
                 </span>
               </div>
 
               <div className="flex justify-between gap-4 py-3">
                 <span className="text-smoke">Billing</span>
                 <span className="font-medium text-right">
-                  ONE-TIME — LIFETIME ACCESS
+                  {isFoundingPlan ? 'ONE-TIME — PERMANENT FOUNDING STATUS' : 'ONE-TIME — LIFETIME ACCESS'}
                 </span>
               </div>
             </div>
@@ -231,11 +243,15 @@ function PaywallModal({ onClose, returnOrderId }) {
               data-testid="paywall-pay-btn"
               className="mt-8 w-full bg-ink text-paper py-4 text-[12px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors duration-300"
             >
-              JOIN THE CLUB — {formatINR(999)}
+              {isFoundingPlan
+                ? `CLAIM FOUNDING STATUS — ${formatINR(price)}`
+                : `JOIN THE CLUB — ${formatINR(price)}`}
             </button>
 
             <p className="mt-4 text-[10px] tracking-[0.15em] text-smoke text-center">
-              ONE PAYMENT. LIFETIME ACCESS. NO RENEWALS.
+              {isFoundingPlan
+                ? 'ONE PAYMENT. PERMANENT STATUS. NUMBERED FOUNDING CARD.'
+                : 'ONE PAYMENT. LIFETIME ACCESS. NO RENEWALS.'}
             </p>
           </div>
         )}
@@ -259,11 +275,13 @@ function PaywallModal({ onClose, returnOrderId }) {
             </p>
 
             <p className="mt-4 font-display font-bold uppercase tracking-tight text-xl">
-              LIFETIME MEMBER
+              {completedPlan === 'founding-500' ? 'FOUNDING MEMBER' : 'LIFETIME MEMBER'}
             </p>
 
             <p className="mt-1 text-[11px] tracking-[0.25em] text-smoke">
-              FIRST IN. ALWAYS IN.
+              {completedPlan === 'founding-500'
+                ? 'PERMANENT STATUS. FIRST IN. ALWAYS IN.'
+                : 'FIRST IN. ALWAYS IN.'}
             </p>
 
             <div className="mt-8 space-y-2">
@@ -282,6 +300,15 @@ function PaywallModal({ onClose, returnOrderId }) {
               >
                 VIEW MY ACCOUNT
               </Link>
+              {completedPlan === 'founding-500' && (
+                <Link
+                  to="/membership/founding"
+                  data-testid="paywall-founding-card-link"
+                  className="block w-full border border-ink py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink hover:text-paper transition-colors"
+                >
+                  VIEW YOUR FOUNDING CARD
+                </Link>
+              )}
             </div>
           </div>
         )}
@@ -296,13 +323,21 @@ export default function Club() {
   const { member } = useStore();
   const [paywallOpen, setPaywallOpen] = useState(false);
   const [cashfreeReturnOrderId, setCashfreeReturnOrderId] = useState(null);
+  const [selectedPlan, setSelectedPlan] = useState(() => (
+    new URLSearchParams(window.location.search).get('plan') === 'founding-500'
+      ? 'founding-500'
+      : 'club-yearly'
+  ));
   const access = hasClubAccess(member);
   const display = getMembershipDisplay(member);
 
   useEffect(() => {
-    const orderId = new URLSearchParams(window.location.search).get(
-      'cashfree_club_order_id'
-    );
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('cashfree_club_order_id');
+    if (params.get('plan') === 'founding-500') {
+      setSelectedPlan('founding-500');
+      setPaywallOpen(true);
+    }
     if (orderId) {
       setCashfreeReturnOrderId(orderId);
       setPaywallOpen(true);
@@ -407,7 +442,7 @@ export default function Club() {
               </p>
 
               <p className="mt-8 font-display font-black tracking-tighter text-5xl">
-                {formatINR(999)}
+                {formatINR(membershipConfig.clubPrice)}
               </p>
 
               <p className="mt-1 text-[11px] tracking-[0.25em]">
@@ -433,7 +468,7 @@ export default function Club() {
               </p>
 
               <p className="mt-2 text-sm text-smoke max-w-sm">
-                Your ₹999 payment is for lifetime access, not a yearly
+                Your {formatINR(membershipConfig.clubPrice)} payment is for lifetime access, not a yearly
                 subscription.
               </p>
 
@@ -458,6 +493,7 @@ export default function Club() {
           <PaywallModal
             key="club-paywall"
             returnOrderId={cashfreeReturnOrderId}
+            selectedPlan={selectedPlan}
             onClose={() => setPaywallOpen(false)}
           />
         )}

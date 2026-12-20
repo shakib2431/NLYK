@@ -1,5 +1,5 @@
 // Membership service layer — mock state today, Supabase rows tomorrow.
-import { membershipConfig, statusLevels } from '@/data/storeData';
+import { statusLevels } from '@/data/storeData';
 
 const now = () => new Date().toISOString();
 
@@ -29,18 +29,6 @@ export const createFreeMembership = () => ({
   progress: 0,
   qualifyingOrders: 1, // mock activity signal until Supabase is the source of truth
   benefits: [],
-});
-
-export const createFoundingMembership = () => ({
-  ...createFreeMembership(),
-  membershipType: 'club',
-  membershipStatus: 'active',
-  foundingNumber: membershipConfig.foundingMemberClaimed + 1,
-  isFoundingMember: true,
-  foundingStatus: 'permanent',
-  clubMembershipStatus: 'active',
-  clubStartedAt: now(),
-  clubExpiresAt: null,
 });
 
 export const startClubSubscription = (member) => ({
@@ -74,7 +62,7 @@ export const mapBackendMember = (row) => {
     membershipStatus: isClub ? 'active' : 'none',
     membershipLevel: 'NALAYAK',
     membershipNumber: row.id || '',
-    foundingNumber: null,
+    foundingNumber: row.founding_number ? Number(row.founding_number) : null,
     isFoundingMember,
     foundingStatus: isFoundingMember ? 'permanent' : 'none',
     clubMembershipStatus: isClub ? 'active' : 'none',
