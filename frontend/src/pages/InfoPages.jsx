@@ -702,17 +702,57 @@ export function SizeGuide() {
 
 export function Shipping() {
   useSeo(
-    'Shipping',
-    'NALAYAK ships across India. Get free shipping over ₹999, or pay ₹99 below that. See dispatch and delivery timelines.',
+    'Shipping & Fulfilment Policy',
+    'Read the NALAYAK shipping and fulfilment policy for limited releases, dispatch estimates, delivery, tracking and damaged or incorrect orders in India.',
     { breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Shipping', path: '/shipping' }] }
   );
   return (
-    <PageShell kicker="LOGISTICS" title="SHIPPING" testId="shipping-page">
-      <p><span className="font-medium text-ink">Free shipping</span> on all orders above ₹999. Below that, a flat ₹99 — someone has to pay the courier, and we'd rather it be you on small orders.</p>
-      <p>Orders dispatch within 48 hours from our Kolkata studio. Metro cities receive orders in 2–4 working days; everywhere else in India, 4–7 working days.</p>
-      <p>Tracking hits your inbox the moment your order ships. If it hasn't moved in 5 days, write to us and we'll start making calls.</p>
-      <p>International shipping is coming. The wrong crowd is global; our logistics are catching up.</p>
-    </PageShell>
+    <LegalPage
+      kicker="LOGISTICS // SHIPPING & FULFILMENT"
+      title="Shipping & Fulfilment Policy"
+      subtitle="Limited releases. Deliberate delivery. From order confirmation to your door, every NALAYAK order is handled with care."
+      testId="shipping-page"
+    >
+      <LegalSection number="01" title="Limited Releases">
+        <p>NALAYAK operates through limited-quantity releases. Some products may be offered as pre-orders; the applicable product or collection page will identify the release and its availability.</p>
+        <p>Once a release reaches its allocated limit, orders may close without prior notice.</p>
+      </LegalSection>
+
+      <LegalSection number="02" title="Order Confirmation">
+        <p>Pre-orders are confirmed after successful payment and order confirmation. For other orders, the payment method shown at checkout applies; Cash on Delivery is available only where displayed and serviceable.</p>
+        <p>An order confirmation acknowledges receipt and secures the purchase, subject to the terms and availability stated for that release.</p>
+      </LegalSection>
+
+      <LegalSection number="03" title="Dispatch & Fulfilment">
+        <p>Each order goes through product verification, quality inspection and final packaging.</p>
+        <p>The estimated dispatch window for a release will be shown on its product or collection page before purchase. Dispatch estimates may vary by release and are not guaranteed dates.</p>
+      </LegalSection>
+
+      <LegalSection number="04" title="Shipping & Delivery">
+        <p>We ship to eligible, serviceable locations across India. Applicable shipping charges are shown at checkout. Currently, shipping is free on orders of ₹999 or more and ₹99 on orders below ₹999.</p>
+        <p>After dispatch, tracking information is sent to your registered contact details. Delivery timing depends on courier operations and destination serviceability.</p>
+      </LegalSection>
+
+      <LegalSection number="05" title="Order Accuracy">
+        <p>Please provide a complete and accurate shipping address and reachable contact details at checkout.</p>
+        <p>Address-change requests after an order enters processing cannot be guaranteed. Contact support promptly if you notice an error.</p>
+      </LegalSection>
+
+      <LegalSection number="06" title="Delivery Exceptions">
+        <p>If tracking shows a delay, loss or delivery exception, contact our support team promptly with your order number. We will coordinate with the logistics partner to investigate and work toward a resolution.</p>
+        <p>Support: <a href="mailto:nalayakstoresupport@gmail.com">nalayakstoresupport@gmail.com</a>.</p>
+      </LegalSection>
+
+      <LegalSection number="07" title="Damaged or Incorrect Orders">
+        <p>Report a damaged, defective or incorrectly delivered product within 48 hours of delivery, with your order number and clear supporting photos. An unboxing video may help where available, but is not required for every genuine claim.</p>
+        <p>Each claim is reviewed under our <Link to="/returns">Returns, Exchanges & Refunds Policy</Link> and applicable consumer-protection requirements.</p>
+      </LegalSection>
+
+      <LegalSection number="08" title="Our Standard">
+        <p>Limited releases deserve a considered experience. From order confirmation to final delivery, we aim to handle every NALAYAK order with care, consistency and attention to detail.</p>
+        <p className="font-display font-black uppercase tracking-wide text-ink">NALAYAK — Not made for everyone.</p>
+      </LegalSection>
+    </LegalPage>
   );
 }
 
@@ -973,7 +1013,7 @@ export function FaqPage() {
     ['What does Nalayak even mean?', 'Look it up. Then buy the tee anyway.'],
     ['Can I return a limited drop?', 'Limited drops marked Final Sale or Non-Exchangeable are not eligible for voluntary return or exchange. Genuine defects, incorrect items and statutory remedies remain eligible for review.'],
     ['How much does shipping cost?', 'Shipping is free on orders above ₹999. Orders below ₹999 have a flat ₹99 shipping charge.'],
-    ['How long does delivery take?', 'Orders dispatch within 48 hours. Metro cities usually receive orders in 2–4 working days; other destinations in India take 4–7 working days.'],
+    ['How long does delivery take?', 'Ready-to-ship orders are usually dispatched within 48 hours. Pre-orders follow the dispatch estimate shown for that release on its product or collection page. After dispatch, delivery timing depends on your destination and courier operations; tracking is sent to your registered contact details.'],
     ['What is the exchange window?', 'You have 7 calendar days from delivery to request an eligible exchange. Items must be unworn, unwashed, unused and returned with original tags and packaging.'],
     ['How do I choose my size?', 'Compare the topwear chest and length or bottoms waist measurements with a similar garment you own. Fit and available sizes vary by product; check the product page before ordering.'],
     ['Is NALAYAK membership free?', 'Yes. Membership is free and gives members access to drops and perks.'],

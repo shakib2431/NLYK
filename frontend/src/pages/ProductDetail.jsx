@@ -564,7 +564,7 @@ export default function ProductDetail() {
             <div className="mt-5 grid grid-cols-2 gap-2">
               <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#222] p-3">
                 <Truck size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-paper/60" />
-                <p className="text-[10px] leading-relaxed text-paper/60">Free shipping above ₹999.<br /><span className="text-paper/85">Dispatched in 48 hours.</span></p>
+                <p className="text-[10px] leading-relaxed text-paper/60">Free shipping on orders ₹999+.<br /><span className="text-paper/85">Dispatch depends on the release.</span></p>
               </div>
               <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#222] p-3">
                 <RotateCcw size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-paper/60" />
@@ -643,7 +643,8 @@ export default function ProductDetail() {
                 )}
                 {detailsTab === 'shipping' && (
                   <div className="space-y-3">
-                    <p>Dispatched within 48 hours from Kolkata. Metro cities: 2–4 days. Everywhere else: 4–7 days. Tracking lands in your inbox the moment it ships.</p>
+                    <p>Ready-to-ship orders are usually dispatched within 48 hours. Pre-orders follow the dispatch estimate shown for that release on its product or collection page.</p>
+                    <p>After dispatch, delivery timing depends on courier operations and destination serviceability. Tracking is sent to your registered contact details; applicable shipping charges appear at checkout.</p>
                     <p>7-day return window, unused with tags on. Refunds are processed in 5–7 working days. Sale pieces are final sale.</p>
                   </div>
                 )}
