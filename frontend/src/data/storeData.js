@@ -260,8 +260,8 @@ export const footerLinks = {
     { label: 'Members', to: '/membership' },
     { label: 'Custom Design', to: '/custom-design' },
     { label: 'Instagram', to: 'https://www.instagram.com/nalayak.store/' },
-    { label: 'Terms', to: '/faq' },
-    { label: 'Privacy', to: '/faq' },
+    { label: 'Terms', to: '/terms' },
+    { label: 'Privacy', to: '/privacy' },
   ],
 };
 

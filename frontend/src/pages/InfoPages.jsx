@@ -1004,3 +1004,211 @@ export function FaqPage() {
     </PageShell>
   );
 }
+
+function LegalPage({ kicker, title, subtitle, testId, children }) {
+  return (
+    <main className="mx-auto max-w-[1100px] px-4 py-12 md:px-8 md:py-20" data-testid={testId}>
+      <nav className="mb-8 text-[10px] tracking-[0.25em] text-smoke" aria-label="Breadcrumb">
+        <Link to="/" className="transition-colors hover:text-ink">HOME</Link>
+        <span className="mx-2">/</span>
+        <span className="text-ink">{title}</span>
+      </nav>
+
+      <Reveal y={16}>
+        <header className="mb-10 border-b border-line pb-8">
+          <p className="mb-3 text-[11px] uppercase tracking-[0.35em] text-smoke">{kicker}</p>
+          <h1 className="max-w-3xl font-display text-5xl font-black uppercase leading-[0.88] tracking-tighter text-ink sm:text-6xl md:text-7xl">
+            {title}
+          </h1>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-smoke md:text-base">{subtitle}</p>
+        </header>
+      </Reveal>
+
+      <div className="grid gap-8 lg:grid-cols-[240px_1fr]">
+        <aside className="lg:sticky lg:top-28 lg:self-start">
+          <div className="border border-line bg-ink/[0.025] p-5">
+            <p className="text-[10px] tracking-[0.22em] text-smoke">DOCUMENT</p>
+            <p className="mt-2 text-sm font-semibold text-ink">NALAYAK / INDIA</p>
+            <p className="mt-4 text-xs leading-relaxed text-smoke">Last updated<br /><span className="font-medium text-ink">20 December 2026</span></p>
+          </div>
+        </aside>
+        <article className="border-t border-line">{children}</article>
+      </div>
+    </main>
+  );
+}
+
+function LegalSection({ number, title, children }) {
+  return (
+    <section className="grid border-b border-line py-7 sm:grid-cols-[72px_1fr] sm:gap-5">
+      <p className="mb-3 text-[11px] font-semibold tracking-[0.2em] text-rust sm:mb-0">{number}</p>
+      <div>
+        <h2 className="font-display text-xl font-black uppercase tracking-tight text-ink md:text-2xl">{title}</h2>
+        <div className="mt-3 space-y-3 text-sm leading-7 text-smoke [&_strong]:font-semibold [&_strong]:text-ink [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_a]:font-medium [&_a]:text-rust [&_a]:underline [&_a]:underline-offset-4">
+          {children}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Terms() {
+  useSeo(
+    'Terms of Service',
+    'NALAYAK terms covering products, orders, payments, shipping, returns, website use and Indian law.',
+    { breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Terms of Service', path: '/terms' }] }
+  );
+
+  return (
+    <LegalPage
+      kicker="THE RULES // TERMS OF SERVICE"
+      title="Terms of Service"
+      subtitle="Read it clearly. Shop without surprises. These terms apply to the NALAYAK website and every order placed through it."
+      testId="terms-page"
+    >
+      <LegalSection number="01" title="Acceptance & Scope">
+        <p>By accessing this website, creating an account or placing an order, you agree to these Terms of Service and to the policies displayed at the time of purchase, including Shipping and Returns, Exchanges & Refunds.</p>
+        <p>We may update these terms prospectively. The version available on the website when you place an order governs that order, together with mandatory rights under applicable Indian law.</p>
+      </LegalSection>
+
+      <LegalSection number="02" title="Products, Listings & Pricing">
+        <p>Products are offered only while available. Listings, photographs, colours and descriptions are intended to represent the product accurately, but minor differences may occur due to lighting, screen settings, garment wash or production variations.</p>
+        <ul>
+          <li>Prices are shown in Indian rupees and include or exclude applicable taxes as disclosed at checkout.</li>
+          <li>We may correct genuine pricing, catalogue or inventory errors and decline or cancel an affected order when such an error is identified.</li>
+          <li>Limited drops, pre-orders and complimentary gifts may have offer-specific conditions disclosed with the product or campaign.</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection number="03" title="Orders & Availability">
+        <p>An order is not accepted until NALAYAK confirms it and begins processing. We may verify identity, address, payment or stock before dispatch.</p>
+        <p>We may refuse or cancel an order due to stock exhaustion, fraud or misuse risk, incorrect address or contact information, duplicate or suspicious activity, pricing errors or operational limitations. If an accepted payment is cancelled for these reasons, the refund process will be communicated.</p>
+      </LegalSection>
+
+      <LegalSection number="04" title="Payments">
+        <p>Payment must be completed through the options displayed at checkout. Online payments are processed by secure third-party providers; NALAYAK does not receive or store your complete card or UPI credentials.</p>
+        <p>Cash on Delivery is available only where supported for the selected delivery address. Failed, declined or reversed payments may prevent dispatch. If a payment gateway reports an error, review the provider and contact us through written support if an amount was debited.</p>
+      </LegalSection>
+
+      <LegalSection number="05" title="Shipping & Delivery">
+        <p>Dispatch and delivery dates are estimates, not guarantees. Courier delays, weather, transport disruptions, address issues and events outside reasonable control may affect delivery.</p>
+        <p>Customers are responsible for providing a complete and accurate shipping address and a reachable recipient. Repeated failed deliveries or address changes may result in extra verification or shipping arrangements.</p>
+      </LegalSection>
+
+      <LegalSection number="06" title="Returns, Exchanges & Refunds">
+        <p>Any return or exchange is subject to the <Link to="/returns">NALAYAK Returns, Exchanges & Refunds Policy</Link>. Items must meet the eligibility, timing and condition requirements stated there.</p>
+        <p>Change-of-mind returns are not unconditional. Genuine defective, damaged, incorrect or materially misdescribed products are assessed in good faith and subject to verification and applicable law.</p>
+      </LegalSection>
+
+      <LegalSection number="07" title="Accounts & Checkout">
+        <p>You are responsible for keeping account access confidential and ensuring that your name, email, phone number and shipping details are accurate. You may not create accounts or submit orders through bots, false identities or payment abuse.</p>
+        <p>NALAYAK may restrict or suspend accounts involved in fraudulent, malicious or repeated policy abuse, while preserving the right to seek legitimate remedies.</p>
+      </LegalSection>
+
+      <LegalSection number="08" title="Website & Intellectual Property">
+        <p>The NALAYAK name, logos, photographs, graphics, copy, layout and designs are protected by applicable intellectual-property laws. You may use the website for personal shopping, but may not copy, reproduce, scrape, resell or commercially exploit our content or brand assets without written permission.</p>
+        <p>Unauthorised attempts to interfere with the website, bypass security, distribute malware or disrupt checkout or support operations are prohibited.</p>
+      </LegalSection>
+
+      <LegalSection number="09" title="Disclaimer & Liability">
+        <p>The website is provided on a reasonable-efforts basis. NALAYAK does not guarantee uninterrupted availability or that every defect or incompatibility will be absent.</p>
+        <p>To the extent permitted by law, NALAYAK is not liable for indirect or consequential losses caused by courier delays, misuse, unauthorised account access or events outside our reasonable control. Nothing in these terms excludes rights or remedies that cannot legally be excluded in India.</p>
+      </LegalSection>
+
+      <LegalSection number="10" title="Governing Law & Disputes">
+        <p>These terms are governed by the laws of India. Courts in Kolkata, West Bengal may have jurisdiction, subject to mandatory consumer and grievance procedures applicable to your location.</p>
+        <p>For a concern, first contact the relevant support channel so we can investigate and resolve it through written communication.</p>
+      </LegalSection>
+
+      <LegalSection number="11" title="Contact">
+        <p>Order and delivery support: <a href="mailto:nalayakstoresupport@gmail.com">nalayakstoresupport@gmail.com</a></p>
+        <p>Founder, partnership and business enquiries: <a href="mailto:nalayakfounders@gmail.com">nalayakfounders@gmail.com</a></p>
+        <p>General information: <a href="mailto:nalayak.store.info@gmail.com">nalayak.store.info@gmail.com</a></p>
+        <p>7/1 Bedia Danga, Masjid Bari Bye Lane, West Bengal 700039, Bediadanga, South 24 Parganas, India.</p>
+      </LegalSection>
+    </LegalPage>
+  );
+}
+
+export function Privacy() {
+  useSeo(
+    'Privacy Policy',
+    'How NALAYAK collects, uses, shares and protects customer, account, order and website information.',
+    { breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy' }] }
+  );
+
+  return (
+    <LegalPage
+      kicker="YOUR DATA // PRIVACY POLICY"
+      title="Privacy Policy"
+      subtitle="No stolen style. No silent data drama. This page explains what NALAYAK collects, why it collects it and how you can request help."
+      testId="privacy-page"
+    >
+      <LegalSection number="01" title="Information We Collect">
+        <p>We collect information needed to operate accounts and fulfil orders. Depending on how you use the website, this may include:</p>
+        <ul>
+          <li><strong>Account details:</strong> name, email address, phone number and sign-in activity.</li>
+          <li><strong>Order details:</strong> cart items, selected variants, order value, coupon use and delivery address.</li>
+          <li><strong>Payment status:</strong> payment provider, transaction reference and confirmation status. We do not collect or store your complete card or UPI credentials.</li>
+          <li><strong>Support information:</strong> messages, order IDs, photos or videos you share and our responses.</li>
+          <li><strong>Website information:</strong> device, browser, approximate location, pages visited and interaction events.</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection number="02" title="How We Use Information">
+        <ul>
+          <li>Create and secure your account and prevent unauthorised sign-in.</li>
+          <li>Validate checkout, process or verify orders and prevent duplicate or fraudulent transactions.</li>
+          <li>Arrange payment confirmation, dispatch, courier updates, delivery and returns support.</li>
+          <li>Send transactional emails or messages about sign-in, payment, orders, shipment and service requests.</li>
+          <li>Operate customer support, investigate issues and comply with legal or grievance obligations.</li>
+          <li>Measure website performance and improve the shopping experience. Optional analytics run only after consent where consent is required.</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection number="03" title="Cookies & Analytics">
+        <p>Cookies and local browser storage may remember essential state such as sign-in sessions, bag contents, checkout progress and consent choices.</p>
+        <p>Where an optional analytics or advertising feature is used, it may be activated only after you accept the consent prompt. You can decline optional analytics and change browser settings to remove or block stored information. Essential cookies and storage are not disabled by the optional analytics choice.</p>
+      </LegalSection>
+
+      <LegalSection number="04" title="Information Sharing">
+        <p>We share only the information reasonably required to operate NALAYAK and fulfil a request. This may include payment and checkout providers, courier and logistics partners, email or messaging providers, account and database infrastructure, hosting providers and professional advisers.</p>
+        <p>Some providers process information outside India. We take reasonable steps to require appropriate confidentiality and security safeguards. We do not sell personal information for money.</p>
+      </LegalSection>
+
+      <LegalSection number="05" title="Security">
+        <p>We use reasonable administrative, technical and organisational safeguards designed to protect account and order information, including secure transport and restricted administrative access.</p>
+        <p>No online system is completely risk-free. Keep sign-in codes and account access private, use a current device and tell us promptly if you suspect unauthorised activity.</p>
+      </LegalSection>
+
+      <LegalSection number="06" title="Retention">
+        <p>We retain account, order and support records for as long as reasonably needed for account operation, fulfilment, dispute handling, tax, bookkeeping and legal obligations.</p>
+        <p>Where no longer needed, information is deleted or anonymised. Certain payment or order references may remain for security, financial reconciliation or statutory records.</p>
+      </LegalSection>
+
+      <LegalSection number="07" title="Your Choices & Rights">
+        <ul>
+          <li>You may ask to access or correct account and order information.</li>
+          <li>You may request deletion of eligible personal information, subject to legal retention and fraud-prevention requirements.</li>
+          <li>You may withdraw optional analytics consent and stop promotional contact where applicable.</li>
+          <li>You may update inaccurate delivery details before dispatch by contacting support promptly.</li>
+        </ul>
+        <p>We may request reasonable verification before acting on a request. We do not use discriminatory practices because you exercise a valid privacy choice, subject to applicable law.</p>
+      </LegalSection>
+
+      <LegalSection number="08" title="Children & Young Users">
+        <p>NALAYAK is intended for users who can place a purchase through a valid payment method and are eligible to enter into a contract. If a purchase is made on behalf of a minor, the responsible adult is responsible for the information and consent provided.</p>
+      </LegalSection>
+
+      <LegalSection number="09" title="Updates">
+        <p>This policy may be updated prospectively to reflect website, legal or operational changes. The “Last updated” date and the version on this page indicate the current policy. Material changes may also be communicated through the website or other appropriate channels.</p>
+      </LegalSection>
+
+      <LegalSection number="10" title="Privacy & Grievance Contact">
+        <p>For privacy requests, deletion questions or an information concern, write to <a href="mailto:nalayakstoresupport@gmail.com">nalayakstoresupport@gmail.com</a> with “Privacy Request” in the subject line. Include your name, account email or phone number and the information you are asking about.</p>
+        <p>General information: <a href="mailto:nalayak.store.info@gmail.com">nalayak.store.info@gmail.com</a></p>
+        <p>7/1 Bedia Danga, Masjid Bari Bye Lane, West Bengal 700039, Bediadanga, South 24 Parganas, India.</p>
+      </LegalSection>
+    </LegalPage>
+  );
+}

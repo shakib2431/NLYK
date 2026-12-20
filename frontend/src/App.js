@@ -36,6 +36,8 @@ const SizeGuide = lazy(() => import('@/pages/InfoPages').then((module) => ({ def
 const Shipping = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.Shipping })));
 const Returns = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.Returns })));
 const FaqPage = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.FaqPage })));
+const Terms = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.Terms })));
+const Privacy = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.Privacy })));
 
 function ScrollManager() {
   const { pathname } = useLocation();
@@ -87,6 +89,8 @@ function Shell() {
             <Route path="/shipping" element={<Shipping />} />
             <Route path="/returns" element={<Returns />} />
             <Route path="/faq" element={<FaqPage />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
