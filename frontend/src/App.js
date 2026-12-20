@@ -34,6 +34,7 @@ const About = lazy(() => import('@/pages/InfoPages').then((module) => ({ default
 const Contact = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.Contact })));
 const SizeGuide = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.SizeGuide })));
 const Shipping = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.Shipping })));
+const PreOrderPolicy = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.PreOrderPolicy })));
 const Returns = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.Returns })));
 const FaqPage = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.FaqPage })));
 const Terms = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.Terms })));
@@ -87,6 +88,7 @@ function Shell() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/size-guide" element={<SizeGuide />} />
             <Route path="/shipping" element={<Shipping />} />
+            <Route path="/pre-order-policy" element={<PreOrderPolicy />} />
             <Route path="/returns" element={<Returns />} />
             <Route path="/faq" element={<FaqPage />} />
             <Route path="/terms" element={<Terms />} />

@@ -127,10 +127,17 @@ const daysAgo = (d) => daysFromNow(-d);
 export const products = [
   {
     id: 'p_top_01', slug: 'crimson-dragon-hoodie', name: 'CRIMSON DRAGON HOODIE',
-    price: 2899, compareAt: 3499, category: 'hoodies', gender: 'unisex',
-    metaDescription: 'Shop the Crimson Dragon Hoodie by NALAYAK: a 450 GSM boxy fleece layer with dragon artwork. Indian streetwear, ₹2,899.',
+    price: 2999, compareAt: null, category: 'hoodies', gender: 'unisex',
+    metaDescription: 'Shop the Crimson Dragon Hoodie by NALAYAK: a bold black hoodie with crimson dragon artwork and a hidden zip-back detail. ₹2,999.',
     desc: 'A heavyweight layer with a point of view. The Crimson Dragon Hoodie is cut from 450 GSM fleece in a boxy fit, with a crimson dragon wrapping across the front and cracked-scale artwork running down the sleeves. A hood and kangaroo pocket keep the silhouette familiar; the NALAYAK mark and zippered dragon-eye detail on the back make the piece unmistakably its own. Wear it loose over a tee or let it carry the whole fit. This unisex hoodie belongs to the first NALAYAK drop: made for colder evenings, late plans and people who never dressed to disappear.',
-    images: ['/products/crimson-dragon-hoodie-front.jpg', '/products/crimson-dragon-hoodie-back.jpg'],
+    images: [
+      '/products/crimson-dragon-hoodie-front.jpg',
+      '/products/crimson-dragon-hoodie-back-zip-open.jpg',
+      '/products/crimson-dragon-hoodie-back-zip-closed.jpg',
+      '/products/crimson-dragon-hoodie-zip-detail-open.jpg',
+      '/products/crimson-dragon-hoodie-dragon-artwork.jpg',
+      '/products/crimson-dragon-hoodie-zip-detail-closed.jpg',
+    ],
     modelUrl: '/models/crimson-dragon-hoodie-concept.gltf',
     conceptPreview: true,
     sizes: APPAREL_SIZES, colors: [JET], badge: 'NEW',
@@ -139,8 +146,8 @@ export const products = [
   },
   {
     id: 'p_top_02', slug: 'nalayak-warrior-crewneck', name: 'NAलAYAK WARRIOR CREWNECK',
-    price: 2499, compareAt: 2999, category: 'hoodies', gender: 'unisex',
-    metaDescription: 'Meet the NALAYAK Warrior Crewneck: 450 GSM violet fleece, a boxy cropped fit and moon-warrior artwork. ₹2,499.',
+    price: 2999, compareAt: null, category: 'hoodies', gender: 'unisex',
+    metaDescription: 'Meet the NALAYAK Warrior Crewneck: 450 GSM violet fleece, a boxy cropped fit and moon-warrior artwork. ₹2,999.',
     desc: 'The Warrior Crewneck makes heavyweight fleece feel sharp, not ordinary. Its 450 GSM fabric holds a cropped, boxy silhouette, while contrast white seam piping draws clean lines across the deep violet body. Moon-warrior artwork moves across the front and sleeves, finished with the NALAYAK warrior emblem at the chest. The details do the talking, so the rest of the fit can stay simple: denim, cargos or whatever you already reach for. Designed as a unisex layer in the first NALAYAK drop, this sweatshirt is for people who like their everyday uniform with a little defiance built in.',
     images: ['/products/nalayak-warrior-sweatshirt-front.jpg'],
     sizes: APPAREL_SIZES, colors: [VIOLET], badge: 'NEW',
@@ -157,6 +164,7 @@ export const products = [
       '/products/nalayak-in-city-sweatshirt-back.jpg',
       '/products/nalayak-in-city-sweatshirt-front-angle.jpg',
       '/products/nalayak-in-city-sweatshirt-front-back.jpg',
+      '/products/nalayak-in-city-sweatshirt-back-angle.jpg',
     ],
     sizes: APPAREL_SIZES, colors: [COBALT], badge: 'NEW',
     stock: 25, newArrival: true, bestSeller: true, featured: true,
@@ -179,13 +187,29 @@ export const products = [
     stock: 13, newArrival: false, bestSeller: false, featured: false,
   },
   {
-    id: 'p20', slug: 'daily-chaos-joggers', name: 'DAILY CHAOS JOGGERS',
+    id: 'p20', slug: 'daily-chaos-joggers', name: 'DAILY CHAOS JOGGERS', status: 'archived',
     price: 1799, compareAt: null, category: 'bottoms', gender: 'unisex',
     metaDescription: 'Daily Chaos Joggers by NALAYAK: unisex loopback cotton with a tapered leg and drawstring waist. Indian streetwear, ₹1,799.',
     desc: 'Built for the days that do not stay on schedule. Daily Chaos Joggers keep the design focused: loopback cotton, a tapered leg and a drawstring waist you can adjust to your fit. The clean shape makes them easy to wear with a heavyweight crewneck, a hoodie or the tee already on your chair. No complicated styling, no precious rules—just a dependable everyday layer from the first NALAYAK drop. These unisex sweatpants are made for errands, long rides and plans that change halfway through. Pull them on, take up space and let the day figure itself out.',
     images: ['/product-pack/WhatsApp Image 2026-10-08 at 2.25.55 PM (1).jpeg'],
     sizes: APPAREL_SIZES, colors: [ASH, JET], badge: null,
     stock: 23, newArrival: false, bestSeller: false, featured: false,
+  },
+  {
+    id: 'p34', slug: 'shadow-scale-wide-leg-sweatpants', name: 'SHADOW SCALE WIDE-LEG SWEATPANTS',
+    price: 1999, compareAt: null, category: 'bottoms', gender: 'unisex',
+    metaDescription: 'The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print cuffs and an easy streetwear fit. ₹1,999.',
+    desc: 'Quiet from a distance, unmistakable up close. The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print panels that wrap the lower legs. A subtle NALAYAK mark, drawcord waist and relaxed wide-leg shape keep the look easy; a back utility pocket adds a practical finish. Wear them with the matching dragon hoodie or let the cuff detail do its own thing.',
+    images: [
+      '/products/shadow-scale-wide-leg-sweatpants-front.jpg',
+      '/products/shadow-scale-wide-leg-sweatpants-back.jpg',
+    ],
+    sizes: APPAREL_SIZES, colors: [JET], badge: 'NEW',
+    stock: 25, newArrival: true, bestSeller: false, featured: true,
+    clubEarlyAccess: false,
+    fit: 'Relaxed wide-leg fit.',
+    composition: 'Fabric composition details are available on the garment label.',
+    care: 'Cold wash inside out with similar colors. Do not iron directly on the print.',
   },
   {
     id: 'p21', slug: 'side-eye-cap', name: 'SIDE EYE CAP',
@@ -211,15 +235,14 @@ export const products = [
 export const collections = [
   {
     slug: 'limited-drops', title: 'THE FIRST DROP',
-    metaDescription: 'Explore NALAYAK’s first Indian streetwear drop: two crewnecks, a dragon hoodie and everyday joggers. Free shipping over ₹999.',
-    summary: 'Four pieces. One point of view.',
-    desc: 'Four pieces. One point of view, and no interest in blending in. The First Drop brings together the NALAYAK Warrior and In City crewnecks, the Crimson Dragon Hoodie and Daily Chaos Joggers. Heavyweight fleece, considered artwork and relaxed silhouettes make the collection easy to wear together or break apart into your own uniform. Start with one statement layer or build the full look; each piece holds its own. This is contemporary Indian streetwear from a Kolkata-rooted label, made for people who would rather set the tone than follow one.',
+    metaDescription: 'Explore NALAYAK’s first Indian streetwear drop: two crewnecks and the Crimson Dragon Hoodie. Free shipping over ₹999.',
+    summary: 'Three pieces. One point of view.',
+    desc: 'Three pieces. One point of view, and no interest in blending in. The First Drop brings together the NALAYAK Warrior and In City crewnecks and the Crimson Dragon Hoodie. Heavyweight fleece, considered artwork and relaxed silhouettes make the collection easy to wear together or break apart into your own uniform. Start with one statement layer or build the full look; each piece holds its own. This is contemporary Indian streetwear from a Kolkata-rooted label, made for people who would rather set the tone than follow one.',
     image: '/collections/limited-drops.jpg',
     products: [
       'nalayak-warrior-crewneck',
       'nalayak-in-city-crewneck',
       'crimson-dragon-hoodie',
-      'daily-chaos-joggers',
     ],
   },
   {
@@ -232,11 +255,11 @@ export const collections = [
   },
   {
     slug: 'everyday-nalayak', title: 'SWEATPANTS',
-    metaDescription: 'Discover NALAYAK Daily Chaos Joggers: unisex loopback cotton sweatpants with a tapered leg and adjustable waist.',
-    summary: 'Daily Chaos Joggers. Easy cotton, all-day comfort.',
-    desc: 'One essential, without the unnecessary noise. Daily Chaos Joggers bring loopback cotton, a tapered leg and an adjustable drawstring waist into an easy everyday shape. Wear them with a heavyweight sweatshirt for a full NALAYAK look, or keep the rest of the fit simple and let comfort lead. The design is direct, versatile and ready for the long version of an ordinary day. Part of the first drop, these unisex sweatpants are made for getting out the door, changing plans and staying comfortable without dressing like you gave up.',
+    metaDescription: 'Shop the NALAYAK Shadow Scale Wide-Leg Sweatpants: black streetwear with tonal scale-print cuffs. ₹1,999.',
+    summary: 'A clean black fit. A sharper finish.',
+    desc: 'Quiet from a distance, unmistakable up close. The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print panels that wrap the lower legs. A subtle NALAYAK mark, drawcord waist and relaxed wide-leg shape keep the look easy; a back utility pocket adds a practical finish.',
     image: '/collections/everyday-nalayak.jpg',
-    products: ['daily-chaos-joggers'],
+    products: ['shadow-scale-wide-leg-sweatpants'],
   },
 ];
 
@@ -250,6 +273,7 @@ export const footerLinks = {
   HELP: [
     { label: 'Contact', to: '/contact' },
     { label: 'Shipping', to: '/shipping' },
+    { label: 'Pre-Order Policy', to: '/pre-order-policy' },
     { label: 'Returns', to: '/returns' },
     { label: 'Size Guide', to: '/size-guide' },
     { label: 'FAQ', to: '/faq' },

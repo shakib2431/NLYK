@@ -106,6 +106,7 @@ export default function CartPage() {
       : null;
   });
 const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [preOrderPolicyAccepted, setPreOrderPolicyAccepted] = useState(false);
   const [checkoutAuthRequired, setCheckoutAuthRequired] = useState(false);
 const [checkoutName, setCheckoutName] = useState('');
 const [checkoutEmail, setCheckoutEmail] = useState('');
@@ -248,8 +249,14 @@ setCheckoutPhone(user?.phone || '');
 setCheckoutAddress(user?.shipping_address || '');
 setShippingErrors({});
 setShippingValidationAttempted(false);
+setPreOrderPolicyAccepted(false);
 setCheckoutOpen(true);
 return;
+  }
+
+  if (!preOrderPolicyAccepted) {
+    toast.error('Please review and accept the pre-order terms before continuing.');
+    return;
   }
 
   setShippingValidationAttempted(true);
@@ -531,6 +538,12 @@ return;
                 <span data-testid="summary-total">{formatINR(finalTotal)}</span>
               </div>
             </div>
+            <div className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-smoke" data-testid="cart-preorder-notice">
+              <p className="font-semibold text-ink">PRE-ORDER · MADE TO ORDER</p>
+              <p className="mt-1">Estimated delivery is 15-20 days from production start after the batch fills. If the 30-piece batch is not filled within 14 days of your order, you will receive a full refund.{' '}
+                <Link to="/pre-order-policy" data-testid="cart-preorder-policy-link" className="font-medium text-rust underline underline-offset-4">Read the Pre-Order Policy</Link>
+              </p>
+            </div>
 
             {/* Promo Code Input */}
             <div className="mt-4 pt-3 border-t border-line">
@@ -750,6 +763,21 @@ return;
                   </div>
                 </fieldset>
               </section>
+            )}
+            {checkoutOpen && (
+              <label className="mt-5 flex items-start gap-3 text-xs leading-relaxed text-smoke" data-testid="checkout-preorder-consent">
+                <input
+                  type="checkbox"
+                  checked={preOrderPolicyAccepted}
+                  onChange={(event) => setPreOrderPolicyAccepted(event.target.checked)}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
+                  data-testid="checkout-preorder-consent-checkbox"
+                />
+                <span>
+                  I understand this is a pre-order and have read the delivery, batch and refund terms in the{' '}
+                  <Link to="/pre-order-policy" target="_blank" rel="noopener noreferrer" className="font-medium text-rust underline underline-offset-4">Pre-Order Policy</Link>.
+                </span>
+              </label>
             )}
             {checkoutAuthRequired && (
               <p

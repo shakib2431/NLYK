@@ -29,8 +29,8 @@ export const fallbackCategories = [
     slug: 'bottoms',
     name: 'SWEATPANTS',
     title: 'SWEATPANTS',
-    subtitle: 'EVERYDAY LOOPBACK COTTON',
-    desc: 'The launch uniform, built for everyday wear.',
+    subtitle: 'WIDE-LEG STREETWEAR',
+    desc: 'Relaxed wide-leg fits with a sharper finish.',
     image: '/female-jeans-chain.png',
     to: '/bottoms',
     display_order: 2,
@@ -42,7 +42,7 @@ export const LAUNCH_PRODUCT_SLUGS = [
   'nalayak-warrior-crewneck',
   'nalayak-in-city-crewneck',
   'crimson-dragon-hoodie',
-  'daily-chaos-joggers',
+  'shadow-scale-wide-leg-sweatpants',
 ];
 
 const launchProductOrder = new Map(LAUNCH_PRODUCT_SLUGS.map((slug, index) => [slug, index]));
@@ -51,7 +51,7 @@ const launchProductIdentifiers = new Set([
   'p_top_01',
   'p_top_02',
   'p_top_03',
-  'p20',
+  'p34',
 ]);
 
 export const isLaunchProduct = (product) =>
@@ -162,16 +162,22 @@ let _hasLiveCollections = false;
 const _subscribers = new Set();
 
 const launchCollections = fallbackCollections;
-const inCityProduct = fallbackProducts.find((product) => product.slug === 'nalayak-in-city-crewneck');
-const withStorefrontOverrides = (product) =>
-  product.slug === 'nalayak-in-city-crewneck'
+const storefrontOverrides = new Map(
+  ['nalayak-in-city-crewneck', 'nalayak-warrior-crewneck', 'crimson-dragon-hoodie', 'shadow-scale-wide-leg-sweatpants']
+    .map((slug) => [slug, fallbackProducts.find((product) => product.slug === slug)])
+    .filter(([, product]) => product)
+);
+const withStorefrontOverrides = (product) => {
+  const fallback = storefrontOverrides.get(product.slug);
+  return fallback
     ? {
         ...product,
-        price: 2999,
-        compareAt: null,
-        ...(inCityProduct?.images?.length ? { images: inCityProduct.images } : {}),
+        price: fallback.price,
+        compareAt: fallback.compareAt,
+        ...(fallback.images?.length ? { images: fallback.images } : {}),
       }
     : product;
+};
 
 // Try to hydrate from localStorage if available
 try {

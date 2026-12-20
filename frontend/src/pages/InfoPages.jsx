@@ -700,6 +700,67 @@ export function SizeGuide() {
   );
 }
 
+export function PreOrderPolicy() {
+  useSeo(
+    'Pre-Order Policy',
+    'Learn how NALAYAK pre-orders work, including batch production, delivery estimates, cancellations, refunds and returns in India.',
+    { breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Pre-Order Policy', path: '/pre-order-policy' }] }
+  );
+
+  return (
+    <LegalPage
+      kicker="MADE TO ORDER // PRE-ORDER POLICY"
+      title="Pre-Order Policy"
+      subtitle="Made after you order. Here is how batch production, delivery, cancellations and refunds work before you place a pre-order."
+      testId="pre-order-policy-page"
+    >
+      <LegalSection number="01" title="How Pre-Orders Work">
+        <p>NALAYAK pre-order pieces are made after an order is placed. Your order is confirmed after successful payment or confirmation of an available payment-on-delivery order.</p>
+        <p>Pre-order status and any release-specific terms are shown on the product page before purchase. A pre-order reserves your selected item, subject to the batch and availability terms shown for that release.</p>
+      </LegalSection>
+
+      <LegalSection number="02" title="Batch Production">
+        <p>Production begins when the minimum batch of 30 pieces is reached. If the batch is not filled within 14 days of your order, we will cancel the pre-order and issue a full refund for any amount paid.</p>
+        <p>If a batch cannot proceed for another reason, we will contact you with the available resolution, including a full refund where the order cannot be fulfilled.</p>
+      </LegalSection>
+
+      <LegalSection number="03" title="Delivery Estimate">
+        <p>Once production begins, please allow an estimated 15-20 days for delivery. The estimate starts from the production start date, which may be later than the date you placed your order if the batch is still filling.</p>
+        <p>This is an estimate, not a guaranteed delivery date. Production, quality checks, courier operations, destination serviceability, weather or public holidays may affect timing. Tracking details are shared after dispatch.</p>
+      </LegalSection>
+
+      <LegalSection number="04" title="Order Updates & Delays">
+        <p>We will share order and dispatch updates through the contact details provided at checkout. If your order is delayed beyond the estimated window, contact us with your order number so we can check its status and provide an updated estimate.</p>
+        <p>If your order has not been dispatched within 20 days after production begins, contact support to request cancellation and a full refund. This does not limit any rights or remedies available under applicable law.</p>
+      </LegalSection>
+
+      <LegalSection number="05" title="Cancellations & Refunds">
+        <p>You may request cancellation before production starts for a full refund. Once production has started, cancellation is not available except where this policy, the applicable product terms or applicable law provides otherwise.</p>
+        <p>Refunds are sent to the original payment method wherever practicable and are generally processed within 5-7 working days after approval. Your bank or payment provider may take additional time to post the refund.</p>
+        <p>If a batch is not filled within 14 days or NALAYAK cannot fulfil your order, you will receive a full refund for the amount paid.</p>
+      </LegalSection>
+
+      <LegalSection number="06" title="Shipping & Payment">
+        <p>We deliver to eligible, serviceable addresses across India. Shipping is free on orders of ₹999 or more and ₹99 on orders below ₹999; the applicable charge is confirmed at checkout.</p>
+        <p>Available payment methods, including Cash on Delivery where supported, are shown at checkout. For online payments, the full order amount is collected when you place the order.</p>
+        <p>See our <Link to="/shipping">Shipping & Fulfilment Policy</Link> for dispatch, tracking and delivery details.</p>
+      </LegalSection>
+
+      <LegalSection number="07" title="Returns, Exchanges & Defects">
+        <p>Pre-orders follow the same product-care and issue-resolution rules as other NALAYAK orders. Change-of-mind returns are not available. Eligible size exchanges may be requested within 7 calendar days of delivery, subject to the <Link to="/returns">Returns, Exchanges & Refunds Policy</Link>.</p>
+        <p>Report a damaged, defective or incorrect item within 48 hours of delivery with your order number and clear supporting photos. Nothing in this policy limits statutory consumer rights.</p>
+      </LegalSection>
+
+      <LegalSection number="08" title="Quick Answers">
+        <p><strong>Why is this a pre-order?</strong> The item is made after you order rather than held as ready stock.</p>
+        <p><strong>When does the delivery estimate start?</strong> The 15-20 day estimate starts when production begins, after the batch fills.</p>
+        <p><strong>What if the batch does not fill?</strong> If it is not filled within 14 days of your order, we cancel it and issue a full refund.</p>
+        <p><strong>How do I ask about my order?</strong> Email <a href="mailto:nalayakstoresupport@gmail.com">nalayakstoresupport@gmail.com</a> with your order number.</p>
+      </LegalSection>
+    </LegalPage>
+  );
+}
+
 export function Shipping() {
   useSeo(
     'Shipping & Fulfilment Policy',
@@ -714,7 +775,7 @@ export function Shipping() {
       testId="shipping-page"
     >
       <LegalSection number="01" title="Limited Releases">
-        <p>NALAYAK operates through limited-quantity releases. Some products may be offered as pre-orders; the applicable product or collection page will identify the release and its availability.</p>
+        <p>NALAYAK operates through limited-quantity releases. Pre-order releases are made to order and follow our <Link to="/pre-order-policy">Pre-Order Policy</Link>; the applicable product or collection page identifies the release and its availability.</p>
         <p>Once a release reaches its allocated limit, orders may close without prior notice.</p>
       </LegalSection>
 

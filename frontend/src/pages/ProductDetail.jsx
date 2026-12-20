@@ -417,6 +417,13 @@ export default function ProductDetail() {
               )}
             </div>
             <p className="mt-1 text-[11px] text-paper/45 tracking-wide">MRP incl. of all taxes</p>
+            <div className="mt-4 border border-white/15 bg-[#222] p-4" data-testid="pdp-preorder-notice">
+              <p className="text-[10px] font-semibold tracking-[0.2em] text-paper">PRE-ORDER · MADE TO ORDER</p>
+              <p className="mt-2 text-xs leading-relaxed text-paper/65">
+                Estimated delivery is 15-20 days from production start, after the 30-piece batch fills. If it does not fill within 14 days of your order, you will receive a full refund.{' '}
+                <Link to="/pre-order-policy" data-testid="pdp-preorder-policy-link" className="text-paper underline underline-offset-4">Read the policy</Link>
+              </p>
+            </div>
 
             {/* Verified atelier specification badges */}
             <ProductSpecBadges product={product} />
@@ -568,7 +575,7 @@ export default function ProductDetail() {
               </div>
               <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#222] p-3">
                 <RotateCcw size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-paper/60" />
-                <p className="text-[10px] leading-relaxed text-paper/60"><span className="text-paper/85">7-day easy returns.</span><br />Unused with tags on.</p>
+                <p className="text-[10px] leading-relaxed text-paper/60"><span className="text-paper/85">Eligible exchanges within 7 days.</span><br />Unused with tags on.</p>
               </div>
             </div>
 
@@ -643,9 +650,9 @@ export default function ProductDetail() {
                 )}
                 {detailsTab === 'shipping' && (
                   <div className="space-y-3">
-                    <p>Ready-to-ship orders are usually dispatched within 48 hours. Pre-orders follow the dispatch estimate shown for that release on its product or collection page.</p>
+                    <p>This piece is made to order. Estimated delivery is 15-20 days from production start after the batch fills. If the batch is not filled within 14 days of your order, you will receive a full refund.</p>
                     <p>After dispatch, delivery timing depends on courier operations and destination serviceability. Tracking is sent to your registered contact details; applicable shipping charges appear at checkout.</p>
-                    <p>7-day return window, unused with tags on. Refunds are processed in 5–7 working days. Sale pieces are final sale.</p>
+                    <p>Eligible size exchanges may be requested within 7 days of delivery. See the <Link to="/pre-order-policy" className="text-paper underline underline-offset-4">Pre-Order Policy</Link> and <Link to="/returns" className="text-paper underline underline-offset-4">Returns Policy</Link> for details.</p>
                   </div>
                 )}
               </div>

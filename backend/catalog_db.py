@@ -31,16 +31,17 @@ LEGACY_CATALOG_STATE_ID = "global_catalog"
 VERIFIED_ACTIVE_PRODUCT_IDS = {
     "p17",
     "p18",
-    "p20",
     "p21",
     "p28",
+    "p34",
     "p_top_01",
     "p_top_02",
     "p_top_03",
 }
 VERIFIED_ACTIVE_STOCK_SHA256 = (
-    "b7129e09b2d9a360d8892baffd40a12267b7986b304f0ddb3e78f46c375163f8"
+    "aa5db04184d39b38fbb1f197cc2ab5c4e6b289ba1e32ccaba5e1f65c9a08f2aa"
 )
+STOREFRONT_RELEASE_MIGRATION = "launch-products-2026-12-v1"
 
 _lock = threading.RLock()
 
@@ -146,6 +147,7 @@ class CatalogStore:
                         self._store = data
                         self._ensure_store_keys(persist=False)
                         self._merge_seed_club_metadata()
+                        self._apply_storefront_release_migration()
                         logger.info("Loaded catalog store with %d products", len(self._store.get("products", {})))
                         if self._mongo_collection is not None:
                             # Do not migrate file-backed admin sessions into durable storage.
@@ -160,6 +162,7 @@ class CatalogStore:
             self._seed_initial_data()
             self._ensure_store_keys(persist=False)
             self._merge_seed_club_metadata()
+            self._apply_storefront_release_migration()
             self.save()
 
     def _load_mongo_document(self, document: Dict[str, Any]):
@@ -175,6 +178,7 @@ class CatalogStore:
         self._mongo_revision = int(document.get("revision") or 0)
         self._ensure_store_keys(persist=False)
         self._merge_seed_club_metadata()
+        self._apply_storefront_release_migration()
         if json.dumps(self._store, sort_keys=True, default=str) != original_state:
             self.save()
         logger.info(
@@ -277,6 +281,7 @@ class CatalogStore:
         self._store = migrated_store
         self._ensure_store_keys(persist=False)
         self._merge_seed_club_metadata()
+        self._apply_storefront_release_migration()
 
         document = {
             "_id": CATALOG_STATE_ID,
@@ -332,6 +337,112 @@ class CatalogStore:
             for field in fields:
                 if field not in product and field in seeded:
                     product[field] = seeded[field]
+
+    def _apply_storefront_release_migration(self):
+        if self._store.get("storefront_release_migration") == (
+            STOREFRONT_RELEASE_MIGRATION
+        ):
+            return
+        if not CATALOG_FILE.exists():
+            return
+
+        try:
+            with open(CATALOG_FILE, "r", encoding="utf-8") as file:
+                snapshot_products = json.load(file).get("products")
+        except (OSError, json.JSONDecodeError) as error:
+            raise RuntimeError(
+                "Could not load storefront release catalog data."
+            ) from error
+        if not isinstance(snapshot_products, dict):
+            raise RuntimeError("Storefront release catalog data is invalid.")
+
+        release_ids = ("p20", "p34")
+        if any(not isinstance(snapshot_products.get(pid), dict) for pid in release_ids):
+            raise RuntimeError("Storefront release products are incomplete.")
+        release_ids = (
+            "p_top_01",
+            "p_top_02",
+            "p_top_03",
+            *release_ids,
+        )
+        release_ids = tuple(
+            product_id
+            for product_id in release_ids
+            if isinstance(snapshot_products.get(product_id), dict)
+        )
+
+        products = self._store.get("products")
+        if not isinstance(products, dict):
+            raise RuntimeError("Catalog product data is invalid.")
+
+        for product_id in release_ids:
+            source = snapshot_products[product_id]
+            if product_id == "p20":
+                existing = products.get(product_id)
+                if existing:
+                    existing["status"] = "archived"
+                continue
+
+            existing = products.get(product_id)
+            if not existing:
+                products[product_id] = copy.deepcopy(source)
+                continue
+
+            fields = (
+                ("price", "compareAt", "images")
+                if product_id.startswith("p_top_")
+                else (
+                    "slug",
+                    "name",
+                    "kicker",
+                    "price",
+                    "compareAt",
+                    "category",
+                    "gender",
+                    "badge",
+                    "desc",
+                    "fit",
+                    "composition",
+                    "care",
+                    "story",
+                    "images",
+                    "colorImages",
+                    "colors",
+                    "sizes",
+                    "status",
+                    "newArrival",
+                    "bestSeller",
+                    "featured",
+                    "clubEarlyAccess",
+                    "clubOnly",
+                    "clubReleaseAt",
+                    "publicReleaseAt",
+                    "tags",
+                )
+            )
+            for field in fields:
+                if field in source:
+                    existing[field] = copy.deepcopy(source[field])
+
+        for collection in self._store.get("collections", {}).values():
+            if not isinstance(collection, dict):
+                continue
+            collection_products = collection.get("products")
+            if not isinstance(collection_products, list):
+                continue
+            collection["products"] = [
+                slug for slug in collection_products if slug != "daily-chaos-joggers"
+            ]
+            if (
+                collection.get("slug") == "everyday-nalayak"
+                and "shadow-scale-wide-leg-sweatpants"
+                not in collection["products"]
+            ):
+                collection["products"].append("shadow-scale-wide-leg-sweatpants")
+
+        self._store["storefront_release_migration"] = (
+            STOREFRONT_RELEASE_MIGRATION
+        )
 
     def save(self):
         with _lock:
@@ -480,7 +591,7 @@ class CatalogStore:
                 "sizes": sizes,
                 "variants": variants,
                 "stock": total_stock,
-                "status": "active",
+                "status": p.get("status", "active"),
                 "newArrival": bool(p.get("newArrival")),
                 "bestSeller": bool(p.get("bestSeller")),
                 "featured": bool(p.get("featured")),

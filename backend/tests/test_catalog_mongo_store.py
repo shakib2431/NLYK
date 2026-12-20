@@ -132,6 +132,82 @@ def test_mongo_catalog_is_authoritative_and_rejects_stale_snapshot_writes(
     assert store_b._store["products"]["p-1"]["name"] == "Updated by A"
 
 
+def test_storefront_release_migration_updates_products_once(monkeypatch, tmp_path):
+    snapshot_products = {
+        "p_top_01": {
+            "id": "p_top_01",
+            "price": 2999,
+            "compareAt": None,
+            "images": ["/products/hoodie-new.jpg"],
+        },
+        "p_top_02": {
+            "id": "p_top_02",
+            "price": 2999,
+            "compareAt": None,
+            "images": ["/products/warrior-new.jpg"],
+        },
+        "p_top_03": {
+            "id": "p_top_03",
+            "price": 2999,
+            "compareAt": None,
+            "images": ["/products/city-new.jpg"],
+        },
+        "p20": {
+            "id": "p20",
+            "slug": "daily-chaos-joggers",
+            "status": "archived",
+        },
+        "p34": {
+            "id": "p34",
+            "slug": "shadow-scale-wide-leg-sweatpants",
+            "name": "SHADOW SCALE WIDE-LEG SWEATPANTS",
+            "price": 1999,
+            "compareAt": None,
+            "images": ["/products/shadow-scale-front.jpg"],
+            "status": "active",
+            "variants": [{"sku": "SHADOW-XS", "stock": 5}],
+        },
+    }
+    catalog_file = tmp_path / "catalog_store.json"
+    catalog_file.write_text(
+        json.dumps({"products": snapshot_products}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(catalog_db, "CATALOG_FILE", catalog_file)
+
+    store = catalog_db.CatalogStore.__new__(catalog_db.CatalogStore)
+    store._store = {
+        "products": {
+            "p20": {"id": "p20", "slug": "daily-chaos-joggers", "status": "active"},
+            "p_top_01": {"id": "p_top_01", "price": 2899},
+            "p_top_02": {"id": "p_top_02", "price": 2499},
+            "p_top_03": {"id": "p_top_03", "price": 2499},
+        },
+        "collections": {
+            "everyday-nalayak": {
+                "slug": "everyday-nalayak",
+                "products": ["daily-chaos-joggers"],
+            }
+        },
+    }
+
+    store._apply_storefront_release_migration()
+
+    assert store._store["products"]["p20"]["status"] == "archived"
+    assert store._store["products"]["p_top_01"]["price"] == 2999
+    assert store._store["products"]["p_top_03"]["images"] == [
+        "/products/city-new.jpg"
+    ]
+    assert store._store["products"]["p34"]["price"] == 1999
+    assert store._store["collections"]["everyday-nalayak"]["products"] == [
+        "shadow-scale-wide-leg-sweatpants"
+    ]
+
+    store._store["products"]["p34"]["variants"][0]["stock"] = 0
+    store._apply_storefront_release_migration()
+    assert store._store["products"]["p34"]["variants"][0]["stock"] == 0
+
+
 def test_live_snapshot_bootstrap_preserves_legacy_data_and_stock(
     monkeypatch,
     tmp_path,

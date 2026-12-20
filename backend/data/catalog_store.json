@@ -556,7 +556,7 @@
         }
       ],
       "stock": 20,
-      "status": "active",
+      "status": "archived",
       "newArrival": false,
       "bestSeller": false,
       "featured": false,
@@ -1095,8 +1095,8 @@
       "slug": "crimson-dragon-hoodie",
       "name": "CRIMSON DRAGON HOODIE",
       "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 2899,
-      "compareAt": 3499,
+      "price": 2999,
+      "compareAt": null,
       "cost_price": 1160,
       "category": "hoodies",
       "gender": "unisex",
@@ -1108,7 +1108,11 @@
       "story": "Engineered in India for the ones who were never interested in fitting in.",
       "images": [
         "/products/crimson-dragon-hoodie-front.jpg",
-        "/products/crimson-dragon-hoodie-back.jpg"
+        "/products/crimson-dragon-hoodie-back-zip-open.jpg",
+        "/products/crimson-dragon-hoodie-back-zip-closed.jpg",
+        "/products/crimson-dragon-hoodie-zip-detail-open.jpg",
+        "/products/crimson-dragon-hoodie-dragon-artwork.jpg",
+        "/products/crimson-dragon-hoodie-zip-detail-closed.jpg"
       ],
       "colorImages": {},
       "colors": [
@@ -1191,8 +1195,8 @@
       "slug": "nalayak-warrior-crewneck",
       "name": "NAलAYAK WARRIOR CREWNECK",
       "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 2499,
-      "compareAt": 2999,
+      "price": 2999,
+      "compareAt": null,
       "cost_price": 1000,
       "category": "hoodies",
       "gender": "unisex",
@@ -1287,8 +1291,8 @@
       "slug": "nalayak-in-city-crewneck",
       "name": "NAलAYAK IN CITY CREWNECK",
       "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 2499,
-      "compareAt": 2999,
+      "price": 2999,
+      "compareAt": null,
       "cost_price": 1000,
       "category": "hoodies",
       "gender": "unisex",
@@ -1299,7 +1303,11 @@
       "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
       "story": "Engineered in India for the ones who were never interested in fitting in.",
       "images": [
-        "/products/nalayak-in-city-sweatshirt-front.jpg"
+        "/products/nalayak-in-city-sweatshirt-front.jpg",
+        "/products/nalayak-in-city-sweatshirt-back.jpg",
+        "/products/nalayak-in-city-sweatshirt-front-angle.jpg",
+        "/products/nalayak-in-city-sweatshirt-front-back.jpg",
+        "/products/nalayak-in-city-sweatshirt-back-angle.jpg"
       ],
       "colorImages": {},
       "colors": [
@@ -1377,6 +1385,103 @@
       "clubEarlyAccess": false,
       "created_at": "2026-11-27T13:32:21.788Z",
       "updated_at": "2026-11-27T13:32:21.788Z"
+    },
+    "p34": {
+      "id": "p34",
+      "slug": "shadow-scale-wide-leg-sweatpants",
+      "name": "SHADOW SCALE WIDE-LEG SWEATPANTS",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 1999,
+      "compareAt": null,
+      "cost_price": 800,
+      "category": "bottoms",
+      "gender": "unisex",
+      "badge": "NEW",
+      "desc": "Quiet from a distance, unmistakable up close. The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print panels that wrap the lower legs. A subtle NALAYAK mark, drawcord waist and relaxed wide-leg shape keep the look easy; a back utility pocket adds a practical finish. Wear them with the matching dragon hoodie or let the cuff detail do its own thing.",
+      "fit": "Relaxed wide-leg fit.",
+      "composition": "Fabric composition details are available on the garment label.",
+      "care": "Cold wash inside out with similar colors. Do not iron directly on the print.",
+      "story": "A clean black front, tonal scale-print cuffs and an easy wide-leg silhouette.",
+      "images": [
+        "/products/shadow-scale-wide-leg-sweatpants-front.jpg",
+        "/products/shadow-scale-wide-leg-sweatpants-back.jpg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p34_XS_Jet",
+          "sku": "NLYK-SHADOW-S-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 5,
+          "price_override": null
+        },
+        {
+          "id": "var_p34_S_Jet",
+          "sku": "NLYK-SHADOW-S-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 5,
+          "price_override": null
+        },
+        {
+          "id": "var_p34_M_Jet",
+          "sku": "NLYK-SHADOW-S-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 5,
+          "price_override": null
+        },
+        {
+          "id": "var_p34_L_Jet",
+          "sku": "NLYK-SHADOW-S-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 5,
+          "price_override": null
+        },
+        {
+          "id": "var_p34_XL_Jet",
+          "sku": "NLYK-SHADOW-S-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 5,
+          "price_override": null
+        }
+      ],
+      "stock": 25,
+      "status": "active",
+      "newArrival": true,
+      "bestSeller": false,
+      "featured": true,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "bottoms",
+        "unisex"
+      ],
+      "created_at": "2026-12-20T20:25:46.535606+00:00",
+      "updated_at": "2026-12-20T20:25:46.535606+00:00"
     }
   },
   "collections": {
@@ -1418,8 +1523,8 @@
       "desc": "The daily uniform of the unapologetic.",
       "image": "/collections/everyday-nalayak.jpg",
       "products": [
-        "daily-chaos-joggers",
-        "side-eye-cap"
+        "side-eye-cap",
+        "shadow-scale-wide-leg-sweatpants"
       ],
       "isActive": true,
       "created_at": "2026-10-25T14:08:07.564458+00:00",

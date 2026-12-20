@@ -713,8 +713,8 @@
       ]
     },
     "/products/crimson-dragon-hoodie-front.jpg": {
-      "width": 876,
-      "height": 1024,
+      "width": 768,
+      "height": 847,
       "avif": [
         {
           "src": "/image-variants/products/crimson-dragon-hoodie-front-320.avif",
@@ -920,30 +920,6 @@
         }
       ]
     },
-    "/products/nalayak-in-city-sweatshirt-front.jpg": {
-      "width": 768,
-      "height": 797,
-      "avif": [
-        {
-          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-320.avif",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-640.avif",
-          "width": 640
-        }
-      ],
-      "webp": [
-        {
-          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-320.webp",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-640.webp",
-          "width": 640
-        }
-      ]
-    },
     "/products/nalayak-in-city-sweatshirt-back.jpg": {
       "width": 768,
       "height": 797,
@@ -1024,6 +1000,30 @@
         }
       ]
     },
+    "/products/nalayak-in-city-sweatshirt-front.jpg": {
+      "width": 768,
+      "height": 797,
+      "avif": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-front-640.webp",
+          "width": 640
+        }
+      ]
+    },
     "/products/nalayak-warrior-sweatshirt-front.jpg": {
       "width": 1024,
       "height": 935,
@@ -1053,6 +1053,54 @@
         {
           "src": "/image-variants/products/nalayak-warrior-sweatshirt-front-960.webp",
           "width": 960
+        }
+      ]
+    },
+    "/products/shadow-scale-wide-leg-sweatpants-back.jpg": {
+      "width": 768,
+      "height": 1152,
+      "avif": [
+        {
+          "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-back-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-back-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-back-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-back-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/shadow-scale-wide-leg-sweatpants-front.jpg": {
+      "width": 768,
+      "height": 1151,
+      "avif": [
+        {
+          "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-front-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-front-640.webp",
+          "width": 640
         }
       ]
     },
@@ -1364,6 +1412,150 @@
         },
         {
           "src": "/image-variants/editorial/department-women-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/nalayak-in-city-sweatshirt-back-angle.jpg": {
+      "width": 768,
+      "height": 797,
+      "avif": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-angle-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-angle-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-angle-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-angle-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/crimson-dragon-hoodie-back-zip-open.jpg": {
+      "width": 768,
+      "height": 869,
+      "avif": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-open-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-open-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-open-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-open-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/crimson-dragon-hoodie-back-zip-closed.jpg": {
+      "width": 768,
+      "height": 869,
+      "avif": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-closed-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-closed-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-closed-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-closed-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/crimson-dragon-hoodie-zip-detail-open.jpg": {
+      "width": 768,
+      "height": 840,
+      "avif": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-open-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-open-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-open-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-open-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/crimson-dragon-hoodie-dragon-artwork.jpg": {
+      "width": 768,
+      "height": 869,
+      "avif": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-dragon-artwork-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-dragon-artwork-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-dragon-artwork-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-dragon-artwork-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/crimson-dragon-hoodie-zip-detail-closed.jpg": {
+      "width": 768,
+      "height": 840,
+      "avif": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-closed-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-closed-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-closed-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-closed-640.webp",
           "width": 640
         }
       ]
