@@ -142,7 +142,6 @@ export default function ProductDetail() {
     setQty(1);
     setShowStickyBar(false);
     setDetailsTab('details');
-    setBundleSizes({});
     if (product) {
       if (product.colors && product.colors.length > 0) {
         setColor(product.colors[0]);
