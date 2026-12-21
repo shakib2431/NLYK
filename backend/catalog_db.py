@@ -6,6 +6,7 @@ Discounts, Storefront CMS, Admin Sessions, and Audit Logging.
 
 import copy
 import hashlib
+import itertools
 import json
 import logging
 import os
@@ -40,7 +41,7 @@ VERIFIED_ACTIVE_PRODUCT_IDS = {
 VERIFIED_ACTIVE_STOCK_SHA256 = (
     "107814825885553c41ddb18f10525a2eed16dd8e7870bd0684b69562f886d656"
 )
-STOREFRONT_RELEASE_MIGRATION = "launch-products-2026-12-v2"
+STOREFRONT_RELEASE_MIGRATION = "launch-products-2026-12-v3"
 
 _lock = threading.RLock()
 
@@ -54,6 +55,53 @@ def _generate_sku(slug: str, color_name: str, size: str) -> str:
     clean_color = "".join(c for c in color_name.upper() if c.isalnum())[:3] or "DEF"
     clean_size = "".join(c for c in size.upper() if c.isalnum()) or "OS"
     return f"NLYK-{clean_slug}-{clean_color}-{clean_size}"
+
+
+def _product_size_options(product: Dict[str, Any]) -> List[str]:
+    components = product.get("bundleComponents")
+    if not isinstance(components, list) or len(components) < 2:
+        return product.get("sizes") or ["XS", "S", "M", "L", "XL"]
+
+    component_sizes = [
+        component.get("sizes") or ["XS", "S", "M", "L", "XL"]
+        for component in components
+    ]
+    return [
+        " / ".join(
+            f"{component.get('cartLabel') or component.get('label') or component.get('name')} {size}"
+            for component, size in zip(components, selected_sizes)
+        )
+        for selected_sizes in itertools.product(*component_sizes)
+    ]
+
+
+def _build_seed_variants(
+    product_id: str,
+    slug: str,
+    sizes: List[str],
+    colors: List[Dict[str, Any]],
+    stock: int,
+) -> List[Dict[str, Any]]:
+    variants = []
+    variant_stock = stock // max(1, len(colors) * len(sizes)) or 15
+    for color in colors:
+        color_name = color.get("name", "STANDARD")
+        for size in sizes:
+            variant_size_id = (
+                size.replace(" ", "_").replace("/", "_")
+                if "/" in size
+                else size
+            )
+            variants.append({
+                "id": f"var_{product_id}_{variant_size_id}_{color_name.replace(' ', '_')}",
+                "sku": _generate_sku(slug, color_name, size),
+                "size": size,
+                "color_name": color_name,
+                "color_hex": color.get("hex", "#0a0a0a"),
+                "stock": variant_stock,
+                "price_override": None,
+            })
+    return variants
 
 
 class CatalogStore:
@@ -431,6 +479,103 @@ class CatalogStore:
                 if field in source:
                     existing[field] = copy.deepcopy(source[field])
 
+        try:
+            with open(SEED_FILE, "r", encoding="utf-8") as file:
+                seed_products = json.load(file).get("products")
+        except (OSError, json.JSONDecodeError) as error:
+            raise RuntimeError("Could not load Dragon Squad Set seed data.") from error
+        bundle_source = next(
+            (
+                product
+                for product in seed_products or []
+                if isinstance(product, dict) and product.get("id") == "p35"
+            ),
+            None,
+        )
+        if not isinstance(bundle_source, dict):
+            raise RuntimeError("Dragon Squad Set seed data is incomplete.")
+
+        bundle = copy.deepcopy(bundle_source)
+        bundle_sizes = _product_size_options(bundle)
+        raw_colors = bundle.get("colors") or [{"name": "BLACK", "hex": "#0a0a0a"}]
+        bundle_colors = [
+            color if isinstance(color, dict) else {"name": str(color), "hex": "#0a0a0a"}
+            for color in raw_colors
+        ]
+        bundle_variants = _build_seed_variants(
+            bundle["id"],
+            bundle["slug"],
+            bundle_sizes,
+            bundle_colors,
+            int(bundle.get("stock", 20)),
+        )
+        bundle.update({
+            "sizes": bundle_sizes,
+            "colors": bundle_colors,
+            "variants": bundle_variants,
+            "stock": sum(variant["stock"] for variant in bundle_variants),
+            "kicker": bundle.get("kicker") or "NALAYAK HEAVYWEIGHT",
+            "cost_price": int(
+                bundle.get("cost_price") or round(int(bundle.get("price") or 999) * 0.4)
+            ),
+            "fit": bundle.get("fit") or "Relaxed fit; choose each piece's size separately.",
+            "composition": bundle.get("composition") or "See garment labels for fabric details.",
+            "care": bundle.get("care") or "Cold wash inside out. Line dry in shade.",
+            "story": bundle.get("story") or "",
+            "colorImages": bundle.get("colorImages") or {},
+            "clubOnly": bool(bundle.get("clubOnly")),
+            "clubReleaseAt": bundle.get("clubReleaseAt"),
+            "publicReleaseAt": bundle.get("publicReleaseAt"),
+            "tags": bundle.get("tags") or ["sets", "unisex"],
+            "created_at": _now_iso(),
+            "updated_at": _now_iso(),
+        })
+
+        existing_bundle = products.get(bundle["id"])
+        if existing_bundle:
+            for field in (
+                "slug",
+                "name",
+                "kicker",
+                "price",
+                "compareAt",
+                "category",
+                "gender",
+                "badge",
+                "desc",
+                "fit",
+                "composition",
+                "care",
+                "story",
+                "images",
+                "colorImages",
+                "colors",
+                "sizes",
+                "status",
+                "newArrival",
+                "bestSeller",
+                "featured",
+                "clubEarlyAccess",
+                "clubOnly",
+                "clubReleaseAt",
+                "publicReleaseAt",
+                "tags",
+                "bundleComponents",
+            ):
+                if field in bundle:
+                    existing_bundle[field] = copy.deepcopy(bundle[field])
+            if not existing_bundle.get("variants"):
+                existing_bundle["variants"] = bundle_variants
+                existing_bundle["stock"] = bundle["stock"]
+            else:
+                existing_bundle["stock"] = sum(
+                    int(variant.get("stock") or 0)
+                    for variant in existing_bundle["variants"]
+                )
+            existing_bundle["updated_at"] = _now_iso()
+        else:
+            products[bundle["id"]] = bundle
+
         for collection in self._store.get("collections", {}).values():
             if not isinstance(collection, dict):
                 continue
@@ -546,7 +691,7 @@ class CatalogStore:
         for idx, p in enumerate(raw_products):
             pid = p.get("id") or f"p{str(idx + 1).zfill(2)}"
             slug = p.get("slug") or f"product-{pid}"
-            sizes = p.get("sizes") or ["XS", "S", "M", "L", "XL"]
+            sizes = _product_size_options(p)
             colors = p.get("colors") or [{"name": "BLACK", "hex": "#0a0a0a"}]
             
             # Normalize colors if strings
@@ -560,23 +705,14 @@ class CatalogStore:
                     norm_colors.append({"name": "STANDARD", "hex": "#0a0a0a"})
 
             # Generate variants matrix
-            variants = []
-            total_stock = 0
-            for col in norm_colors:
-                cname = col.get("name", "STANDARD")
-                chex = col.get("hex", "#0a0a0a")
-                for sz in sizes:
-                    var_stock = p.get("stock", 20) // max(1, (len(norm_colors) * len(sizes))) or 15
-                    total_stock += var_stock
-                    variants.append({
-                        "id": f"var_{pid}_{sz}_{cname.replace(' ', '_')}",
-                        "sku": _generate_sku(slug, cname, sz),
-                        "size": sz,
-                        "color_name": cname,
-                        "color_hex": chex,
-                        "stock": var_stock,
-                        "price_override": None,
-                    })
+            variants = _build_seed_variants(
+                pid,
+                slug,
+                sizes,
+                norm_colors,
+                int(p.get("stock", 20)),
+            )
+            total_stock = sum(variant["stock"] for variant in variants)
 
             prod_doc = {
                 "id": pid,
@@ -612,6 +748,8 @@ class CatalogStore:
                 "created_at": _now_iso(),
                 "updated_at": _now_iso(),
             }
+            if p.get("bundleComponents"):
+                prod_doc["bundleComponents"] = copy.deepcopy(p["bundleComponents"])
             products_map[pid] = prod_doc
 
         collections_map = {}

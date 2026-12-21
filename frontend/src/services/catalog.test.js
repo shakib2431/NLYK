@@ -169,8 +169,6 @@ test('keeps Dragon Squad as a discounted bundle with separate piece sizes', asyn
       '/products/dragon-squad-set-front.png',
       '/products/dragon-squad-set-back.png',
       '/products/dragon-squad-set-three-quarter.png',
-      '/products/dragon-squad-set-three-angle-triptych.png',
-      '/products/dragon-squad-set-full-outfit.png',
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     bundleComponents: [

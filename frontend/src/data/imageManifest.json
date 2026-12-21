@@ -688,6 +688,54 @@
         }
       ]
     },
+    "/products/crimson-dragon-hoodie-back-zip-closed.jpg": {
+      "width": 768,
+      "height": 869,
+      "avif": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-closed-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-closed-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-closed-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-closed-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/crimson-dragon-hoodie-back-zip-open.jpg": {
+      "width": 768,
+      "height": 869,
+      "avif": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-open-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-open-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-open-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-open-640.webp",
+          "width": 640
+        }
+      ]
+    },
     "/products/crimson-dragon-hoodie-back.jpg": {
       "width": 876,
       "height": 1024,
@@ -712,6 +760,30 @@
         }
       ]
     },
+    "/products/crimson-dragon-hoodie-dragon-artwork.jpg": {
+      "width": 768,
+      "height": 869,
+      "avif": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-dragon-artwork-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-dragon-artwork-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-dragon-artwork-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-dragon-artwork-640.webp",
+          "width": 640
+        }
+      ]
+    },
     "/products/crimson-dragon-hoodie-front.jpg": {
       "width": 768,
       "height": 847,
@@ -732,6 +804,54 @@
         },
         {
           "src": "/image-variants/products/crimson-dragon-hoodie-front-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/crimson-dragon-hoodie-zip-detail-closed.jpg": {
+      "width": 768,
+      "height": 840,
+      "avif": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-closed-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-closed-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-closed-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-closed-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/crimson-dragon-hoodie-zip-detail-open.jpg": {
+      "width": 768,
+      "height": 840,
+      "avif": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-open-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-open-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-open-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-open-640.webp",
           "width": 640
         }
       ]
@@ -780,6 +900,142 @@
         },
         {
           "src": "/image-variants/products/devanagari-chaos-tee-front-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/dragon-squad-set-back.png": {
+      "width": 768,
+      "height": 1152,
+      "avif": [
+        {
+          "src": "/image-variants/products/dragon-squad-set-back-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-back-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/dragon-squad-set-back-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-back-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/dragon-squad-set-front.png": {
+      "width": 768,
+      "height": 1152,
+      "avif": [
+        {
+          "src": "/image-variants/products/dragon-squad-set-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-front-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/dragon-squad-set-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-front-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/dragon-squad-set-full-outfit.png": {
+      "width": 768,
+      "height": 1152,
+      "avif": [
+        {
+          "src": "/image-variants/products/dragon-squad-set-full-outfit-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-full-outfit-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/dragon-squad-set-full-outfit-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-full-outfit-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/dragon-squad-set-three-angle-triptych.png": {
+      "width": 1536,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/products/dragon-squad-set-three-angle-triptych-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-three-angle-triptych-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-three-angle-triptych-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-three-angle-triptych-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/dragon-squad-set-three-angle-triptych-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-three-angle-triptych-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-three-angle-triptych-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-three-angle-triptych-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/products/dragon-squad-set-three-quarter.png": {
+      "width": 768,
+      "height": 1152,
+      "avif": [
+        {
+          "src": "/image-variants/products/dragon-squad-set-three-quarter-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-three-quarter-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/dragon-squad-set-three-quarter-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/dragon-squad-set-three-quarter-640.webp",
           "width": 640
         }
       ]
@@ -917,6 +1173,30 @@
         {
           "src": "/image-variants/products/nalayak-chain-front-1280.webp",
           "width": 1280
+        }
+      ]
+    },
+    "/products/nalayak-in-city-sweatshirt-back-angle.jpg": {
+      "width": 768,
+      "height": 797,
+      "avif": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-angle-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-angle-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-angle-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-angle-640.webp",
+          "width": 640
         }
       ]
     },
@@ -1176,6 +1456,54 @@
         }
       ]
     },
+    "/collections/co-ord-sets-grid.png": {
+      "width": 1672,
+      "height": 941,
+      "avif": [
+        {
+          "src": "/image-variants/collections/co-ord-sets-grid-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/co-ord-sets-grid-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/co-ord-sets-grid-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/co-ord-sets-grid-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/co-ord-sets-grid-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/co-ord-sets-grid-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/co-ord-sets-grid-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/co-ord-sets-grid-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/co-ord-sets-grid-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/co-ord-sets-grid-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
     "/collections/everyday-nalayak.jpg": {
       "width": 1376,
       "height": 768,
@@ -1216,6 +1544,54 @@
         }
       ]
     },
+    "/collections/first-drop-grid.png": {
+      "width": 1672,
+      "height": 941,
+      "avif": [
+        {
+          "src": "/image-variants/collections/first-drop-grid-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/first-drop-grid-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/first-drop-grid-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/first-drop-grid-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/first-drop-grid-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/first-drop-grid-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/first-drop-grid-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/first-drop-grid-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/first-drop-grid-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/first-drop-grid-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
     "/collections/limited-drops.jpg": {
       "width": 1376,
       "height": 768,
@@ -1253,6 +1629,102 @@
         {
           "src": "/image-variants/collections/limited-drops-1280.webp",
           "width": 1280
+        }
+      ]
+    },
+    "/collections/sweatpants-grid.png": {
+      "width": 1672,
+      "height": 941,
+      "avif": [
+        {
+          "src": "/image-variants/collections/sweatpants-grid-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/sweatpants-grid-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/sweatpants-grid-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/sweatpants-grid-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/sweatpants-grid-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/sweatpants-grid-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/sweatpants-grid-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/sweatpants-grid-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/sweatpants-grid-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/sweatpants-grid-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/collections/sweatshirts-and-hoodies-grid.png": {
+      "width": 1672,
+      "height": 941,
+      "avif": [
+        {
+          "src": "/image-variants/collections/sweatshirts-and-hoodies-grid-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/sweatshirts-and-hoodies-grid-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/sweatshirts-and-hoodies-grid-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/sweatshirts-and-hoodies-grid-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/sweatshirts-and-hoodies-grid-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/sweatshirts-and-hoodies-grid-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/sweatshirts-and-hoodies-grid-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/sweatshirts-and-hoodies-grid-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/sweatshirts-and-hoodies-grid-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/sweatshirts-and-hoodies-grid-1600.webp",
+          "width": 1600
         }
       ]
     },
@@ -1428,150 +1900,6 @@
         },
         {
           "src": "/image-variants/editorial/department-women-640.webp",
-          "width": 640
-        }
-      ]
-    },
-    "/products/nalayak-in-city-sweatshirt-back-angle.jpg": {
-      "width": 768,
-      "height": 797,
-      "avif": [
-        {
-          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-angle-320.avif",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-angle-640.avif",
-          "width": 640
-        }
-      ],
-      "webp": [
-        {
-          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-angle-320.webp",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/nalayak-in-city-sweatshirt-back-angle-640.webp",
-          "width": 640
-        }
-      ]
-    },
-    "/products/crimson-dragon-hoodie-back-zip-open.jpg": {
-      "width": 768,
-      "height": 869,
-      "avif": [
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-open-320.avif",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-open-640.avif",
-          "width": 640
-        }
-      ],
-      "webp": [
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-open-320.webp",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-open-640.webp",
-          "width": 640
-        }
-      ]
-    },
-    "/products/crimson-dragon-hoodie-back-zip-closed.jpg": {
-      "width": 768,
-      "height": 869,
-      "avif": [
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-closed-320.avif",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-closed-640.avif",
-          "width": 640
-        }
-      ],
-      "webp": [
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-closed-320.webp",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-back-zip-closed-640.webp",
-          "width": 640
-        }
-      ]
-    },
-    "/products/crimson-dragon-hoodie-zip-detail-open.jpg": {
-      "width": 768,
-      "height": 840,
-      "avif": [
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-open-320.avif",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-open-640.avif",
-          "width": 640
-        }
-      ],
-      "webp": [
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-open-320.webp",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-open-640.webp",
-          "width": 640
-        }
-      ]
-    },
-    "/products/crimson-dragon-hoodie-dragon-artwork.jpg": {
-      "width": 768,
-      "height": 869,
-      "avif": [
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-dragon-artwork-320.avif",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-dragon-artwork-640.avif",
-          "width": 640
-        }
-      ],
-      "webp": [
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-dragon-artwork-320.webp",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-dragon-artwork-640.webp",
-          "width": 640
-        }
-      ]
-    },
-    "/products/crimson-dragon-hoodie-zip-detail-closed.jpg": {
-      "width": 768,
-      "height": 840,
-      "avif": [
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-closed-320.avif",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-closed-640.avif",
-          "width": 640
-        }
-      ],
-      "webp": [
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-closed-320.webp",
-          "width": 320
-        },
-        {
-          "src": "/image-variants/products/crimson-dragon-hoodie-zip-detail-closed-640.webp",
           "width": 640
         }
       ]

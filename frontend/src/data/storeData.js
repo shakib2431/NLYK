@@ -220,8 +220,6 @@ export const products = [
       '/products/dragon-squad-set-front.png',
       '/products/dragon-squad-set-back.png',
       '/products/dragon-squad-set-three-quarter.png',
-      '/products/dragon-squad-set-three-angle-triptych.png',
-      '/products/dragon-squad-set-full-outfit.png',
     ],
     sizes: APPAREL_SIZES, colors: [JET], badge: 'LIMITED PRE-ORDER',
     stock: 25, newArrival: true, bestSeller: false, featured: true,

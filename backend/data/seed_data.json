@@ -1184,6 +1184,70 @@
       "newArrival": true,
       "bestSeller": false,
       "featured": true
+    },
+    {
+      "id": "p35",
+      "slug": "dragon-squad-set",
+      "name": "DRAGON SQUAD SET",
+      "price": 4699,
+      "compareAt": 4899,
+      "category": "sets",
+      "gender": "unisex",
+      "desc": "One complete look, sold as one set. The Dragon Squad Set includes one Crimson Dragon Hoodie and one matching pair of Shadow Scale Wide-Leg Sweatpants. Choose the hoodie and sweatpants sizes separately. The full outfit pairs the crimson dragon graphic and cracked-scale sleeves with relaxed black pants finished with tonal scale-print cuffs.",
+      "images": [
+        "/products/dragon-squad-set-front.png",
+        "/products/dragon-squad-set-back.png",
+        "/products/dragon-squad-set-three-quarter.png"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        }
+      ],
+      "badge": "LIMITED",
+      "stock": 25,
+      "newArrival": true,
+      "bestSeller": false,
+      "featured": true,
+      "clubEarlyAccess": false,
+      "bundleComponents": [
+        {
+          "key": "hoodie",
+          "label": "DRAGON HOODIE",
+          "cartLabel": "HOODIE",
+          "slug": "crimson-dragon-hoodie",
+          "name": "CRIMSON DRAGON HOODIE",
+          "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+          ]
+        },
+        {
+          "key": "sweatpants",
+          "label": "DRAGON SWEATPANTS",
+          "cartLabel": "PANTS",
+          "slug": "shadow-scale-wide-leg-sweatpants",
+          "name": "SHADOW SCALE WIDE-LEG SWEATPANTS",
+          "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+          ]
+        }
+      ]
     }
   ],
   "collections": [

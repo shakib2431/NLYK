@@ -87,6 +87,7 @@ def test_empty_mongo_catalog_bootstraps_from_local_store(monkeypatch, tmp_path):
         json.dumps({
             "products": {"p-1": {"id": "p-1", "name": "Local catalog"}},
             "admin_sessions": {"old": {"token": "old"}},
+            "storefront_release_migration": catalog_db.STOREFRONT_RELEASE_MIGRATION,
         }),
         encoding="utf-8",
     )
@@ -201,13 +202,27 @@ def test_storefront_release_migration_updates_products_once(monkeypatch, tmp_pat
     ]
     assert store._store["products"]["p_top_02"]["status"] == "archived"
     assert store._store["products"]["p34"]["price"] == 1999
+    bundle = store._store["products"]["p35"]
+    assert bundle["slug"] == "dragon-squad-set"
+    assert bundle["price"] == 4699
+    assert bundle["compareAt"] == 4899
+    assert bundle["images"] == [
+        "/products/dragon-squad-set-front.png",
+        "/products/dragon-squad-set-back.png",
+        "/products/dragon-squad-set-three-quarter.png",
+    ]
+    assert bundle["stock"] == 25
+    assert len(bundle["variants"]) == 25
+    assert bundle["variants"][0]["size"] == "HOODIE XS / PANTS XS"
     assert store._store["collections"]["everyday-nalayak"]["products"] == [
         "shadow-scale-wide-leg-sweatpants"
     ]
 
     store._store["products"]["p34"]["variants"][0]["stock"] = 0
+    bundle["variants"][0]["stock"] = 0
     store._apply_storefront_release_migration()
     assert store._store["products"]["p34"]["variants"][0]["stock"] == 0
+    assert store._store["products"]["p35"]["variants"][0]["stock"] == 0
 
 
 def test_live_snapshot_bootstrap_preserves_legacy_data_and_stock(
@@ -253,6 +268,7 @@ def test_live_snapshot_bootstrap_preserves_legacy_data_and_stock(
         encoding="utf-8",
     )
     legacy_store = {
+        "storefront_release_migration": catalog_db.STOREFRONT_RELEASE_MIGRATION,
         "products": {
             "legacy-only": {
                 "id": "legacy-only",
@@ -354,6 +370,7 @@ def test_empty_mongo_catalog_requires_explicit_bootstrap_opt_in(
     catalog_file.write_text(
         json.dumps({
             "products": {"p-1": {"id": "p-1", "name": "Local fallback"}},
+            "storefront_release_migration": catalog_db.STOREFRONT_RELEASE_MIGRATION,
         }),
         encoding="utf-8",
     )
@@ -376,6 +393,7 @@ def test_mongo_connection_failure_falls_back_to_local_store(monkeypatch, tmp_pat
     catalog_file.write_text(
         json.dumps({
             "products": {"p-1": {"id": "p-1", "name": "Local fallback"}},
+            "storefront_release_migration": catalog_db.STOREFRONT_RELEASE_MIGRATION,
         }),
         encoding="utf-8",
     )
