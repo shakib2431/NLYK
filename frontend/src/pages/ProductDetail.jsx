@@ -571,7 +571,7 @@ export default function ProductDetail() {
             <div className="mt-5 grid grid-cols-2 gap-2">
               <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#222] p-3">
                 <Truck size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-paper/60" />
-                <p className="text-[10px] leading-relaxed text-paper/60">Free shipping on orders ₹999+.<br /><span className="text-paper/85">Dispatch depends on the release.</span></p>
+                <p className="text-[10px] leading-relaxed text-paper/60">Free shipping on orders ₹999+; ₹99 below.<br /><span className="text-paper/85">Pre-order delivery: 15-20 days from production start, after the batch fills.</span></p>
               </div>
               <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#222] p-3">
                 <RotateCcw size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-paper/60" />
@@ -651,7 +651,7 @@ export default function ProductDetail() {
                 {detailsTab === 'shipping' && (
                   <div className="space-y-3">
                     <p>This piece is made to order. Estimated delivery is 15-20 days from production start after the batch fills. If the batch is not filled within 14 days of your order, you will receive a full refund.</p>
-                    <p>After dispatch, delivery timing depends on courier operations and destination serviceability. Tracking is sent to your registered contact details; applicable shipping charges appear at checkout.</p>
+                    <p>Shipping is free on orders of ₹999 or more and ₹99 on orders below ₹999; the applicable charge is confirmed at checkout. After dispatch, delivery timing depends on courier operations and destination serviceability. Tracking is sent to your registered contact details.</p>
                     <p>Eligible size exchanges may be requested within 7 days of delivery. See the <Link to="/pre-order-policy" className="text-paper underline underline-offset-4">Pre-Order Policy</Link> and <Link to="/returns" className="text-paper underline underline-offset-4">Returns Policy</Link> for details.</p>
                   </div>
                 )}
