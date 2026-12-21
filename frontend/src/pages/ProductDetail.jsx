@@ -25,15 +25,6 @@ const supports360 = (product) =>
     (Array.isArray(product?.spinImages) && product.spinImages.length >= 12)
   );
 
-const getBundleCartSize = (components, selectedSizes) => {
-  if (!components.length || components.some((component) => !selectedSizes[component.key])) {
-    return null;
-  }
-  return components
-    .map((component) => `${component.cartLabel} ${selectedSizes[component.key]}`)
-    .join(' / ');
-};
-
 export default function ProductDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -58,7 +49,6 @@ export default function ProductDetail() {
   const [imgIndex, setImgIndex] = useState(0);
   const [color, setColor] = useState(null);
   const [size, setSize] = useState(null);
-  const [bundleSizes, setBundleSizes] = useState({});
   const [sizeError, setSizeError] = useState(false);
   const [qty, setQty] = useState(1);
   const [show3D, setShow3D] = useState(false);
@@ -68,18 +58,10 @@ export default function ProductDetail() {
   const sizeGuideTriggerRef = useRef(null);
   const [showStickyBar, setShowStickyBar] = useState(false);
   const mainPurchaseRef = useRef(null);
-  const sizeSectionRef = useRef(null);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [isHovered, setIsHovered] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
   const [isTouchDevice, setIsTouchDevice] = useState(false);
-  const bundleComponents = product?.bundleComponents || [];
-  const isBundle = bundleComponents.length > 0;
-  const selectedCartSize = isBundle ? getBundleCartSize(bundleComponents, bundleSizes) : size;
-  const sharedBundleSize = isBundle
-    && bundleComponents.every((component) => bundleSizes[component.key] === bundleSizes[bundleComponents[0].key])
-    ? bundleSizes[bundleComponents[0].key]
-    : null;
   const categoryPath = product?.category === 'sets' ? '/all' : `/${product?.category || 'shop'}`;
   const categoryLabel = product?.category === 'sets'
     ? 'SHOP ALL'
@@ -270,27 +252,27 @@ export default function ProductDetail() {
   };
 
   const tryAdd = (buyNow = false) => {
-    if (!selectedCartSize) {
+    if (!size) {
       setSizeError(true);
-      sizeSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      mainPurchaseRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       toast.error('Pick a size first.', { description: 'Even rebels need the right fit.' });
       return;
     }
     setSizeError(false);
-    addToCart(product, selectedCartSize, color, qty);
+    addToCart(product, size, color, qty);
     trackEvent('add_to_cart', {
       currency: 'INR',
       value: product.price * qty,
       items: [{
         item_id: product.id || product.slug,
         item_name: product.name,
-        item_variant: [selectedCartSize, color?.name].filter(Boolean).join(' / '),
+        item_variant: [size, color?.name].filter(Boolean).join(' / '),
         price: product.price,
         quantity: qty,
       }],
     });
     if (buyNow) {
-      toast.success('Proceeding to checkout.', { description: `${product.name} — ${selectedCartSize}` });
+      toast.success('Proceeding to checkout.', { description: `${product.name} — ${size}` });
       navigate('/cart');
     } else {
       setCartOpen(true);
@@ -302,8 +284,8 @@ export default function ProductDetail() {
       mainPurchaseRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
-    if (!selectedCartSize) {
-      (isBundle ? sizeSectionRef.current : mainPurchaseRef.current)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!size) {
+      mainPurchaseRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       toast.error('Pick a size first.', { description: 'Even rebels need the right fit.' });
       return;
     }
@@ -478,11 +460,9 @@ export default function ProductDetail() {
               </div>
             </div>
 
-            <div ref={sizeSectionRef} className="mt-8" data-testid="pdp-size-section">
+            <div className="mt-8" data-testid="pdp-size-section">
               <div className="flex items-center justify-between mb-3">
-                <p className="text-[10px] tracking-[0.2em] font-medium text-paper/75">
-                  {isBundle ? 'SELECT A SIZE FOR EACH PIECE' : 'SELECT SIZE'}
-                </p>
+                <p className="text-[10px] tracking-[0.2em] font-medium text-paper/75">SELECT SIZE</p>
                 <button
                   ref={sizeGuideTriggerRef}
                   type="button"
@@ -495,54 +475,18 @@ export default function ProductDetail() {
                   SIZE GUIDE
                 </button>
               </div>
-              {isBundle ? (
-                <div className="space-y-4">
-                  {bundleComponents.map((component) => (
-                    <div key={component.key}>
-                      <p className="mb-2 text-[9px] font-semibold tracking-[0.18em] text-paper/60">
-                        {component.label} SIZE
-                      </p>
-                      <div
-                        role="group"
-                        aria-label={`${component.label} size`}
-                        className={`flex flex-wrap gap-2 p-1 transition-all duration-300 ${sizeError ? 'rounded-xl ring-1 ring-red-400 bg-red-950/30' : ''}`}
-                      >
-                        {component.sizes.map((componentSize) => (
-                          <button
-                            key={componentSize}
-                            type="button"
-                            aria-pressed={bundleSizes[component.key] === componentSize}
-                            data-testid={`pdp-bundle-size-${component.key}-${componentSize.toLowerCase()}`}
-                            onClick={() => {
-                              const nextSizes = { ...bundleSizes, [component.key]: componentSize };
-                              setBundleSizes(nextSizes);
-                              if (bundleComponents.every((item) => nextSizes[item.key])) {
-                                setSizeError(false);
-                              }
-                            }}
-                            className={`min-w-[48px] rounded-full border px-4 py-2.5 text-[11px] tracking-[0.08em] transition-all duration-200 ${bundleSizes[component.key] === componentSize ? 'bg-paper text-ink border-paper' : 'bg-white/5 text-paper border-white/20 hover:border-white/70'}`}
-                          >
-                            {componentSize}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className={`flex flex-wrap gap-2 p-1 transition-all duration-300 ${sizeError ? "rounded-xl ring-1 ring-red-400 bg-red-950/30" : ""}`}>
-                  {(product.sizes || []).map((s) => (
-                    <button
-                      key={s}
-                      data-testid={`pdp-size-${s.toLowerCase().replace(' ', '-')}`}
-                      onClick={() => { setSize(s); setSizeError(false); }}
-                      className={`min-w-[48px] rounded-full border px-4 py-2.5 text-[11px] tracking-[0.08em] transition-all duration-200 ${size === s ? 'bg-paper text-ink border-paper' : 'bg-white/5 text-paper border-white/20 hover:border-white/70'}`}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-              )}
+              <div className={`flex flex-wrap gap-2 p-1 transition-all duration-300 ${sizeError ? "rounded-xl ring-1 ring-red-400 bg-red-950/30" : ""}`}>
+                {(product.sizes || []).map((s) => (
+                  <button
+                    key={s}
+                    data-testid={`pdp-size-${s.toLowerCase().replace(' ', '-')}`}
+                    onClick={() => { setSize(s); setSizeError(false); }}
+                    className={`min-w-[48px] rounded-full border px-4 py-2.5 text-[11px] tracking-[0.08em] transition-all duration-200 ${size === s ? 'bg-paper text-ink border-paper' : 'bg-white/5 text-paper border-white/20 hover:border-white/70'}`}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
               {soldOut && (
                 <p className="mt-3 text-[11px] tracking-[0.2em] text-paper/50" data-testid="pdp-soldout">
                   SOLD OUT.
@@ -876,22 +820,15 @@ export default function ProductDetail() {
           sizeGuideTriggerRef.current?.focus();
         }}
         product={product}
-        selectedSize={isBundle ? sharedBundleSize : size}
-        onSelectSize={(s) => {
-          if (isBundle) {
-            setBundleSizes(Object.fromEntries(bundleComponents.map((component) => [component.key, s])));
-            setSizeError(false);
-          } else {
-            setSize(s);
-          }
-        }}
+        selectedSize={size}
+        onSelectSize={(s) => setSize(s)}
       />
 
       {/* Mobile Sticky Add to Bag Bar */}
       <MobileStickyPurchaseBar
         isVisible={showStickyBar && !showSizeGuide && !showZoom && !cartOpen}
         product={product}
-        size={selectedCartSize}
+        size={size}
         setSize={setSize}
         color={color}
         selectedColorImage={selectedColorImage}
