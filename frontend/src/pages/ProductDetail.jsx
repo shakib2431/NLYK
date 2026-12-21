@@ -56,6 +56,7 @@ export default function ProductDetail() {
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [detailsTab, setDetailsTab] = useState('details');
   const sizeGuideTriggerRef = useRef(null);
+  const gallerySwipeStartRef = useRef(null);
   const [showStickyBar, setShowStickyBar] = useState(false);
   const mainPurchaseRef = useRef(null);
   const [zoomLevel, setZoomLevel] = useState(1);
@@ -70,6 +71,7 @@ export default function ProductDetail() {
       : (product?.category || 'shop').toUpperCase();
   const selectedColorImage = product?.colorImages?.[color?.name] || null;
   const canView360 = supports360(product);
+  const galleryImageCount = product?.images?.length || 0;
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -122,6 +124,35 @@ export default function ProductDetail() {
     if (e.pointerType === 'touch') return;
     setIsHovered(false);
     setMousePos({ x: 50, y: 50 });
+  };
+
+  const handleGalleryPointerDown = (event) => {
+    if (event.pointerType !== 'touch' || galleryImageCount < 2) return;
+    gallerySwipeStartRef.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const handleGalleryPointerUp = (event) => {
+    const start = gallerySwipeStartRef.current;
+    gallerySwipeStartRef.current = null;
+    if (!start || event.pointerType !== 'touch' || galleryImageCount < 2) return;
+
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+    setImgIndex((current) => (
+      current + (deltaX < 0 ? 1 : galleryImageCount - 1)
+    ) % galleryImageCount);
+  };
+
+  const handleGalleryKeyDown = (event) => {
+    if (event.key === 'ArrowRight' && galleryImageCount > 1) {
+      event.preventDefault();
+      setImgIndex((current) => (current + 1) % galleryImageCount);
+    } else if (event.key === 'ArrowLeft' && galleryImageCount > 1) {
+      event.preventDefault();
+      setImgIndex((current) => (current + galleryImageCount - 1) % galleryImageCount);
+    }
   };
 
   const prefersReducedMotion = typeof window !== 'undefined'
@@ -326,20 +357,22 @@ export default function ProductDetail() {
             className="relative w-full bg-[#292929] border border-white/10 rounded-[18px] md:rounded-[22px] aspect-[3/4] overflow-hidden group select-none"
             data-testid="pdp-gallery"
           >
-            <button
-              type="button"
-              onClick={() => {
-                setZoomLevel(1);
-                setShowZoom(true);
-              }}
+            <div
+              role="group"
+              aria-roledescription="carousel"
+              aria-label={`Product images for ${product.name}`}
+              tabIndex={0}
               onPointerEnter={handlePointerEnter}
               onPointerMove={handlePointerMove}
               onPointerLeave={handlePointerLeave}
-              onMouseEnter={handlePointerEnter}
-              onMouseMove={handlePointerMove}
-              onMouseLeave={handlePointerLeave}
-              className="absolute inset-0 z-0 overflow-hidden cursor-crosshair sm:cursor-zoom-in text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-ink"
-              aria-label="Expand product image in fullscreen"
+              onPointerDown={handleGalleryPointerDown}
+              onPointerUp={handleGalleryPointerUp}
+              onPointerCancel={() => {
+                gallerySwipeStartRef.current = null;
+              }}
+              onKeyDown={handleGalleryKeyDown}
+              className="absolute inset-0 z-0 overflow-hidden touch-pan-y cursor-crosshair lg:cursor-auto focus:outline-none focus-visible:ring-1 focus-visible:ring-paper"
+              data-testid="pdp-image-carousel"
             >
               {selectedColorImage ? (
                 <ResponsiveImage
@@ -359,19 +392,41 @@ export default function ProductDetail() {
                   draggable="false"
                 />
               )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setZoomLevel(1);
+                setShowZoom(true);
+              }}
+              className="absolute top-3 right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/65 text-paper backdrop-blur-sm"
+              aria-label="Expand product image in fullscreen"
+              data-testid="pdp-zoom-image"
+            >
+              <ZoomIn size={18} />
             </button>
 
-            {/* Subtle hover zoom hint on desktop, tap to enlarge hint on touch */}
             <div
-              className={`pointer-events-none absolute bottom-3 right-3 z-10 flex items-center gap-1.5 rounded-full bg-black/65 backdrop-blur-sm px-3 py-1.5 text-[9px] tracking-[0.16em] font-medium uppercase text-paper/75 border border-white/15 transition-opacity duration-300 ${
+              className={`pointer-events-none absolute bottom-3 right-3 z-10 hidden items-center gap-1.5 rounded-full bg-black/65 backdrop-blur-sm px-3 py-1.5 text-[9px] tracking-[0.16em] font-medium uppercase text-paper/75 border border-white/15 transition-opacity duration-300 lg:flex ${
                 isHovered ? 'opacity-0' : 'opacity-85 group-hover:opacity-100'
               }`}
               aria-hidden="true"
             >
               <ZoomIn size={12} className="text-paper" />
-              <span className="hidden sm:inline">HOVER TO EXPLORE</span>
-              <span className="sm:hidden">TAP TO EXPAND</span>
+              <span>HOVER TO EXPLORE</span>
             </div>
+
+            {galleryImageCount > 1 && (
+              <div
+                className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full border border-white/15 bg-black/65 px-3.5 py-1.5 text-[11px] font-medium tabular-nums text-paper backdrop-blur-sm lg:hidden"
+                aria-live="polite"
+                aria-label={`Image ${imgIndex + 1} of ${galleryImageCount}`}
+                data-testid="pdp-image-count"
+              >
+                {imgIndex + 1} / {galleryImageCount}
+              </div>
+            )}
 
             {product.badge && (
               <span className="pointer-events-none absolute top-4 left-4 z-10 rounded-full px-3 py-1.5 text-[10px] tracking-[0.16em] font-medium bg-paper text-ink">
@@ -380,7 +435,7 @@ export default function ProductDetail() {
             )}
           </motion.div>
           
-          <div className="mt-3 flex gap-2.5 overflow-x-auto no-scrollbar">
+          <div className="mt-3 hidden gap-2.5 overflow-x-auto no-scrollbar lg:flex">
             {(product.images || []).map((id, i) => (
               <button
                 key={id}

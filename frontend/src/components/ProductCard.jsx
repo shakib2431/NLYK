@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -13,8 +13,14 @@ export default function ProductCard({ product, priority = false }) {
   const [hover, setHover] = useState(false);
   const [mobileQuickAddOpen, setMobileQuickAddOpen] = useState(false);
   const [selectedColor, setSelectedColor] = useState(product.colors?.[0]?.name || 'Standard');
-  const selectedImage =
-    product.colorImages?.[selectedColor] || product.images?.[0] || 'photo-1523381210434-271e8be1f52b';
+  const [imageIndex, setImageIndex] = useState(0);
+  const swipeStartRef = useRef(null);
+  const ignoreSwipeClickRef = useRef(false);
+  const selectedColorImage = product.colorImages?.[selectedColor];
+  const galleryImages = selectedColorImage ? [selectedColorImage] : product.images || [];
+  const imageCount = galleryImages.length;
+  const selectedImage = galleryImages[imageIndex] || galleryImages[0] || 'photo-1523381210434-271e8be1f52b';
+  const showHoverImage = Boolean(hover && imageIndex === 0 && !selectedColorImage && product.images?.[1]);
   const wished = wishlist.includes(product.slug);
   const soldOut = product.stock === 0;
   const canBuy = canPurchase(product, member);
@@ -27,6 +33,36 @@ export default function ProductCard({ product, priority = false }) {
     addToCart(product, size, color, 1, product.colorImages?.[color?.name] || product.images?.[0]);
   };
 
+  const handleImagePointerDown = (event) => {
+    if (event.pointerType !== 'touch' || imageCount < 2) return;
+    swipeStartRef.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const handleImagePointerUp = (event) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start || event.pointerType !== 'touch' || imageCount < 2) return;
+
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+    ignoreSwipeClickRef.current = true;
+    window.setTimeout(() => {
+      ignoreSwipeClickRef.current = false;
+    }, 250);
+    setImageIndex((current) => (
+      current + (deltaX < 0 ? 1 : imageCount - 1)
+    ) % imageCount);
+  };
+
+  const handleImageClick = (event) => {
+    if (!ignoreSwipeClickRef.current) return;
+    ignoreSwipeClickRef.current = false;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
   return (
     <div
       className="group"
@@ -35,19 +71,61 @@ export default function ProductCard({ product, priority = false }) {
       data-testid={`product-card-${product.slug}`}
     >
       <div className="relative overflow-hidden rounded-[16px] bg-white border border-line aspect-[3/4]">
-        <Link to={`/product/${product.slug}`} data-testid={`product-link-${product.slug}`} aria-label={product.name}>
+        <Link
+          to={`/product/${product.slug}`}
+          data-testid={`product-link-${product.slug}`}
+          aria-label={product.name}
+          onClick={handleImageClick}
+          onPointerDown={handleImagePointerDown}
+          onPointerUp={handleImagePointerUp}
+          onPointerCancel={() => {
+            swipeStartRef.current = null;
+          }}
+          className="touch-pan-y"
+        >
           <SafeImg
             id={selectedImage} w={800} alt={product.name}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${hover && product.images?.[1] ? 'opacity-0' : 'opacity-100'}`}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${showHoverImage ? 'opacity-0' : 'opacity-100'}`}
             {...(priority ? { loading: 'eager' } : {})}
           />
-          {product.images?.[1] && (
+          {product.images?.[1] && !selectedColorImage && (
             <SafeImg
               id={product.images[1]} w={800} alt={`${product.name} alternate view`}
-              className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${hover ? 'opacity-100 scale-[1.03]' : 'opacity-0'}`}
+              className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${showHoverImage ? 'opacity-100 scale-[1.03]' : 'opacity-0'}`}
             />
           )}
         </Link>
+
+        {imageCount > 1 && (
+          <div
+            className="absolute bottom-3 left-2 right-12 z-20 flex items-center justify-center gap-0 rounded-full bg-ink/60 px-1 py-1 backdrop-blur-sm lg:hidden"
+            role="group"
+            aria-label="Choose product image"
+            data-testid={`product-image-dots-${product.slug}`}
+          >
+            {galleryImages.map((image, index) => (
+              <button
+                key={image}
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  event.preventDefault();
+                  setImageIndex(index);
+                }}
+                aria-label={`View image ${index + 1} of ${imageCount}`}
+                aria-pressed={imageIndex === index}
+                data-testid={`product-image-dot-${product.slug}-${index}`}
+                className="flex h-6 w-3 items-center justify-center"
+              >
+                <span
+                  className={`h-1.5 rounded-full transition-all ${
+                    imageIndex === index ? 'w-3 bg-paper' : 'w-1.5 bg-paper/55'
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        )}
 
         {product.badge && (
           <span
@@ -196,23 +274,26 @@ export default function ProductCard({ product, priority = false }) {
             )}
           </div>
         </div>
-       <div className="flex gap-1 pt-1">
-  {(product.colors || []).map((c) => (
-    <button
-      key={c.name}
-      type="button"
-      title={c.name}
-      aria-label={`Select ${c.name}`}
-      onClick={() => setSelectedColor(c.name)}
-      className={`h-3 w-3 border transition-all duration-200 ${
-        selectedColor === c.name
-          ? 'border-ink ring-1 ring-ink ring-offset-1'
-          : 'border-ink/30'
-      }`}
-      style={{ backgroundColor: c.hex }}
-    />
-  ))}
-</div>
+        <div className="flex gap-1 pt-1">
+          {(product.colors || []).map((c) => (
+            <button
+              key={c.name}
+              type="button"
+              title={c.name}
+              aria-label={`Select ${c.name}`}
+              onClick={() => {
+                setSelectedColor(c.name);
+                setImageIndex(0);
+              }}
+              className={`h-3 w-3 border transition-all duration-200 ${
+                selectedColor === c.name
+                  ? 'border-ink ring-1 ring-ink ring-offset-1'
+                  : 'border-ink/30'
+              }`}
+              style={{ backgroundColor: c.hex }}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -19,7 +19,7 @@ export const fallbackCategories = [
     title: 'SWEATSHIRTS & HOODIES',
     subtitle: 'HEAVYWEIGHT FLEECE',
     desc: 'Two heavyweight layers from the first NALAYAK drop.',
-    image: '/products/crimson-dragon-hoodie-front.jpg',
+    image: '/products/01-crimson-dragon-hoodie-model-front.jpg',
     to: '/hoodies',
     display_order: 1,
     is_active: true,

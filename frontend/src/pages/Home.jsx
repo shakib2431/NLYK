@@ -156,7 +156,7 @@ function Categories({ categories }) {
     if (list.length > 0) {
       return list.map((c) => ({
         label: (c.name || c.title || c.slug || 'SHOP').toUpperCase(),
-        image: c.image || '/products/crimson-dragon-hoodie-front.jpg',
+        image: c.image || '/products/01-crimson-dragon-hoodie-model-front.jpg',
         to: c.to || (c.slug === 'custom-design' ? '/custom-design' : `/${c.slug}`),
       }));
     }

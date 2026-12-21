@@ -5,11 +5,27 @@ jest.mock('@/services/backend', () => ({
 import { getCollections, getProductBySlug, refreshCatalog } from './catalog';
 
 const inCityGallery = [
-  '/products/nalayak-in-city-sweatshirt-front.jpg',
-  '/products/nalayak-in-city-sweatshirt-back.jpg',
-  '/products/nalayak-in-city-sweatshirt-front-angle.jpg',
-  '/products/nalayak-in-city-sweatshirt-front-back.jpg',
-  '/products/nalayak-in-city-sweatshirt-back-angle.jpg',
+  '/products/01-nalayak-in-city-crewneck-male-model-front.jpg',
+  '/products/02-nalayak-in-city-crewneck-female-model-front.jpg',
+  '/products/03-nalayak-in-city-crewneck-male-model-back.jpg',
+  '/products/04-nalayak-in-city-crewneck-female-model-back.jpg',
+  '/products/05-nalayak-in-city-crewneck-male-model-side-profile.jpg',
+  '/products/06-nalayak-in-city-crewneck-model-detail-close-up.jpg',
+];
+
+const shadowScaleGallery = [
+  '/products/01-shadow-scale-sweatpants-male-model-front.jpg',
+  '/products/02-shadow-scale-sweatpants-female-model-front.jpg',
+  '/products/03-shadow-scale-sweatpants-male-model-back.jpg',
+  '/products/04-shadow-scale-sweatpants-model-waist-down-detail.jpg',
+];
+
+const dragonSquadGallery = [
+  '/products/01-dragon-coord-set-male-model-front.jpg',
+  '/products/02-dragon-coord-set-female-model-front.jpg',
+  '/products/03-dragon-coord-set-male-model-back-dragon-eye-open.jpg',
+  '/products/04-dragon-coord-set-female-model-back-zip-closed.jpg',
+  '/products/05-dragon-coord-set-model-detail.jpg',
 ];
 
 test('keeps the supplied In City gallery when live catalog returns its previous image', async () => {
@@ -92,12 +108,11 @@ test('keeps the supplied Crimson Dragon gallery and price over stale live data',
   expect(hoodie.price).toBe(2999);
   expect(hoodie.compareAt).toBeNull();
   expect(hoodie.images).toEqual([
-    '/products/crimson-dragon-hoodie-front.jpg',
-    '/products/crimson-dragon-hoodie-back-zip-open.jpg',
-    '/products/crimson-dragon-hoodie-back-zip-closed.jpg',
-    '/products/crimson-dragon-hoodie-zip-detail-open.jpg',
-    '/products/crimson-dragon-hoodie-dragon-artwork.jpg',
-    '/products/crimson-dragon-hoodie-zip-detail-closed.jpg',
+    '/products/01-crimson-dragon-hoodie-model-front.jpg',
+    '/products/02-crimson-dragon-hoodie-model-back-zip-closed.jpg',
+    '/products/03-crimson-dragon-hoodie-model-back-dragon-eye-open.jpg',
+    '/products/04-crimson-dragon-hoodie-model-side-profile.jpg',
+    '/products/05-crimson-dragon-hoodie-model-detail-close-up.jpg',
   ]);
 });
 
@@ -133,6 +148,7 @@ test('excludes the retired Daily Chaos Joggers and keeps Shadow Scale pants avai
     name: 'SHADOW SCALE WIDE-LEG SWEATPANTS',
     price: 1999,
     category: 'bottoms',
+    images: shadowScaleGallery,
   });
 });
 
@@ -165,11 +181,7 @@ test('keeps Dragon Squad as a discounted bundle with separate piece sizes', asyn
     price: 4699,
     compareAt: 4899,
     badge: 'LIMITED PRE-ORDER',
-    images: [
-      '/products/dragon-squad-set-front.png',
-      '/products/dragon-squad-set-back.png',
-      '/products/dragon-squad-set-three-quarter.png',
-    ],
+    images: dragonSquadGallery,
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     bundleComponents: [
       { key: 'hoodie', cartLabel: 'HOODIE' },

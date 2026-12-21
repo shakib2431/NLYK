@@ -46,7 +46,7 @@ export default function MegaMenu({ activeMenu, onClose, onMouseEnter, onMouseLea
     : (categories || []).filter((c) => c.is_active !== false).map((c) => ({
         title: c.name || c.title || (c.slug ? c.slug.toUpperCase() : 'CATEGORY'),
         subtitle: c.subtitle || c.kicker || c.desc || '',
-        image: c.image || '/products/crimson-dragon-hoodie-front.jpg',
+        image: c.image || '/products/01-crimson-dragon-hoodie-model-front.jpg',
         to: c.to || (c.slug === 'custom-design' ? '/custom-design' : `/${c.slug}`),
       }));
 

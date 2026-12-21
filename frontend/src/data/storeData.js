@@ -100,7 +100,7 @@ export const irlImages = [
 ];
 
 export const categoryTiles = [
-  { label: 'SWEATSHIRTS & HOODIES', to: '/hoodies', image: '/products/crimson-dragon-hoodie-front.jpg' },
+  { label: 'SWEATSHIRTS & HOODIES', to: '/hoodies', image: '/products/01-crimson-dragon-hoodie-model-front.jpg' },
   { label: 'SWEATPANTS', to: '/bottoms', image: '/female-jeans-chain.png' },
 ];
 
@@ -131,12 +131,11 @@ export const products = [
     metaDescription: 'Shop the Crimson Dragon Hoodie by NALAYAK: a bold black hoodie with crimson dragon artwork and a hidden zip-back detail. ₹2,999.',
     desc: 'A heavyweight layer with a point of view. The Crimson Dragon Hoodie is cut from 450 GSM fleece in a boxy fit, with a crimson dragon wrapping across the front and cracked-scale artwork running down the sleeves. A hood and kangaroo pocket keep the silhouette familiar; the NALAYAK mark and zippered dragon-eye detail on the back make the piece unmistakably its own. Wear it loose over a tee or let it carry the whole fit. This unisex hoodie belongs to the first NALAYAK drop: made for colder evenings, late plans and people who never dressed to disappear.',
     images: [
-      '/products/crimson-dragon-hoodie-front.jpg',
-      '/products/crimson-dragon-hoodie-back-zip-open.jpg',
-      '/products/crimson-dragon-hoodie-back-zip-closed.jpg',
-      '/products/crimson-dragon-hoodie-zip-detail-open.jpg',
-      '/products/crimson-dragon-hoodie-dragon-artwork.jpg',
-      '/products/crimson-dragon-hoodie-zip-detail-closed.jpg',
+      '/products/01-crimson-dragon-hoodie-model-front.jpg',
+      '/products/02-crimson-dragon-hoodie-model-back-zip-closed.jpg',
+      '/products/03-crimson-dragon-hoodie-model-back-dragon-eye-open.jpg',
+      '/products/04-crimson-dragon-hoodie-model-side-profile.jpg',
+      '/products/05-crimson-dragon-hoodie-model-detail-close-up.jpg',
     ],
     modelUrl: '/models/crimson-dragon-hoodie-concept.gltf',
     conceptPreview: true,
@@ -160,11 +159,12 @@ export const products = [
     metaDescription: 'The NALAYAK In City Crewneck pairs 450 GSM cobalt fleece with neon skyline artwork. Contemporary Indian streetwear, ₹2,999.',
     desc: 'A city uniform without the uniform rules. The In City Crewneck pairs a relaxed shape with 450 GSM fleece in bold cobalt blue. NALAYAK IN CITY typography sits across the front, while a neon skyline wraps over the body and sleeves. The artwork gives the sweatshirt its energy; the straightforward crewneck cut keeps it easy to wear on repeat. Style it with relaxed trousers or layer it under a jacket when the evening turns colder. Part of the first NALAYAK drop, this unisex piece brings a bright hit of colour to everyday streetwear without asking you to dress like anyone else.',
     images: [
-      '/products/nalayak-in-city-sweatshirt-front.jpg',
-      '/products/nalayak-in-city-sweatshirt-back.jpg',
-      '/products/nalayak-in-city-sweatshirt-front-angle.jpg',
-      '/products/nalayak-in-city-sweatshirt-front-back.jpg',
-      '/products/nalayak-in-city-sweatshirt-back-angle.jpg',
+      '/products/01-nalayak-in-city-crewneck-male-model-front.jpg',
+      '/products/02-nalayak-in-city-crewneck-female-model-front.jpg',
+      '/products/03-nalayak-in-city-crewneck-male-model-back.jpg',
+      '/products/04-nalayak-in-city-crewneck-female-model-back.jpg',
+      '/products/05-nalayak-in-city-crewneck-male-model-side-profile.jpg',
+      '/products/06-nalayak-in-city-crewneck-model-detail-close-up.jpg',
     ],
     sizes: APPAREL_SIZES, colors: [COBALT], badge: 'PRE-ORDER',
     stock: 25, newArrival: true, bestSeller: true, featured: true,
@@ -201,8 +201,10 @@ export const products = [
     metaDescription: 'The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print cuffs and an easy streetwear fit. ₹1,999.',
     desc: 'Quiet from a distance, unmistakable up close. The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print panels that wrap the lower legs. A subtle NALAYAK mark, drawcord waist and relaxed wide-leg shape keep the look easy; a back utility pocket adds a practical finish. Wear them with the matching dragon hoodie or let the cuff detail do its own thing.',
     images: [
-      '/products/shadow-scale-wide-leg-sweatpants-front.jpg',
-      '/products/shadow-scale-wide-leg-sweatpants-back.jpg',
+      '/products/01-shadow-scale-sweatpants-male-model-front.jpg',
+      '/products/02-shadow-scale-sweatpants-female-model-front.jpg',
+      '/products/03-shadow-scale-sweatpants-male-model-back.jpg',
+      '/products/04-shadow-scale-sweatpants-model-waist-down-detail.jpg',
     ],
     sizes: APPAREL_SIZES, colors: [JET], badge: 'PRE-ORDER',
     stock: 25, newArrival: true, bestSeller: false, featured: true,
@@ -217,9 +219,11 @@ export const products = [
     metaDescription: 'Get the Dragon Squad Set: one Crimson Dragon Hoodie and matching Shadow Scale Sweatpants, with separate size selection for each piece. ₹4,699.',
     desc: 'One complete look, sold as one set. The Dragon Squad Set includes one Crimson Dragon Hoodie and one matching pair of Shadow Scale Wide-Leg Sweatpants. Choose the hoodie and sweatpants sizes separately. The full outfit pairs the crimson dragon graphic and cracked-scale sleeves with relaxed black pants finished with tonal scale-print cuffs.',
     images: [
-      '/products/dragon-squad-set-front.png',
-      '/products/dragon-squad-set-back.png',
-      '/products/dragon-squad-set-three-quarter.png',
+      '/products/01-dragon-coord-set-male-model-front.jpg',
+      '/products/02-dragon-coord-set-female-model-front.jpg',
+      '/products/03-dragon-coord-set-male-model-back-dragon-eye-open.jpg',
+      '/products/04-dragon-coord-set-female-model-back-zip-closed.jpg',
+      '/products/05-dragon-coord-set-model-detail.jpg',
     ],
     sizes: APPAREL_SIZES, colors: [JET], badge: 'LIMITED PRE-ORDER',
     stock: 25, newArrival: true, bestSeller: false, featured: true,
