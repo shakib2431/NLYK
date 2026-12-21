@@ -316,14 +316,14 @@ export default function ProductDetail() {
         </nav>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 px-3 sm:px-5 md:px-8 py-4 md:py-6">
-        <div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-8 px-3 sm:px-5 md:px-8 py-4 md:py-6">
+        <div className="min-w-0">
           <motion.div
             key={`${imgIndex}-${color?.name || 'default'}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
-            className="relative bg-[#292929] border border-white/10 rounded-[18px] md:rounded-[22px] aspect-[3/4] overflow-hidden group select-none"
+            className="relative w-full bg-[#292929] border border-white/10 rounded-[18px] md:rounded-[22px] aspect-[3/4] overflow-hidden group select-none"
             data-testid="pdp-gallery"
           >
             <button
@@ -345,7 +345,7 @@ export default function ProductDetail() {
                 <ResponsiveImage
                   src={selectedColorImage}
                   alt={`${product.name} — ${color?.name || ''}`}
-                  className="h-full w-full object-cover select-none pointer-events-none"
+                  className="h-full w-full object-contain lg:object-cover select-none pointer-events-none"
                   style={zoomStyle}
                   draggable="false"
                 />
@@ -354,7 +354,7 @@ export default function ProductDetail() {
                   id={product.images?.[imgIndex] || product.images?.[0] || 'photo-1523381210434-271e8be1f52b'}
                   w={1400}
                   alt={`${product.name} — view ${imgIndex + 1}`}
-                  className="h-full w-full object-cover select-none pointer-events-none"
+                  className="h-full w-full object-contain lg:object-cover select-none pointer-events-none"
                   style={zoomStyle}
                   draggable="false"
                 />
