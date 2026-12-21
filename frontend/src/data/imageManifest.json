@@ -1067,6 +1067,10 @@
         {
           "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-back-640.avif",
           "width": 640
+        },
+        {
+          "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-back-768.avif",
+          "width": 768
         }
       ],
       "webp": [
@@ -1077,12 +1081,16 @@
         {
           "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-back-640.webp",
           "width": 640
+        },
+        {
+          "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-back-768.webp",
+          "width": 768
         }
       ]
     },
     "/products/shadow-scale-wide-leg-sweatpants-front.jpg": {
       "width": 768,
-      "height": 1151,
+      "height": 1152,
       "avif": [
         {
           "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-front-320.avif",
@@ -1091,6 +1099,10 @@
         {
           "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-front-640.avif",
           "width": 640
+        },
+        {
+          "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-front-768.avif",
+          "width": 768
         }
       ],
       "webp": [
@@ -1101,6 +1113,10 @@
         {
           "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-front-640.webp",
           "width": 640
+        },
+        {
+          "src": "/image-variants/products/shadow-scale-wide-leg-sweatpants-front-768.webp",
+          "width": 768
         }
       ]
     },

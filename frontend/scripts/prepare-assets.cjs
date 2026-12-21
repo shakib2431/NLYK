@@ -42,7 +42,13 @@ async function writeVariants(relativePath) {
     throw new Error(`Image dimensions are missing: ${relativePath}`);
   }
 
+  const isShadowScalePant = path
+    .basename(relativePath)
+    .startsWith('shadow-scale-wide-leg-sweatpants-');
   const availableWidths = widths.filter((width) => width < metadata.width);
+  if (isShadowScalePant && !availableWidths.includes(metadata.width)) {
+    availableWidths.push(metadata.width);
+  }
   if (availableWidths.length === 0) availableWidths.push(metadata.width);
 
   const parsedPath = path.parse(relativePath);
@@ -67,8 +73,8 @@ async function writeVariants(relativePath) {
       const outputPath = path.join(outputDir, `${relativeDirectory}.${format}`);
       let pipeline = sharp(sourcePath).resize({ width: outputWidth, withoutEnlargement: true });
       pipeline = format === 'avif'
-        ? pipeline.avif({ quality: 48, effort: 4 })
-        : pipeline.webp({ quality: 72, effort: 4 });
+        ? pipeline.avif({ quality: isShadowScalePant ? 72 : 48, effort: 4 })
+        : pipeline.webp({ quality: isShadowScalePant ? 88 : 72, effort: 4 });
       await pipeline.toFile(outputPath);
       imageManifest[format].push({
         src: `/image-variants/${outputName.split(path.sep).join('/')}`,
