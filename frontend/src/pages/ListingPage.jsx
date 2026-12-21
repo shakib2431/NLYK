@@ -182,6 +182,7 @@ export default function ListingPage({ listingKey }) {
     colors.length +
     prices.length +
     (availability !== 'all' ? 1 : 0);
+  const firstDropPieceCount = String(base.length).padStart(2, '0');
 
   return (
     <main data-testid={`listing-${listingKey}`} className="min-h-screen bg-paper">
@@ -320,13 +321,24 @@ export default function ListingPage({ listingKey }) {
 
         {/* Control Bar */}
         <div className="flex items-center justify-between border-y border-line py-3.5">
-          <div className="flex items-center gap-3">
-            <span className="text-xs tracking-[0.2em] font-bold uppercase text-ink">
-              {cfg?.title}
-            </span>
-            <span className="text-[11px] tracking-[0.15em] font-mono text-smoke" data-testid="product-count">
-              ({filtered.length} {filtered.length === 1 ? 'PIECE' : 'PIECES'})
-            </span>
+          <div className="flex flex-col gap-1">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span className="text-xs tracking-[0.2em] font-bold uppercase text-ink">
+                {listingKey === 'all'
+                  ? `THE FIRST DROP — ${firstDropPieceCount} EXCLUSIVE PIECES`
+                  : cfg?.title}
+              </span>
+              {listingKey !== 'all' && (
+                <span className="text-[11px] tracking-[0.15em] font-mono text-smoke" data-testid="product-count">
+                  ({filtered.length} {filtered.length === 1 ? 'PIECE' : 'PIECES'})
+                </span>
+              )}
+            </div>
+            {listingKey === 'all' && (
+              <p className="text-[10px] sm:text-[11px] tracking-[0.08em] text-smoke">
+                FOUR DESIGNS. NO RE-RUNS. Limited releases. Pre-orders now open.
+              </p>
+            )}
           </div>
 
           <div className="flex items-center gap-2.5">

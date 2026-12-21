@@ -12,6 +12,7 @@ const launchProductSlugs = new Set([
   'nalayak-in-city-crewneck',
   'crimson-dragon-hoodie',
   'shadow-scale-wide-leg-sweatpants',
+  'dragon-squad-set',
 ]);
 const publicPages = [
   '/',

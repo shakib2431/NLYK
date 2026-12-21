@@ -2,7 +2,7 @@ jest.mock('@/services/backend', () => ({
   backendBaseUrl: () => 'https://api.example.test',
 }));
 
-import { getProductBySlug, refreshCatalog } from './catalog';
+import { getCollections, getProductBySlug, refreshCatalog } from './catalog';
 
 const inCityGallery = [
   '/products/nalayak-in-city-sweatshirt-front.jpg',
@@ -134,4 +134,107 @@ test('excludes the retired Daily Chaos Joggers and keeps Shadow Scale pants avai
     price: 1999,
     category: 'bottoms',
   });
+});
+
+test('keeps Dragon Squad as a discounted bundle with separate piece sizes', async () => {
+  localStorage.clear();
+  global.fetch = jest.fn((url) => {
+    const data = url.endsWith('/api/catalog/products')
+      ? {
+          products: [{
+            id: 'p35',
+            slug: 'dragon-squad-set',
+            price: 4899,
+            compareAt: null,
+            images: ['/products/old-bundle-image.jpg'],
+            sizes: ['HOODIE XS / PANTS XS'],
+          }],
+        }
+      : {};
+
+    return Promise.resolve({
+      ok: true,
+      json: () => Promise.resolve(data),
+    });
+  });
+
+  await refreshCatalog();
+
+  expect(getProductBySlug('dragon-squad-set')).toMatchObject({
+    id: 'p35',
+    price: 4699,
+    compareAt: 4899,
+    badge: 'LIMITED PRE-ORDER',
+    images: [
+      '/products/dragon-squad-set-front.png',
+      '/products/dragon-squad-set-back.png',
+      '/products/dragon-squad-set-three-quarter.png',
+      '/products/dragon-squad-set-three-angle-triptych.png',
+      '/products/dragon-squad-set-full-outfit.png',
+    ],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    bundleComponents: [
+      { key: 'hoodie', cartLabel: 'HOODIE' },
+      { key: 'sweatpants', cartLabel: 'PANTS' },
+    ],
+  });
+});
+
+test('keeps the four first-drop collections and pre-order badges over legacy catalog data', async () => {
+  localStorage.clear();
+  global.fetch = jest.fn((url) => {
+    const data = url.endsWith('/api/catalog/products')
+      ? {
+          products: [
+            { id: 'p_top_03', slug: 'nalayak-in-city-crewneck', badge: 'NEW' },
+            { id: 'p_top_01', slug: 'crimson-dragon-hoodie', badge: 'NEW' },
+            { id: 'p34', slug: 'shadow-scale-wide-leg-sweatpants', badge: 'NEW' },
+            { id: 'p35', slug: 'dragon-squad-set', badge: 'LIMITED' },
+          ],
+        }
+      : url.endsWith('/api/catalog/collections')
+        ? { collections: [{ slug: 'limited-drops', image: '/old-image-with-copy.jpg' }] }
+        : {};
+
+    return Promise.resolve({
+      ok: true,
+      json: () => Promise.resolve(data),
+    });
+  });
+
+  await refreshCatalog();
+
+  expect(getCollections().map(({ slug, title, products }) => ({ slug, title, products }))).toEqual([
+    {
+      slug: 'limited-drops',
+      title: 'THE FIRST DROP',
+      products: [
+        'nalayak-in-city-crewneck',
+        'crimson-dragon-hoodie',
+        'shadow-scale-wide-leg-sweatpants',
+        'dragon-squad-set',
+      ],
+    },
+    {
+      slug: 'after-hours',
+      title: 'SWEATSHIRTS & HOODIES',
+      products: ['nalayak-in-city-crewneck', 'crimson-dragon-hoodie'],
+    },
+    {
+      slug: 'everyday-nalayak',
+      title: 'SWEATPANTS',
+      products: ['shadow-scale-wide-leg-sweatpants'],
+    },
+    {
+      slug: 'co-ord-sets',
+      title: 'CO-ORD SETS',
+      products: ['dragon-squad-set'],
+    },
+  ]);
+  expect(getCollections()[0].image).toBe('/collections/limited-drops.jpg');
+  expect(getCollections()[0].tileImage).toBe('/collections/first-drop-grid.png');
+  expect(getProductBySlug('nalayak-in-city-crewneck').badge).toBe('PRE-ORDER');
+  expect(getProductBySlug('crimson-dragon-hoodie').badge).toBe('PRE-ORDER');
+  expect(getProductBySlug('shadow-scale-wide-leg-sweatpants').badge).toBe('PRE-ORDER');
+  expect(getProductBySlug('dragon-squad-set').badge).toBe('LIMITED PRE-ORDER');
 });

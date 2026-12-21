@@ -67,7 +67,7 @@ export default function CollectionDetail() {
     col?.title || 'Collection',
     col?.metaDescription || col?.desc,
     col ? {
-      image: `/og/collections/${col.slug}.jpg`,
+      image: col.slug === 'co-ord-sets' ? col.image : `/og/collections/${col.slug}.jpg`,
       schema: {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',

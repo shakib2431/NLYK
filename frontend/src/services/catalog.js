@@ -42,6 +42,7 @@ export const LAUNCH_PRODUCT_SLUGS = [
   'nalayak-in-city-crewneck',
   'crimson-dragon-hoodie',
   'shadow-scale-wide-leg-sweatpants',
+  'dragon-squad-set',
 ];
 
 const launchProductOrder = new Map(LAUNCH_PRODUCT_SLUGS.map((slug, index) => [slug, index]));
@@ -50,6 +51,7 @@ const launchProductIdentifiers = new Set([
   'p_top_01',
   'p_top_03',
   'p34',
+  'p35',
 ]);
 
 export const isLaunchProduct = (product) =>
@@ -156,12 +158,11 @@ let _cachedProducts = fallbackProducts.filter(isProductActive);
 let _cachedCollections = [...fallbackCollections];
 let _cachedCategories = fallbackCategories.filter(isCategoryActive);
 let _cachedContent = null;
-let _hasLiveCollections = false;
 const _subscribers = new Set();
 
 const launchCollections = fallbackCollections;
 const storefrontOverrides = new Map(
-  ['nalayak-in-city-crewneck', 'nalayak-warrior-crewneck', 'crimson-dragon-hoodie', 'shadow-scale-wide-leg-sweatpants']
+  ['nalayak-in-city-crewneck', 'nalayak-warrior-crewneck', 'crimson-dragon-hoodie', 'shadow-scale-wide-leg-sweatpants', 'dragon-squad-set']
     .map((slug) => [slug, fallbackProducts.find((product) => product.slug === slug)])
     .filter(([, product]) => product)
 );
@@ -172,7 +173,12 @@ const withStorefrontOverrides = (product) => {
         ...product,
         price: fallback.price,
         compareAt: fallback.compareAt,
+        ...(fallback.badge ? { badge: fallback.badge } : {}),
         ...(fallback.images?.length ? { images: fallback.images } : {}),
+        ...(fallback.bundleComponents ? {
+          bundleComponents: fallback.bundleComponents,
+          sizes: fallback.sizes,
+        } : {}),
       }
     : product;
 };
@@ -255,7 +261,6 @@ export const refreshCatalog = async () => {
       const data = await colRes.value.json();
       if (Array.isArray(data.collections) && data.collections.length > 0) {
         _cachedCollections = data.collections;
-        _hasLiveCollections = true;
         changed = true;
       }
     }
@@ -329,11 +334,12 @@ export const getCollections = () => {
   return launchCollections
     .map((collection) => {
       const liveCollection = _cachedCollections.find((item) => item.slug === collection.slug);
-      if (_hasLiveCollections && !liveCollection) return null;
       return {
         ...collection,
-        image: liveCollection?.image || collection.image,
-        products: collection.products.filter((slug) => availableSlugs.has(slug)),
+        image: collection.image || liveCollection?.image,
+        products: collection.products.filter(
+          (slug) => availableSlugs.has(slug) || Boolean(getProductBySlug(slug))
+        ),
       };
     })
     .filter((collection) => collection && collection.products.length > 0);

@@ -142,6 +142,7 @@ export default function Collections() {
     colors.length +
     prices.length +
     (availability !== 'all' ? 1 : 0);
+  const firstDropPieceCount = String(allProducts.length).padStart(2, '0');
 
   return (
     <main className="px-4 md:px-8 max-w-[1600px] mx-auto py-5 md:py-8" data-testid="collections-page">
@@ -167,7 +168,7 @@ export default function Collections() {
               className="group relative block overflow-hidden bg-ink aspect-[4/3] md:aspect-auto md:h-[480px] rounded-sm"
             >
               <SafeImg
-                id={c.image} w={1200} alt={c.title}
+                id={c.tileImage || c.image} w={1200} alt={c.title}
                 className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-[1.04]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
@@ -185,13 +186,13 @@ export default function Collections() {
       {/* ALL COLLECTION PIECES ATELIER SECTION */}
       <section className="mt-10 pt-6 border-t border-line" data-testid="all-collection-pieces">
         <div className="flex items-center justify-between border-b border-line pb-4 mb-6">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col gap-1">
             <span className="text-xs tracking-[0.2em] font-bold uppercase text-ink">
-              ALL COLLECTION PIECES
+              THE FIRST DROP — {firstDropPieceCount} EXCLUSIVE PIECES
             </span>
-            <span className="text-[11px] tracking-[0.15em] font-mono text-smoke">
-              / {filtered.length} {filtered.length === 1 ? 'PIECE' : 'PIECES'}
-            </span>
+            <p className="text-[10px] sm:text-[11px] tracking-[0.08em] text-smoke">
+              FOUR DESIGNS. NO RE-RUNS. Limited releases. Pre-orders now open.
+            </p>
           </div>
 
           <div className="flex items-center gap-2.5">

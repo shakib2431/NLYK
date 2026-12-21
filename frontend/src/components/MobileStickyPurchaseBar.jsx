@@ -18,8 +18,12 @@ export default function MobileStickyPurchaseBar({
 
   const isLocked = dropState === 'locked' || dropState === 'coming-soon';
   const displayImage = selectedColorImage || product.images?.[imgIndex] || product.images?.[0];
+  const isBundle = Boolean(product.bundleComponents?.length);
   const hasMultipleSizes = product.sizes && product.sizes.length > 1;
   const singleSize = product.sizes?.[0] || 'OS';
+  const compactBundleSize = size
+    ? size.replace(/^HOODIE /, '').replace(/ \/ PANTS /, ' / ')
+    : 'SELECT SIZES';
 
   return (
     <AnimatePresence>
@@ -71,7 +75,15 @@ export default function MobileStickyPurchaseBar({
 
             {/* Variant Selector & Purchase Action */}
             <div className="flex items-center gap-2 shrink-0">
-              {hasMultipleSizes ? (
+              {isBundle ? (
+                <span
+                  className="max-w-[56px] truncate text-[10px] font-bold uppercase tracking-wider"
+                  data-testid="sticky-bundle-sizes"
+                  aria-label={size ? `Selected sizes: ${size}` : 'Select both set sizes'}
+                >
+                  {compactBundleSize}
+                </span>
+              ) : hasMultipleSizes ? (
                 <div className="relative">
                   <label htmlFor="sticky-size-select" className="sr-only">
                     Select Size

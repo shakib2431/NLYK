@@ -191,25 +191,37 @@ try {
                 id="welcome-title"
                 className="mt-3 max-w-md font-display text-4xl font-extrabold uppercase leading-[0.92] tracking-tight sm:text-4xl md:text-[2.6rem]"
               >
-                The new drop is here.
+                NOT EVERY DROP COMES TWICE.
               </h2>
 
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-concrete">
-                Shop the latest NALAYAK pieces while your size is still here.
-              </p>
+              <div className="mt-3 max-w-sm space-y-2 text-sm leading-relaxed text-concrete">
+                <p>Welcome to NAलAYAK.</p>
+                <p>Four exclusive collections. Limited quantities. Designs created to make a statement, not to be repeated.</p>
+                <p>We don&apos;t believe in endless restocks or mass-produced repetition. Once a design&apos;s release is over, it moves on.</p>
+                <p>Pre-orders are now open. Secure your piece while availability lasts.</p>
+              </div>
 
               <Link
                 to="/new-arrivals"
                 onClick={close}
-                data-testid="welcome-shop-preorders"
+                data-testid="welcome-explore-drops"
                 className="group mt-4 flex w-full items-center justify-between bg-ink px-5 py-3.5 text-paper transition-colors hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust"
               >
                 <span>
-                  <span className="block text-[11px] font-semibold tracking-[0.2em]">SHOP NEW ARRIVALS</span>
-                  <span className="mt-1 block text-[10px] text-paper/60">Pre-order booking is now open</span>
+                  <span className="block text-[11px] font-semibold tracking-[0.2em]">EXPLORE THE DROPS</span>
+                  <span className="mt-1 block text-[10px] text-paper/60">Pre-orders are now open</span>
                 </span>
                 <ArrowUpRight size={19} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
+
+              <button
+                type="button"
+                onClick={close}
+                data-testid="welcome-continue-exploring"
+                className="mt-3 w-full border border-ink/15 px-5 py-3 text-[10px] font-semibold tracking-[0.18em] transition-colors hover:bg-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust"
+              >
+                CONTINUE EXPLORING
+              </button>
 
               <button
                 type="button"

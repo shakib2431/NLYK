@@ -56,6 +56,8 @@ export default function ProductCard({ product, priority = false }) {
                 ? 'bg-rust text-paper'
                 : product.badge === 'NEW'
                 ? 'bg-charcoal text-paper'
+                : product.badge === 'LIMITED PRE-ORDER'
+                ? 'bg-rust text-paper'
                 : product.badge === 'LIMITED'
                 ? 'bg-ink text-paper'
                 : product.badge === 'SOLD OUT'
@@ -87,7 +89,7 @@ export default function ProductCard({ product, priority = false }) {
         {canBuy && !soldOut && (
           <button
             type="button"
-            aria-label={`Quick add ${product.name}`}
+            aria-label={product.bundleComponents?.length ? `Choose sizes for ${product.name}` : `Quick add ${product.name}`}
             data-testid={`mobile-quick-add-${product.slug}`}
             onClick={(e) => {
               e.stopPropagation();
@@ -114,7 +116,15 @@ export default function ProductCard({ product, priority = false }) {
               hover || mobileQuickAddOpen ? 'translate-y-0 pointer-events-auto' : 'translate-y-full pointer-events-none'
             } z-10`}
           >
-            {product.sizes && product.sizes.length > 1 ? (
+            {product.bundleComponents?.length ? (
+              <Link
+                to={`/product/${product.slug}`}
+                data-testid={`bundle-choose-sizes-${product.slug}`}
+                className="block w-full px-3 py-2.5 text-center text-[10px] tracking-[0.18em] font-bold uppercase bg-ink text-paper hover:bg-ink/85 transition-colors"
+              >
+                CHOOSE HOODIE + PANT SIZES
+              </Link>
+            ) : product.sizes && product.sizes.length > 1 ? (
               <div className="p-2 space-y-1.5">
                 <div className="flex items-center justify-between px-0.5">
                   <button

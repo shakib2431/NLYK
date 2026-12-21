@@ -15,30 +15,24 @@ import CustomerReviews from '@/components/CustomerReviews';
 import { useSeo } from '@/hooks/useSeo';
 import { backendBaseUrl } from '@/services/backend';
 
-function StandardHero() {
+export function StandardHero() {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
   const slides = [
     {
       desktop: '/hero/nalayak-hero-01-shadow.png',
       mobile: '/hero/nalayak-hero-01-shadow-mobile.jpg',
-      kicker: 'NALAYAK / AW26',
-      lines: ['NOT FOR', 'EVERYONE.'],
-      primary: { label: 'SHOP NOW', to: '/new-arrivals' },
+      primary: { to: '/new-arrivals' },
     },
     {
       desktop: '/hero/nalayak-hero-02-industrial.png',
       mobile: '/hero/nalayak-hero-02-industrial-mobile.jpg',
-      kicker: 'THE NEW DROP',
-      lines: ['THE WRONG', 'CROWD.'],
-      primary: { label: 'SHOP NOW', to: '/collections' },
+      primary: { to: '/collections' },
     },
     {
       desktop: '/hero/nalayak-hero-03-spotlight.png',
       mobile: '/hero/nalayak-hero-03-spotlight-mobile.png',
-      kicker: 'MADE TO STAND OUT',
-      lines: ['OWN YOUR', 'OUTCAST.'],
-      primary: { label: 'SHOP NOW', to: '/all' },
+      primary: { to: '/all' },
     },
   ];
   const activeSlide = slides[activeIndex];
@@ -82,18 +76,21 @@ function StandardHero() {
       <div className="mx-auto flex min-h-[min(70svh,720px)] max-w-[1600px] items-end px-5 pb-24 pt-16 sm:px-8 sm:pb-24 md:px-12 md:pb-28 md:pt-24">
         <div key={activeIndex} className={`w-full max-w-3xl md:ml-auto md:text-right ${reduceMotion ? '' : 'animate-in fade-in duration-500'}`}>
           <p className="mb-3 text-[10px] font-semibold tracking-[0.22em] text-paper/85 sm:text-xs">
-            {activeSlide.kicker}
+            LIMITED RELEASES | PRE-ORDERS NOW OPEN
           </p>
           <h1 className="font-display text-[clamp(2.5rem,7.5vw,5.75rem)] font-black uppercase leading-[0.9] tracking-[-0.045em]">
-            {activeSlide.lines.join(' ')}
+            NO RESTOCKS. NO REPEATS. NO ORDINARY.
           </h1>
+          <p className="mt-4 max-w-xl text-xs leading-relaxed text-paper/80 sm:text-sm">
+            Four collections. Limited quantities. Every design has its moment. Once it&apos;s gone, it&apos;s gone.
+          </p>
         </div>
       </div>
       <Link
         to={activeSlide.primary.to}
         className="absolute bottom-5 left-1/2 z-10 inline-flex min-h-11 min-w-[136px] -translate-x-1/2 items-center justify-center rounded-full border border-paper bg-paper px-7 py-2.5 text-[11px] font-bold tracking-[0.16em] text-ink transition-colors hover:bg-transparent hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper md:bottom-7"
       >
-        {activeSlide.primary.label}
+        PRE-ORDER NOW
       </Link>
     </section>
   );
@@ -132,7 +129,7 @@ function NalayakEdit({ collections }) {
               className="home-dimensional-card group relative block overflow-hidden bg-ink aspect-[4/3] md:aspect-auto md:h-[480px]"
             >
               <SafeImg
-                id={c.image} w={1200} alt={c.title}
+                id={c.tileImage || c.image} w={1200} alt={c.title}
                 className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-[1.04]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
