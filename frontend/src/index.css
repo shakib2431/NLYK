@@ -22,37 +22,57 @@
 
 @layer base {
     :root {
-        --brand-ink: #171614;
-        --brand-paper: #F3F0E8;
-        --brand-charcoal: #2A2A2A;
-        --brand-concrete: #777777;
-        --brand-rust: #7A4331;
-        --brand-smoke: #AAA49A;
-        --brand-line: #3B3B3B;
-        --store-background: #1D1D1D;
-        --store-surface: #292929;
-        --store-text: #F3F0E8;
-        --store-muted: #AAA49A;
-        --store-line: #3B3B3B;
-        --background: 0 0% 11%;
-        --foreground: 43 32% 93%;
-        --card: 0 0% 16%;
-        --card-foreground: 43 32% 93%;
-        --popover: 0 0% 16%;
-        --popover-foreground: 43 32% 93%;
-        --primary: 43 32% 93%;
-        --primary-foreground: 0 0% 11%;
-        --secondary: 0 0% 20%;
-        --secondary-foreground: 43 32% 93%;
-        --muted: 0 0% 20%;
-        --muted-foreground: 40 7% 68%;
-        --accent: 16 43% 34%;
-        --accent-foreground: 43 32% 93%;
+        --brand-ink: #121212;
+        --brand-paper: #F4F2EE;
+        --brand-charcoal: #242424;
+        --brand-concrete: #6E6C68;
+        --brand-rust: #C81E28;
+        --brand-smoke: #6E6C68;
+        --brand-line: #D8D4CD;
+        --brand-ink-rgb: 18 18 18;
+        --brand-paper-rgb: 244 242 238;
+        --brand-charcoal-rgb: 36 36 36;
+        --brand-concrete-rgb: 110 108 104;
+        --brand-rust-rgb: 200 30 40;
+        --brand-smoke-rgb: 110 108 104;
+        --brand-line-rgb: 216 212 205;
+        --brand-white-rgb: 251 250 247;
+        --store-background: #F4F2EE;
+        --store-surface: #FBFAF7;
+        --store-text: #121212;
+        --store-muted: #6E6C68;
+        --store-line: #D8D4CD;
+        --store-background-rgb: 244 242 238;
+        --store-surface-rgb: 251 250 247;
+        --store-text-rgb: 18 18 18;
+        --store-muted-rgb: 110 108 104;
+        --store-line-rgb: 216 212 205;
+        --store-ink: #121212;
+        --store-ink-rgb: 18 18 18;
+        --store-charcoal: #242424;
+        --store-neutral-50: #FBFAF7;
+        --store-neutral-100: #F4F2EE;
+        --store-neutral-200: #E4E0D9;
+        --store-neutral-700: #6E6C68;
+        --background: 40 22% 95%;
+        --foreground: 0 0% 7%;
+        --card: 40 33% 98%;
+        --card-foreground: 0 0% 7%;
+        --popover: 40 33% 98%;
+        --popover-foreground: 0 0% 7%;
+        --primary: 0 0% 7%;
+        --primary-foreground: 40 22% 95%;
+        --secondary: 40 16% 90%;
+        --secondary-foreground: 0 0% 7%;
+        --muted: 40 16% 90%;
+        --muted-foreground: 30 3% 42%;
+        --accent: 356 74% 45%;
+        --accent-foreground: 0 0% 100%;
         --destructive: 0 84.2% 60.2%;
         --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 25%;
-        --input: 0 0% 25%;
-        --ring: 16 43% 34%;
+        --border: 36 13% 83%;
+        --input: 36 13% 83%;
+        --ring: 356 74% 45%;
         --radius: 0.75rem;
     }
 }
@@ -268,55 +288,55 @@
     background-color: var(--store-background);
   }
   .bg-paper\/95 {
-    background-color: rgb(29 29 29 / 95%);
+    background-color: rgb(var(--store-background-rgb) / 95%);
   }
   .bg-paper\/90 {
-    background-color: rgb(29 29 29 / 90%);
+    background-color: rgb(var(--store-background-rgb) / 90%);
   }
   .bg-paper\/80 {
-    background-color: rgb(29 29 29 / 80%);
+    background-color: rgb(var(--store-background-rgb) / 80%);
   }
   .bg-ink {
-    background-color: #171614;
+    background-color: var(--store-ink);
   }
   .bg-ink\/85 {
-    background-color: rgb(23 22 20 / 85%);
+    background-color: rgb(var(--store-ink-rgb) / 85%);
   }
   .hover\:bg-ink:hover {
-    background-color: #2A2A2A;
+    background-color: var(--store-charcoal);
   }
   .hover\:bg-ink\/85:hover {
-    background-color: rgb(23 22 20 / 85%);
+    background-color: rgb(var(--store-ink-rgb) / 85%);
   }
   .bg-white {
     background-color: var(--store-surface);
   }
   .bg-white\/95 {
-    background-color: rgb(41 41 41 / 95%);
+    background-color: rgb(var(--store-surface-rgb) / 95%);
   }
   .bg-white\/90 {
-    background-color: rgb(41 41 41 / 90%);
+    background-color: rgb(var(--store-surface-rgb) / 90%);
   }
   .bg-white\/80 {
-    background-color: rgb(41 41 41 / 80%);
+    background-color: rgb(var(--store-surface-rgb) / 80%);
   }
   .bg-white\/60 {
-    background-color: rgb(41 41 41 / 60%);
+    background-color: rgb(var(--store-surface-rgb) / 60%);
   }
   .bg-white\/50 {
-    background-color: rgb(41 41 41 / 50%);
+    background-color: rgb(var(--store-surface-rgb) / 50%);
   }
   .bg-white\/5 {
-    background-color: rgb(243 240 232 / 5%);
+    background-color: rgb(var(--brand-white-rgb) / 5%);
   }
   .bg-neutral-50 {
-    background-color: #202020;
+    background-color: var(--store-neutral-50);
   }
   .bg-neutral-100 {
-    background-color: #252525;
+    background-color: var(--store-neutral-100);
   }
   .bg-neutral-200 {
-    background-color: #303030;
+    background-color: var(--store-neutral-200);
   }
   .text-neutral-900,
   .text-neutral-800,
@@ -324,7 +344,7 @@
     color: var(--store-text);
   }
   .text-neutral-700 {
-    color: #D6D2CA;
+    color: var(--store-neutral-700);
   }
   .text-neutral-600,
   .text-neutral-500 {
@@ -334,67 +354,67 @@
     color: var(--store-text);
   }
   .text-ink\/95 {
-    color: rgb(243 240 232 / 95%);
+    color: rgb(var(--brand-ink-rgb) / 95%);
   }
   .text-ink\/90 {
-    color: rgb(243 240 232 / 90%);
+    color: rgb(var(--brand-ink-rgb) / 90%);
   }
   .text-ink\/85 {
-    color: rgb(243 240 232 / 85%);
+    color: rgb(var(--brand-ink-rgb) / 85%);
   }
   .text-ink\/80 {
-    color: rgb(243 240 232 / 80%);
+    color: rgb(var(--brand-ink-rgb) / 80%);
   }
   .text-ink\/75 {
-    color: rgb(243 240 232 / 75%);
+    color: rgb(var(--brand-ink-rgb) / 75%);
   }
   .text-ink\/70 {
-    color: rgb(243 240 232 / 70%);
+    color: rgb(var(--brand-ink-rgb) / 70%);
   }
   .text-ink\/60 {
-    color: rgb(243 240 232 / 60%);
+    color: rgb(var(--brand-ink-rgb) / 60%);
   }
   .text-ink\/50 {
-    color: rgb(243 240 232 / 50%);
+    color: rgb(var(--brand-ink-rgb) / 50%);
   }
   .text-ink\/40 {
-    color: rgb(243 240 232 / 40%);
+    color: rgb(var(--brand-ink-rgb) / 40%);
   }
   .text-ink\/30 {
-    color: rgb(243 240 232 / 30%);
+    color: rgb(var(--brand-ink-rgb) / 30%);
   }
   .border-ink {
-    border-color: rgb(243 240 232 / 55%);
+    border-color: rgb(var(--brand-ink-rgb) / 55%);
   }
   .border-ink\/80 {
-    border-color: rgb(243 240 232 / 80%);
+    border-color: rgb(var(--brand-ink-rgb) / 80%);
   }
   .border-ink\/60 {
-    border-color: rgb(243 240 232 / 60%);
+    border-color: rgb(var(--brand-ink-rgb) / 60%);
   }
   .border-ink\/50 {
-    border-color: rgb(243 240 232 / 50%);
+    border-color: rgb(var(--brand-ink-rgb) / 50%);
   }
   .border-ink\/40 {
-    border-color: rgb(243 240 232 / 40%);
+    border-color: rgb(var(--brand-ink-rgb) / 40%);
   }
   .border-ink\/35 {
-    border-color: rgb(243 240 232 / 35%);
+    border-color: rgb(var(--brand-ink-rgb) / 35%);
   }
   .border-ink\/30 {
-    border-color: rgb(243 240 232 / 30%);
+    border-color: rgb(var(--brand-ink-rgb) / 30%);
   }
   .border-ink\/25 {
-    border-color: rgb(243 240 232 / 25%);
+    border-color: rgb(var(--brand-ink-rgb) / 25%);
   }
   .border-ink\/20 {
-    border-color: rgb(243 240 232 / 20%);
+    border-color: rgb(var(--brand-ink-rgb) / 20%);
   }
   .border-ink\/15 {
-    border-color: rgb(243 240 232 / 15%);
+    border-color: rgb(var(--brand-ink-rgb) / 15%);
   }
   .border-ink\/10 {
-    border-color: rgb(243 240 232 / 10%);
+    border-color: rgb(var(--brand-ink-rgb) / 10%);
   }
   .stroke-ink {
     stroke: var(--store-text);

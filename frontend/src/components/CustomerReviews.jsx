@@ -326,12 +326,12 @@ export default function CustomerReviews() {
 
   return (
     <section
-      className="border-t border-line bg-paper px-4 py-12 md:px-8 md:py-16"
+      className="border-t border-line bg-paper px-4 py-12 md:px-8 md:py-12"
       data-testid="customer-reviews-section"
       aria-label="Customer reviews and ratings"
     >
       <div className="mx-auto max-w-[1440px]">
-        <div className="mb-8 flex flex-col gap-5 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-6 flex flex-col gap-5 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-smoke uppercase">Customer feedback</p>
             <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -404,7 +404,7 @@ export default function CustomerReviews() {
           </div>
         </div>
 
-        <div className="mb-6 mt-8 flex flex-col gap-4 border-b border-line pb-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-5 mt-6 flex flex-col gap-4 border-b border-line pb-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="no-scrollbar flex max-w-full items-center gap-5 overflow-x-auto" role="tablist" aria-label="Filter reviews">
             {categories.map((c) => {
               const active = activeCategory === c.id;
@@ -482,7 +482,7 @@ export default function CustomerReviews() {
         </div>
       ) : filteredReviews.length === 0 ? (
         /* Restrained, Authentic Empty State */
-        <div className="py-16 text-center border border-dashed border-line p-8 bg-white/50 max-w-2xl mx-auto">
+        <div className="text-center border border-dashed border-line p-8 bg-white/50 max-w-2xl mx-auto">
           <div className="w-12 h-12 mx-auto border border-line bg-ink/5 flex items-center justify-center mb-4">
             <span className="font-serif text-ink text-xl">✦</span>
           </div>
@@ -640,7 +640,7 @@ export default function CustomerReviews() {
 
       {/* ── 4. PAGINATION / LOAD MORE INTERACTION ── */}
       {filteredReviews.length > visibleCount && (
-        <div className="mt-8 flex justify-center">
+        <div className="mt-6 flex justify-center">
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => prev + 6)}
@@ -653,7 +653,7 @@ export default function CustomerReviews() {
       )}
 
       {/* ── 5. BRAND ETHOS STRIP & COMMUNITY SUBMISSION BANNER ── */}
-      <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 text-sm md:flex-row">
+      <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 text-sm md:flex-row">
         <div className="flex items-center gap-3">
           <span className="text-ink" aria-hidden="true">★</span>
           <p className="text-smoke">

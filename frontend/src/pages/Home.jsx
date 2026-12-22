@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { toast } from 'sonner';
+import './Home.css';
 import SafeImg from '@/components/SafeImg';
 import ResponsiveImage from '@/components/ResponsiveImage';
 import ProductCard from '@/components/ProductCard';
@@ -20,18 +21,27 @@ export function StandardHero() {
   const reduceMotion = useReducedMotion();
   const slides = [
     {
-      desktop: '/hero/nalayak-hero-01-shadow.png',
-      mobile: '/hero/nalayak-hero-01-shadow-mobile.jpg',
+      desktop: '/hero/nalayak-hero-slide-1-desktop.jpg',
+      mobile: '/hero/nalayak-hero-slide-1-mobile.jpg',
+      label: 'THE CO-ORD SET',
+      title: 'NOT FOR EVERYONE.',
+      description: 'Crimson Dragon Hoodie with the Shadow Scale Sweatpants. Pre-orders open, limited quantities.',
       primary: { to: '/new-arrivals' },
     },
     {
-      desktop: '/hero/nalayak-hero-02-industrial.png',
-      mobile: '/hero/nalayak-hero-02-industrial-mobile.jpg',
+      desktop: '/hero/nalayak-hero-slide-2-desktop.jpg',
+      mobile: '/hero/nalayak-hero-slide-2-mobile.jpg',
+      label: 'IN CITY CREWNECK — 450 GSM',
+      title: 'THE CITY NEVER SLEEPS.',
+      description: 'Cobalt heavyweight crewneck, neon skyline wrap. Designed in Kolkata.',
       primary: { to: '/collections' },
     },
     {
-      desktop: '/hero/nalayak-hero-03-spotlight.png',
-      mobile: '/hero/nalayak-hero-03-spotlight-mobile.png',
+      desktop: '/hero/nalayak-hero-slide-3-desktop.jpg',
+      mobile: '/hero/nalayak-hero-slide-3-mobile.jpg',
+      label: 'CRIMSON DRAGON HOODIE',
+      title: 'THE DRAGON HAS AN EYE.',
+      description: 'Unzip the back and it opens. Welcome to the wrong crowd.',
       primary: { to: '/all' },
     },
   ];
@@ -47,51 +57,37 @@ export function StandardHero() {
 
   return (
     <section
-      className="relative isolate min-h-[min(70svh,720px)] overflow-hidden bg-ink text-paper"
+      className="bg-paper text-ink"
       data-testid="hero"
       aria-roledescription="carousel"
       aria-label="Featured collections"
     >
-      {slides.map((slide, index) => (
-        <div
-          key={slide.desktop}
-          className={`absolute inset-0 -z-20 transition-opacity duration-700 ${
-            index === activeIndex ? 'opacity-100' : 'opacity-0'
-          }`}
-          aria-hidden="true"
+      <div
+        key={activeIndex}
+        className={`relative aspect-[4/5] overflow-hidden bg-paper md:aspect-[2/1] ${reduceMotion ? '' : 'animate-in fade-in duration-500'}`}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${activeIndex + 1} of ${slides.length}: ${activeSlide.title}`}
+      >
+        <h1 className="sr-only">{activeSlide.title}</h1>
+        <p className="sr-only">{activeSlide.label}. {activeSlide.description}</p>
+        <Link
+          to={activeSlide.primary.to}
+          aria-label={`PRE-ORDER NOW: ${activeSlide.label}`}
+          className="absolute inset-0 z-10 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-rust"
         >
           <ResponsiveImage
-            src={slide.desktop}
-            mobileSrc={slide.mobile}
+            src={activeSlide.desktop}
+            mobileSrc={activeSlide.mobile}
             alt=""
-            loading={index === 0 ? 'eager' : 'lazy'}
-            fetchPriority={index === 0 ? 'high' : 'auto'}
+            loading={activeIndex === 0 ? 'eager' : 'lazy'}
+            fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
             sizes="100vw"
-            className="h-full min-h-[min(70svh,720px)] w-full object-cover object-center saturate-[0.82]"
+            className="absolute inset-0 h-full w-full object-cover"
           />
-        </div>
-      ))}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent md:bg-gradient-to-l md:from-ink/80 md:via-ink/35 md:to-transparent" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/35 via-transparent to-ink/10" />
-      <div className="mx-auto flex min-h-[min(70svh,720px)] max-w-[1600px] items-end px-5 pb-24 pt-16 sm:px-8 sm:pb-24 md:px-12 md:pb-28 md:pt-24">
-        <div key={activeIndex} className={`w-full max-w-3xl md:ml-auto md:text-right ${reduceMotion ? '' : 'animate-in fade-in duration-500'}`}>
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.22em] text-paper/85 sm:text-xs">
-            LIMITED RELEASES | PRE-ORDERS NOW OPEN
-          </p>
-          <h1 className="font-display text-[clamp(2.5rem,7.5vw,5.75rem)] font-black uppercase leading-[0.9] tracking-[-0.045em]">
-            NO RESTOCKS. NO REPEATS. NO ORDINARY.
-          </h1>
-          <p className="mt-4 max-w-xl text-xs leading-relaxed text-paper/80 sm:text-sm">
-            Four collections. Limited quantities. Every design has its moment. Once it&apos;s gone, it&apos;s gone.
-          </p>
-        </div>
+          <span className="sr-only">PRE-ORDER NOW</span>
+        </Link>
       </div>
-      <Link
-        to={activeSlide.primary.to}
-        className="absolute bottom-5 left-1/2 z-10 inline-flex min-h-11 min-w-[136px] -translate-x-1/2 items-center justify-center rounded-full border border-paper bg-paper px-7 py-2.5 text-[11px] font-bold tracking-[0.16em] text-ink transition-colors hover:bg-transparent hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper md:bottom-7"
-      >
-        PRE-ORDER NOW
-      </Link>
     </section>
   );
 }
@@ -113,20 +109,27 @@ function EditorialMarquee() {
 }
 
 function NalayakEdit({ collections }) {
+  if (!collections.length) return null;
+
+  const gridColumns = {
+    1: 'md:grid-cols-1',
+    2: 'md:grid-cols-2',
+    3: 'md:grid-cols-2 lg:grid-cols-3',
+  }[collections.length] || 'md:grid-cols-2 xl:grid-cols-4';
+
   return (
-    <section className="py-8 md:py-12 px-4 md:px-8 max-w-[1600px] mx-auto" data-testid="nalayak-edit">
+    <section className="py-8 px-4 md:px-8 md:py-10 mx-auto max-w-[1600px]" data-testid="nalayak-edit">
       <SectionHeader title="COLLECTIONS" linkTo="/collections" linkLabel="VIEW ALL" />
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3 md:gap-3.5">
+      <div className={`grid grid-cols-1 ${gridColumns} gap-2.5 sm:gap-3 md:gap-3.5`}>
         {collections.map((c, i) => (
           <Reveal
             key={c.slug}
             delay={i * 0.08}
-            className={collections.length === 3 ? 'md:col-span-4' : i % 2 === 0 ? 'md:col-span-7' : 'md:col-span-5'}
           >
             <Link
               to={`/collections/${c.slug}`}
               data-testid={`collection-tile-${c.slug}`}
-              className="home-dimensional-card group relative block overflow-hidden bg-ink aspect-[4/3] md:aspect-auto md:h-[480px]"
+              className="home-dimensional-card group relative block overflow-hidden bg-ink aspect-[4/3] md:aspect-auto md:h-[360px] lg:h-[420px]"
             >
               <SafeImg
                 id={c.tileImage || c.image} w={1200} alt={c.title}
@@ -166,13 +169,13 @@ function Categories({ categories }) {
   if (tiles.length === 0) return null;
 
   return (
-    <section className="py-8 md:py-14 border-t border-white/10 bg-[#171717] text-paper" data-testid="shop-by-category">
+    <section className="border-t border-line bg-paper py-8 text-ink md:py-10" data-testid="shop-by-category">
       <div className="px-4 md:px-8 max-w-[1600px] mx-auto">
         <div className="mb-5 md:mb-7 flex items-end justify-between gap-4">
           <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.9] text-3xl md:text-5xl">
             SHOP BY CATEGORY
           </h2>
-          <span className="hidden sm:block text-sm text-paper/60">
+          <span className="hidden text-sm text-smoke sm:block">
             Find your next favourite
           </span>
         </div>
@@ -218,14 +221,14 @@ function Categories({ categories }) {
               <Link
                 to="/new-arrivals"
                 data-testid="category-first-drop"
-                className="group flex h-full min-h-0 flex-col justify-between overflow-hidden rounded-[18px] md:rounded-[22px] border border-white/10 bg-[#242424] p-4 sm:p-5 md:p-7 transition-colors hover:bg-[#2b2b2b]"
+                className="group flex h-full min-h-0 flex-col justify-between overflow-hidden rounded-[18px] border border-line bg-white p-4 text-ink transition-colors hover:bg-paper sm:p-5 md:rounded-[22px] md:p-7"
               >
-                <span className="text-[9px] tracking-[0.22em] text-paper/55">NEW ARRIVALS</span>
+                <span className="text-[9px] tracking-[0.22em] text-smoke">NEW ARRIVALS</span>
                 <span>
                   <span className="block font-display text-[clamp(1.35rem,4vw,2.4rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
                     THE FIRST DROP
                   </span>
-                  <span className="mt-4 inline-flex items-center gap-2 text-[10px] tracking-[0.2em] text-paper/70 group-hover:text-paper">
+                  <span className="mt-4 inline-flex items-center gap-2 text-[10px] tracking-[0.2em] text-ink/70 group-hover:text-ink">
                     VIEW COLLECTION <span aria-hidden="true">↗</span>
                   </span>
                 </span>
@@ -258,7 +261,7 @@ function DropFeature({ product }) {
   };
 
   return (
-    <section className="px-4 py-10 md:px-8 md:py-16" data-testid="drop-feature">
+    <section className="px-4 py-10 md:px-8 md:py-12" data-testid="drop-feature">
       <div className="mx-auto grid max-w-[1440px] overflow-hidden border border-line bg-white md:grid-cols-[0.9fr_1.1fr]">
         <div className="order-2 flex min-h-[300px] flex-col justify-center p-7 sm:p-10 md:order-1 md:min-h-[500px] md:p-12 lg:p-16">
           <p className="text-sm font-medium text-smoke">Featured piece</p>
@@ -311,7 +314,7 @@ function Campaign() {
           className="h-[116%] w-full object-cover opacity-50"
         />
       </motion.div>
-      <div className="relative z-10 px-4 md:px-8 py-12 md:py-20 max-w-[1600px] mx-auto">
+      <div className="relative z-10 px-4 py-12 md:px-8 md:py-16 max-w-[1600px] mx-auto">
         <Reveal>
           
           <h2 className="max-w-4xl font-display text-[clamp(2rem,5.6vw,4.75rem)] font-black uppercase leading-[0.94] tracking-[-0.035em] text-paper text-balance">
@@ -333,21 +336,23 @@ function Campaign() {
 
 function Manifesto() {
   return (
-    <section className="py-8 md:py-12 px-4 md:px-8 max-w-[1600px] mx-auto border-t border-line" data-testid="manifesto-section">
-      <Reveal>
-        <p className="text-[11px] tracking-[0.3em] text-smoke mb-3">THE MANIFESTO</p>
-        <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.9] text-4xl md:text-6xl mb-6">
-          RULES WE ACTUALLY FOLLOW
-        </h2>
-      </Reveal>
-      <div className="grid md:grid-cols-3 gap-px bg-line border border-line">
-        {manifesto.map((m, i) => (
-          <Reveal key={m.n} delay={i * 0.1} className="bg-paper p-8 md:p-12">
-            <p className="font-display font-black text-smoke/40 text-5xl md:text-6xl tracking-tighter">{m.n}</p>
-            <h3 className="mt-6 font-display font-extrabold uppercase tracking-tight text-xl md:text-2xl leading-tight">{m.title}</h3>
-            <p className="mt-4 text-sm text-smoke leading-relaxed">{m.copy}</p>
-          </Reveal>
-        ))}
+    <section className="bg-ink text-paper" data-testid="manifesto-section">
+      <div className="mx-auto max-w-[1600px] border-t border-paper/20 px-4 py-8 md:px-8 md:py-10">
+        <Reveal>
+          <p className="mb-3 text-[11px] tracking-[0.3em] text-paper/60">THE MANIFESTO</p>
+          <h2 className="mb-6 font-display text-4xl font-extrabold uppercase leading-[0.9] tracking-tight md:text-6xl">
+            RULES WE ACTUALLY FOLLOW
+          </h2>
+        </Reveal>
+        <div className="grid gap-px border border-paper/20 bg-paper/20 md:grid-cols-3">
+          {manifesto.map((m, i) => (
+            <Reveal key={m.n} delay={i * 0.1} className="bg-charcoal p-8 md:p-10">
+              <p className="font-display text-5xl font-black tracking-tighter text-paper/40 md:text-6xl">{m.n}</p>
+              <h3 className="mt-6 font-display text-xl font-extrabold uppercase leading-tight tracking-tight md:text-2xl">{m.title}</h3>
+              <p className="mt-4 text-sm leading-relaxed text-paper/70">{m.copy}</p>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -355,8 +360,8 @@ function Manifesto() {
 
 function CustomDesignSection() {
   return (
-    <section className="grid overflow-hidden border-y border-ink bg-rust text-paper md:grid-cols-2" data-testid="custom-design-section">
-      <div className="relative order-2 flex min-h-[420px] flex-col justify-center overflow-hidden px-6 py-12 sm:px-10 md:order-1 md:min-h-[560px] md:px-14 lg:px-20">
+    <section className="grid overflow-hidden border-y border-ink bg-ink text-paper md:grid-cols-2" data-testid="custom-design-section">
+      <div className="relative order-2 flex min-h-[420px] flex-col justify-center overflow-hidden px-6 py-12 sm:px-10 md:order-1 md:min-h-[500px] md:px-14 lg:px-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.14]"
@@ -384,7 +389,7 @@ function CustomDesignSection() {
           </p>
           <h2 className="relative max-w-[10ch] font-display text-[clamp(2.75rem,5vw,4.75rem)] font-black uppercase leading-[0.88] tracking-[-0.045em] text-balance">
             YOUR IDEA.
-            <span className="block text-[#E8BC72]">NO RULES.</span>
+            <span className="block text-rust">NO RULES.</span>
           </h2>
           <p className="relative mt-5 max-w-md text-sm leading-relaxed text-paper/85 md:text-base">
             Bring a sketch, a reference, or a half-formed idea. We’ll shape a one-off concept with our atelier.
@@ -399,7 +404,7 @@ function CustomDesignSection() {
           </Link>
         </Reveal>
       </div>
-      <div className="group relative order-1 min-h-[320px] overflow-hidden bg-ink md:order-2 md:min-h-[560px]">
+      <div className="group relative order-1 min-h-[320px] overflow-hidden bg-ink md:order-2 md:min-h-[500px]">
         <SafeImg
           id="/editorial/custom-atelier-studio.jpg" w={1600} alt="Custom hoodie, fabric swatches, and garment sketches laid out at the NALAYAK design atelier"
           className="absolute inset-0 h-full w-full object-cover object-center saturate-[1.15] transition-transform duration-700 group-hover:scale-[1.03]"
@@ -421,13 +426,13 @@ function CustomDesignSection() {
 function BrandStory() {
   return (
     <section className="grid md:grid-cols-2 border-t border-line" data-testid="brand-story">
-      <div className="relative overflow-hidden min-h-[360px] md:min-h-[620px]">
+      <div className="relative overflow-hidden min-h-[360px] md:min-h-[560px]">
         <SafeImg
           id={story.image} w={1400} alt="NALAYAK streetwear campaign photographed in an Indian city"
           className="absolute inset-0 h-full w-full object-cover"
         />
       </div>
-      <div className="flex flex-col justify-center px-6 md:px-16 py-8 md:py-12 bg-white">
+      <div className="flex flex-col justify-center px-6 md:px-16 py-8 md:py-10 bg-white">
         <Reveal>
           <p className="text-[11px] tracking-[0.3em] text-smoke mb-4">THE ATELIER</p>
           <h2 className="max-w-[18ch] font-display text-[clamp(2.25rem,4vw,3.5rem)] font-extrabold uppercase tracking-tight leading-[0.98] text-balance">
@@ -504,7 +509,7 @@ function IrlGrid() {
     });
 
   return (
-    <section className="py-8 md:py-12 px-4 md:px-8 max-w-[1600px] mx-auto border-t border-line" data-testid="nalayak-irl">
+    <section className="py-8 md:py-10 px-4 md:px-8 max-w-[1600px] mx-auto border-t border-line" data-testid="nalayak-irl">
       <SectionHeader kicker="APPROVED COMMUNITY UPLOADS" title="NALAYAK IRL" />
       {tiles.length > 0 ? (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
@@ -626,7 +631,7 @@ function Newsletter() {
 
   return (
     <section className="bg-white border-t border-line" data-testid="newsletter-section">
-      <div className="px-4 md:px-8 py-10 md:py-14 max-w-[1600px] mx-auto grid md:grid-cols-[1.1fr_0.9fr] gap-8 md:gap-16 items-end">
+      <div className="px-4 py-10 md:px-8 md:py-12 max-w-[1600px] mx-auto grid md:grid-cols-[1.1fr_0.9fr] gap-8 md:gap-16 items-end">
         <Reveal>
           <p className="text-[10px] tracking-[0.3em] text-smoke mb-4">THE DROP SIGNAL / EMAIL ONLY</p>
           <h2 className="font-display font-black uppercase tracking-tighter leading-[0.85] text-[12vw] md:text-[7vw]">
@@ -694,7 +699,7 @@ export default function Home() {
   const featuredStudy = newArrivals[0];
 
   return (
-    <main>
+    <main className="home-theme bg-paper text-ink">
       {/* 1. Standard full-width hero slide */}
       <StandardHero />
 
@@ -706,7 +711,7 @@ export default function Home() {
 
       {/* 4. Curated New Arrivals */}
       {newArrivals.length > 0 && (
-        <section className="py-8 md:py-12 px-4 md:px-8 max-w-[1600px] mx-auto border-t border-line" data-testid="new-arrivals-section">
+        <section className="py-8 md:py-10 px-4 md:px-8 max-w-[1600px] mx-auto border-t border-line" data-testid="new-arrivals-section">
           <SectionHeader
             title="NEW ARRIVALS"
             linkTo="/new-arrivals"

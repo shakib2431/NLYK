@@ -268,7 +268,7 @@ export default function ProductCard({ product, priority = false }) {
             <h3 className="text-[13px] font-medium tracking-wide leading-snug">{product.name}</h3>
           </Link>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="font-display font-bold text-sm tracking-tight text-ink">{formatINR(product.price)}</span>
+            <span className="product-card-price font-display font-bold text-sm tracking-tight text-ink">{formatINR(product.price)}</span>
             {product.compareAt && (
               <span className="text-[12px] text-smoke line-through">{formatINR(product.compareAt)}</span>
             )}

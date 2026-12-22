@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
-import { Heart, Minus, Plus, Truck, RotateCcw, RotateCw, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Heart, Minus, Plus, Truck, RotateCcw, RotateCw, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Viewer3D from '@/components/Viewer3D';
 import SizeGuideModal from '@/components/SizeGuideModal';
@@ -9,6 +9,7 @@ import { extractVerifiedSpecs, ProductSpecBadges, ProductSpecDetails } from '@/c
 import { toast } from 'sonner';
 import SafeImg from '@/components/SafeImg';
 import ResponsiveImage from '@/components/ResponsiveImage';
+import imageManifest from '@/data/imageManifest.json';
 import { trackEvent } from '@/services/analytics';
 import ProductCard from '@/components/ProductCard';
 import SectionHeader from '@/components/SectionHeader';
@@ -47,6 +48,7 @@ export default function ProductDetail() {
   const { addToCart, wishlist, toggleWishlist, addRecentlyViewed, recentlyViewedProducts, member, dropAlerts, toggleDropAlert, cartOpen, setCartOpen } = useStore();
 
   const [imgIndex, setImgIndex] = useState(0);
+  const [loadedGalleryRatio, setLoadedGalleryRatio] = useState(null);
   const [color, setColor] = useState(null);
   const [size, setSize] = useState(null);
   const [sizeError, setSizeError] = useState(false);
@@ -57,6 +59,8 @@ export default function ProductDetail() {
   const [detailsTab, setDetailsTab] = useState('details');
   const sizeGuideTriggerRef = useRef(null);
   const gallerySwipeStartRef = useRef(null);
+  const zoomSwipeStartRef = useRef(null);
+  const zoomSwipeHandledClickRef = useRef(false);
   const [showStickyBar, setShowStickyBar] = useState(false);
   const mainPurchaseRef = useRef(null);
   const [zoomLevel, setZoomLevel] = useState(1);
@@ -70,8 +74,56 @@ export default function ProductDetail() {
       ? 'SWEATSHIRTS & HOODIES'
       : (product?.category || 'shop').toUpperCase();
   const selectedColorImage = product?.colorImages?.[color?.name] || null;
+  const galleryImageSource = selectedColorImage || product?.images?.[imgIndex] || product?.images?.[0];
+  const galleryImageDimensions = imageManifest.images[galleryImageSource];
+  const loadedGalleryAspect = loadedGalleryRatio?.source === galleryImageSource
+    ? loadedGalleryRatio?.aspect
+    : null;
+  const galleryAspect = galleryImageDimensions
+    ? `${galleryImageDimensions.width} / ${galleryImageDimensions.height}`
+    : loadedGalleryAspect || '4 / 5';
+  const handleGalleryImageLoad = (event) => {
+    const { naturalWidth, naturalHeight } = event.currentTarget;
+    if (naturalWidth && naturalHeight) {
+      setLoadedGalleryRatio({
+        source: galleryImageSource,
+        aspect: `${naturalWidth} / ${naturalHeight}`,
+      });
+    }
+  };
   const canView360 = supports360(product);
   const galleryImageCount = product?.images?.length || 0;
+  const canNavigateGallery = galleryImageCount > 1 && !selectedColorImage;
+
+  const navigateGallery = useCallback((direction) => {
+    if (!canNavigateGallery) return;
+    setZoomLevel(1);
+    setIsHovered(false);
+    setMousePos({ x: 50, y: 50 });
+    setImgIndex((current) => (current + direction + galleryImageCount) % galleryImageCount);
+  }, [canNavigateGallery, galleryImageCount]);
+
+  useEffect(() => {
+    if (!showZoom) return undefined;
+
+    const handleZoomKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setShowZoom(false);
+        return;
+      }
+      if (!canNavigateGallery) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        navigateGallery(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        navigateGallery(1);
+      }
+    };
+
+    window.addEventListener('keydown', handleZoomKeyDown);
+    return () => window.removeEventListener('keydown', handleZoomKeyDown);
+  }, [showZoom, canNavigateGallery, navigateGallery]);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -146,13 +198,48 @@ export default function ProductDetail() {
   };
 
   const handleGalleryKeyDown = (event) => {
-    if (event.key === 'ArrowRight' && galleryImageCount > 1) {
+    if (event.key === 'ArrowRight' && canNavigateGallery) {
       event.preventDefault();
-      setImgIndex((current) => (current + 1) % galleryImageCount);
-    } else if (event.key === 'ArrowLeft' && galleryImageCount > 1) {
+      navigateGallery(1);
+    } else if (event.key === 'ArrowLeft' && canNavigateGallery) {
       event.preventDefault();
-      setImgIndex((current) => (current + galleryImageCount - 1) % galleryImageCount);
+      navigateGallery(-1);
     }
+  };
+
+  const handleZoomPointerDown = (event) => {
+    if (!canNavigateGallery || zoomLevel !== 1 || (event.pointerType === 'mouse' && event.button !== 0)) {
+      return;
+    }
+    zoomSwipeStartRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      pointerId: event.pointerId,
+    };
+    if (event.currentTarget.setPointerCapture) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+  };
+
+  const handleZoomPointerUp = (event) => {
+    const start = zoomSwipeStartRef.current;
+    zoomSwipeStartRef.current = null;
+    if (!start || start.pointerId !== event.pointerId) return;
+
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+    zoomSwipeHandledClickRef.current = true;
+    navigateGallery(deltaX < 0 ? 1 : -1);
+  };
+
+  const handleZoomImageClick = () => {
+    if (zoomSwipeHandledClickRef.current) {
+      zoomSwipeHandledClickRef.current = false;
+      return;
+    }
+    setZoomLevel((current) => (current === 1 ? 2 : 1));
   };
 
   const prefersReducedMotion = typeof window !== 'undefined'
@@ -354,7 +441,8 @@ export default function ProductDetail() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
-            className="relative w-full bg-[#292929] border border-white/10 rounded-[18px] md:rounded-[22px] aspect-[3/4] overflow-hidden group select-none"
+            className="relative w-full bg-[#292929] border border-white/10 rounded-[18px] md:rounded-[22px] aspect-[var(--gallery-aspect-ratio)] lg:aspect-[3/4] overflow-hidden group select-none"
+            style={{ '--gallery-aspect-ratio': galleryAspect }}
             data-testid="pdp-gallery"
           >
             <div
@@ -380,6 +468,7 @@ export default function ProductDetail() {
                   alt={`${product.name} — ${color?.name || ''}`}
                   className="h-full w-full object-contain lg:object-cover select-none pointer-events-none"
                   style={zoomStyle}
+                  onLoad={handleGalleryImageLoad}
                   draggable="false"
                 />
               ) : (
@@ -389,6 +478,7 @@ export default function ProductDetail() {
                   alt={`${product.name} — view ${imgIndex + 1}`}
                   className="h-full w-full object-contain lg:object-cover select-none pointer-events-none"
                   style={zoomStyle}
+                  onLoad={handleGalleryImageLoad}
                   draggable="false"
                 />
               )}
@@ -398,6 +488,7 @@ export default function ProductDetail() {
               type="button"
               onClick={() => {
                 setZoomLevel(1);
+                zoomSwipeHandledClickRef.current = false;
                 setShowZoom(true);
               }}
               className="absolute top-3 right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/65 text-paper backdrop-blur-sm"
@@ -406,6 +497,33 @@ export default function ProductDetail() {
             >
               <ZoomIn size={18} />
             </button>
+
+            {canNavigateGallery && (
+              <div className="pointer-events-none absolute inset-y-0 left-0 right-0 z-20 hidden items-center justify-between px-3 lg:flex">
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    navigateGallery(-1);
+                  }}
+                  className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/65 text-paper shadow-lg backdrop-blur-sm opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                  aria-label="Previous product image"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    navigateGallery(1);
+                  }}
+                  className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/65 text-paper shadow-lg backdrop-blur-sm opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                  aria-label="Next product image"
+                >
+                  <ChevronRight size={20} />
+                </button>
+              </div>
+            )}
 
             <div
               className={`pointer-events-none absolute bottom-3 right-3 z-10 hidden items-center gap-1.5 rounded-full bg-black/65 backdrop-blur-sm px-3 py-1.5 text-[9px] tracking-[0.16em] font-medium uppercase text-paper/75 border border-white/15 transition-opacity duration-300 lg:flex ${
@@ -787,18 +905,6 @@ export default function ProductDetail() {
             aria-label="Product image zoom viewer"
             tabIndex={-1}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowZoom(false);
-              }}
-              className="absolute top-4 right-4 z-20 p-3 bg-white text-black"
-              aria-label="Close zoom viewer"
-            >
-              <X size={22} />
-            </button>
-
             <div
               className="absolute top-4 left-4 z-20 flex items-center gap-2"
               onClick={(e) => e.stopPropagation()}
@@ -826,14 +932,86 @@ export default function ProductDetail() {
               </button>
             </div>
 
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                setShowZoom(false);
+              }}
+              className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink shadow-lg transition hover:bg-paper/90"
+              aria-label="Close zoom viewer"
+            >
+              <X size={20} />
+            </button>
+
+            {canNavigateGallery && (
+              <>
+                <div className="absolute inset-y-0 left-4 right-4 z-20 hidden items-center justify-between md:flex">
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      navigateGallery(-1);
+                    }}
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-ink shadow-lg transition hover:bg-paper/90"
+                    aria-label="Previous image"
+                  >
+                    <ChevronLeft size={20} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      navigateGallery(1);
+                    }}
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-ink shadow-lg transition hover:bg-paper/90"
+                    aria-label="Next image"
+                  >
+                    <ChevronRight size={20} />
+                  </button>
+                </div>
+
+                <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 md:hidden">
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      navigateGallery(-1);
+                    }}
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-ink shadow-lg transition hover:bg-paper/90"
+                    aria-label="Previous image"
+                  >
+                    <ChevronLeft size={20} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      navigateGallery(1);
+                    }}
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-ink shadow-lg transition hover:bg-paper/90"
+                    aria-label="Next image"
+                  >
+                    <ChevronRight size={20} />
+                  </button>
+                </div>
+              </>
+            )}
+
             <div
               className="h-full w-full overflow-auto flex items-center justify-center"
               onClick={(e) => e.stopPropagation()}
             >
               <div
-                className="flex items-center justify-center min-w-full min-h-full"
+                className="flex items-center justify-center min-w-full min-h-full touch-pan-y select-none"
                 style={{ cursor: zoomLevel > 1 ? 'zoom-out' : 'zoom-in' }}
-                onClick={() => setZoomLevel((z) => (z === 1 ? 2 : 1))}
+                onPointerDown={handleZoomPointerDown}
+                onPointerUp={handleZoomPointerUp}
+                onPointerCancel={() => {
+                  zoomSwipeStartRef.current = null;
+                }}
+                onClick={handleZoomImageClick}
+                data-testid="pdp-zoom-image-canvas"
               >
                 {selectedColorImage ? (
                   <ResponsiveImage
@@ -852,6 +1030,7 @@ export default function ProductDetail() {
                     id={product.images?.[imgIndex] || product.images?.[0] || 'photo-1523381210434-271e8be1f52b'}
                     w={1800}
                     alt={`${product.name} — enlarged view`}
+                    draggable="false"
                     className="max-h-[85vh] max-w-full object-contain"
                     style={{
                       transform: `scale(${zoomLevel})`,

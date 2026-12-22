@@ -147,7 +147,7 @@ try {
             aria-modal="true"
             aria-labelledby="welcome-title"
             data-testid="welcome-popup"
-            className="relative grid h-[92vh] max-h-[740px] w-full max-w-5xl grid-rows-[minmax(150px,28vh)_minmax(0,1fr)] grid-cols-1 overflow-hidden border border-paper/15 bg-paper text-ink shadow-2xl md:h-[min(740px,92vh)] md:grid-rows-1 md:grid-cols-[1.05fr_0.95fr]"
+            className="relative grid h-[92vh] max-h-[740px] w-full max-w-5xl grid-rows-[minmax(150px,28vh)_minmax(0,1fr)] grid-cols-1 overflow-hidden border border-paper/15 bg-paper text-ink shadow-2xl md:h-[min(620px,92vh)] md:grid-rows-1 md:grid-cols-[1.05fr_0.95fr]"
             initial={{ opacity: 0, y: 20, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16 }}

@@ -18,7 +18,7 @@ export default function ResponsiveImage({
   const variants = imageManifest.images[src];
   const mobileVariants = mobileSrc ? imageManifest.images[mobileSrc] : null;
   if (!variants) {
-    return (
+    const image = (
       <img
         src={src}
         alt={alt}
@@ -30,10 +30,21 @@ export default function ResponsiveImage({
         {...rest}
       />
     );
+    if (!mobileSrc) return image;
+
+    return (
+      <picture>
+        <source media="(max-width: 767px)" srcSet={mobileSrc} />
+        {image}
+      </picture>
+    );
   }
 
   return (
     <picture>
+      {mobileSrc && !mobileVariants && (
+        <source media="(max-width: 767px)" srcSet={mobileSrc} />
+      )}
       {mobileVariants && (
         <>
           <source

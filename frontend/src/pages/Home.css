@@ -1,0 +1,40 @@
+.home-theme {
+  --brand-ink: #121212;
+  --brand-paper: #F4F2EE;
+  --brand-charcoal: #242424;
+  --brand-concrete: #6E6C68;
+  --brand-rust: #C81E28;
+  --brand-smoke: #6E6C68;
+  --brand-line: #D8D4CD;
+  --brand-ink-rgb: 18 18 18;
+  --brand-paper-rgb: 244 242 238;
+  --brand-charcoal-rgb: 36 36 36;
+  --brand-concrete-rgb: 110 108 104;
+  --brand-rust-rgb: 200 30 40;
+  --brand-smoke-rgb: 110 108 104;
+  --brand-line-rgb: 216 212 205;
+  --brand-white-rgb: 255 255 255;
+  --store-background: #F4F2EE;
+  --store-background-rgb: 244 242 238;
+  --store-surface: #FFFFFF;
+  --store-surface-rgb: 255 255 255;
+  --store-text: #121212;
+  --store-text-rgb: 18 18 18;
+  --store-muted: #6E6C68;
+  --store-muted-rgb: 110 108 104;
+  --store-line: #D8D4CD;
+  --store-line-rgb: 216 212 205;
+  --store-ink: #121212;
+  --store-ink-rgb: 18 18 18;
+  --store-charcoal: #242424;
+  --store-neutral-50: #FBFAF7;
+  --store-neutral-100: #F4F2EE;
+  --store-neutral-200: #E4E0D9;
+  --store-neutral-700: #6E6C68;
+  background-color: var(--store-background);
+  color: var(--store-text);
+}
+
+.home-theme .product-card-price {
+  color: var(--brand-rust);
+}

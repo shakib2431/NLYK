@@ -9,8 +9,10 @@ const inCityGallery = [
   '/products/02-nalayak-in-city-crewneck-female-model-front.jpg',
   '/products/03-nalayak-in-city-crewneck-male-model-back.jpg',
   '/products/04-nalayak-in-city-crewneck-female-model-back.jpg',
-  '/products/05-nalayak-in-city-crewneck-male-model-side-profile.jpg',
-  '/products/06-nalayak-in-city-crewneck-model-detail-close-up.jpg',
+  '/products/05-nalayak-in-city-crewneck-male-model-side.jpg',
+  '/products/06-nalayak-in-city-crewneck-female-model-side.jpg',
+  '/products/07-nalayak-in-city-crewneck-male-model-detail.jpg',
+  '/products/08-nalayak-in-city-crewneck-female-model-detail.jpg',
 ];
 
 const shadowScaleGallery = [

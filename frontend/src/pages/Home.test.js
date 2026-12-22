@@ -52,25 +52,25 @@ describe('StandardHero', () => {
     jest.useRealTimers();
   });
 
-  test('shows limited-drop messaging and preserves each slide destination', async () => {
+  test('shows the responsive campaign art and preserves each slide destination', async () => {
     await act(async () => root.render(<StandardHero />));
 
-    expect(container.querySelector('h1').textContent).toBe(
-      'NO RESTOCKS. NO REPEATS. NO ORDINARY.'
+    expect(container.querySelector('h1').textContent).toBe('NOT FOR EVERYONE.');
+    expect(container.querySelector('[data-image-src]').getAttribute('data-image-src')).toBe(
+      '/hero/nalayak-hero-slide-1-desktop.jpg'
     );
-    expect(container.textContent).toContain(
-      'Four collections. Limited quantities. Every design has its moment. Once it\'s gone, it\'s gone.'
-    );
-    expect(container.textContent).toContain('LIMITED RELEASES | PRE-ORDERS NOW OPEN');
+    expect(container.textContent).toContain('Crimson Dragon Hoodie with the Shadow Scale Sweatpants.');
 
     const cta = () => container.querySelector('[data-testid="hero"] a');
     expect(cta().textContent.trim()).toBe('PRE-ORDER NOW');
     expect(cta().getAttribute('href')).toBe('/new-arrivals');
 
     await act(async () => jest.advanceTimersByTime(6000));
+    expect(container.querySelector('h1').textContent).toBe('THE CITY NEVER SLEEPS.');
     expect(cta().getAttribute('href')).toBe('/collections');
 
     await act(async () => jest.advanceTimersByTime(6000));
+    expect(container.querySelector('h1').textContent).toBe('THE DRAGON HAS AN EYE.');
     expect(cta().getAttribute('href')).toBe('/all');
   });
 });

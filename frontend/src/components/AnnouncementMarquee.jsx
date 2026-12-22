@@ -60,7 +60,7 @@ export default function AnnouncementMarquee() {
 
   return (
     <div
-      className="nlyk-marquee-viewport relative w-full h-[34px] md:h-[36px] bg-ink text-paper overflow-hidden flex items-center font-sans font-semibold uppercase text-[11px] md:text-[11.5px] leading-none tracking-[1.8px] select-none"
+      className="nlyk-marquee-viewport relative flex h-[34px] w-full select-none items-center overflow-hidden bg-ink font-sans text-[11px] font-semibold uppercase leading-none tracking-[1.8px] text-paper md:h-[36px] md:text-[11.5px]"
       data-testid="announcement-bar"
       role="region"
       aria-label="Brand announcements"

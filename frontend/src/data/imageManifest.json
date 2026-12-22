@@ -592,6 +592,246 @@
         }
       ]
     },
+    "/hero/nalayak-hero-slide-1-desktop.jpg": {
+      "width": 2400,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/hero/nalayak-hero-slide-1-mobile.jpg": {
+      "width": 1200,
+      "height": 1500,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-mobile-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-mobile-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-mobile-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-1-mobile-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "/hero/nalayak-hero-slide-2-desktop.jpg": {
+      "width": 2400,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/hero/nalayak-hero-slide-2-mobile.jpg": {
+      "width": 1200,
+      "height": 1500,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-mobile-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-mobile-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-mobile-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-2-mobile-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "/hero/nalayak-hero-slide-3-desktop.jpg": {
+      "width": 2400,
+      "height": 1200,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/hero/nalayak-hero-slide-3-mobile.jpg": {
+      "width": 1200,
+      "height": 1500,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-mobile-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-mobile-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-mobile-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-hero-slide-3-mobile-960.webp",
+          "width": 960
+        }
+      ]
+    },
     "/products/01-crimson-dragon-hoodie-model-front.jpg": {
       "width": 1408,
       "height": 1760,
@@ -657,8 +897,8 @@
       ]
     },
     "/products/01-nalayak-in-city-crewneck-male-model-front.jpg": {
-      "width": 1408,
-      "height": 1760,
+      "width": 768,
+      "height": 960,
       "avif": [
         {
           "src": "/image-variants/products/01-nalayak-in-city-crewneck-male-model-front-320.avif",
@@ -667,14 +907,6 @@
         {
           "src": "/image-variants/products/01-nalayak-in-city-crewneck-male-model-front-640.avif",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/01-nalayak-in-city-crewneck-male-model-front-960.avif",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/01-nalayak-in-city-crewneck-male-model-front-1280.avif",
-          "width": 1280
         }
       ],
       "webp": [
@@ -685,20 +917,12 @@
         {
           "src": "/image-variants/products/01-nalayak-in-city-crewneck-male-model-front-640.webp",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/01-nalayak-in-city-crewneck-male-model-front-960.webp",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/01-nalayak-in-city-crewneck-male-model-front-1280.webp",
-          "width": 1280
         }
       ]
     },
     "/products/01-shadow-scale-sweatpants-male-model-front.jpg": {
-      "width": 1408,
-      "height": 1760,
+      "width": 768,
+      "height": 960,
       "avif": [
         {
           "src": "/image-variants/products/01-shadow-scale-sweatpants-male-model-front-320.avif",
@@ -707,14 +931,6 @@
         {
           "src": "/image-variants/products/01-shadow-scale-sweatpants-male-model-front-640.avif",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/01-shadow-scale-sweatpants-male-model-front-960.avif",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/01-shadow-scale-sweatpants-male-model-front-1280.avif",
-          "width": 1280
         }
       ],
       "webp": [
@@ -725,14 +941,6 @@
         {
           "src": "/image-variants/products/01-shadow-scale-sweatpants-male-model-front-640.webp",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/01-shadow-scale-sweatpants-male-model-front-960.webp",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/01-shadow-scale-sweatpants-male-model-front-1280.webp",
-          "width": 1280
         }
       ]
     },
@@ -801,8 +1009,8 @@
       ]
     },
     "/products/02-nalayak-in-city-crewneck-female-model-front.jpg": {
-      "width": 1408,
-      "height": 1760,
+      "width": 768,
+      "height": 960,
       "avif": [
         {
           "src": "/image-variants/products/02-nalayak-in-city-crewneck-female-model-front-320.avif",
@@ -811,14 +1019,6 @@
         {
           "src": "/image-variants/products/02-nalayak-in-city-crewneck-female-model-front-640.avif",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/02-nalayak-in-city-crewneck-female-model-front-960.avif",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/02-nalayak-in-city-crewneck-female-model-front-1280.avif",
-          "width": 1280
         }
       ],
       "webp": [
@@ -829,20 +1029,12 @@
         {
           "src": "/image-variants/products/02-nalayak-in-city-crewneck-female-model-front-640.webp",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/02-nalayak-in-city-crewneck-female-model-front-960.webp",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/02-nalayak-in-city-crewneck-female-model-front-1280.webp",
-          "width": 1280
         }
       ]
     },
     "/products/02-shadow-scale-sweatpants-female-model-front.jpg": {
-      "width": 1408,
-      "height": 1760,
+      "width": 768,
+      "height": 960,
       "avif": [
         {
           "src": "/image-variants/products/02-shadow-scale-sweatpants-female-model-front-320.avif",
@@ -851,14 +1043,6 @@
         {
           "src": "/image-variants/products/02-shadow-scale-sweatpants-female-model-front-640.avif",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/02-shadow-scale-sweatpants-female-model-front-960.avif",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/02-shadow-scale-sweatpants-female-model-front-1280.avif",
-          "width": 1280
         }
       ],
       "webp": [
@@ -869,14 +1053,6 @@
         {
           "src": "/image-variants/products/02-shadow-scale-sweatpants-female-model-front-640.webp",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/02-shadow-scale-sweatpants-female-model-front-960.webp",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/02-shadow-scale-sweatpants-female-model-front-1280.webp",
-          "width": 1280
         }
       ]
     },
@@ -945,8 +1121,8 @@
       ]
     },
     "/products/03-nalayak-in-city-crewneck-male-model-back.jpg": {
-      "width": 1408,
-      "height": 1760,
+      "width": 768,
+      "height": 960,
       "avif": [
         {
           "src": "/image-variants/products/03-nalayak-in-city-crewneck-male-model-back-320.avif",
@@ -955,14 +1131,6 @@
         {
           "src": "/image-variants/products/03-nalayak-in-city-crewneck-male-model-back-640.avif",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/03-nalayak-in-city-crewneck-male-model-back-960.avif",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/03-nalayak-in-city-crewneck-male-model-back-1280.avif",
-          "width": 1280
         }
       ],
       "webp": [
@@ -973,20 +1141,12 @@
         {
           "src": "/image-variants/products/03-nalayak-in-city-crewneck-male-model-back-640.webp",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/03-nalayak-in-city-crewneck-male-model-back-960.webp",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/03-nalayak-in-city-crewneck-male-model-back-1280.webp",
-          "width": 1280
         }
       ]
     },
     "/products/03-shadow-scale-sweatpants-male-model-back.jpg": {
-      "width": 1408,
-      "height": 1760,
+      "width": 768,
+      "height": 960,
       "avif": [
         {
           "src": "/image-variants/products/03-shadow-scale-sweatpants-male-model-back-320.avif",
@@ -995,14 +1155,6 @@
         {
           "src": "/image-variants/products/03-shadow-scale-sweatpants-male-model-back-640.avif",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/03-shadow-scale-sweatpants-male-model-back-960.avif",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/03-shadow-scale-sweatpants-male-model-back-1280.avif",
-          "width": 1280
         }
       ],
       "webp": [
@@ -1013,14 +1165,6 @@
         {
           "src": "/image-variants/products/03-shadow-scale-sweatpants-male-model-back-640.webp",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/03-shadow-scale-sweatpants-male-model-back-960.webp",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/03-shadow-scale-sweatpants-male-model-back-1280.webp",
-          "width": 1280
         }
       ]
     },
@@ -1089,8 +1233,8 @@
       ]
     },
     "/products/04-nalayak-in-city-crewneck-female-model-back.jpg": {
-      "width": 1408,
-      "height": 1760,
+      "width": 768,
+      "height": 960,
       "avif": [
         {
           "src": "/image-variants/products/04-nalayak-in-city-crewneck-female-model-back-320.avif",
@@ -1099,14 +1243,6 @@
         {
           "src": "/image-variants/products/04-nalayak-in-city-crewneck-female-model-back-640.avif",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/04-nalayak-in-city-crewneck-female-model-back-960.avif",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/04-nalayak-in-city-crewneck-female-model-back-1280.avif",
-          "width": 1280
         }
       ],
       "webp": [
@@ -1117,20 +1253,12 @@
         {
           "src": "/image-variants/products/04-nalayak-in-city-crewneck-female-model-back-640.webp",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/04-nalayak-in-city-crewneck-female-model-back-960.webp",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/04-nalayak-in-city-crewneck-female-model-back-1280.webp",
-          "width": 1280
         }
       ]
     },
     "/products/04-shadow-scale-sweatpants-model-waist-down-detail.jpg": {
-      "width": 1408,
-      "height": 1760,
+      "width": 768,
+      "height": 960,
       "avif": [
         {
           "src": "/image-variants/products/04-shadow-scale-sweatpants-model-waist-down-detail-320.avif",
@@ -1139,14 +1267,6 @@
         {
           "src": "/image-variants/products/04-shadow-scale-sweatpants-model-waist-down-detail-640.avif",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/04-shadow-scale-sweatpants-model-waist-down-detail-960.avif",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/04-shadow-scale-sweatpants-model-waist-down-detail-1280.avif",
-          "width": 1280
         }
       ],
       "webp": [
@@ -1157,14 +1277,6 @@
         {
           "src": "/image-variants/products/04-shadow-scale-sweatpants-model-waist-down-detail-640.webp",
           "width": 640
-        },
-        {
-          "src": "/image-variants/products/04-shadow-scale-sweatpants-model-waist-down-detail-960.webp",
-          "width": 960
-        },
-        {
-          "src": "/image-variants/products/04-shadow-scale-sweatpants-model-waist-down-detail-1280.webp",
-          "width": 1280
         }
       ]
     },
@@ -1272,6 +1384,54 @@
         }
       ]
     },
+    "/products/05-nalayak-in-city-crewneck-male-model-side.jpg": {
+      "width": 768,
+      "height": 960,
+      "avif": [
+        {
+          "src": "/image-variants/products/05-nalayak-in-city-crewneck-male-model-side-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/05-nalayak-in-city-crewneck-male-model-side-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/05-nalayak-in-city-crewneck-male-model-side-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/05-nalayak-in-city-crewneck-male-model-side-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/06-nalayak-in-city-crewneck-female-model-side.jpg": {
+      "width": 768,
+      "height": 960,
+      "avif": [
+        {
+          "src": "/image-variants/products/06-nalayak-in-city-crewneck-female-model-side-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/06-nalayak-in-city-crewneck-female-model-side-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/06-nalayak-in-city-crewneck-female-model-side-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/06-nalayak-in-city-crewneck-female-model-side-640.webp",
+          "width": 640
+        }
+      ]
+    },
     "/products/06-nalayak-in-city-crewneck-model-detail-close-up.jpg": {
       "width": 1408,
       "height": 1760,
@@ -1309,6 +1469,54 @@
         {
           "src": "/image-variants/products/06-nalayak-in-city-crewneck-model-detail-close-up-1280.webp",
           "width": 1280
+        }
+      ]
+    },
+    "/products/07-nalayak-in-city-crewneck-male-model-detail.jpg": {
+      "width": 768,
+      "height": 960,
+      "avif": [
+        {
+          "src": "/image-variants/products/07-nalayak-in-city-crewneck-male-model-detail-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/07-nalayak-in-city-crewneck-male-model-detail-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/07-nalayak-in-city-crewneck-male-model-detail-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/07-nalayak-in-city-crewneck-male-model-detail-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/08-nalayak-in-city-crewneck-female-model-detail.jpg": {
+      "width": 768,
+      "height": 960,
+      "avif": [
+        {
+          "src": "/image-variants/products/08-nalayak-in-city-crewneck-female-model-detail-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/08-nalayak-in-city-crewneck-female-model-detail-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/08-nalayak-in-city-crewneck-female-model-detail-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/08-nalayak-in-city-crewneck-female-model-detail-640.webp",
+          "width": 640
         }
       ]
     },

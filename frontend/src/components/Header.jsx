@@ -19,6 +19,7 @@ export default function Header() {
   const [activeMegaMenu, setActiveMegaMenu] = useState(null);
   const leaveTimeoutRef = useRef(null);
   const location = useLocation();
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -71,10 +72,12 @@ export default function Header() {
 
       <header
         className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
-          scrolled || activeMegaMenu
-            ? 'bg-ink border-paper/15 shadow-[0_2px_10px_rgba(23,22,20,0.2)]'
-            : 'bg-ink/95 border-transparent'
-        } font-header text-paper`}
+          isHome
+            ? 'bg-paper border-line text-ink shadow-[0_2px_10px_rgba(18,18,18,0.08)]'
+            : scrolled || activeMegaMenu
+              ? 'bg-ink border-paper/15 shadow-[0_2px_10px_rgba(23,22,20,0.2)]'
+              : 'bg-ink/95 border-transparent'
+        } font-header ${isHome ? '' : 'text-paper'}`}
         data-testid="site-header"
       >
         <div className="relative mx-auto max-w-[1600px] px-4 md:px-8 h-[68px] lg:h-16 flex items-center justify-between gap-4">
@@ -95,9 +98,9 @@ export default function Header() {
               aria-label="NALAYAK Home"
             >
               <img
-                src="/brand/nalayak-dark-name.png"
+                src={isHome ? '/brand/nalayak-header-logo.png' : '/brand/nalayak-dark-name.png'}
                 alt="NALAYAK"
-                className="h-auto w-[clamp(118px,42vw,210px)] object-contain"
+                className="h-auto max-h-14 w-[clamp(118px,42vw,210px)] object-contain"
               />
             </Link>
           </div>
@@ -119,8 +122,12 @@ export default function Header() {
                     className={({ isActive }) =>
                       `text-[14px] xl:text-[15px] tracking-[0.02em] font-medium transition-all duration-200 flex items-center gap-1.5 py-1 ${
                         isOpen || isActive
-                        ? 'text-paper border-b-2 border-paper pb-0.5'
-                        : 'text-paper/80 hover:text-paper'
+                        ? isHome
+                          ? 'text-ink border-b-2 border-ink/80 pb-0.5'
+                          : 'text-paper border-b-2 border-paper pb-0.5'
+                        : isHome
+                          ? 'text-ink/80 hover:text-rust'
+                          : 'text-paper/80 hover:text-paper'
                       }`
                     }
                   >
@@ -129,9 +136,9 @@ export default function Header() {
                       <ChevronDown
                         size={11}
                         strokeWidth={2}
-                        className={`transition-transform duration-200 text-paper/70 ${
-                          isOpen ? 'rotate-180 text-paper' : ''
-                        }`}
+                        className={`transition-transform duration-200 ${
+                          isHome ? 'text-ink/70' : 'text-paper/70'
+                        } ${isOpen ? (isHome ? 'rotate-180 text-ink' : 'rotate-180 text-paper') : ''}`}
                       />
                     )}
                   </NavLink>
@@ -141,19 +148,19 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-1 md:gap-4">
-            <button data-testid="search-open-btn" onClick={() => setSearchOpen(true)} aria-label="Search products" className="flex min-h-11 min-w-11 items-center justify-center p-2 hover:text-smoke transition-colors duration-300">
+            <button data-testid="search-open-btn" onClick={() => setSearchOpen(true)} aria-label="Search products" className={`flex min-h-11 min-w-11 items-center justify-center p-2 transition-colors duration-300 ${isHome ? 'hover:text-rust' : 'hover:text-smoke'}`}>
               <Search size={22} strokeWidth={1.6} />
             </button>
-            <Link to="/account" data-testid="account-link" aria-label="Account" className="hidden min-h-11 min-w-11 items-center justify-center p-2 hover:text-smoke transition-colors duration-300 lg:flex">
+            <Link to="/account" data-testid="account-link" aria-label="Account" className={`hidden min-h-11 min-w-11 items-center justify-center p-2 transition-colors duration-300 lg:flex ${isHome ? 'hover:text-rust' : 'hover:text-smoke'}`}>
               <User size={21} strokeWidth={1.6} />
             </Link>
-            <Link to="/wishlist" data-testid="wishlist-link" aria-label="Wishlist" className="relative hidden min-h-11 min-w-11 items-center justify-center p-2 hover:text-smoke transition-colors duration-300 lg:flex">
+            <Link to="/wishlist" data-testid="wishlist-link" aria-label="Wishlist" className={`relative hidden min-h-11 min-w-11 items-center justify-center p-2 transition-colors duration-300 lg:flex ${isHome ? 'hover:text-rust' : 'hover:text-smoke'}`}>
               <Heart size={25} strokeWidth={1.6} />
               {wishlist.length > 0 && (
                 <span className="absolute -top-1 -right-1 rounded-full bg-rust text-paper text-[9px] h-4 w-4 flex items-center justify-center">{wishlist.length}</span>
               )}
             </Link>
-            <button data-testid="cart-open-btn" onClick={() => setCartOpen(true)} aria-label="Open bag" className="relative flex min-h-11 min-w-11 items-center justify-center p-2 hover:text-smoke transition-colors duration-300">
+            <button data-testid="cart-open-btn" onClick={() => setCartOpen(true)} aria-label="Open bag" className={`relative flex min-h-11 min-w-11 items-center justify-center p-2 transition-colors duration-300 ${isHome ? 'hover:text-rust' : 'hover:text-smoke'}`}>
               <ShoppingBag size={24} strokeWidth={1.6} />
               {cartCount > 0 && (
                 <span className="absolute -top-1 -right-1 rounded-full bg-rust text-paper text-[9px] h-4 w-4 flex items-center justify-center" data-testid="cart-count-badge">{cartCount}</span>
