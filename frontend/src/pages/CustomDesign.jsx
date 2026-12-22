@@ -326,7 +326,7 @@ export default function CustomDesign() {
                   <span className="h-2 w-2 rotate-45 bg-rust" />
                   FROM FIRST SKETCH TO FINAL BRIEF
                 </p>
-                <h2 className="max-w-[18ch] font-display text-3xl font-black uppercase leading-[0.95] tracking-tight text-[#F3F0E8] sm:text-4xl md:text-5xl">
+                <h2 className="max-w-[18ch] font-display text-3xl font-black uppercase leading-[0.95] tracking-tight text-ink sm:text-4xl md:text-5xl">
                   HOW YOUR CUSTOM PIECE TAKES SHAPE
                 </h2>
               </div>

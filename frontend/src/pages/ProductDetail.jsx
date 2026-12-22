@@ -423,14 +423,14 @@ export default function ProductDetail() {
 
   return (
     <main className="max-w-[1600px] mx-auto pb-24 md:pb-0" data-testid={`pdp-${product.slug}`}>
-      <section className="mx-3 md:mx-8 mt-4 overflow-hidden rounded-[24px] md:rounded-[30px] border border-black/10 bg-[#1d1d1d] text-paper">
+      <section className="mx-3 md:mx-8 mt-4 overflow-hidden rounded-[24px] md:rounded-[30px] border border-line bg-white text-ink">
       <div className="px-4 md:px-8 pt-5 md:pt-7">
-        <nav className="text-[10px] tracking-[0.2em] text-paper/45" aria-label="Breadcrumb">
-          <Link to="/" className="hover:text-paper transition-colors">HOME</Link>
+        <nav className="text-[10px] tracking-[0.2em] text-smoke" aria-label="Breadcrumb">
+          <Link to="/" className="hover:text-ink transition-colors">HOME</Link>
           <span className="mx-2">/</span>
-          <Link to={categoryPath} className="hover:text-paper transition-colors">{categoryLabel}</Link>
+          <Link to={categoryPath} className="hover:text-ink transition-colors">{categoryLabel}</Link>
           <span className="mx-2">/</span>
-          <span className="text-paper/80">{product.name}</span>
+          <span className="text-ink">{product.name}</span>
         </nav>
       </div>
 
@@ -441,7 +441,7 @@ export default function ProductDetail() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
-            className="relative w-full bg-[#292929] border border-white/10 rounded-[18px] md:rounded-[22px] aspect-[var(--gallery-aspect-ratio)] lg:aspect-[3/4] overflow-hidden group select-none"
+            className="relative w-full bg-neutral-100 border border-line rounded-[18px] md:rounded-[22px] aspect-[var(--gallery-aspect-ratio)] lg:aspect-[3/4] overflow-hidden group select-none"
             style={{ '--gallery-aspect-ratio': galleryAspect }}
             data-testid="pdp-gallery"
           >
@@ -459,7 +459,7 @@ export default function ProductDetail() {
                 gallerySwipeStartRef.current = null;
               }}
               onKeyDown={handleGalleryKeyDown}
-              className="absolute inset-0 z-0 overflow-hidden touch-pan-y cursor-crosshair lg:cursor-auto focus:outline-none focus-visible:ring-1 focus-visible:ring-paper"
+              className="absolute inset-0 z-0 overflow-hidden touch-pan-y cursor-crosshair lg:cursor-auto focus:outline-none focus-visible:ring-1 focus-visible:ring-ink"
               data-testid="pdp-image-carousel"
             >
               {selectedColorImage ? (
@@ -491,7 +491,7 @@ export default function ProductDetail() {
                 zoomSwipeHandledClickRef.current = false;
                 setShowZoom(true);
               }}
-              className="absolute top-3 right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/65 text-paper backdrop-blur-sm"
+              className="absolute top-3 right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/95 text-ink shadow-sm backdrop-blur-sm"
               aria-label="Expand product image in fullscreen"
               data-testid="pdp-zoom-image"
             >
@@ -506,7 +506,7 @@ export default function ProductDetail() {
                     event.stopPropagation();
                     navigateGallery(-1);
                   }}
-                  className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/65 text-paper shadow-lg backdrop-blur-sm opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                  className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-ink shadow-lg backdrop-blur-sm opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
                   aria-label="Previous product image"
                 >
                   <ChevronLeft size={20} />
@@ -517,7 +517,7 @@ export default function ProductDetail() {
                     event.stopPropagation();
                     navigateGallery(1);
                   }}
-                  className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/65 text-paper shadow-lg backdrop-blur-sm opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                  className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/95 text-ink shadow-lg backdrop-blur-sm opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
                   aria-label="Next product image"
                 >
                   <ChevronRight size={20} />
@@ -526,18 +526,18 @@ export default function ProductDetail() {
             )}
 
             <div
-              className={`pointer-events-none absolute bottom-3 right-3 z-10 hidden items-center gap-1.5 rounded-full bg-black/65 backdrop-blur-sm px-3 py-1.5 text-[9px] tracking-[0.16em] font-medium uppercase text-paper/75 border border-white/15 transition-opacity duration-300 lg:flex ${
+              className={`pointer-events-none absolute bottom-3 right-3 z-10 hidden items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-sm px-3 py-1.5 text-[9px] tracking-[0.16em] font-medium uppercase text-ink/75 border border-line transition-opacity duration-300 lg:flex ${
                 isHovered ? 'opacity-0' : 'opacity-85 group-hover:opacity-100'
               }`}
               aria-hidden="true"
             >
-              <ZoomIn size={12} className="text-paper" />
+              <ZoomIn size={12} className="text-ink" />
               <span>HOVER TO EXPLORE</span>
             </div>
 
             {galleryImageCount > 1 && (
               <div
-                className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full border border-white/15 bg-black/65 px-3.5 py-1.5 text-[11px] font-medium tabular-nums text-paper backdrop-blur-sm lg:hidden"
+                className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full border border-line bg-white/95 px-3.5 py-1.5 text-[11px] font-medium tabular-nums text-ink backdrop-blur-sm lg:hidden"
                 aria-live="polite"
                 aria-label={`Image ${imgIndex + 1} of ${galleryImageCount}`}
                 data-testid="pdp-image-count"
@@ -563,7 +563,7 @@ export default function ProductDetail() {
                   setIsHovered(false);
                   setMousePos({ x: 50, y: 50 });
                 }}
-                className={`h-20 w-16 shrink-0 rounded-xl bg-[#292929] border overflow-hidden transition-colors ${i === imgIndex ? 'border-paper' : 'border-white/15 hover:border-white/50'}`}
+                className={`h-20 w-16 shrink-0 rounded-xl bg-neutral-100 border overflow-hidden transition-colors ${i === imgIndex ? 'border-ink' : 'border-line hover:border-ink/50'}`}
                 aria-label={`View image ${i + 1}`}
               >
                 <SafeImg id={id} w={200} alt="" className="h-full w-full object-cover" />
@@ -574,34 +574,34 @@ export default function ProductDetail() {
             <button
               data-testid="pdp-view-3d"
               onClick={() => setShow3D(true)}
-              className="mt-3 w-full flex items-center justify-center gap-2 rounded-xl border border-white/20 py-3 text-[11px] tracking-[0.25em] font-medium text-paper/85 hover:bg-paper hover:text-ink transition-colors duration-300"
+              className="mt-3 w-full flex items-center justify-center gap-2 rounded-xl border border-line py-3 text-[11px] tracking-[0.25em] font-medium text-ink/85 hover:bg-ink hover:text-paper transition-colors duration-300"
             >
               <RotateCw size={14} strokeWidth={1.5} /> {product.conceptPreview ? 'VIEW 360° CONCEPT' : 'VIEW 360°'}
             </button>
           )}
         </div>
 
-        <div className="lg:sticky lg:top-28 self-start rounded-[18px] md:rounded-[22px] border border-white/10 bg-[#292929] p-4 sm:p-5 md:p-7">
+        <div className="lg:sticky lg:top-28 self-start rounded-[18px] md:rounded-[22px] border border-line bg-white p-4 sm:p-5 md:p-7">
           <Reveal y={16}>
-            <p className="text-[10px] tracking-[0.25em] text-paper/45 uppercase">{product.category} — {product.gender}</p>
-            <h1 className="mt-2 font-display font-extrabold uppercase tracking-tight leading-[0.98] text-3xl md:text-5xl text-paper">
+            <p className="text-[10px] tracking-[0.25em] text-smoke uppercase">{product.category} — {product.gender}</p>
+            <h1 className="mt-2 font-display font-extrabold uppercase tracking-tight leading-[0.98] text-3xl md:text-5xl text-ink">
               {product.name}
             </h1>
             <div className="mt-4 flex items-baseline gap-3">
-              <span className="text-xl font-semibold text-paper" data-testid="pdp-price">{formatINR(product.price)}</span>
+              <span className="text-xl font-semibold text-rust" data-testid="pdp-price">{formatINR(product.price)}</span>
               {product.compareAt && (
                 <>
-                  <span className="text-paper/45 line-through">{formatINR(product.compareAt)}</span>
-                  <span className="rounded-full text-[10px] tracking-[0.12em] bg-white/10 text-paper px-2.5 py-1">-{discount}%</span>
+                  <span className="text-smoke line-through">{formatINR(product.compareAt)}</span>
+                  <span className="rounded-full text-[10px] tracking-[0.12em] bg-rust/10 text-rust px-2.5 py-1">-{discount}%</span>
                 </>
               )}
             </div>
-            <p className="mt-1 text-[11px] text-paper/45 tracking-wide">MRP incl. of all taxes</p>
-            <div className="mt-4 border border-white/15 bg-[#222] p-4" data-testid="pdp-preorder-notice">
-              <p className="text-[10px] font-semibold tracking-[0.2em] text-paper">PRE-ORDER · MADE TO ORDER</p>
-              <p className="mt-2 text-xs leading-relaxed text-paper/65">
+            <p className="mt-1 text-[11px] text-smoke tracking-wide">MRP incl. of all taxes</p>
+            <div className="mt-4 border border-line bg-neutral-50 p-4" data-testid="pdp-preorder-notice">
+              <p className="text-[10px] font-semibold tracking-[0.2em] text-ink">PRE-ORDER · MADE TO ORDER</p>
+              <p className="mt-2 text-xs leading-relaxed text-smoke">
                 Estimated delivery is 15-20 days from production start, after the 30-piece batch fills. If it does not fill within 14 days of your order, you will receive a full refund.{' '}
-                <Link to="/pre-order-policy" data-testid="pdp-preorder-policy-link" className="text-paper underline underline-offset-4">Read the policy</Link>
+                <Link to="/pre-order-policy" data-testid="pdp-preorder-policy-link" className="text-rust underline underline-offset-4">Read the policy</Link>
               </p>
             </div>
 
@@ -609,8 +609,8 @@ export default function ProductDetail() {
             <ProductSpecBadges product={product} />
 
             <div className="mt-8">
-              <p className="text-[10px] tracking-[0.2em] font-medium mb-3 text-paper/60">
-                COLOUR — <span className="text-paper">{color?.name.toUpperCase()}</span>
+              <p className="text-[10px] tracking-[0.2em] font-medium mb-3 text-smoke">
+                COLOUR — <span className="text-ink">{color?.name.toUpperCase()}</span>
               </p>
               <div className="flex gap-2">
                 {(product.colors || []).map((c) => (
@@ -625,7 +625,7 @@ export default function ProductDetail() {
                     }}
                     title={c.name}
                     aria-label={`Colour ${c.name}`}
-                    className={`h-8 w-8 rounded-full border-2 transition-all ${color?.name === c.name ? 'border-paper ring-2 ring-paper/25 ring-offset-2 ring-offset-[#292929]' : 'border-white/25 hover:border-white/70'}`}
+                    className={`h-8 w-8 rounded-full border-2 transition-all ${color?.name === c.name ? 'border-ink ring-2 ring-ink/20 ring-offset-2 ring-offset-white' : 'border-line hover:border-ink/70'}`}
                     style={{ backgroundColor: c.hex }}
                   />
                 ))}
@@ -634,7 +634,7 @@ export default function ProductDetail() {
 
             <div className="mt-8" data-testid="pdp-size-section">
               <div className="flex items-center justify-between mb-3">
-                <p className="text-[10px] tracking-[0.2em] font-medium text-paper/75">SELECT SIZE</p>
+                <p className="text-[10px] tracking-[0.2em] font-medium text-ink/75">SELECT SIZE</p>
                 <button
                   ref={sizeGuideTriggerRef}
                   type="button"
@@ -642,38 +642,38 @@ export default function ProductDetail() {
                   data-testid="pdp-size-guide-link"
                   aria-haspopup="dialog"
                   aria-expanded={showSizeGuide}
-                  className="rounded-full border border-white/15 px-3 py-1.5 text-[9px] tracking-[0.14em] text-paper/65 hover:border-white/40 hover:text-paper transition-colors cursor-pointer"
+                  className="rounded-full border border-line px-3 py-1.5 text-[9px] tracking-[0.14em] text-smoke hover:border-ink/40 hover:text-ink transition-colors cursor-pointer"
                 >
                   SIZE GUIDE
                 </button>
               </div>
-              <div className={`flex flex-wrap gap-2 p-1 transition-all duration-300 ${sizeError ? "rounded-xl ring-1 ring-red-400 bg-red-950/30" : ""}`}>
+              <div className={`flex flex-wrap gap-2 p-1 transition-all duration-300 ${sizeError ? "rounded-xl ring-1 ring-red-400 bg-red-50" : ""}`}>
                 {(product.sizes || []).map((s) => (
                   <button
                     key={s}
                     data-testid={`pdp-size-${s.toLowerCase().replace(' ', '-')}`}
                     onClick={() => { setSize(s); setSizeError(false); }}
-                    className={`min-w-[48px] rounded-full border px-4 py-2.5 text-[11px] tracking-[0.08em] transition-all duration-200 ${size === s ? 'bg-paper text-ink border-paper' : 'bg-white/5 text-paper border-white/20 hover:border-white/70'}`}
+                    className={`min-w-[48px] rounded-full border px-4 py-2.5 text-[11px] tracking-[0.08em] transition-all duration-200 ${size === s ? 'bg-ink text-paper border-ink' : 'bg-white text-ink border-line hover:border-ink/70'}`}
                   >
                     {s}
                   </button>
                 ))}
               </div>
               {soldOut && (
-                <p className="mt-3 text-[11px] tracking-[0.2em] text-paper/50" data-testid="pdp-soldout">
+                <p className="mt-3 text-[11px] tracking-[0.2em] text-smoke" data-testid="pdp-soldout">
                   SOLD OUT.
                 </p>
               )}
             </div>
 
             <div className="mt-8 flex items-center gap-4">
-              <p className="text-[10px] tracking-[0.2em] font-medium text-paper/55">QTY</p>
-              <div className="flex items-center rounded-full border border-white/20 overflow-hidden">
-                <button data-testid="pdp-qty-dec" onClick={() => setQty(Math.max(1, qty - 1))} className="px-3 py-2 hover:bg-white hover:text-ink transition-colors" aria-label="Decrease quantity">
+              <p className="text-[10px] tracking-[0.2em] font-medium text-smoke">QTY</p>
+              <div className="flex items-center rounded-full border border-line overflow-hidden">
+                <button data-testid="pdp-qty-dec" onClick={() => setQty(Math.max(1, qty - 1))} className="px-3 py-2 hover:bg-ink hover:text-paper transition-colors" aria-label="Decrease quantity">
                   <Minus size={13} />
                 </button>
                 <span className="px-3 text-sm font-medium" data-testid="pdp-qty">{qty}</span>
-                <button data-testid="pdp-qty-inc" onClick={() => setQty(qty + 1)} className="px-3 py-2 hover:bg-white hover:text-ink transition-colors" aria-label="Increase quantity">
+                <button data-testid="pdp-qty-inc" onClick={() => setQty(qty + 1)} className="px-3 py-2 hover:bg-ink hover:text-paper transition-colors" aria-label="Increase quantity">
                   <Plus size={13} />
                 </button>
               </div>
@@ -681,19 +681,19 @@ export default function ProductDetail() {
 
             <div ref={mainPurchaseRef} data-testid="pdp-purchase-section">
               {dropState === 'locked' || dropState === 'coming-soon' ? (
-                <div className="mt-8 rounded-2xl border border-white/15 bg-[#222] p-6 md:p-8 text-center" data-testid="pdp-locked">
-                  <p className="text-[11px] tracking-[0.25em] text-paper/50 mb-2">
+                <div className="mt-8 rounded-2xl border border-line bg-neutral-50 p-6 md:p-8 text-center" data-testid="pdp-locked">
+                  <p className="text-[11px] tracking-[0.25em] text-smoke mb-2">
                     {dropState === 'coming-soon'
                       ? `COMING SOON — CLUB ACCESS ${formatReleaseLabel(product.clubReleaseAt)}`
                       : 'CLUB ACCESS ONLY'}
                   </p>
-                  <p className="font-display font-extrabold uppercase tracking-tight text-2xl text-paper">
+                  <p className="font-display font-extrabold uppercase tracking-tight text-2xl text-ink">
                     THIS PIECE ISN'T PUBLIC YET.
                   </p>
                   <Link
                     to="/club"
                     data-testid="pdp-join-club-btn"
-                    className="inline-block mt-5 rounded-xl bg-paper text-ink px-8 py-4 text-[11px] tracking-[0.25em] font-medium hover:bg-white/85 transition-colors duration-300"
+                    className="inline-block mt-5 rounded-xl bg-ink text-paper px-8 py-4 text-[11px] tracking-[0.25em] font-medium hover:bg-charcoal transition-colors duration-300"
                   >
                     JOIN THE CLUB
                   </Link>
@@ -701,7 +701,7 @@ export default function ProductDetail() {
                     <button
                       onClick={toggleNotify}
                       data-testid="pdp-notify-btn"
-                      className="block mx-auto mt-4 text-[11px] tracking-[0.25em] text-paper/60 hover:text-paper transition-colors underline underline-offset-4"
+                      className="block mx-auto mt-4 text-[11px] tracking-[0.25em] text-smoke hover:text-ink transition-colors underline underline-offset-4"
                     >
                       {subscribed ? "YOU'RE ON THE LIST." : 'NOTIFY ME AT PUBLIC RELEASE'}
                     </button>
@@ -710,7 +710,7 @@ export default function ProductDetail() {
               ) : (
                 <>
                   {dropState === 'club-live' && (
-                    <p className="mt-8 text-[11px] tracking-[0.25em] text-paper/55" data-testid="pdp-club-live">
+                    <p className="mt-8 text-[11px] tracking-[0.25em] text-smoke" data-testid="pdp-club-live">
                       CLUB EARLY ACCESS — YOU'RE IN FIRST.
                     </p>
                   )}
@@ -719,7 +719,7 @@ export default function ProductDetail() {
                       data-testid="pdp-add-to-bag"
                       disabled={soldOut}
                       onClick={() => tryAdd(false)}
-                      className="rounded-xl bg-paper text-ink py-4 text-[11px] tracking-[0.22em] font-semibold hover:bg-white/85 transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="rounded-xl bg-ink text-paper py-4 text-[11px] tracking-[0.22em] font-semibold hover:bg-charcoal transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {soldOut ? 'SOLD OUT' : 'ADD TO BAG'}
                     </button>
@@ -730,7 +730,7 @@ export default function ProductDetail() {
                         toast(wished ? 'Removed from wishlist' : 'Saved to wishlist', { description: product.name });
                       }}
                       aria-label="Toggle wishlist"
-                      className="rounded-xl border border-white/20 px-4 text-paper/85 hover:bg-white hover:text-ink transition-colors duration-300"
+                      className="rounded-xl border border-line px-4 text-ink hover:bg-ink hover:text-paper transition-colors duration-300"
                     >
                       <Heart size={17} strokeWidth={1.5} className={wished ? 'fill-current' : ''} />
                     </button>
@@ -739,7 +739,7 @@ export default function ProductDetail() {
                     <button
                       data-testid="pdp-buy-now"
                       onClick={() => tryAdd(true)}
-                      className="mt-2.5 w-full rounded-xl border border-white/20 py-3.5 text-[11px] tracking-[0.22em] font-medium text-paper hover:bg-white hover:text-ink transition-colors duration-300"
+                      className="mt-2.5 w-full rounded-xl border border-ink py-3.5 text-[11px] tracking-[0.22em] font-medium text-ink hover:bg-ink hover:text-paper transition-colors duration-300"
                     >
                       BUY NOW
                     </button>
@@ -749,13 +749,13 @@ export default function ProductDetail() {
             </div>
 
             <div className="mt-5 grid grid-cols-2 gap-2">
-              <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#222] p-3">
-                <Truck size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-paper/60" />
-                <p className="text-[10px] leading-relaxed text-paper/60">Free shipping on orders ₹999+; ₹99 below.<br /><span className="text-paper/85">Pre-order delivery: 15-20 days from production start, after the batch fills.</span></p>
+              <div className="flex items-start gap-2.5 rounded-xl border border-line bg-neutral-50 p-3">
+                <Truck size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-smoke" />
+                <p className="text-[10px] leading-relaxed text-smoke">Free shipping on orders ₹999+; ₹99 below.<br /><span className="text-ink">Pre-order delivery: 15-20 days from production start, after the batch fills.</span></p>
               </div>
-              <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#222] p-3">
-                <RotateCcw size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-paper/60" />
-                <p className="text-[10px] leading-relaxed text-paper/60"><span className="text-paper/85">Eligible exchanges within 7 days.</span><br />Unused with tags on.</p>
+              <div className="flex items-start gap-2.5 rounded-xl border border-line bg-neutral-50 p-3">
+                <RotateCcw size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-smoke" />
+                <p className="text-[10px] leading-relaxed text-smoke"><span className="text-ink">Eligible exchanges within 7 days.</span><br />Unused with tags on.</p>
               </div>
             </div>
 
@@ -763,13 +763,13 @@ export default function ProductDetail() {
               <button
                 onClick={toggleNotify}
                 data-testid="pdp-restock-btn"
-                className="mt-3 w-full rounded-xl border border-white/20 py-4 text-[11px] tracking-[0.22em] font-medium hover:bg-white hover:text-ink transition-colors duration-300"
+                className="mt-3 w-full rounded-xl border border-line py-4 text-[11px] tracking-[0.22em] font-medium text-ink hover:bg-ink hover:text-paper transition-colors duration-300"
               >
                 {subscribed ? "YOU'RE ON THE LIST." : 'NOTIFY WHEN BACK'}
               </button>
             )}
 
-            <p className="mt-5 text-[10px] tracking-[0.16em] text-paper/50" data-testid="pdp-member-line">
+            <p className="mt-5 text-[10px] tracking-[0.16em] text-smoke" data-testid="pdp-member-line">
               {member && (member.membershipType || 'free') !== 'free' ? (
                 'CLUB MEMBERS GET EARLY ACCESS.'
               ) : (
@@ -778,7 +778,7 @@ export default function ProductDetail() {
                   {!member && (
                     <>
                       —{' '}
-                      <Link to="/membership" data-testid="pdp-members-link" className="text-paper underline underline-offset-4 hover:text-paper/70 transition-colors">
+                      <Link to="/membership" data-testid="pdp-members-link" className="text-ink underline underline-offset-4 hover:text-rust transition-colors">
                         JOIN FREE
                       </Link>
                     </>
@@ -787,8 +787,8 @@ export default function ProductDetail() {
               )}
             </p>
 
-            <div className="mt-7 border-t border-white/10 pt-5">
-              <div className="flex gap-5 overflow-x-auto no-scrollbar border-b border-white/10" role="tablist" aria-label="Product information">
+            <div className="mt-7 border-t border-line pt-5">
+              <div className="flex gap-5 overflow-x-auto no-scrollbar border-b border-line" role="tablist" aria-label="Product information">
                 {[
                   { id: 'details', label: 'DETAILS & DESCRIPTION' },
                   { id: 'washcare', label: 'WASHCARE' },
@@ -804,11 +804,11 @@ export default function ProductDetail() {
                     data-testid={`pdp-details-tab-${tab.id}`}
                     onClick={() => setDetailsTab(tab.id)}
                     className={`relative shrink-0 pb-3 text-[9px] tracking-[0.14em] transition-colors ${
-                      detailsTab === tab.id ? 'text-paper' : 'text-paper/45 hover:text-paper/75'
+                      detailsTab === tab.id ? 'text-ink' : 'text-smoke hover:text-ink'
                     }`}
                   >
                     {tab.label}
-                    {detailsTab === tab.id && <span className="absolute inset-x-0 bottom-0 h-px bg-paper" />}
+                    {detailsTab === tab.id && <span className="absolute inset-x-0 bottom-0 h-px bg-ink" />}
                   </button>
                 ))}
               </div>
@@ -817,7 +817,7 @@ export default function ProductDetail() {
                 role="tabpanel"
                 aria-labelledby={`pdp-tab-${detailsTab}`}
                 data-testid="pdp-tab-content"
-                className="min-h-24 py-4 text-[12px] leading-relaxed text-paper/65"
+                className="min-h-24 py-4 text-[12px] leading-relaxed text-smoke"
               >
                 {detailsTab === 'details' && (
                   <div className="space-y-4">
@@ -832,19 +832,19 @@ export default function ProductDetail() {
                   <div className="space-y-3">
                     <p>This piece is made to order. Estimated delivery is 15-20 days from production start after the batch fills. If the batch is not filled within 14 days of your order, you will receive a full refund.</p>
                     <p>Shipping is free on orders of ₹999 or more and ₹99 on orders below ₹999; the applicable charge is confirmed at checkout. After dispatch, delivery timing depends on courier operations and destination serviceability. Tracking is sent to your registered contact details.</p>
-                    <p>Eligible size exchanges may be requested within 7 days of delivery. See the <Link to="/pre-order-policy" className="text-paper underline underline-offset-4">Pre-Order Policy</Link> and <Link to="/returns" className="text-paper underline underline-offset-4">Returns Policy</Link> for details.</p>
+                    <p>Eligible size exchanges may be requested within 7 days of delivery. See the <Link to="/pre-order-policy" className="text-rust underline underline-offset-4">Pre-Order Policy</Link> and <Link to="/returns" className="text-rust underline underline-offset-4">Returns Policy</Link> for details.</p>
                   </div>
                 )}
               </div>
             </div>
 
-            <div className="mt-5 rounded-2xl border border-white/10 bg-[#222] p-5 md:p-6" data-testid="pdp-custom-cta">
-              <p className="text-[10px] tracking-[0.2em] text-paper/45 mb-2">LOOKING FOR SOMETHING CUSTOM?</p>
-              <p className="font-display font-extrabold uppercase tracking-tight text-xl md:text-2xl text-paper">WANT SOMETHING DIFFERENT?</p>
+            <div className="mt-5 rounded-2xl border border-line bg-neutral-50 p-5 md:p-6" data-testid="pdp-custom-cta">
+              <p className="text-[10px] tracking-[0.2em] text-smoke mb-2">LOOKING FOR SOMETHING CUSTOM?</p>
+              <p className="font-display font-extrabold uppercase tracking-tight text-xl md:text-2xl text-ink">WANT SOMETHING DIFFERENT?</p>
               <Link
                 to="/custom-design"
                 data-testid="pdp-custom-link"
-                className="inline-block mt-4 text-[10px] tracking-[0.2em] border-b border-white/50 pb-1 text-paper/75 hover:text-paper hover:border-paper transition-colors"
+                className="inline-block mt-4 text-[10px] tracking-[0.2em] border-b border-ink/50 pb-1 text-ink/75 hover:text-rust hover:border-rust transition-colors"
               >
                 TALK TO NALAYAK →
               </Link>

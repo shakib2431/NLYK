@@ -132,6 +132,8 @@ describe('ProductDetail image gallery', () => {
     expect(galleryFrame.className).toContain('aspect-[var(--gallery-aspect-ratio)]');
     expect(galleryFrame.className).toContain('lg:aspect-[3/4]');
     expect(galleryFrame.className).not.toContain('md:aspect-[3/4]');
+    expect(container.querySelector('[data-testid="pdp-test-hoodie"] section').className).toContain('bg-white');
+    expect(container.querySelector('[data-testid="pdp-test-hoodie"] section').className).toContain('text-ink');
 
     const galleryImage = () => container.querySelector('[data-testid="pdp-image-carousel"] img');
     expect(galleryImage().getAttribute('src')).toBe('/products/front.jpg');
