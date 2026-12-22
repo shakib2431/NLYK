@@ -151,7 +151,7 @@ function NalayakEdit({ collections }) {
   );
 }
 
-function Categories({ categories }) {
+export function Categories({ categories }) {
   const tiles = useMemo(() => {
     const list = (categories || [])
       .filter((c) => c.is_active !== false)
@@ -159,7 +159,11 @@ function Categories({ categories }) {
     if (list.length > 0) {
       return list.map((c) => ({
         label: (c.name || c.title || c.slug || 'SHOP').toUpperCase(),
-        image: c.image || '/products/01-crimson-dragon-hoodie-model-front.jpg',
+        image: c.slug === 'bottoms'
+          ? '/products/01-shadow-scale-sweatpants-male-model-front.jpg'
+          : c.slug === 'hoodies'
+            ? '/products/01-crimson-dragon-hoodie-model-front.jpg'
+            : c.image || '/products/01-crimson-dragon-hoodie-model-front.jpg',
         to: c.to || (c.slug === 'custom-design' ? '/custom-design' : `/${c.slug}`),
       }));
     }
@@ -221,14 +225,21 @@ function Categories({ categories }) {
               <Link
                 to="/new-arrivals"
                 data-testid="category-first-drop"
-                className="group flex h-full min-h-0 flex-col justify-between overflow-hidden rounded-[18px] border border-line bg-white p-4 text-ink transition-colors hover:bg-paper sm:p-5 md:rounded-[22px] md:p-7"
+                className="home-dimensional-card group relative flex h-full min-h-0 flex-col justify-between overflow-hidden rounded-[18px] border border-line bg-ink p-4 text-paper sm:p-5 md:rounded-[22px] md:p-7"
               >
-                <span className="text-[9px] tracking-[0.22em] text-smoke">NEW ARRIVALS</span>
-                <span>
-                  <span className="block font-display text-[clamp(1.35rem,4vw,2.4rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
+                <SafeImg
+                  id="/collections/first-drop-grid.png"
+                  w={900}
+                  alt="The NALAYAK first drop"
+                  className="absolute inset-0 h-full w-full object-cover opacity-75 transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/10" />
+                <span className="relative z-10 text-[9px] tracking-[0.22em] text-paper/75">NEW ARRIVALS</span>
+                <span className="relative z-10">
+                  <span className="block font-display text-[clamp(1.35rem,4vw,2.4rem)] font-extrabold uppercase leading-[0.95] tracking-tight text-paper">
                     THE FIRST DROP
                   </span>
-                  <span className="mt-4 inline-flex items-center gap-2 text-[10px] tracking-[0.2em] text-ink/70 group-hover:text-ink">
+                  <span className="mt-4 inline-flex items-center gap-2 text-[10px] tracking-[0.2em] text-paper/85 group-hover:text-paper">
                     VIEW COLLECTION <span aria-hidden="true">↗</span>
                   </span>
                 </span>

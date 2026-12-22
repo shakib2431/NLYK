@@ -31,7 +31,7 @@ export const fallbackCategories = [
     title: 'SWEATPANTS',
     subtitle: 'WIDE-LEG STREETWEAR',
     desc: 'Relaxed wide-leg fits with a sharper finish.',
-    image: '/female-jeans-chain.png',
+    image: '/products/01-shadow-scale-sweatpants-male-model-front.jpg',
     to: '/bottoms',
     display_order: 2,
     is_active: true,

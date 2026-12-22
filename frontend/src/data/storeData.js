@@ -101,7 +101,7 @@ export const irlImages = [
 
 export const categoryTiles = [
   { label: 'SWEATSHIRTS & HOODIES', to: '/hoodies', image: '/products/01-crimson-dragon-hoodie-model-front.jpg' },
-  { label: 'SWEATPANTS', to: '/bottoms', image: '/female-jeans-chain.png' },
+  { label: 'SWEATPANTS', to: '/bottoms', image: '/products/01-shadow-scale-sweatpants-male-model-front.jpg' },
 ];
 
 const APPAREL_SIZES = ['XS', 'S', 'M', 'L', 'XL'];
