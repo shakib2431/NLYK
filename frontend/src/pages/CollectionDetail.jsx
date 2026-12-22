@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { SlidersHorizontal } from 'lucide-react';
 import SafeImg from '@/components/SafeImg';
+import ResponsiveImage from '@/components/ResponsiveImage';
 import ProductCard from '@/components/ProductCard';
 import { Reveal } from '@/components/Reveal';
 import AdvanceFilterDrawer from '@/components/AdvanceFilterDrawer';
@@ -172,8 +173,19 @@ export default function CollectionDetail() {
   return (
     <main data-testid={`collection-${slug}`}>
       {/* Hero Banner */}
-      <section className="relative h-[55vh] min-h-[380px] overflow-hidden bg-ink">
-        <SafeImg id={col.image} w={2000} alt={col.title} className="absolute inset-0 h-full w-full object-cover opacity-70" />
+      <section className="relative h-[55vh] min-h-[380px] overflow-hidden bg-neutral-100">
+        {col.heroDesktop ? (
+          <ResponsiveImage
+            src={col.heroDesktop}
+            mobileSrc={col.heroMobile}
+            alt=""
+            loading="eager"
+            sizes="100vw"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : (
+          <SafeImg id={col.image} w={2000} alt={col.title} className="absolute inset-0 h-full w-full object-cover" />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
         <div className="relative z-10 h-full flex flex-col justify-end pb-12 px-4 md:px-8 max-w-[1600px] mx-auto">
           <Reveal y={20}>

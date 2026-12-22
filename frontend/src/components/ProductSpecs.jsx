@@ -143,7 +143,7 @@ export function ProductSpecBadges({ product }) {
       {badges.slice(0, 4).map((badge, idx) => (
         <span
           key={idx}
-          className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[9px] font-mono tracking-[0.14em] uppercase text-paper/65"
+          className="inline-flex items-center rounded-full border border-line bg-neutral-50 px-2.5 py-1 text-[9px] font-mono tracking-[0.14em] uppercase text-ink/65"
         >
           {badge}
         </span>
@@ -164,13 +164,13 @@ export function ProductSpecDetails({ product, hideCare = false }) {
 
   return (
     <div className="space-y-3 pt-1 text-xs" data-testid="pdp-technical-specs">
-      <div className="rounded-xl border border-white/10 bg-white/[0.03] divide-y divide-white/10">
+      <div className="rounded-xl border border-line bg-neutral-50 divide-y divide-line">
         {visibleDetails.map((item, idx) => (
           <div key={idx} className="grid grid-cols-[110px_1fr] md:grid-cols-[140px_1fr] gap-3 p-3 text-xs leading-relaxed">
-            <span className="font-mono text-[9px] tracking-[0.12em] text-paper/45 uppercase font-semibold">
+            <span className="font-mono text-[9px] tracking-[0.12em] text-smoke uppercase font-semibold">
               {item.label}
             </span>
-            <span className="text-paper/75">
+            <span className="text-ink/75">
               {item.value}
             </span>
           </div>

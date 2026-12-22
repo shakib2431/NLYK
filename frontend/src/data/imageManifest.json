@@ -593,8 +593,8 @@
       ]
     },
     "/hero/nalayak-hero-slide-1-desktop.jpg": {
-      "width": 2400,
-      "height": 1200,
+      "width": 1536,
+      "height": 768,
       "avif": [
         {
           "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-320.avif",
@@ -611,10 +611,6 @@
         {
           "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-1280.avif",
           "width": 1280
-        },
-        {
-          "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-1600.avif",
-          "width": 1600
         }
       ],
       "webp": [
@@ -633,16 +629,12 @@
         {
           "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-1280.webp",
           "width": 1280
-        },
-        {
-          "src": "/image-variants/hero/nalayak-hero-slide-1-desktop-1600.webp",
-          "width": 1600
         }
       ]
     },
     "/hero/nalayak-hero-slide-1-mobile.jpg": {
-      "width": 1200,
-      "height": 1500,
+      "width": 768,
+      "height": 960,
       "avif": [
         {
           "src": "/image-variants/hero/nalayak-hero-slide-1-mobile-320.avif",
@@ -651,10 +643,6 @@
         {
           "src": "/image-variants/hero/nalayak-hero-slide-1-mobile-640.avif",
           "width": 640
-        },
-        {
-          "src": "/image-variants/hero/nalayak-hero-slide-1-mobile-960.avif",
-          "width": 960
         }
       ],
       "webp": [
@@ -665,16 +653,12 @@
         {
           "src": "/image-variants/hero/nalayak-hero-slide-1-mobile-640.webp",
           "width": 640
-        },
-        {
-          "src": "/image-variants/hero/nalayak-hero-slide-1-mobile-960.webp",
-          "width": 960
         }
       ]
     },
     "/hero/nalayak-hero-slide-2-desktop.jpg": {
-      "width": 2400,
-      "height": 1200,
+      "width": 1536,
+      "height": 768,
       "avif": [
         {
           "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-320.avif",
@@ -691,10 +675,6 @@
         {
           "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-1280.avif",
           "width": 1280
-        },
-        {
-          "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-1600.avif",
-          "width": 1600
         }
       ],
       "webp": [
@@ -713,16 +693,12 @@
         {
           "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-1280.webp",
           "width": 1280
-        },
-        {
-          "src": "/image-variants/hero/nalayak-hero-slide-2-desktop-1600.webp",
-          "width": 1600
         }
       ]
     },
     "/hero/nalayak-hero-slide-2-mobile.jpg": {
-      "width": 1200,
-      "height": 1500,
+      "width": 768,
+      "height": 960,
       "avif": [
         {
           "src": "/image-variants/hero/nalayak-hero-slide-2-mobile-320.avif",
@@ -731,10 +707,6 @@
         {
           "src": "/image-variants/hero/nalayak-hero-slide-2-mobile-640.avif",
           "width": 640
-        },
-        {
-          "src": "/image-variants/hero/nalayak-hero-slide-2-mobile-960.avif",
-          "width": 960
         }
       ],
       "webp": [
@@ -745,16 +717,12 @@
         {
           "src": "/image-variants/hero/nalayak-hero-slide-2-mobile-640.webp",
           "width": 640
-        },
-        {
-          "src": "/image-variants/hero/nalayak-hero-slide-2-mobile-960.webp",
-          "width": 960
         }
       ]
     },
     "/hero/nalayak-hero-slide-3-desktop.jpg": {
-      "width": 2400,
-      "height": 1200,
+      "width": 1536,
+      "height": 768,
       "avif": [
         {
           "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-320.avif",
@@ -771,10 +739,6 @@
         {
           "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-1280.avif",
           "width": 1280
-        },
-        {
-          "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-1600.avif",
-          "width": 1600
         }
       ],
       "webp": [
@@ -793,16 +757,12 @@
         {
           "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-1280.webp",
           "width": 1280
-        },
-        {
-          "src": "/image-variants/hero/nalayak-hero-slide-3-desktop-1600.webp",
-          "width": 1600
         }
       ]
     },
     "/hero/nalayak-hero-slide-3-mobile.jpg": {
-      "width": 1200,
-      "height": 1500,
+      "width": 768,
+      "height": 960,
       "avif": [
         {
           "src": "/image-variants/hero/nalayak-hero-slide-3-mobile-320.avif",
@@ -811,10 +771,6 @@
         {
           "src": "/image-variants/hero/nalayak-hero-slide-3-mobile-640.avif",
           "width": 640
-        },
-        {
-          "src": "/image-variants/hero/nalayak-hero-slide-3-mobile-960.avif",
-          "width": 960
         }
       ],
       "webp": [
@@ -825,10 +781,6 @@
         {
           "src": "/image-variants/hero/nalayak-hero-slide-3-mobile-640.webp",
           "width": 640
-        },
-        {
-          "src": "/image-variants/hero/nalayak-hero-slide-3-mobile-960.webp",
-          "width": 960
         }
       ]
     },
@@ -2560,6 +2512,294 @@
         }
       ]
     },
+    "/collections/nalayak-co-ord-sets-collection-hero-desktop.jpg": {
+      "width": 1844,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-desktop-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-desktop-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-desktop-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-desktop-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-desktop-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-desktop-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-desktop-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-desktop-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-desktop-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-desktop-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/collections/nalayak-co-ord-sets-collection-hero-mobile.jpg": {
+      "width": 768,
+      "height": 853,
+      "avif": [
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-mobile-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-co-ord-sets-collection-hero-mobile-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/collections/nalayak-first-drop-collection-hero-desktop.jpg": {
+      "width": 1844,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-desktop-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-desktop-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-desktop-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-desktop-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-desktop-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-desktop-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-desktop-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-desktop-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-desktop-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-desktop-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/collections/nalayak-first-drop-collection-hero-mobile.jpg": {
+      "width": 768,
+      "height": 853,
+      "avif": [
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-mobile-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-first-drop-collection-hero-mobile-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/collections/nalayak-sweatpants-collection-hero-desktop.jpg": {
+      "width": 1844,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-desktop-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-desktop-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-desktop-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-desktop-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-desktop-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-desktop-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-desktop-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-desktop-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-desktop-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-desktop-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/collections/nalayak-sweatpants-collection-hero-mobile.jpg": {
+      "width": 768,
+      "height": 853,
+      "avif": [
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-mobile-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatpants-collection-hero-mobile-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/collections/nalayak-sweatshirts-hoodies-collection-hero-desktop.jpg": {
+      "width": 1844,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-desktop-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-desktop-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-desktop-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-desktop-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-desktop-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-desktop-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-desktop-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-desktop-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-desktop-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-desktop-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/collections/nalayak-sweatshirts-hoodies-collection-hero-mobile.jpg": {
+      "width": 768,
+      "height": 853,
+      "avif": [
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-mobile-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/collections/nalayak-sweatshirts-hoodies-collection-hero-mobile-640.webp",
+          "width": 640
+        }
+      ]
+    },
     "/collections/sweatpants-grid.png": {
       "width": 1672,
       "height": 941,
@@ -2829,6 +3069,166 @@
         {
           "src": "/image-variants/editorial/department-women-640.webp",
           "width": 640
+        }
+      ]
+    },
+    "/editorial/nalayak-about-atelier-craft-premium-desktop.jpg": {
+      "width": 2400,
+      "height": 1400,
+      "avif": [
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-desktop-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-desktop-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-desktop-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-desktop-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-desktop-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-desktop-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-desktop-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-desktop-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-desktop-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-desktop-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/editorial/nalayak-about-atelier-craft-premium-mobile.jpg": {
+      "width": 1200,
+      "height": 1333,
+      "avif": [
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-mobile-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-mobile-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-mobile-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-atelier-craft-premium-mobile-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "/editorial/nalayak-about-rooftop-story-premium-desktop.jpg": {
+      "width": 2400,
+      "height": 1100,
+      "avif": [
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-desktop-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-desktop-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-desktop-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-desktop-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-desktop-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-desktop-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-desktop-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-desktop-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-desktop-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-desktop-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/editorial/nalayak-about-rooftop-story-premium-mobile.jpg": {
+      "width": 1200,
+      "height": 1333,
+      "avif": [
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-mobile-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-mobile-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-mobile-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/nalayak-about-rooftop-story-premium-mobile-960.webp",
+          "width": 960
         }
       ]
     }
