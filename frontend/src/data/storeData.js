@@ -59,7 +59,7 @@ export const manifesto = [
   {
     n: '02',
     title: 'MADE IN INDIA, WORN EVERYWHERE',
-    copy: 'Designed in Kolkata. Loud in every timezone.',
+    copy: 'Made in India. Loud in every timezone.',
   },
   {
     n: '03',
@@ -76,10 +76,10 @@ export const campaign = {
 };
 
 export const story = {
-  image: '/editorial/about-hero-streetwear.jpg',
+  image: '/editorial/nalayak-about-rooftop-story-premium-desktop.jpg',
   headline: "WE DON'T MAKE CLOTHES FOR EVERYONE.",
   paragraphs: [
-    'Heavyweight streetwear engineered in our Kolkata atelier. Built with structure, raw attitude, and zero compromise.',
+    'Made with heavyweight fabric and small-batch intention. Built for every Indian city and every person rewriting the rules.',
   ],
   cta: { label: 'OUR STORY', to: '/about' },
 };
@@ -127,8 +127,8 @@ const daysAgo = (d) => daysFromNow(-d);
 export const products = [
   {
     id: 'p_top_01', slug: 'crimson-dragon-hoodie', name: 'CRIMSON DRAGON HOODIE',
-    price: 2999, compareAt: null, category: 'hoodies', gender: 'unisex',
-    metaDescription: 'Shop the Crimson Dragon Hoodie by NALAYAK: a bold black hoodie with crimson dragon artwork and a hidden zip-back detail. ₹2,999.',
+    price: 2399, compareAt: 2999, category: 'hoodies', gender: 'unisex',
+    metaDescription: 'Shop the Crimson Dragon Hoodie by NALAYAK: a bold black hoodie with crimson dragon artwork and a hidden zip-back detail. Winter Sale ₹2,399.',
     desc: 'A heavyweight layer with a point of view. The Crimson Dragon Hoodie is cut from 450 GSM fleece in a boxy fit, with a crimson dragon wrapping across the front and cracked-scale artwork running down the sleeves. A hood and kangaroo pocket keep the silhouette familiar; the NALAYAK mark and zippered dragon-eye detail on the back make the piece unmistakably its own. Wear it loose over a tee or let it carry the whole fit. This unisex hoodie belongs to the first NALAYAK drop: made for colder evenings, late plans and people who never dressed to disappear.',
     images: [
       '/products/01-crimson-dragon-hoodie-model-front.jpg',
@@ -136,27 +136,39 @@ export const products = [
       '/products/03-crimson-dragon-hoodie-model-back-dragon-eye-open.jpg',
       '/products/04-crimson-dragon-hoodie-model-side-profile.jpg',
       '/products/05-crimson-dragon-hoodie-model-detail-close-up.jpg',
+      '/products/01-crimson-dragon-hoodie-female-model-front.jpg',
+      '/products/02-crimson-dragon-hoodie-female-model-back-zip-closed.jpg',
+      '/products/03-crimson-dragon-hoodie-female-model-back-zip-open.jpg',
+      '/products/04-crimson-dragon-hoodie-female-model-side-profile.jpg',
     ],
     modelUrl: '/models/crimson-dragon-hoodie-concept.gltf',
     conceptPreview: true,
     sizes: APPAREL_SIZES, colors: [JET], badge: 'PRE-ORDER',
     stock: 25, newArrival: true, bestSeller: true, featured: true,
     clubEarlyAccess: false,
+    gsm: '450',
+    composition: '100% heavyweight cotton fleece',
+    printMethod: 'Soft-hand screen print',
+    pockets: 'Hood and kangaroo pocket',
+    modelHeight: '5’11”',
+    modelSizeWorn: 'M',
   },
   {
     id: 'p_top_02', slug: 'nalayak-warrior-crewneck', name: 'NAलAYAK WARRIOR CREWNECK', status: 'archived',
-    price: 2999, compareAt: null, category: 'hoodies', gender: 'unisex',
-    metaDescription: 'Meet the NALAYAK Warrior Crewneck: 450 GSM violet fleece, a boxy cropped fit and moon-warrior artwork. ₹2,999.',
+    price: 2399, compareAt: 2999, category: 'hoodies', gender: 'unisex',
+    metaDescription: 'Meet the NALAYAK Warrior Crewneck: 450 GSM violet fleece, a boxy cropped fit and moon-warrior artwork. Winter Sale ₹2,399.',
     desc: 'The Warrior Crewneck makes heavyweight fleece feel sharp, not ordinary. Its 450 GSM fabric holds a cropped, boxy silhouette, while contrast white seam piping draws clean lines across the deep violet body. Moon-warrior artwork moves across the front and sleeves, finished with the NALAYAK warrior emblem at the chest. The details do the talking, so the rest of the fit can stay simple: denim, cargos or whatever you already reach for. Designed as a unisex layer in the first NALAYAK drop, this sweatshirt is for people who like their everyday uniform with a little defiance built in.',
     images: ['/products/nalayak-warrior-sweatshirt-front.jpg'],
     sizes: APPAREL_SIZES, colors: [VIOLET], badge: 'NEW',
     stock: 25, newArrival: true, bestSeller: true, featured: true,
     clubEarlyAccess: false,
+    modelHeight: '5’8”',
+    modelSizeWorn: 'M',
   },
   {
     id: 'p_top_03', slug: 'nalayak-in-city-crewneck', name: 'NAलAYAK IN CITY CREWNECK',
-    price: 2999, compareAt: null, category: 'hoodies', gender: 'unisex',
-    metaDescription: 'The NALAYAK In City Crewneck pairs 450 GSM cobalt fleece with neon skyline artwork. Contemporary Indian streetwear, ₹2,999.',
+    price: 2399, compareAt: 2999, category: 'hoodies', gender: 'unisex',
+    metaDescription: 'The NALAYAK In City Crewneck pairs 450 GSM cobalt fleece with neon skyline artwork. Contemporary Indian streetwear. Winter Sale ₹2,399.',
     desc: 'A city uniform without the uniform rules. The In City Crewneck pairs a relaxed shape with 450 GSM fleece in bold cobalt blue. NALAYAK IN CITY typography sits across the front, while a neon skyline wraps over the body and sleeves. The artwork gives the sweatshirt its energy; the straightforward crewneck cut keeps it easy to wear on repeat. Style it with relaxed trousers or layer it under a jacket when the evening turns colder. Part of the first NALAYAK drop, this unisex piece brings a bright hit of colour to everyday streetwear without asking you to dress like anyone else.',
     images: [
       '/products/01-nalayak-in-city-crewneck-male-model-front.jpg',
@@ -171,6 +183,12 @@ export const products = [
     sizes: APPAREL_SIZES, colors: [COBALT], badge: 'PRE-ORDER',
     stock: 25, newArrival: true, bestSeller: true, featured: true,
     clubEarlyAccess: false,
+    gsm: '450',
+    composition: '100% heavyweight cotton fleece',
+    printMethod: 'Soft-hand screen print',
+    pockets: 'Ribbed crewneck; no hood',
+    modelHeight: '5’9”',
+    modelSizeWorn: 'M',
   },
   {
     id: 'p17', slug: 'off-duty-cargo', name: 'OFF DUTY CARGO',
@@ -199,8 +217,8 @@ export const products = [
   },
   {
     id: 'p34', slug: 'shadow-scale-wide-leg-sweatpants', name: 'SHADOW SCALE WIDE-LEG SWEATPANTS',
-    price: 1999, compareAt: null, category: 'bottoms', gender: 'unisex',
-    metaDescription: 'The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print cuffs and an easy streetwear fit. ₹1,999.',
+    price: 1699, compareAt: 1999, category: 'bottoms', gender: 'unisex',
+    metaDescription: 'The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print cuffs and an easy streetwear fit. Winter Sale ₹1,699.',
     desc: 'Quiet from a distance, unmistakable up close. The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print panels that wrap the lower legs. A subtle NALAYAK mark, drawcord waist and relaxed wide-leg shape keep the look easy; a back utility pocket adds a practical finish. Wear them with the matching dragon hoodie or let the cuff detail do its own thing.',
     images: [
       '/products/01-shadow-scale-sweatpants-male-model-front.jpg',
@@ -211,14 +229,19 @@ export const products = [
     sizes: APPAREL_SIZES, colors: [JET], badge: 'PRE-ORDER',
     stock: 25, newArrival: true, bestSeller: false, featured: true,
     clubEarlyAccess: false,
+    gsm: '450',
+    composition: '100% heavyweight cotton fleece',
+    printMethod: 'Soft-hand screen print',
+    pockets: 'Back utility pocket',
+    modelHeight: '5’11”',
+    modelSizeWorn: 'M',
     fit: 'Relaxed wide-leg fit.',
-    composition: 'Fabric composition details are available on the garment label.',
     care: 'Cold wash inside out with similar colors. Do not iron directly on the print.',
   },
   {
     id: 'p35', slug: 'dragon-squad-set', name: 'DRAGON SQUAD SET',
     price: 4699, compareAt: 4899, category: 'sets', gender: 'unisex',
-    metaDescription: 'Get the Dragon Squad Set: one Crimson Dragon Hoodie and matching Shadow Scale Sweatpants, with separate size selection for each piece. ₹4,699.',
+    metaDescription: 'Get the Dragon Squad Set: one Crimson Dragon Hoodie and matching Shadow Scale Sweatpants, with separate size selection for each piece. Set price ₹4,699.',
     desc: 'One complete look, sold as one set. The Dragon Squad Set includes one Crimson Dragon Hoodie and one matching pair of Shadow Scale Wide-Leg Sweatpants. Choose the hoodie and sweatpants sizes separately. The full outfit pairs the crimson dragon graphic and cracked-scale sleeves with relaxed black pants finished with tonal scale-print cuffs.',
     images: [
       '/products/01-dragon-coord-set-male-model-front.jpg',
@@ -230,6 +253,12 @@ export const products = [
     sizes: APPAREL_SIZES, colors: [JET], badge: 'LIMITED PRE-ORDER',
     stock: 25, newArrival: true, bestSeller: false, featured: true,
     clubEarlyAccess: false,
+    gsm: '450',
+    composition: '100% cotton fleece hoodie and sweatpants',
+    printMethod: 'Screen print and tonal cuff print',
+    pockets: 'Hoodie kangaroo pocket; sweatpants back utility pocket',
+    modelHeight: '5’11”',
+    modelSizeWorn: 'M',
     bundleComponents: [
       {
         key: 'hoodie',
@@ -300,7 +329,7 @@ export const collections = [
   },
   {
     slug: 'everyday-nalayak', title: 'SWEATPANTS',
-    metaDescription: 'Shop the NALAYAK Shadow Scale Wide-Leg Sweatpants: black streetwear with tonal scale-print cuffs. ₹1,999.',
+    metaDescription: 'Shop the NALAYAK Shadow Scale Wide-Leg Sweatpants: black streetwear with tonal scale-print cuffs. Winter Sale ₹1,699.',
     summary: 'A clean black fit. A sharper finish.',
     desc: 'Quiet from a distance, unmistakable up close. The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print panels, a relaxed wide-leg shape and a practical back pocket.',
     image: '/collections/everyday-nalayak.jpg',
@@ -356,13 +385,15 @@ export const listings = {
     filter: () => true,
     hero: {
       image: '/hero/landing-new-arrivals.jpg',
+      desktop: '/hero/nalayak-first-drop-hero-desktop.jpg',
+      mobile: '/hero/nalayak-first-drop-hero-mobile.jpg',
       badge: 'AW26',
       tagline: 'AUTUMN / WINTER 2026',
       headline: 'NEW ARRIVALS',
-      subhead: 'Two sweatshirts, one hoodie, and one sweatpant. The first NALAYAK drop.',
+      subhead: 'Three garments and one co-ord set. The first NALAYAK drop.',
       cta: 'EXPLORE',
       categoryPills: [
-        { label: 'ALL FOUR PIECES', category: 'ALL' },
+        { label: 'ALL FOUR DESIGNS', category: 'ALL' },
         { label: 'SWEATSHIRTS & HOODIES', category: 'hoodies' },
         { label: 'SWEATPANTS', category: 'bottoms' },
       ],
@@ -415,7 +446,9 @@ export const listings = {
     filter: (p) => p.category === 'hoodies',
     hero: {
       image: '/collections/after-hours.jpg',
-      badge: '3 PIECES',
+      desktop: '/collections/nalayak-sweatshirts-hoodies-collection-hero-desktop.jpg',
+      mobile: '/collections/nalayak-sweatshirts-hoodies-collection-hero-mobile.jpg',
+      badge: '3 DESIGNS',
       tagline: 'THE FIRST DROP',
       headline: 'SWEATSHIRTS & HOODIES',
       subhead: 'Heavyweight fleece, cut for the after-hours.',
@@ -428,6 +461,8 @@ export const listings = {
     filter: (p) => p.category === 'bottoms',
     hero: {
       image: '/collections/everyday-nalayak.jpg',
+      desktop: '/collections/nalayak-sweatpants-collection-hero-desktop.jpg',
+      mobile: '/collections/nalayak-sweatpants-collection-hero-mobile.jpg',
       badge: '1 PIECE',
       tagline: 'THE FIRST DROP',
       headline: 'SWEATPANTS',

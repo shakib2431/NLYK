@@ -129,7 +129,7 @@ export default function ProductCard({ product, priority = false }) {
 
         {product.badge && (
           <span
-            className={`absolute top-3 left-3 px-2.5 py-1 text-[9.5px] tracking-[0.2em] font-bold uppercase shadow-sm ${
+            className={`absolute top-3 left-3 max-w-[calc(100%-1.5rem)] whitespace-nowrap px-2.5 py-1 text-[8px] leading-none tracking-[0.08em] font-bold uppercase shadow-sm ${
               product.badge === 'BEST SELLER'
                 ? 'bg-rust text-paper'
                 : product.badge === 'NEW'

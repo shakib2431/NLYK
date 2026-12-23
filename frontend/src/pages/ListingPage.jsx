@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SlidersHorizontal } from 'lucide-react';
 import SafeImg from '@/components/SafeImg';
+import ResponsiveImage from '@/components/ResponsiveImage';
 import ProductCard from '@/components/ProductCard';
 import { Reveal } from '@/components/Reveal';
 import AdvanceFilterDrawer from '@/components/AdvanceFilterDrawer';
@@ -73,9 +74,9 @@ export default function ListingPage({ listingKey }) {
   }, [listingKey, liveProducts]);
 
   const listingDescriptions = {
-    'new-arrivals': 'Shop the NALAYAK first drop: heavyweight crewnecks, a dragon hoodie and everyday joggers. Indian streetwear, free shipping over ₹999.',
-    men: 'Explore NALAYAK men’s streetwear: relaxed unisex sweatshirts, hoodies and joggers designed in Kolkata.',
-    women: 'Explore NALAYAK women’s streetwear: relaxed unisex sweatshirts, hoodies and joggers designed in Kolkata.',
+    'new-arrivals': 'Shop the NALAYAK first drop: heavyweight crewnecks, a dragon hoodie, sweatpants and the Dragon Squad co-ord set. Indian streetwear, free shipping over ₹999.',
+    men: 'Explore NALAYAK men’s streetwear: relaxed unisex sweatshirts, hoodies and joggers made for every city.',
+    women: 'Explore NALAYAK women’s streetwear: relaxed unisex sweatshirts, hoodies and joggers made for every city.',
     hoodies: 'Shop NALAYAK sweatshirts and hoodies in heavyweight fleece, with bold artwork and relaxed unisex fits.',
     bottoms: 'Shop NALAYAK sweatpants and joggers in relaxed unisex fits, designed for everyday streetwear.',
     all: 'Browse all currently available NALAYAK streetwear, from heavyweight sweatshirts to everyday joggers.',
@@ -189,8 +190,9 @@ export default function ListingPage({ listingKey }) {
       {/* Campaign Hero Banner (New In, Men, Women) */}
       {cfg?.hero ? (
         <section className="relative w-full h-[42vh] sm:h-[46vh] md:h-[48vh] min-h-[320px] max-h-[560px] bg-ink overflow-hidden select-none">
-          <SafeImg
-            id={cfg.hero.image}
+          <ResponsiveImage
+            src={cfg.hero.desktop || cfg.hero.image}
+            mobileSrc={cfg.hero.mobile}
             w={2400}
             alt={cfg.hero.headline || cfg.title}
             className="absolute inset-0 h-full w-full object-cover object-[center_35%] md:object-center filter brightness-[0.92] transition-transform duration-700 hover:scale-[1.02]"
@@ -389,7 +391,7 @@ export default function ListingPage({ listingKey }) {
               className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase border border-line bg-white hover:border-ink hover:bg-neutral-50 px-4 py-2 transition-colors cursor-pointer"
             >
               <SlidersHorizontal size={13} strokeWidth={2} />
-              <span>Advance Filters</span>
+              <span>Advanced Filters</span>
               {activeFiltersCount > 0 && (
                 <span className="h-4 w-4 rounded-full bg-ink text-paper text-[9px] flex items-center justify-center font-bold">
                   {activeFiltersCount}

@@ -246,28 +246,11 @@ export function Contact() {
                 <p className="text-xs text-paper/60 mt-1">Orders, delivery, exchanges and returns</p>
               </div>
 
-              <div className="border-b border-paper/15 pb-4">
-                <p className="text-[11px] tracking-[0.2em] text-paper/70">FOUNDERS & COLLABORATIONS</p>
-                <a
-                  href="mailto:nalayakfounders@gmail.com"
-                  className="font-display font-bold text-base md:text-lg text-paper hover:underline decoration-1 underline-offset-4 flex items-center justify-between mt-1 group break-all"
-                >
-                  <span>nalayakfounders@gmail.com</span>
-                  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-                </a>
-                <p className="text-xs text-paper/60 mt-1">Press, lookbooks, wholesale and creator queries</p>
-              </div>
-
               <div>
-                <p className="text-[11px] tracking-[0.2em] text-paper/70">BUSINESS & STUDIO INFORMATION</p>
-                <a
-                  href="mailto:nalayak.store.info@gmail.com"
-                  className="font-display font-bold text-base md:text-lg text-paper hover:underline decoration-1 underline-offset-4 flex items-center justify-between mt-1 group break-all"
-                >
-                  <span>nalayak.store.info@gmail.com</span>
-                  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-                </a>
-                <p className="text-xs text-paper/60 mt-1">General enquiries and business information</p>
+                <p className="text-[11px] tracking-[0.2em] text-paper/70">LEGAL SELLER</p>
+                <p className="mt-1 text-sm text-paper/75">NALAYAK</p>
+                <p className="mt-2 text-xs leading-relaxed text-paper/60">7/1 Bedia Danga, Masjid Bari Bye Lane, Bediadanga, West Bengal 700039, India</p>
+                <p className="mt-2 text-xs text-paper/60">GST details are shown on the applicable tax invoice.</p>
               </div>
             </div>
           </div>
@@ -597,12 +580,11 @@ export function SizeGuide() {
     { breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Size Guide', path: '/size-guide' }] }
   );
   const rows = [
-    { size: 'XS', chest: 36, waist: 26, length: 25.5 },
-    { size: 'S', chest: 38, waist: 28, length: 26 },
-    { size: 'M', chest: 40, waist: 30, length: 26.5 },
-    { size: 'L', chest: 42, waist: 32, length: 27 },
-    { size: 'XL', chest: 44, waist: 34, length: 27.5 },
-    { size: 'XXL', chest: 46, waist: 36, length: 28 },
+    { size: 'XS', chest: 36, shoulder: 20, sleeve: 23.5, waist: 26, hip: 39, thigh: 14, inseam: 29, legOpening: 9, length: 25.5 },
+    { size: 'S', chest: 38, shoulder: 21, sleeve: 24, waist: 28, hip: 41, thigh: 15, inseam: 30, legOpening: 9.5, length: 26 },
+    { size: 'M', chest: 40, shoulder: 22, sleeve: 24.5, waist: 30, hip: 43, thigh: 16, inseam: 31, legOpening: 10, length: 26.5 },
+    { size: 'L', chest: 42, shoulder: 23, sleeve: 25, waist: 32, hip: 45, thigh: 17, inseam: 32, legOpening: 10.5, length: 27 },
+    { size: 'XL', chest: 44, shoulder: 24, sleeve: 25.5, waist: 34, hip: 47, thigh: 18, inseam: 33, legOpening: 11, length: 27.5 },
   ];
   const toCm = (inches) => `${(inches * 2.54).toFixed(1)} cm`;
 
@@ -636,6 +618,8 @@ export function SizeGuide() {
                 <tr className="bg-ink text-paper text-[10px] tracking-[0.18em]">
                   <th className="px-4 py-3 text-left">SIZE</th>
                   <th className="px-4 py-3 text-left">CHEST</th>
+                  <th className="px-4 py-3 text-left">SHOULDER</th>
+                  <th className="px-4 py-3 text-left">SLEEVE</th>
                   <th className="px-4 py-3 text-left">LENGTH</th>
                 </tr>
               </thead>
@@ -644,6 +628,8 @@ export function SizeGuide() {
                   <tr key={row.size} className="hover:bg-paper/60">
                     <td className="px-4 py-3 font-semibold text-ink">{row.size}</td>
                     <td className="px-4 py-3 text-ink/80">{row.chest}" <span className="text-xs text-smoke">({toCm(row.chest)})</span></td>
+                    <td className="px-4 py-3 text-ink/80">{row.shoulder}" <span className="text-xs text-smoke">({toCm(row.shoulder)})</span></td>
+                    <td className="px-4 py-3 text-ink/80">{row.sleeve}" <span className="text-xs text-smoke">({toCm(row.sleeve)})</span></td>
                     <td className="px-4 py-3 text-ink/80">{row.length}" <span className="text-xs text-smoke">({toCm(row.length)})</span></td>
                   </tr>
                 ))}
@@ -664,6 +650,10 @@ export function SizeGuide() {
                 <tr className="bg-ink text-paper text-[10px] tracking-[0.18em]">
                   <th className="px-4 py-3 text-left">SIZE</th>
                   <th className="px-4 py-3 text-left">WAIST</th>
+                  <th className="px-4 py-3 text-left">HIP</th>
+                  <th className="px-4 py-3 text-left">THIGH</th>
+                  <th className="px-4 py-3 text-left">INSEAM</th>
+                  <th className="px-4 py-3 text-left">LEG OPENING</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -671,6 +661,10 @@ export function SizeGuide() {
                   <tr key={row.size} className="hover:bg-paper/60">
                     <td className="px-4 py-3 font-semibold text-ink">{row.size}</td>
                     <td className="px-4 py-3 text-ink/80">{row.waist}" <span className="text-xs text-smoke">({toCm(row.waist)})</span></td>
+                    <td className="px-4 py-3 text-ink/80">{row.hip}" <span className="text-xs text-smoke">({toCm(row.hip)})</span></td>
+                    <td className="px-4 py-3 text-ink/80">{row.thigh}" <span className="text-xs text-smoke">({toCm(row.thigh)})</span></td>
+                    <td className="px-4 py-3 text-ink/80">{row.inseam}" <span className="text-xs text-smoke">({toCm(row.inseam)})</span></td>
+                    <td className="px-4 py-3 text-ink/80">{row.legOpening}" <span className="text-xs text-smoke">({toCm(row.legOpening)})</span></td>
                   </tr>
                 ))}
               </tbody>
@@ -694,7 +688,7 @@ export function SizeGuide() {
       </section>
 
       <p className="mt-6 border-l-2 border-ink pl-4 text-xs leading-relaxed text-smoke">
-        Size measurements are supplied in inches with centimetre conversions. Sizes currently offered are shown on each product page; XXL measurement references do not mean every item is currently available in XXL.
+        Size measurements are garment measurements supplied in inches with centimetre conversions. Only XS–XL are currently offered.
       </p>
     </main>
   );
@@ -720,12 +714,12 @@ export function PreOrderPolicy() {
       </LegalSection>
 
       <LegalSection number="02" title="Batch Production">
-        <p>Production begins when the minimum batch of 30 pieces is reached. If the batch is not filled within 14 days of your order, we will cancel the pre-order and issue a full refund for any amount paid.</p>
+        <p>Each design has a minimum batch of 30 pieces. The batch window closes 14 days after your order, and production begins once that 30-piece batch is reached. Allow 29-34 total days: up to 14 days for the batch to fill, plus 15-20 days for production and delivery. If the batch does not fill, we cancel the pre-order and issue a full refund.</p>
         <p>If a batch cannot proceed for another reason, we will contact you with the available resolution, including a full refund where the order cannot be fulfilled.</p>
       </LegalSection>
 
       <LegalSection number="03" title="Delivery Estimate">
-        <p>Once production begins, please allow an estimated 15-20 days for delivery. The estimate starts from the production start date, which may be later than the date you placed your order if the batch is still filling.</p>
+        <p>Once production begins, please allow an estimated 15-20 days for delivery. For a 30-piece batch per design, allow 29-34 total days from the order: up to 14 days for the batch to fill, plus 15-20 days after production starts.</p>
         <p>This is an estimate, not a guaranteed delivery date. Production, quality checks, courier operations, destination serviceability, weather or public holidays may affect timing. Tracking details are shared after dispatch.</p>
       </LegalSection>
 
@@ -742,7 +736,7 @@ export function PreOrderPolicy() {
 
       <LegalSection number="06" title="Shipping & Payment">
         <p>We deliver to eligible, serviceable addresses across India. Shipping is free on orders of ₹999 or more and ₹99 on orders below ₹999; the applicable charge is confirmed at checkout.</p>
-        <p>Available payment methods, including Cash on Delivery where supported, are shown at checkout. For online payments, the full order amount is collected when you place the order.</p>
+        <p>Available payment methods, including Cash on Delivery where supported, are shown at checkout. For online payments, the full order amount is collected when you place the order. COD pre-orders require phone/address confirmation and may require any COD confirmation fee shown at checkout. The remaining balance is payable on delivery; repeated refusal after production begins may lead to verification or a future COD restriction. No extra fee or part-payment is charged unless it is clearly displayed before confirmation.</p>
         <p>See our <Link to="/shipping">Shipping & Fulfilment Policy</Link> for dispatch, tracking and delivery details.</p>
       </LegalSection>
 
@@ -753,7 +747,7 @@ export function PreOrderPolicy() {
 
       <LegalSection number="08" title="Quick Answers">
         <p><strong>Why is this a pre-order?</strong> The item is made after you order rather than held as ready stock.</p>
-        <p><strong>When does the delivery estimate start?</strong> The 15-20 day estimate starts when production begins, after the batch fills.</p>
+        <p><strong>When does the delivery estimate start?</strong> The 15-20 day estimate starts when production begins after the 30-piece batch fills. Allow 29-34 total days from order.</p>
         <p><strong>What if the batch does not fill?</strong> If it is not filled within 14 days of your order, we cancel it and issue a full refund.</p>
         <p><strong>How do I ask about my order?</strong> Email <a href="mailto:nalayakstoresupport@gmail.com">nalayakstoresupport@gmail.com</a> with your order number.</p>
       </LegalSection>
@@ -776,11 +770,12 @@ export function Shipping() {
     >
       <LegalSection number="01" title="Limited Releases">
         <p>NALAYAK operates through limited-quantity releases. Pre-order releases are made to order and follow our <Link to="/pre-order-policy">Pre-Order Policy</Link>; the applicable product or collection page identifies the release and its availability.</p>
-        <p>Once a release reaches its allocated limit, orders may close without prior notice.</p>
+        <p>Each design uses a 30-piece minimum batch. The batch window lasts 14 days. Allow 29-34 total days from order: up to 14 days to fill the batch, plus 15-20 days for production and delivery. If the batch does not fill, the pre-order is cancelled and paid amounts are refunded.</p>
       </LegalSection>
 
       <LegalSection number="02" title="Order Confirmation">
         <p>Pre-orders are confirmed after successful payment and order confirmation. For other orders, the payment method shown at checkout applies; Cash on Delivery is available only where displayed and serviceable.</p>
+        <p>COD pre-orders may require confirmation by phone or address verification. Any confirmation fee or part-payment is displayed before you place the order. Repeated refusal after production begins may result in verification or a future COD restriction.</p>
         <p>An order confirmation acknowledges receipt and secures the purchase, subject to the terms and availability stated for that release.</p>
       </LegalSection>
 
@@ -1028,7 +1023,6 @@ export function Returns() {
             </a>
             <div className="mt-5 space-y-2 text-sm">
               <a href="https://wa.me/917980074936" target="_blank" rel="noreferrer" className="block text-paper/80 hover:text-paper">WhatsApp · +91 79800 74936</a>
-              <a href="https://wa.me/919073175989" target="_blank" rel="noreferrer" className="block text-paper/80 hover:text-paper">WhatsApp · +91 90731 75989</a>
               <a href="https://instagram.com/nalayak.store" target="_blank" rel="noreferrer" className="block text-paper/80 hover:text-paper">Instagram · @nalayak.store</a>
             </div>
           </div>
@@ -1223,8 +1217,7 @@ export function Terms() {
 
       <LegalSection number="11" title="Contact">
         <p>Order and delivery support: <a href="mailto:nalayakstoresupport@gmail.com">nalayakstoresupport@gmail.com</a></p>
-        <p>Founder, partnership and business enquiries: <a href="mailto:nalayakfounders@gmail.com">nalayakfounders@gmail.com</a></p>
-        <p>General information: <a href="mailto:nalayak.store.info@gmail.com">nalayak.store.info@gmail.com</a></p>
+        <p>All support, partnership and general enquiries: <a href="mailto:nalayakstoresupport@gmail.com">nalayakstoresupport@gmail.com</a></p>
         <p>7/1 Bedia Danga, Masjid Bari Bye Lane, West Bengal 700039, Bediadanga, South 24 Parganas, India.</p>
       </LegalSection>
     </LegalPage>
@@ -1307,7 +1300,6 @@ export function Privacy() {
 
       <LegalSection number="10" title="Privacy & Grievance Contact">
         <p>For privacy requests, deletion questions or an information concern, write to <a href="mailto:nalayakstoresupport@gmail.com">nalayakstoresupport@gmail.com</a> with “Privacy Request” in the subject line. Include your name, account email or phone number and the information you are asking about.</p>
-        <p>General information: <a href="mailto:nalayak.store.info@gmail.com">nalayak.store.info@gmail.com</a></p>
         <p>7/1 Bedia Danga, Masjid Bari Bye Lane, West Bengal 700039, Bediadanga, South 24 Parganas, India.</p>
       </LegalSection>
     </LegalPage>

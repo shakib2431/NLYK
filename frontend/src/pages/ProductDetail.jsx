@@ -51,6 +51,7 @@ export default function ProductDetail() {
   const [loadedGalleryRatio, setLoadedGalleryRatio] = useState(null);
   const [color, setColor] = useState(null);
   const [size, setSize] = useState(null);
+  const [bundleSizes, setBundleSizes] = useState({});
   const [sizeError, setSizeError] = useState(false);
   const [qty, setQty] = useState(1);
   const [show3D, setShow3D] = useState(false);
@@ -258,6 +259,7 @@ export default function ProductDetail() {
   useEffect(() => {
     setImgIndex(0); 
     setQty(1);
+    setBundleSizes({});
     setShowStickyBar(false);
     setDetailsTab('details');
     if (product) {
@@ -369,27 +371,39 @@ export default function ProductDetail() {
   };
 
   const tryAdd = (buyNow = false) => {
-    if (!size) {
+    if (product.bundleComponents?.length) {
+      const missingComponent = product.bundleComponents.find((component) => !bundleSizes[component.key]);
+      if (missingComponent) {
+        setSizeError(true);
+        mainPurchaseRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        toast.error(`Pick the ${missingComponent.label.toLowerCase()} size first.`);
+        return;
+      }
+    }
+    if (!size && !product.bundleComponents?.length) {
       setSizeError(true);
       mainPurchaseRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       toast.error('Pick a size first.', { description: 'Even rebels need the right fit.' });
       return;
     }
     setSizeError(false);
-    addToCart(product, size, color, qty);
+    const selectedSize = product.bundleComponents?.length
+      ? product.bundleComponents.map((component) => `${component.cartLabel} ${bundleSizes[component.key]}`).join(' / ')
+      : size;
+    addToCart(product, selectedSize, color, qty);
     trackEvent('add_to_cart', {
       currency: 'INR',
       value: product.price * qty,
       items: [{
         item_id: product.id || product.slug,
         item_name: product.name,
-        item_variant: [size, color?.name].filter(Boolean).join(' / '),
+        item_variant: [selectedSize, color?.name].filter(Boolean).join(' / '),
         price: product.price,
         quantity: qty,
       }],
     });
     if (buyNow) {
-      toast.success('Proceeding to checkout.', { description: `${product.name} — ${size}` });
+      toast.success('Proceeding to checkout.', { description: `${product.name} — ${selectedSize}` });
       navigate('/cart');
     } else {
       setCartOpen(true);
@@ -401,7 +415,7 @@ export default function ProductDetail() {
       mainPurchaseRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
-    if (!size) {
+    if (!size && !product.bundleComponents?.length) {
       mainPurchaseRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       toast.error('Pick a size first.', { description: 'Even rebels need the right fit.' });
       return;
@@ -597,10 +611,15 @@ export default function ProductDetail() {
               )}
             </div>
             <p className="mt-1 text-[11px] text-smoke tracking-wide">MRP incl. of all taxes</p>
+            {(product.modelHeight || product.modelSizeWorn) && (
+              <p className="mt-2 text-[11px] tracking-wide text-smoke">
+                {product.modelHeight ? `Model ${product.modelHeight}` : 'Model'}{product.modelSizeWorn ? ` · wearing size ${product.modelSizeWorn}` : ''}
+              </p>
+            )}
             <div className="mt-4 border border-line bg-neutral-50 p-4" data-testid="pdp-preorder-notice">
               <p className="text-[10px] font-semibold tracking-[0.2em] text-ink">PRE-ORDER · MADE TO ORDER</p>
               <p className="mt-2 text-xs leading-relaxed text-smoke">
-                Estimated delivery is 15-20 days from production start, after the 30-piece batch fills. If it does not fill within 14 days of your order, you will receive a full refund.{' '}
+                30-piece batch per design. The batch closes 14 days after your order; allow 29-34 total days: 14 days to fill the batch, plus 15-20 days for production and delivery. If the batch does not fill, you receive a full refund.{' '}
                 <Link to="/pre-order-policy" data-testid="pdp-preorder-policy-link" className="text-rust underline underline-offset-4">Read the policy</Link>
               </p>
             </div>
@@ -634,7 +653,9 @@ export default function ProductDetail() {
 
             <div className="mt-8" data-testid="pdp-size-section">
               <div className="flex items-center justify-between mb-3">
-                <p className="text-[10px] tracking-[0.2em] font-medium text-ink/75">SELECT SIZE</p>
+                <p className="text-[10px] tracking-[0.2em] font-medium text-ink/75">
+                  {product.bundleComponents?.length ? 'SELECT BOTH PIECE SIZES' : 'SELECT SIZE'}
+                </p>
                 <button
                   ref={sizeGuideTriggerRef}
                   type="button"
@@ -647,18 +668,40 @@ export default function ProductDetail() {
                   SIZE GUIDE
                 </button>
               </div>
-              <div className={`flex flex-wrap gap-2 p-1 transition-all duration-300 ${sizeError ? "rounded-xl ring-1 ring-red-400 bg-red-50" : ""}`}>
-                {(product.sizes || []).map((s) => (
-                  <button
-                    key={s}
-                    data-testid={`pdp-size-${s.toLowerCase().replace(' ', '-')}`}
-                    onClick={() => { setSize(s); setSizeError(false); }}
-                    className={`min-w-[48px] rounded-full border px-4 py-2.5 text-[11px] tracking-[0.08em] transition-all duration-200 ${size === s ? 'bg-ink text-paper border-ink' : 'bg-white text-ink border-line hover:border-ink/70'}`}
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
+              {product.bundleComponents?.length ? (
+                <div className="space-y-4">
+                  {product.bundleComponents.map((component) => (
+                    <div key={component.key}>
+                      <p className="mb-2 text-[9px] tracking-[0.18em] text-smoke">{component.label}</p>
+                      <div className={`flex flex-wrap gap-2 p-1 transition-all duration-300 ${sizeError && !bundleSizes[component.key] ? "rounded-xl ring-1 ring-red-400 bg-red-50" : ""}`}>
+                        {component.sizes.map((s) => (
+                          <button
+                            key={s}
+                            data-testid={`pdp-${component.key}-size-${s.toLowerCase().replace(' ', '-')}`}
+                            onClick={() => setBundleSizes((current) => ({ ...current, [component.key]: s }))}
+                            className={`min-w-[48px] rounded-full border px-4 py-2.5 text-[11px] tracking-[0.08em] transition-all duration-200 ${bundleSizes[component.key] === s ? 'bg-ink text-paper border-ink' : 'bg-white text-ink border-line hover:border-ink/70'}`}
+                          >
+                            {s}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className={`flex flex-wrap gap-2 p-1 transition-all duration-300 ${sizeError ? "rounded-xl ring-1 ring-red-400 bg-red-50" : ""}`}>
+                  {(product.sizes || []).map((s) => (
+                    <button
+                      key={s}
+                      data-testid={`pdp-size-${s.toLowerCase().replace(' ', '-')}`}
+                      onClick={() => { setSize(s); setSizeError(false); }}
+                      className={`min-w-[48px] rounded-full border px-4 py-2.5 text-[11px] tracking-[0.08em] transition-all duration-200 ${size === s ? 'bg-ink text-paper border-ink' : 'bg-white text-ink border-line hover:border-ink/70'}`}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              )}
               {soldOut && (
                 <p className="mt-3 text-[11px] tracking-[0.2em] text-smoke" data-testid="pdp-soldout">
                   SOLD OUT.
@@ -751,11 +794,11 @@ export default function ProductDetail() {
             <div className="mt-5 grid grid-cols-2 gap-2">
               <div className="flex items-start gap-2.5 rounded-xl border border-line bg-neutral-50 p-3">
                 <Truck size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-smoke" />
-                <p className="text-[10px] leading-relaxed text-smoke">Free shipping on orders ₹999+; ₹99 below.<br /><span className="text-ink">Pre-order delivery: 15-20 days from production start, after the batch fills.</span></p>
+                <p className="text-[10px] leading-relaxed text-smoke">Free shipping on orders ₹999+; ₹99 below.<br /><span className="text-ink">Allow 29-34 days total per 30-piece batch; 14 days to fill + 15-20 days to deliver.</span></p>
               </div>
               <div className="flex items-start gap-2.5 rounded-xl border border-line bg-neutral-50 p-3">
                 <RotateCcw size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-smoke" />
-                <p className="text-[10px] leading-relaxed text-smoke"><span className="text-ink">Eligible exchanges within 7 days.</span><br />Unused with tags on.</p>
+                <p className="text-[10px] leading-relaxed text-smoke"><span className="text-ink">Eligible exchanges within 7 days.</span><br />₹149–₹199 logistics fee; unused with tags.</p>
               </div>
             </div>
 
@@ -830,7 +873,7 @@ export default function ProductDetail() {
                 )}
                 {detailsTab === 'shipping' && (
                   <div className="space-y-3">
-                    <p>This piece is made to order. Estimated delivery is 15-20 days from production start after the batch fills. If the batch is not filled within 14 days of your order, you will receive a full refund.</p>
+                    <p>This piece is made to order in a 30-piece batch per design. Allow 29-34 total days: 14 days for the batch to fill, plus 15-20 days for production and delivery after production starts. If the batch is not filled within 14 days of your order, you receive a full refund.</p>
                     <p>Shipping is free on orders of ₹999 or more and ₹99 on orders below ₹999; the applicable charge is confirmed at checkout. After dispatch, delivery timing depends on courier operations and destination serviceability. Tracking is sent to your registered contact details.</p>
                     <p>Eligible size exchanges may be requested within 7 days of delivery. See the <Link to="/pre-order-policy" className="text-rust underline underline-offset-4">Pre-Order Policy</Link> and <Link to="/returns" className="text-rust underline underline-offset-4">Returns Policy</Link> for details.</p>
                   </div>

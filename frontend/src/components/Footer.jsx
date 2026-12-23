@@ -102,7 +102,12 @@ export default function Footer() {
 
 
 
-
+        <div className="pb-8 text-[10px] leading-relaxed tracking-[0.08em] text-paper/55">
+          <p className="font-semibold text-paper/75">LEGAL SELLER: NALAYAK</p>
+          <p>7/1 Bedia Danga, Masjid Bari Bye Lane, Bediadanga, West Bengal 700039, India</p>
+          <p>Support: nalayakstoresupport@gmail.com · WhatsApp: +91 79800 74936</p>
+          <p>GST details are shown on the applicable tax invoice.</p>
+        </div>
 
         <div className="flex flex-wrap items-center justify-between gap-6 pt-8 border-t border-paper/15">
           <p className="text-[11px] tracking-[0.15em] text-paper/50">
@@ -114,21 +119,7 @@ export default function Footer() {
             ))}
           </div>
           <div className="flex items-center gap-2 text-[11px] tracking-[0.15em] text-paper/50">
-            <span>REGION:</span>
-            <select
-              data-testid="region-selector"
-              className="bg-transparent border border-paper/25 px-2 py-1 text-paper/80 focus:outline-none"
-              defaultValue="IN"
-            >
-
-<option value="IN" className="text-ink">
-  INDIA (&#8377; INR)
-</option>
-<option value="US" className="text-ink" disabled>
-  GLOBAL &mdash; SOON
-</option>
-
-            </select>
+            <span>INDIA · INR</span>
           </div>
         </div>
       </div>

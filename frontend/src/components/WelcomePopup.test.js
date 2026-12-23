@@ -67,7 +67,7 @@ describe('WelcomePopup limited-drop announcement', () => {
 
   const openPopup = async () => {
     await renderPopup();
-    await act(async () => jest.advanceTimersByTime(6000));
+    await act(async () => jest.advanceTimersByTime(30000));
   };
 
   beforeEach(() => {

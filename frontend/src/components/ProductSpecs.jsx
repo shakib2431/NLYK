@@ -13,16 +13,18 @@ export function extractVerifiedSpecs(product) {
   const details = [];
 
   // 1. GSM / Weight (only if explicitly stated in product data)
-  const gsmMatch = desc.match(/(\d{3})\s*GSM/i);
+  const gsmMatch = product.gsm ? [product.gsm] : desc.match(/(\d{3})\s*GSM/i);
   if (gsmMatch) {
-    const gsmVal = `${gsmMatch[1]} GSM`;
+    const gsmVal = `${gsmMatch[1] || gsmMatch[0]} GSM`;
     badges.push(gsmVal);
     details.push({ label: 'FABRIC WEIGHT', value: `${gsmVal} Heavyweight Jersey` });
   }
 
   // 2. Fabric Composition
   let fabric = null;
-  if (descLower.includes('brushed twill') || descLower.includes('twill')) {
+  if (product.composition) {
+    fabric = product.composition;
+  } else if (descLower.includes('brushed twill') || descLower.includes('twill')) {
     fabric = 'Brushed Cotton Twill';
   } else if (descLower.includes('fleece')) {
     fabric = 'Heavyweight Brushed Cotton Fleece';
@@ -39,6 +41,13 @@ export function extractVerifiedSpecs(product) {
   if (fabric) {
     badges.push(fabric.includes('Twill') ? 'COTTON TWILL' : fabric.includes('Fleece') ? 'COTTON FLEECE' : '100% COTTON');
     details.push({ label: 'COMPOSITION', value: fabric });
+  }
+
+  if (product.printMethod) {
+    details.push({ label: 'PRINT METHOD', value: product.printMethod });
+  }
+  if (product.pockets) {
+    details.push({ label: 'POCKETS / LINING', value: product.pockets });
   }
 
   // 3. Silhouette / Fit
@@ -122,7 +131,7 @@ export function extractVerifiedSpecs(product) {
   details.push({ label: 'CARE INSTRUCTIONS', value: care });
 
   // 8. Atelier & Dispatch Origin
-  details.push({ label: 'ATELIER ORIGIN', value: 'Designed & handcrafted in Kolkata, India' });
+  details.push({ label: 'ATELIER ORIGIN', value: 'Designed & handcrafted in India' });
 
   return { badges, details };
 }

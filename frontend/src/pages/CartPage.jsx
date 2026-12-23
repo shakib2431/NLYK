@@ -540,7 +540,7 @@ return;
             </div>
             <div className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-smoke" data-testid="cart-preorder-notice">
               <p className="font-semibold text-ink">PRE-ORDER · MADE TO ORDER</p>
-              <p className="mt-1">Estimated delivery is 15-20 days from production start after the batch fills. If the 30-piece batch is not filled within 14 days of your order, you will receive a full refund.{' '}
+              <p className="mt-1">30-piece batch per design. Allow 29-34 total days: 14 days for the batch to fill, plus 15-20 days for production and delivery after production starts. If the batch does not fill within 14 days of your order, you receive a full refund.{' '}
                 <Link to="/pre-order-policy" data-testid="cart-preorder-policy-link" className="font-medium text-rust underline underline-offset-4">Read the Pre-Order Policy</Link>
               </p>
             </div>

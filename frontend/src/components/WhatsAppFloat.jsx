@@ -23,7 +23,7 @@ export default function WhatsAppFloat() {
     sessionStorage.setItem('nalayak-whatsapp-top', String(top));
   }, [top]);
 
-  if (pathname === '/cart') return null;
+  if (pathname === '/cart' || pathname.startsWith('/product/')) return null;
 
   const clampTop = (value) => {
     const orbHeight = orbRef.current?.offsetHeight || 68;

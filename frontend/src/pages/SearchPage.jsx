@@ -214,7 +214,7 @@ export default function SearchPage() {
               className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase border border-line bg-white hover:border-ink hover:bg-neutral-50 px-4 py-2 transition-colors cursor-pointer"
             >
               <SlidersHorizontal size={13} strokeWidth={2} />
-              <span>Advance Filters</span>
+              <span>Advanced Filters</span>
               {activeFiltersCount > 0 && (
                 <span className="h-4 w-4 rounded-full bg-ink text-paper text-[9px] flex items-center justify-center font-bold">
                   {activeFiltersCount}

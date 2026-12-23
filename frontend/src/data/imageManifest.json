@@ -344,6 +344,78 @@
         }
       ]
     },
+    "/hero/nalayak-first-drop-hero-desktop.jpg": {
+      "width": 1844,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-desktop-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-desktop-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-desktop-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-desktop-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-desktop-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-desktop-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-desktop-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-desktop-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-desktop-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-desktop-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/hero/nalayak-first-drop-hero-mobile.jpg": {
+      "width": 768,
+      "height": 853,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-mobile-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-first-drop-hero-mobile-640.webp",
+          "width": 640
+        }
+      ]
+    },
     "/hero/nalayak-hero-01-shadow-mobile.jpg": {
       "width": 641,
       "height": 854,
@@ -784,6 +856,30 @@
         }
       ]
     },
+    "/products/01-crimson-dragon-hoodie-female-model-front.jpg": {
+      "width": 768,
+      "height": 960,
+      "avif": [
+        {
+          "src": "/image-variants/products/01-crimson-dragon-hoodie-female-model-front-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/01-crimson-dragon-hoodie-female-model-front-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/01-crimson-dragon-hoodie-female-model-front-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/01-crimson-dragon-hoodie-female-model-front-640.webp",
+          "width": 640
+        }
+      ]
+    },
     "/products/01-crimson-dragon-hoodie-model-front.jpg": {
       "width": 1408,
       "height": 1760,
@@ -892,6 +988,30 @@
         },
         {
           "src": "/image-variants/products/01-shadow-scale-sweatpants-male-model-front-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/02-crimson-dragon-hoodie-female-model-back-zip-closed.jpg": {
+      "width": 768,
+      "height": 960,
+      "avif": [
+        {
+          "src": "/image-variants/products/02-crimson-dragon-hoodie-female-model-back-zip-closed-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/02-crimson-dragon-hoodie-female-model-back-zip-closed-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/02-crimson-dragon-hoodie-female-model-back-zip-closed-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/02-crimson-dragon-hoodie-female-model-back-zip-closed-640.webp",
           "width": 640
         }
       ]
@@ -1008,6 +1128,30 @@
         }
       ]
     },
+    "/products/03-crimson-dragon-hoodie-female-model-back-zip-open.jpg": {
+      "width": 768,
+      "height": 960,
+      "avif": [
+        {
+          "src": "/image-variants/products/03-crimson-dragon-hoodie-female-model-back-zip-open-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/03-crimson-dragon-hoodie-female-model-back-zip-open-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/03-crimson-dragon-hoodie-female-model-back-zip-open-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/03-crimson-dragon-hoodie-female-model-back-zip-open-640.webp",
+          "width": 640
+        }
+      ]
+    },
     "/products/03-crimson-dragon-hoodie-model-back-dragon-eye-open.jpg": {
       "width": 1408,
       "height": 1760,
@@ -1116,6 +1260,30 @@
         },
         {
           "src": "/image-variants/products/03-shadow-scale-sweatpants-male-model-back-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/products/04-crimson-dragon-hoodie-female-model-side-profile.jpg": {
+      "width": 768,
+      "height": 960,
+      "avif": [
+        {
+          "src": "/image-variants/products/04-crimson-dragon-hoodie-female-model-side-profile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/04-crimson-dragon-hoodie-female-model-side-profile-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/products/04-crimson-dragon-hoodie-female-model-side-profile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/products/04-crimson-dragon-hoodie-female-model-side-profile-640.webp",
           "width": 640
         }
       ]
@@ -2924,6 +3092,86 @@
         },
         {
           "src": "/image-variants/collections/the-chaos-edit-960.webp",
+          "width": 960
+        }
+      ]
+    },
+    "/editorial/03-fig02-atelier-garment-rail-desktop.jpg": {
+      "width": 2400,
+      "height": 1400,
+      "avif": [
+        {
+          "src": "/image-variants/editorial/03-fig02-atelier-garment-rail-desktop-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/03-fig02-atelier-garment-rail-desktop-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/03-fig02-atelier-garment-rail-desktop-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/editorial/03-fig02-atelier-garment-rail-desktop-1280.avif",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/editorial/03-fig02-atelier-garment-rail-desktop-1600.avif",
+          "width": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/editorial/03-fig02-atelier-garment-rail-desktop-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/03-fig02-atelier-garment-rail-desktop-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/03-fig02-atelier-garment-rail-desktop-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/editorial/03-fig02-atelier-garment-rail-desktop-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/image-variants/editorial/03-fig02-atelier-garment-rail-desktop-1600.webp",
+          "width": 1600
+        }
+      ]
+    },
+    "/editorial/04-fig02-atelier-garment-rail-mobile.jpg": {
+      "width": 1200,
+      "height": 1333,
+      "avif": [
+        {
+          "src": "/image-variants/editorial/04-fig02-atelier-garment-rail-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/04-fig02-atelier-garment-rail-mobile-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/04-fig02-atelier-garment-rail-mobile-960.avif",
+          "width": 960
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/editorial/04-fig02-atelier-garment-rail-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/04-fig02-atelier-garment-rail-mobile-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/04-fig02-atelier-garment-rail-mobile-960.webp",
           "width": 960
         }
       ]

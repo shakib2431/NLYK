@@ -4,12 +4,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 // Verified measurements from Nalayak studio pattern master (garment dimensions)
 const SIZE_SPECS = [
-  { size: 'XS', chestIn: 36, waistIn: 26, lengthIn: 25.5 },
-  { size: 'S',  chestIn: 38, waistIn: 28, lengthIn: 26 },
-  { size: 'M',  chestIn: 40, waistIn: 30, lengthIn: 26.5 },
-  { size: 'L',  chestIn: 42, waistIn: 32, lengthIn: 27 },
-  { size: 'XL', chestIn: 44, waistIn: 34, lengthIn: 27.5 },
-  { size: 'XXL', chestIn: 46, waistIn: 36, lengthIn: 28 },
+  { size: 'XS', chestIn: 36, shoulderIn: 20, sleeveIn: 23.5, lengthIn: 25.5, waistIn: 26, hipIn: 39, thighIn: 14, inseamIn: 29, legOpeningIn: 9 },
+  { size: 'S',  chestIn: 38, shoulderIn: 21, sleeveIn: 24,   lengthIn: 26,   waistIn: 28, hipIn: 41, thighIn: 15, inseamIn: 30, legOpeningIn: 9.5 },
+  { size: 'M',  chestIn: 40, shoulderIn: 22, sleeveIn: 24.5, lengthIn: 26.5, waistIn: 30, hipIn: 43, thighIn: 16, inseamIn: 31, legOpeningIn: 10 },
+  { size: 'L',  chestIn: 42, shoulderIn: 23, sleeveIn: 25,   lengthIn: 27,   waistIn: 32, hipIn: 45, thighIn: 17, inseamIn: 32, legOpeningIn: 10.5 },
+  { size: 'XL', chestIn: 44, shoulderIn: 24, sleeveIn: 25.5, lengthIn: 27.5, waistIn: 34, hipIn: 47, thighIn: 18, inseamIn: 33, legOpeningIn: 11 },
 ];
 
 /**
@@ -238,11 +237,19 @@ export default function SizeGuideModal({
                     <tr className="bg-ink text-paper text-[10px] tracking-[0.2em]">
                       <th className="px-4 py-3">SIZE</th>
                       {isBottoms ? (
-                        <th className="px-4 py-3">GARMENT WAIST ({unit.toUpperCase()})</th>
+                        <>
+                          <th className="px-4 py-3">WAIST ({unit.toUpperCase()})</th>
+                          <th className="px-4 py-3">HIP ({unit.toUpperCase()})</th>
+                          <th className="px-4 py-3">THIGH ({unit.toUpperCase()})</th>
+                          <th className="px-4 py-3">INSEAM ({unit.toUpperCase()})</th>
+                          <th className="px-4 py-3">LEG OPENING ({unit.toUpperCase()})</th>
+                        </>
                       ) : (
                         <>
-                          <th className="px-4 py-3">GARMENT CHEST ({unit.toUpperCase()})</th>
-                          <th className="px-4 py-3">GARMENT LENGTH ({unit.toUpperCase()})</th>
+                          <th className="px-4 py-3">CHEST ({unit.toUpperCase()})</th>
+                          <th className="px-4 py-3">SHOULDER ({unit.toUpperCase()})</th>
+                          <th className="px-4 py-3">SLEEVE ({unit.toUpperCase()})</th>
+                          <th className="px-4 py-3">LENGTH ({unit.toUpperCase()})</th>
                         </>
                       )}
                       <th className="px-4 py-3 text-right">SELECTION</th>
@@ -252,7 +259,13 @@ export default function SizeGuideModal({
                     {displayRows.map((r) => {
                       const isSelected = selectedSize === r.size;
                       const chestVal = unit === 'in' ? `${r.chestIn}"` : `${inToCm(r.chestIn)} cm`;
+                      const shoulderVal = unit === 'in' ? `${r.shoulderIn}"` : `${inToCm(r.shoulderIn)} cm`;
+                      const sleeveVal = unit === 'in' ? `${r.sleeveIn}"` : `${inToCm(r.sleeveIn)} cm`;
                       const waistVal = unit === 'in' ? `${r.waistIn}"` : `${inToCm(r.waistIn)} cm`;
+                      const hipVal = unit === 'in' ? `${r.hipIn}"` : `${inToCm(r.hipIn)} cm`;
+                      const thighVal = unit === 'in' ? `${r.thighIn}"` : `${inToCm(r.thighIn)} cm`;
+                      const inseamVal = unit === 'in' ? `${r.inseamIn}"` : `${inToCm(r.inseamIn)} cm`;
+                      const legOpeningVal = unit === 'in' ? `${r.legOpeningIn}"` : `${inToCm(r.legOpeningIn)} cm`;
                       const lengthVal = unit === 'in' ? `${r.lengthIn}"` : `${inToCm(r.lengthIn)} cm`;
 
                       return (
@@ -273,10 +286,18 @@ export default function SizeGuideModal({
                             {r.size}
                           </td>
                           {isBottoms ? (
-                            <td className="px-4 py-3 text-ink/80">{waistVal}</td>
+                            <>
+                              <td className="px-4 py-3 text-ink/80">{waistVal}</td>
+                              <td className="px-4 py-3 text-ink/80">{hipVal}</td>
+                              <td className="px-4 py-3 text-ink/80">{thighVal}</td>
+                              <td className="px-4 py-3 text-ink/80">{inseamVal}</td>
+                              <td className="px-4 py-3 text-ink/80">{legOpeningVal}</td>
+                            </>
                           ) : (
                             <>
                               <td className="px-4 py-3 text-ink/80">{chestVal}</td>
+                              <td className="px-4 py-3 text-ink/80">{shoulderVal}</td>
+                              <td className="px-4 py-3 text-ink/80">{sleeveVal}</td>
                               <td className="px-4 py-3 text-ink/80">{lengthVal}</td>
                             </>
                           )}

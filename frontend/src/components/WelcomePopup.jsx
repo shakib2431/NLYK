@@ -23,7 +23,7 @@ export default function WelcomePopup() {
   useEffect(() => {
     if (localStorage.getItem('nalayak_welcomed') === '1') return;
 
-    const timer = setTimeout(() => setOpen(true), 6000);
+    const timer = setTimeout(() => setOpen(true), 30000);
 
     return () => clearTimeout(timer);
   }, []);
@@ -169,7 +169,7 @@ try {
             <div className="group relative h-full min-h-0 overflow-hidden bg-ink">
               <img
                 src="/hero/landing-new-arrivals.jpg"
-                alt="NALAYAK new arrivals campaign in Kolkata"
+                alt="NALAYAK new arrivals campaign"
                 className="absolute inset-0 h-full w-full object-cover object-[center_42%] transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/20" />
@@ -178,7 +178,7 @@ try {
                 PRE-ORDER BOOKINGS ARE OPEN
               </div>
               <div className="absolute bottom-5 left-5 right-5 text-paper md:bottom-7 md:left-7 md:right-7">
-                <p className="text-[9px] font-medium tracking-[0.32em] text-paper/75">NALAYAK STUDIOS · KOLKATA</p>
+                <p className="text-[9px] font-medium tracking-[0.32em] text-paper/75">NALAYAK STUDIOS · INDIA</p>
               </div>
             </div>
 

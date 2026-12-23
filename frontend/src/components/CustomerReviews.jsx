@@ -237,6 +237,8 @@ export default function CustomerReviews() {
     ? Number(meta.userRatingsTotal) || reviewsList.length
     : reviewsList.length;
 
+  if (loading || reviewsList.length === 0) return null;
+
   // Reset pagination when category changes
   const handleCategoryChange = (catId) => {
     setActiveCategory(catId);
@@ -854,7 +856,7 @@ export default function CustomerReviews() {
 
               {/* Subtle Atelier Coordinates at bottom */}
               <div className="absolute bottom-3 left-4 right-4 z-10 flex items-center justify-between text-[8px] font-mono tracking-widest text-white/50 uppercase">
-                <span>RAW KOLKATA ATELIER</span>
+                <span>INDIA CRAFTED ATELIER</span>
                 <span>HEAVYWEIGHT 240 GSM</span>
               </div>
             </div>

@@ -12,7 +12,6 @@ import { useLiveCatalog } from '@/services/catalog';
 import {
   manifesto, campaign, story, newsletter, categoryTiles, customDesign, formatINR, img,
 } from '@/data/storeData';
-import CustomerReviews from '@/components/CustomerReviews';
 import { useSeo } from '@/hooks/useSeo';
 import { backendBaseUrl } from '@/services/backend';
 
@@ -33,7 +32,7 @@ export function StandardHero() {
       mobile: '/hero/nalayak-hero-slide-2-mobile.jpg',
       label: 'IN CITY CREWNECK — 450 GSM',
       title: 'THE CITY NEVER SLEEPS.',
-      description: 'Cobalt heavyweight crewneck, neon skyline wrap. Designed in Kolkata.',
+      description: 'Cobalt heavyweight crewneck, neon skyline wrap. Made for every city.',
       primary: { to: '/collections' },
     },
     {
@@ -64,7 +63,7 @@ export function StandardHero() {
     >
       <div
         key={activeIndex}
-        className={`relative aspect-[4/5] overflow-hidden bg-paper md:aspect-[2/1] ${reduceMotion ? '' : 'animate-in fade-in duration-500'}`}
+        className={`relative h-[clamp(320px,52vh,460px)] overflow-hidden bg-paper md:h-auto md:aspect-[2/1] ${reduceMotion ? '' : 'animate-in fade-in duration-500'}`}
         role="group"
         aria-roledescription="slide"
         aria-label={`${activeIndex + 1} of ${slides.length}: ${activeSlide.title}`}
@@ -85,18 +84,28 @@ export function StandardHero() {
             sizes="100vw"
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <span className="sr-only">PRE-ORDER NOW</span>
+          <span className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-full bg-ink px-7 py-3 text-[10px] font-semibold tracking-[0.22em] text-paper shadow-lg sm:bottom-8 md:bottom-10">
+            PRE-ORDER NOW
+          </span>
         </Link>
       </div>
     </section>
   );
 }
 
+function PreorderPromise() {
+  return (
+    <div className="border-b border-line bg-white px-4 py-3 text-center text-[10px] font-semibold tracking-[0.12em] text-ink sm:text-[11px]" data-testid="homepage-preorder-promise">
+      30-PIECE BATCH PER DESIGN · ALLOW 29-34 DAYS TOTAL · 14-DAY BATCH WINDOW + 15-20-DAY DELIVERY
+    </div>
+  );
+}
+
 function EditorialMarquee() {
   return (
     <div className="border-y border-ink bg-ink text-paper" data-testid="editorial-marquee">
-      <div className="mx-auto grid max-w-[1600px] grid-cols-1 divide-y divide-paper/20 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:px-8">
-        {['MADE IN INDIA', 'KOLKATA ROOTED', 'NOT FOR EVERYONE'].map((item, index) => (
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 divide-y divide-paper/20 px-4 sm:grid-cols-4 sm:divide-x sm:divide-y-0 md:px-8">
+        {['INDIA CRAFTED', 'JAPANESE SOUL', 'GOTHIC HEART', 'NOT FOR EVERYONE'].map((item, index) => (
           <div key={item} className="flex items-center justify-between py-3 text-[10px] font-semibold tracking-[0.24em] sm:justify-center sm:py-4">
             <span>{item}</span>
             <span className="font-sans font-semibold text-paper/45 sm:hidden">0{index + 1}</span>
@@ -713,6 +722,7 @@ export default function Home() {
     <main className="home-theme bg-paper text-ink">
       {/* 1. Standard full-width hero slide */}
       <StandardHero />
+      <PreorderPromise />
 
       {/* 2. Editorial Marquee */}
       <EditorialMarquee />
@@ -754,9 +764,6 @@ export default function Home() {
 
       {/* 9. Nalayak IRL (Community Lookbook) */}
       <IrlGrid />
-
-      {/* 10. Customer Reviews (Transparent Archive) */}
-      <CustomerReviews />
 
       {/* 11. Brand Manifesto (Anchoring brand philosophy) */}
       <Manifesto />

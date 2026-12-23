@@ -125,7 +125,7 @@ export default function MegaMenu({ activeMenu, onClose, onMouseEnter, onMouseLea
             <div className="grid gap-5 lg:grid-cols-[minmax(190px,0.62fr)_repeat(2,minmax(0,1fr))] lg:gap-6">
               <nav className="flex flex-col justify-center" aria-label="Shop categories">
                 <p className="mb-4 text-[9px] tracking-[0.2em] font-mono text-smoke uppercase">
-                  THE FIRST DROP / 04 PIECES
+                  THE FIRST DROP / 3 GARMENTS + 1 SET
                 </p>
                 <Link
                   to="/all"

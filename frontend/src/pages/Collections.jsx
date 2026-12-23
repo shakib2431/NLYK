@@ -37,7 +37,7 @@ const ALL_COLORS = LAUNCH_COLORS;
 
 export default function Collections() {
   const { products: allProducts, collections: cols, categories: liveCats } = useLiveCatalog();
-  useSeo('Collections', 'Explore NALAYAK streetwear collections: heavyweight hoodies, sweatshirts and everyday sweatpants, from Kolkata. Free shipping over ₹999.', {
+  useSeo('Collections', 'Explore NALAYAK streetwear collections: heavyweight hoodies, sweatshirts and everyday sweatpants made for every city. Free shipping over ₹999.', {
     schema: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
@@ -243,7 +243,7 @@ export default function Collections() {
               className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase border border-line bg-white hover:border-ink hover:bg-neutral-50 px-4 py-2 transition-colors cursor-pointer"
             >
               <SlidersHorizontal size={13} strokeWidth={2} />
-              <span>Advance Filters</span>
+              <span>Advanced Filters</span>
               {activeFiltersCount > 0 && (
                 <span className="h-4 w-4 rounded-full bg-ink text-paper text-[9px] flex items-center justify-center font-bold">
                   {activeFiltersCount}

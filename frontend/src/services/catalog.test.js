@@ -55,8 +55,8 @@ test('keeps the supplied In City gallery when live catalog returns its previous 
 
   const inCity = getProductBySlug('nalayak-in-city-crewneck');
   expect(inCity.images).toEqual(inCityGallery);
-  expect(inCity.price).toBe(2999);
-  expect(inCity.compareAt).toBeNull();
+  expect(inCity.price).toBe(2399);
+  expect(inCity.compareAt).toBe(2999);
 });
 
 test('hides the archived Warrior and keeps the Crimson Dragon price over stale live data', async () => {
@@ -80,7 +80,7 @@ test('hides the archived Warrior and keeps the Crimson Dragon price over stale l
   await refreshCatalog();
 
   expect(getProductBySlug('nalayak-warrior-crewneck')).toBeNull();
-  expect(getProductBySlug('crimson-dragon-hoodie')).toMatchObject({ price: 2999, compareAt: null });
+  expect(getProductBySlug('crimson-dragon-hoodie')).toMatchObject({ price: 2399, compareAt: 2999 });
 });
 
 test('keeps the supplied Crimson Dragon gallery and price over stale live data', async () => {
@@ -107,14 +107,18 @@ test('keeps the supplied Crimson Dragon gallery and price over stale live data',
   await refreshCatalog();
 
   const hoodie = getProductBySlug('crimson-dragon-hoodie');
-  expect(hoodie.price).toBe(2999);
-  expect(hoodie.compareAt).toBeNull();
+  expect(hoodie.price).toBe(2399);
+  expect(hoodie.compareAt).toBe(2999);
   expect(hoodie.images).toEqual([
     '/products/01-crimson-dragon-hoodie-model-front.jpg',
     '/products/02-crimson-dragon-hoodie-model-back-zip-closed.jpg',
     '/products/03-crimson-dragon-hoodie-model-back-dragon-eye-open.jpg',
     '/products/04-crimson-dragon-hoodie-model-side-profile.jpg',
     '/products/05-crimson-dragon-hoodie-model-detail-close-up.jpg',
+    '/products/01-crimson-dragon-hoodie-female-model-front.jpg',
+    '/products/02-crimson-dragon-hoodie-female-model-back-zip-closed.jpg',
+    '/products/03-crimson-dragon-hoodie-female-model-back-zip-open.jpg',
+    '/products/04-crimson-dragon-hoodie-female-model-side-profile.jpg',
   ]);
 });
 
@@ -148,7 +152,8 @@ test('excludes the retired Daily Chaos Joggers and keeps Shadow Scale pants avai
   expect(getProductBySlug('daily-chaos-joggers')).toBeNull();
   expect(getProductBySlug('shadow-scale-wide-leg-sweatpants')).toMatchObject({
     name: 'SHADOW SCALE WIDE-LEG SWEATPANTS',
-    price: 1999,
+    price: 1699,
+    compareAt: 1999,
     category: 'bottoms',
     images: shadowScaleGallery,
   });
