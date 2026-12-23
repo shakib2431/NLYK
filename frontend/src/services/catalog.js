@@ -301,11 +301,24 @@ if (typeof window !== 'undefined') {
 
 // ── SYNCHRONOUS GETTERS (PRESERVED APIS) ──────────────────────────────────────
 
-export const getProducts = () =>
-  _cachedProducts
-    .filter((product) => isProductActive(product) && isLaunchProduct(product))
+export const getProducts = () => {
+  const liveLaunchProducts = _cachedProducts
+    .filter((product) => isProductActive(product) && isLaunchProduct(product));
+  const liveSlugs = new Set(liveLaunchProducts.map((product) => product.slug));
+  const completeLaunchProducts = [
+    ...liveLaunchProducts,
+    ...fallbackProducts.filter(
+      (product) =>
+        isProductActive(product) &&
+        isLaunchProduct(product) &&
+        !liveSlugs.has(product.slug)
+    ),
+  ];
+
+  return completeLaunchProducts
     .map(withStorefrontOverrides)
     .sort((a, b) => (launchProductOrder.get(a.slug) ?? Infinity) - (launchProductOrder.get(b.slug) ?? Infinity));
+};
 
 export const getProductBySlug = (slug) => {
   if (!slug || _archivedSlugs.has(slug)) return null;
