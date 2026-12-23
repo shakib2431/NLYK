@@ -115,13 +115,7 @@ function PaywallModal({ onClose, returnOrderId, selectedPlan }) {
     setStage('processing');
 
     const plan = selectedPlan;
-    const base = backendBaseUrl();
-
-    if (!base) {
-      toast.error('Checkout is unavailable. Please try again later.');
-      setStage('summary');
-      return;
-    }
+    const base = backendBaseUrl() || '';
 
     try {
       await loadCashfreeSdk();
