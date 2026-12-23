@@ -81,7 +81,8 @@ describe('StandardHero', () => {
     );
     expect(container.textContent).toContain('Crimson Dragon Hoodie with the Shadow Scale Sweatpants.');
 
-    const cta = () => container.querySelector('[data-testid="hero"] a');
+    const cta = () => Array.from(container.querySelectorAll('[data-testid="hero"] a'))
+      .find((link) => link.textContent.trim() === 'PRE-ORDER NOW');
     expect(cta().textContent.trim()).toBe('PRE-ORDER NOW');
     expect(cta().getAttribute('href')).toBe('/new-arrivals');
 

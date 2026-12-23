@@ -3479,6 +3479,70 @@
           "width": 960
         }
       ]
+    },
+    "/editorial/welcome-wrong-crowd-dragon-eye-desktop.jpg": {
+      "width": 1536,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/editorial/welcome-wrong-crowd-dragon-eye-desktop-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/welcome-wrong-crowd-dragon-eye-desktop-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/welcome-wrong-crowd-dragon-eye-desktop-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/editorial/welcome-wrong-crowd-dragon-eye-desktop-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/editorial/welcome-wrong-crowd-dragon-eye-desktop-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/welcome-wrong-crowd-dragon-eye-desktop-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/editorial/welcome-wrong-crowd-dragon-eye-desktop-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/editorial/welcome-wrong-crowd-dragon-eye-desktop-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/editorial/welcome-wrong-crowd-dragon-eye-mobile.jpg": {
+      "width": 922,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/editorial/welcome-wrong-crowd-dragon-eye-mobile-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/welcome-wrong-crowd-dragon-eye-mobile-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/editorial/welcome-wrong-crowd-dragon-eye-mobile-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/editorial/welcome-wrong-crowd-dragon-eye-mobile-640.webp",
+          "width": 640
+        }
+      ]
     }
   }
 }

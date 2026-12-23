@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useSpring } from 'framer-motion';
 import { toast } from 'sonner';
 import './Home.css';
 import SafeImg from '@/components/SafeImg';
@@ -56,7 +56,7 @@ export function StandardHero() {
 
   return (
     <section
-      className="bg-paper text-ink"
+      className="relative bg-paper text-ink"
       data-testid="hero"
       aria-roledescription="carousel"
       aria-label="Featured collections"
@@ -84,9 +84,15 @@ export function StandardHero() {
             sizes="100vw"
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <span className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-full bg-ink px-7 py-3 text-[10px] font-semibold tracking-[0.22em] text-paper shadow-lg sm:bottom-8 md:bottom-10">
-            PRE-ORDER NOW
-          </span>
+        </Link>
+      </div>
+      <div className="relative z-20 flex justify-center bg-paper py-3 md:absolute md:bottom-8 md:left-1/2 md:-translate-x-1/2 md:bg-transparent md:py-0 lg:bottom-10">
+        <Link
+          to={activeSlide.primary.to}
+          aria-label={`PRE-ORDER NOW: ${activeSlide.label}`}
+          className="rounded-full bg-ink px-7 py-3 text-[10px] font-semibold tracking-[0.22em] text-paper shadow-lg"
+        >
+          PRE-ORDER NOW
         </Link>
       </div>
     </section>
@@ -265,6 +271,9 @@ function DropFeature({ product }) {
   const rotateX = useSpring(0, { stiffness: 140, damping: 22 });
   const rotateY = useSpring(0, { stiffness: 140, damping: 22 });
   const reduceMotion = useReducedMotion();
+  const discount = product.compareAt
+    ? Math.round(((product.compareAt - product.price) / product.compareAt) * 100)
+    : 0;
 
   const tiltStage = (event) => {
     if (reduceMotion || event.pointerType === 'touch') return;
@@ -288,7 +297,17 @@ function DropFeature({ product }) {
           <h2 className="mt-4 max-w-[18ch] font-display text-[clamp(1.75rem,3.2vw,3rem)] font-semibold leading-[1.05] tracking-tight text-ink">
             {product.name}
           </h2>
-          <p className="mt-4 text-lg font-medium text-ink">{formatINR(product.price)}</p>
+          <div className="mt-4 flex flex-wrap items-baseline gap-3">
+            <p className="text-lg font-semibold text-ink">{formatINR(product.price)}</p>
+            {product.compareAt && (
+              <>
+                <p className="text-sm text-smoke line-through">{formatINR(product.compareAt)}</p>
+                {discount > 0 && (
+                  <span className="text-[10px] font-semibold tracking-[0.12em] text-rust">{discount}% OFF</span>
+                )}
+              </>
+            )}
+          </div>
           <Link
             to={`/product/${product.slug}`}
             className="mt-8 inline-flex w-fit items-center gap-2 bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
@@ -321,34 +340,39 @@ function DropFeature({ product }) {
 }
 
 function Campaign() {
-  const ref = useRef(null);
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
-
   return (
-    <section ref={ref} className="relative overflow-hidden bg-ink" data-testid="campaign-section">
-      <motion.div className="absolute inset-0" style={{ y: reduceMotion ? 0 : y }}>
-        <SafeImg
-          id={campaign.bg} w={2000} alt="" aria-hidden="true"
-          className="h-[116%] w-full object-cover opacity-50"
-        />
-      </motion.div>
-      <div className="relative z-10 px-4 py-12 md:px-8 md:py-16 max-w-[1600px] mx-auto">
-        <Reveal>
-          
-          <h2 className="max-w-4xl font-display text-[clamp(2rem,5.6vw,4.75rem)] font-black uppercase leading-[0.94] tracking-[-0.035em] text-paper text-balance">
-            {campaign.headline}
-          </h2>
-          <p className="mt-6 text-paper/80 text-sm md:text-base max-w-md">{campaign.copy}</p>
-          <Link
-            to={campaign.cta.to}
-            data-testid="campaign-cta-btn"
-            className="inline-block mt-10 bg-paper text-ink px-8 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-transparent hover:text-paper border border-paper transition-colors duration-300"
-          >
-            {campaign.cta.label}
-          </Link>
-        </Reveal>
+    <section className="relative overflow-hidden bg-[#F4F2EE]" data-testid="campaign-section">
+      <div className="relative aspect-[6/5] w-full overflow-hidden md:aspect-[2/1]">
+        <picture>
+          <source media="(max-width: 767px)" srcSet={campaign.mobileBg} />
+          <img
+            src={campaign.bg}
+            srcSet={`${campaign.bg} 2400w`}
+            sizes="100vw"
+            alt="NALAYAK models in dragon hoodie and In City crewneck, Kolkata rooftop"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-[68%_center]"
+          />
+        </picture>
+
+        <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#F4F2EE]/95 via-[#F4F2EE]/75 to-transparent px-5 pb-6 pt-28 md:left-0 md:right-auto md:w-[58%] md:bg-gradient-to-r md:from-[#F4F2EE]/95 md:via-[#F4F2EE]/75 md:to-transparent md:px-8 md:pb-10 md:pt-16 lg:px-12">
+          <Reveal>
+            <h2 className="max-w-[13ch] font-display text-[clamp(2.1rem,8vw,4.75rem)] font-black uppercase leading-[0.94] tracking-[-0.035em] text-[#121212] text-balance">
+              {campaign.headline}
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#6E6C68] md:text-base">
+              {campaign.copy}
+            </p>
+            <Link
+              to={campaign.cta.to}
+              data-testid="campaign-cta-btn"
+              className="mt-6 inline-block border border-[#121212] bg-[#121212] px-6 py-3.5 text-[10px] font-semibold tracking-[0.18em] text-white transition-colors duration-300 hover:bg-transparent hover:text-[#121212] md:px-8 md:text-[11px]"
+            >
+              {campaign.cta.label}
+            </Link>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -445,17 +469,11 @@ function CustomDesignSection() {
 
 function BrandStory() {
   return (
-    <section className="grid md:grid-cols-2 border-t border-line" data-testid="brand-story">
-      <div className="relative overflow-hidden min-h-[360px] md:min-h-[560px]">
-        <SafeImg
-          id={story.image} w={1400} alt="NALAYAK streetwear campaign photographed in an Indian city"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      </div>
-      <div className="flex flex-col justify-center px-6 md:px-16 py-8 md:py-10 bg-white">
+    <section className="border-t border-line bg-[#F4F2EE]" data-testid="brand-story">
+      <div className="mx-auto max-w-[1380px] px-5 py-16 sm:px-8 md:px-10 md:py-20">
         <Reveal>
           <p className="text-[11px] tracking-[0.3em] text-smoke mb-4">THE ATELIER</p>
-          <h2 className="max-w-[18ch] font-display text-[clamp(2.25rem,4vw,3.5rem)] font-extrabold uppercase tracking-tight leading-[0.98] text-balance">
+          <h2 className="max-w-[18ch] font-display text-[clamp(2.25rem,6vw,4.75rem)] font-extrabold uppercase tracking-tight leading-[0.98] text-[#121212] text-balance">
             {story.headline}
           </h2>
           <div className="mt-6 space-y-4 max-w-md">

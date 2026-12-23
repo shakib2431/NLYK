@@ -6239,6 +6239,32 @@ CLUB_PLANS = {
 CLUB_ORDER_PREFIX = "NLC-"
 
 
+def _prepare_cashfree_credentials_for_environment():
+    environment = os.getenv("CASHFREE_ENV", "production").strip().lower()
+    if environment != "sandbox":
+        return
+
+    sandbox_id = os.getenv("CASHFREE_SANDBOX_CLIENT_ID", "").strip()
+    sandbox_secret = os.getenv("CASHFREE_SANDBOX_CLIENT_SECRET", "").strip()
+    production_id = os.getenv("CASHFREE_CLIENT_ID", "").strip()
+    production_secret = os.getenv("CASHFREE_CLIENT_SECRET", "").strip()
+
+    if not sandbox_id and production_id:
+        os.environ["CASHFREE_SANDBOX_CLIENT_ID"] = production_id
+    if not sandbox_secret and production_secret:
+        os.environ["CASHFREE_SANDBOX_CLIENT_SECRET"] = production_secret
+
+
+def _cashfree_credentials_configured():
+    _prepare_cashfree_credentials_for_environment()
+    environment = os.getenv("CASHFREE_ENV", "production").strip().lower()
+    prefix = "CASHFREE_SANDBOX_" if environment == "sandbox" else "CASHFREE_"
+    return bool(
+        os.environ.get(f"{prefix}CLIENT_ID", "").strip()
+        and os.environ.get(f"{prefix}CLIENT_SECRET", "").strip()
+    )
+
+
 async def _get_founding_membership_status():
     async with _httpx.AsyncClient(timeout=30) as client_http:
         response = await client_http.post(
@@ -6415,10 +6441,7 @@ async def create_cashfree_club_order(
     if member.get("membership_type") not in (None, "", "free"):
         raise HTTPException(status_code=409, detail="membership_already_active")
 
-    if not (
-        os.environ.get("CASHFREE_CLIENT_ID", "").strip()
-        and os.environ.get("CASHFREE_CLIENT_SECRET", "").strip()
-    ):
+    if not _cashfree_credentials_configured():
         raise HTTPException(status_code=503, detail="cashfree_not_configured")
 
     await _ensure_active_club_checkout_index()

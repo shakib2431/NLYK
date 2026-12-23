@@ -69,7 +69,8 @@ export const manifesto = [
 ];
 
 export const campaign = {
-  bg: '/collections/limited-drops.jpg',
+  bg: '/editorial/welcome-wrong-crowd-dragon-eye-desktop.jpg',
+  mobileBg: '/editorial/welcome-wrong-crowd-dragon-eye-mobile.jpg',
   headline: 'WELCOME TO THE WRONG CROWD.',
   copy: 'For people who were never particularly interested in fitting in.',
   cta: { label: 'EXPLORE THE FIRST DROP', to: '/collections/limited-drops' },

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useRef } from 'react';
 import { useInView } from 'framer-motion';
-import { Instagram, Twitter, Youtube } from 'lucide-react';
+import { Instagram } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { footerLinks, site } from '@/data/storeData';
 
@@ -50,11 +50,17 @@ export default function Footer() {
   <Instagram size={16} strokeWidth={1.5} />
 </a>
 
-              <a href="https://twitter.com" target="_blank" rel="noreferrer" data-testid="social-twitter" aria-label="Twitter" className="p-2 border border-paper/25 hover:bg-paper hover:text-ink transition-colors duration-300">
-                <Twitter size={16} strokeWidth={1.5} />
-              </a>
-              <a href="https://youtube.com" target="_blank" rel="noreferrer" data-testid="social-youtube" aria-label="YouTube" className="p-2 border border-paper/25 hover:bg-paper hover:text-ink transition-colors duration-300">
-                <Youtube size={16} strokeWidth={1.5} />
+              <a
+                href="https://www.facebook.com/share/1CFpV6ezbz/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="social-facebook"
+                aria-label="Facebook"
+                className="p-2 border border-paper/25 hover:bg-paper hover:text-ink transition-colors duration-300"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v4h4v-4h3l1-4h-4V9c0-.6.4-1 1-1Z" />
+                </svg>
               </a>
             </div>
           </div>

@@ -1,11 +1,24 @@
 import asyncio
 import json
+import os
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 from starlette.requests import Request
 
 import server
+
+
+def test_sandbox_club_checkout_reuses_shared_cashfree_credentials(monkeypatch):
+    monkeypatch.setenv("CASHFREE_ENV", "sandbox")
+    monkeypatch.setenv("CASHFREE_CLIENT_ID", "test-id")
+    monkeypatch.setenv("CASHFREE_CLIENT_SECRET", "test-secret")
+    monkeypatch.delenv("CASHFREE_SANDBOX_CLIENT_ID", raising=False)
+    monkeypatch.delenv("CASHFREE_SANDBOX_CLIENT_SECRET", raising=False)
+
+    assert server._cashfree_credentials_configured() is True
+    assert os.environ["CASHFREE_SANDBOX_CLIENT_ID"] == "test-id"
+    assert os.environ["CASHFREE_SANDBOX_CLIENT_SECRET"] == "test-secret"
 
 
 class MembershipOrders:
