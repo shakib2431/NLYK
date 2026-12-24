@@ -171,7 +171,7 @@ export default function CartDrawer() {
                 data-testid="cart-checkout-btn"
                 className="block w-full bg-ink text-paper text-center py-4 text-[12px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors duration-300"
               >
-                CHECKOUT — {formatINR(cartSubtotal + (remaining > 0 ? 99 : 0))}
+                {`PRE-ORDER · PAY ₹${(499 * cart.reduce((sum, item) => sum + item.qty, 0)).toLocaleString('en-IN')}`}
               </Link>
               <button
                 data-testid="cart-continue-btn"

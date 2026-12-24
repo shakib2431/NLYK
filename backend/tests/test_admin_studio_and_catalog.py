@@ -470,7 +470,9 @@ def test_checkout_uses_storefront_shipping_fee_below_free_shipping_threshold():
         assert result["subtotal"] == 500
         assert result["shipping"] == 99
         assert result["total"] == 599
-        assert create_payment.await_args.kwargs["amount"] == 599
+        assert result["depositAmount"] == 499
+        assert result["balanceDue"] == 100
+        assert create_payment.await_args.kwargs["amount"] == 499
 
     asyncio.run(run())
 

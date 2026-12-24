@@ -1,29 +1,11 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import { useStore } from '@/context/StoreContext';
 import WelcomePopup from './WelcomePopup';
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
 
-jest.mock('@/context/StoreContext', () => ({
-  useStore: jest.fn(),
-}));
-
-jest.mock('@/services/supabase', () => ({ supabase: null }));
-jest.mock('@/services/analytics', () => ({ trackEvent: jest.fn() }));
-jest.mock('@/services/backend', () => ({ backendBaseUrl: jest.fn(() => '') }));
-jest.mock('@/services/email', () => ({ sendWelcomeEmail: jest.fn() }));
-jest.mock('sonner', () => ({
-  toast: {
-    error: jest.fn(),
-    success: jest.fn(),
-  },
-}));
-
 jest.mock('lucide-react', () => ({
   X: () => null,
-  ArrowRight: () => null,
-  ArrowUpRight: () => null,
 }));
 
 jest.mock('framer-motion', () => {
@@ -32,6 +14,7 @@ jest.mock('framer-motion', () => {
     React.createElement(tag, props, children);
   return {
     AnimatePresence: ({ children }) => children,
+    useReducedMotion: () => false,
     motion: {
       div: motionElement('div'),
       section: motionElement('section'),
@@ -42,13 +25,14 @@ jest.mock('framer-motion', () => {
 jest.mock('react-router-dom', () => {
   const React = require('react');
   return {
+    useLocation: () => ({ pathname: '/' }),
     Link: ({ children, onClick, to, ...props }) => React.createElement(
       'a',
       {
         href: to,
         ...props,
         onClick: (event) => {
-          event.preventDefault();
+          event.preventEventDefault?.();
           onClick?.(event);
         },
       },
@@ -67,13 +51,12 @@ describe('WelcomePopup limited-drop announcement', () => {
 
   const openPopup = async () => {
     await renderPopup();
-    await act(async () => jest.advanceTimersByTime(30000));
+    await act(async () => jest.advanceTimersByTime(6000));
   };
 
   beforeEach(() => {
     jest.useFakeTimers();
     localStorage.clear();
-    useStore.mockReturnValue({ member: null, joinMember: jest.fn() });
     container = document.createElement('div');
     root = createRoot(container);
   });
@@ -88,51 +71,39 @@ describe('WelcomePopup limited-drop announcement', () => {
     jest.useRealTimers();
   });
 
-  test('announces limited drops and links to the existing pre-order destination', async () => {
+  test('shows the exact first-drop copy after six seconds', async () => {
     await openPopup();
 
     expect(container.querySelector('[role="dialog"]')).not.toBeNull();
-    expect(container.textContent).toContain('NOT EVERY DROP COMES TWICE.');
-    expect(container.textContent).toContain('Welcome to NAलAYAK.');
-    expect(container.textContent).toContain('Four exclusive collections. Limited quantities.');
-    const cta = container.querySelector('[data-testid="welcome-explore-drops"]');
-    expect(cta.textContent).toContain('EXPLORE THE DROPS');
-    expect(cta.getAttribute('href')).toBe('/new-arrivals');
+    expect(container.textContent).toContain('WELCOME TO THE WRONG CROWD.');
+    expect(container.textContent).toContain('Pay ₹499 today. Rest before dispatch.');
+    expect(container.textContent).toContain('Four pieces. Limited quantities.');
 
-    await act(async () => cta.dispatchEvent(
-      new MouseEvent('click', { bubbles: true, cancelable: true })
-    ));
-    expect(container.querySelector('[role="dialog"]')).toBeNull();
-    expect(localStorage.getItem('nalayak_welcomed')).toBe('1');
+    const cta = container.querySelector('[data-testid="welcome-explore-drops"]');
+    expect(cta.textContent).toContain('EXPLORE THE FIRST DROP');
+    expect(cta.getAttribute('href')).toBe('/new-arrivals');
   });
 
-  test('keeps the existing close button and persists dismissal across visits', async () => {
+  test('close button persists a seven-day suppression', async () => {
     await openPopup();
-    const closeButton = container.querySelector('[data-testid="welcome-close"]');
-    expect(closeButton).not.toBeNull();
 
+    const closeButton = container.querySelector('[data-testid="welcome-close"]');
     await act(async () => closeButton.dispatchEvent(
       new MouseEvent('click', { bubbles: true, cancelable: true })
     ));
-    expect(container.querySelector('[role="dialog"]')).toBeNull();
-    expect(localStorage.getItem('nalayak_welcomed')).toBe('1');
 
-    await act(async () => root.unmount());
-    root = createRoot(container);
-    await renderPopup();
-    await act(async () => jest.advanceTimersByTime(7000));
     expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(Number(localStorage.getItem('nalayak_welcome_popup_closed_until'))).toBeGreaterThan(Date.now());
   });
 
-  test('continues exploring without blocking the page', async () => {
+  test('continue exploring closes the popup', async () => {
     await openPopup();
-    const continueButton = container.querySelector('[data-testid="welcome-continue-exploring"]');
-    expect(continueButton.textContent).toBe('CONTINUE EXPLORING');
 
+    const continueButton = container.querySelector('[data-testid="welcome-continue-exploring"]');
     await act(async () => continueButton.dispatchEvent(
       new MouseEvent('click', { bubbles: true, cancelable: true })
     ));
+
     expect(container.querySelector('[role="dialog"]')).toBeNull();
-    expect(localStorage.getItem('nalayak_welcomed')).toBe('1');
   });
 });

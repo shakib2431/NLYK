@@ -30,7 +30,7 @@ export function StandardHero() {
     {
       desktop: '/hero/nalayak-hero-slide-2-desktop.jpg',
       mobile: '/hero/nalayak-hero-slide-2-mobile.jpg',
-      label: 'IN CITY CREWNECK — 450 GSM',
+      label: 'IN CITY CREWNECK — 420 GSM',
       title: 'THE CITY NEVER SLEEPS.',
       description: 'Cobalt heavyweight crewneck, neon skyline wrap. Made for every city.',
       primary: { to: '/collections' },

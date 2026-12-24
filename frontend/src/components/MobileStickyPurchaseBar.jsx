@@ -123,7 +123,7 @@ export default function MobileStickyPurchaseBar({
                 }
                 className="rounded-full bg-ink text-paper px-4 py-2.5 text-[10px] font-bold tracking-[0.15em] uppercase hover:bg-charcoal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
               >
-                {soldOut ? 'SOLD OUT' : isLocked ? 'LOCKED' : 'ADD TO BAG'}
+                {soldOut ? 'SOLD OUT' : isLocked ? 'LOCKED' : 'PRE-ORDER — PAY ₹499'}
               </button>
             </div>
           </div>

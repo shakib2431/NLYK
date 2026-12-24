@@ -317,6 +317,12 @@ export default function Club() {
   const { member } = useStore();
   const [paywallOpen, setPaywallOpen] = useState(false);
   const [cashfreeReturnOrderId, setCashfreeReturnOrderId] = useState(null);
+  const [foundingStatus, setFoundingStatus] = useState({
+    claimed: null,
+    limit: membershipConfig.foundingMemberLimit,
+    available: false,
+    loading: true,
+  });
   const [selectedPlan, setSelectedPlan] = useState(() => (
     new URLSearchParams(window.location.search).get('plan') === 'founding-500'
       ? 'founding-500'
@@ -337,6 +343,62 @@ export default function Club() {
       setPaywallOpen(true);
     }
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${backendBaseUrl()}/api/club/founding-status`)
+      .then(async (response) => {
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.detail || 'founding_status_unavailable');
+        return result;
+      })
+      .then((result) => {
+        if (!active) return;
+        if (
+          !Number.isInteger(result.claimed)
+          || !Number.isInteger(result.limit)
+          || result.limit !== membershipConfig.foundingMemberLimit
+          || typeof result.available !== 'boolean'
+        ) {
+          throw new Error('invalid_founding_status');
+        }
+        setFoundingStatus({
+          claimed: Math.min(Math.max(result.claimed, 0), result.limit),
+          limit: result.limit,
+          available: result.available === true && result.claimed < result.limit,
+          loading: false,
+        });
+      })
+      .catch(() => {
+        if (active) {
+          setFoundingStatus({
+            claimed: null,
+            limit: membershipConfig.foundingMemberLimit,
+            available: false,
+            loading: false,
+          });
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const openPlan = (plan) => {
+    setSelectedPlan(plan);
+    setCashfreeReturnOrderId(null);
+    setPaywallOpen(true);
+  };
+
+  const foundingClaimLabel = foundingStatus.loading
+    ? 'CHECKING CLAIMS'
+    : foundingStatus.claimed === null
+      ? 'CLAIMS UNAVAILABLE'
+      : `${foundingStatus.claimed} OF ${foundingStatus.limit} CLAIMED`;
+  const foundingClaimPct = foundingStatus.claimed === null
+    ? 0
+    : (foundingStatus.claimed / foundingStatus.limit) * 100;
 
   return (
     <main data-testid="club-page">
@@ -378,7 +440,7 @@ export default function Club() {
                 </Link>
               ) : (
                 <button
-                  onClick={() => setPaywallOpen(true)}
+                  onClick={() => openPlan('club-yearly')}
                   data-testid="join-club-btn"
                   className="bg-paper text-ink px-8 py-4 text-[11px] tracking-[0.3em] font-medium border border-paper hover:bg-transparent hover:text-paper transition-colors duration-300"
                 >
@@ -424,6 +486,56 @@ export default function Club() {
           <div className="grid lg:grid-cols-2 gap-px bg-line border border-line">
             <Reveal className="bg-paper p-8 md:p-12">
               <p className="text-[11px] tracking-[0.3em] text-smoke mb-3">
+                FOUNDING 500
+              </p>
+
+              <p className="font-display font-extrabold uppercase tracking-tight text-3xl md:text-4xl">
+                FOUNDING MEMBER
+              </p>
+
+              <p className="mt-2 text-sm text-smoke max-w-sm">
+                Permanent Founding status, a numbered card and lifetime Club access.
+              </p>
+
+              <p className="mt-8 font-display font-black tracking-tighter text-5xl">
+                {formatINR(membershipConfig.foundingMemberPrice)}
+              </p>
+
+              <p className="mt-1 text-[11px] tracking-[0.25em]">
+                ONE-TIME — FIRST 500
+              </p>
+
+              <div className="mt-8">
+                <div className="flex items-baseline justify-between mb-2">
+                  <span className="text-[11px] tracking-[0.2em] text-smoke" data-testid="club-founding-progress">
+                    {foundingClaimLabel}
+                  </span>
+                  <span className="text-[11px] tracking-[0.2em] text-smoke">LIMITED</span>
+                </div>
+                <div className="h-[3px] bg-line w-full">
+                  <div
+                    className="h-full bg-ink transition-[width] duration-500"
+                    style={{ width: `${foundingClaimPct}%` }}
+                  />
+                </div>
+              </div>
+
+              <button
+                onClick={() => openPlan('founding-500')}
+                data-testid="join-founding-btn-pricing"
+                disabled={!foundingStatus.available}
+                className="mt-10 bg-ink text-paper px-10 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {foundingStatus.loading
+                  ? 'CHECKING FOUNDING ACCESS'
+                  : foundingStatus.available
+                    ? 'BECOME A FOUNDING MEMBER'
+                    : 'FOUNDING 500 COMPLETE'}
+              </button>
+            </Reveal>
+
+            <Reveal delay={0.08} className="bg-paper p-8 md:p-12">
+              <p className="text-[11px] tracking-[0.3em] text-smoke mb-3">
                 CLUB MEMBERSHIP
               </p>
 
@@ -444,39 +556,12 @@ export default function Club() {
               </p>
 
               <button
-                onClick={() => setPaywallOpen(true)}
+                onClick={() => openPlan('club-yearly')}
                 data-testid="join-club-btn-pricing"
                 className="mt-10 bg-ink text-paper px-10 py-4 text-[11px] tracking-[0.3em] font-medium hover:bg-ink/85 transition-colors duration-300"
               >
                 JOIN THE CLUB
               </button>
-            </Reveal>
-
-            <Reveal delay={0.08} className="bg-paper p-8 md:p-12">
-              <p className="text-[11px] tracking-[0.3em] text-smoke mb-3">
-                MEMBERSHIP PROMISE
-              </p>
-
-              <p className="font-display font-extrabold uppercase tracking-tight text-3xl md:text-4xl">
-                NO RENEWALS
-              </p>
-
-              <p className="mt-2 text-sm text-smoke max-w-sm">
-                Your {formatINR(membershipConfig.clubPrice)} payment is for lifetime access, not a yearly
-                subscription.
-              </p>
-
-              <p className="mt-8 font-display font-black tracking-tighter text-5xl">
-                LIFETIME
-              </p>
-
-              <p className="mt-1 text-[11px] tracking-[0.25em]">
-                ONE PAYMENT
-              </p>
-
-              <p className="mt-8 text-[11px] tracking-[0.2em] text-smoke">
-                MEMBERSHIP ACTIVATES AFTER SERVER VERIFICATION.
-              </p>
             </Reveal>
           </div>
         </section>

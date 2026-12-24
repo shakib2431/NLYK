@@ -152,7 +152,7 @@ test('excludes the retired Daily Chaos Joggers and keeps Shadow Scale pants avai
   expect(getProductBySlug('daily-chaos-joggers')).toBeNull();
   expect(getProductBySlug('shadow-scale-wide-leg-sweatpants')).toMatchObject({
     name: 'SHADOW SCALE WIDE-LEG SWEATPANTS',
-    price: 1699,
+    price: 1599,
     compareAt: 1999,
     category: 'bottoms',
     images: shadowScaleGallery,
@@ -185,8 +185,8 @@ test('keeps Dragon Squad as a discounted bundle with separate piece sizes', asyn
 
   expect(getProductBySlug('dragon-squad-set')).toMatchObject({
     id: 'p35',
-    price: 4699,
-    compareAt: 4899,
+    price: 3999,
+    compareAt: 4999,
     badge: 'LIMITED PRE-ORDER',
     images: dragonSquadGallery,
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
@@ -248,7 +248,7 @@ test('keeps the four first-drop collections and pre-order badges over legacy cat
       products: ['dragon-squad-set'],
     },
   ]);
-  expect(getCollections()[0].image).toBe('/collections/limited-drops.jpg');
+  expect(getCollections()[0].image).toBe('/collections/nalayak-first-drop-collection-hero-desktop.jpg');
   expect(getCollections()[0].tileImage).toBe('/collections/first-drop-grid.png');
   expect(getProductBySlug('nalayak-in-city-crewneck').badge).toBe('PRE-ORDER');
   expect(getProductBySlug('crimson-dragon-hoodie').badge).toBe('PRE-ORDER');

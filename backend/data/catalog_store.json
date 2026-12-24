@@ -1,5 +1,2377 @@
 {
   "products": {
+    "p01": {
+      "id": "p01",
+      "slug": "nalayak-standard-tee",
+      "name": "NALAYAK STANDARD TEE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 999,
+      "compareAt": 1299,
+      "cost_price": 400,
+      "category": "tees",
+      "gender": "unisex",
+      "badge": "BEST SELLER",
+      "desc": "The tee that started the disrespect. Heavyweight 240 GSM cotton, boxy fit, zero apologies. Pre-shrunk so your size stays your size.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.24 PM.jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        },
+        {
+          "name": "Chalk",
+          "hex": "#F4F1EA"
+        },
+        {
+          "name": "Ash",
+          "hex": "#8C8C8C"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p01_XS_Jet",
+          "sku": "NLYK-NALAYAK-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_S_Jet",
+          "sku": "NLYK-NALAYAK-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_M_Jet",
+          "sku": "NLYK-NALAYAK-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_L_Jet",
+          "sku": "NLYK-NALAYAK-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_XL_Jet",
+          "sku": "NLYK-NALAYAK-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_XS_Chalk",
+          "sku": "NLYK-NALAYAK-CHA-XS",
+          "size": "XS",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_S_Chalk",
+          "sku": "NLYK-NALAYAK-CHA-S",
+          "size": "S",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_M_Chalk",
+          "sku": "NLYK-NALAYAK-CHA-M",
+          "size": "M",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_L_Chalk",
+          "sku": "NLYK-NALAYAK-CHA-L",
+          "size": "L",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_XL_Chalk",
+          "sku": "NLYK-NALAYAK-CHA-XL",
+          "size": "XL",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_XS_Ash",
+          "sku": "NLYK-NALAYAK-ASH-XS",
+          "size": "XS",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_S_Ash",
+          "sku": "NLYK-NALAYAK-ASH-S",
+          "size": "S",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_M_Ash",
+          "sku": "NLYK-NALAYAK-ASH-M",
+          "size": "M",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_L_Ash",
+          "sku": "NLYK-NALAYAK-ASH-L",
+          "size": "L",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p01_XL_Ash",
+          "sku": "NLYK-NALAYAK-ASH-XL",
+          "size": "XL",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        }
+      ],
+      "stock": 30,
+      "status": "active",
+      "newArrival": true,
+      "bestSeller": true,
+      "featured": true,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "tees",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.953855+00:00",
+      "updated_at": "2026-12-15T09:29:23.953884+00:00"
+    },
+    "p02": {
+      "id": "p02",
+      "slug": "wrong-crowd-tee",
+      "name": "WRONG CROWD TEE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 1199,
+      "compareAt": null,
+      "cost_price": 480,
+      "category": "tees",
+      "gender": "unisex",
+      "badge": "NEW",
+      "desc": "Membership has its privileges. Chest print, relaxed fit, and a back graphic your mother will ask about.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/products/wrong-crowd-tee-front.jpg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Chalk",
+          "hex": "#F4F1EA"
+        },
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p02_XS_Chalk",
+          "sku": "NLYK-WRONG-CR-CHA-XS",
+          "size": "XS",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p02_S_Chalk",
+          "sku": "NLYK-WRONG-CR-CHA-S",
+          "size": "S",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p02_M_Chalk",
+          "sku": "NLYK-WRONG-CR-CHA-M",
+          "size": "M",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p02_L_Chalk",
+          "sku": "NLYK-WRONG-CR-CHA-L",
+          "size": "L",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p02_XL_Chalk",
+          "sku": "NLYK-WRONG-CR-CHA-XL",
+          "size": "XL",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p02_XS_Jet",
+          "sku": "NLYK-WRONG-CR-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p02_S_Jet",
+          "sku": "NLYK-WRONG-CR-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p02_M_Jet",
+          "sku": "NLYK-WRONG-CR-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p02_L_Jet",
+          "sku": "NLYK-WRONG-CR-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p02_XL_Jet",
+          "sku": "NLYK-WRONG-CR-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        }
+      ],
+      "stock": 20,
+      "status": "active",
+      "newArrival": true,
+      "bestSeller": true,
+      "featured": false,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "tees",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.954024+00:00",
+      "updated_at": "2026-12-15T09:29:23.954029+00:00"
+    },
+    "p03": {
+      "id": "p03",
+      "slug": "no-approval-oversized-tee",
+      "name": "NO APPROVAL OVERSIZED TEE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 1299,
+      "compareAt": 1599,
+      "cost_price": 520,
+      "category": "tees",
+      "gender": "men",
+      "badge": null,
+      "desc": "Dropped shoulders, dropped standards. An oversized fit for people who stopped asking for permission years ago.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.25 PM (2).jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        },
+        {
+          "name": "Olive",
+          "hex": "#4A5340"
+        },
+        {
+          "name": "Paper",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p03_XS_Jet",
+          "sku": "NLYK-NO-APPRO-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_S_Jet",
+          "sku": "NLYK-NO-APPRO-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_M_Jet",
+          "sku": "NLYK-NO-APPRO-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_L_Jet",
+          "sku": "NLYK-NO-APPRO-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_XL_Jet",
+          "sku": "NLYK-NO-APPRO-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_XS_Olive",
+          "sku": "NLYK-NO-APPRO-OLI-XS",
+          "size": "XS",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_S_Olive",
+          "sku": "NLYK-NO-APPRO-OLI-S",
+          "size": "S",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_M_Olive",
+          "sku": "NLYK-NO-APPRO-OLI-M",
+          "size": "M",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_L_Olive",
+          "sku": "NLYK-NO-APPRO-OLI-L",
+          "size": "L",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_XL_Olive",
+          "sku": "NLYK-NO-APPRO-OLI-XL",
+          "size": "XL",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_XS_Paper",
+          "sku": "NLYK-NO-APPRO-PAP-XS",
+          "size": "XS",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_S_Paper",
+          "sku": "NLYK-NO-APPRO-PAP-S",
+          "size": "S",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_M_Paper",
+          "sku": "NLYK-NO-APPRO-PAP-M",
+          "size": "M",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_L_Paper",
+          "sku": "NLYK-NO-APPRO-PAP-L",
+          "size": "L",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p03_XL_Paper",
+          "sku": "NLYK-NO-APPRO-PAP-XL",
+          "size": "XL",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        }
+      ],
+      "stock": 15,
+      "status": "active",
+      "newArrival": true,
+      "bestSeller": false,
+      "featured": false,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "tees",
+        "men"
+      ],
+      "created_at": "2026-12-15T09:29:23.954189+00:00",
+      "updated_at": "2026-12-15T09:29:23.954194+00:00"
+    },
+    "p04": {
+      "id": "p04",
+      "slug": "chaos-club-tee",
+      "name": "CHAOS CLUB TEE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 1199,
+      "compareAt": null,
+      "cost_price": 480,
+      "category": "tees",
+      "gender": "unisex",
+      "badge": null,
+      "desc": "First rule of Chaos Club: tell everyone. Garment-dyed, slightly faded, fully unbothered.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.25 PM.jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Ash",
+          "hex": "#8C8C8C"
+        },
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p04_XS_Ash",
+          "sku": "NLYK-CHAOS-CL-ASH-XS",
+          "size": "XS",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p04_S_Ash",
+          "sku": "NLYK-CHAOS-CL-ASH-S",
+          "size": "S",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p04_M_Ash",
+          "sku": "NLYK-CHAOS-CL-ASH-M",
+          "size": "M",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p04_L_Ash",
+          "sku": "NLYK-CHAOS-CL-ASH-L",
+          "size": "L",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p04_XL_Ash",
+          "sku": "NLYK-CHAOS-CL-ASH-XL",
+          "size": "XL",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p04_XS_Jet",
+          "sku": "NLYK-CHAOS-CL-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p04_S_Jet",
+          "sku": "NLYK-CHAOS-CL-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p04_M_Jet",
+          "sku": "NLYK-CHAOS-CL-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p04_L_Jet",
+          "sku": "NLYK-CHAOS-CL-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p04_XL_Jet",
+          "sku": "NLYK-CHAOS-CL-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        }
+      ],
+      "stock": 20,
+      "status": "active",
+      "newArrival": false,
+      "bestSeller": true,
+      "featured": true,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "tees",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.954855+00:00",
+      "updated_at": "2026-12-15T09:29:23.954866+00:00"
+    },
+    "p05": {
+      "id": "p05",
+      "slug": "basically-famous-tee",
+      "name": "BASICALLY FAMOUS TEE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 1099,
+      "compareAt": null,
+      "cost_price": 440,
+      "category": "tees",
+      "gender": "men",
+      "badge": null,
+      "desc": "For the main character in a film nobody funded. Soft-hand print, regular fit, unreasonable confidence included.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.26 PM (1).jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Paper",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p05_XS_Paper",
+          "sku": "NLYK-BASICALL-PAP-XS",
+          "size": "XS",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p05_S_Paper",
+          "sku": "NLYK-BASICALL-PAP-S",
+          "size": "S",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p05_M_Paper",
+          "sku": "NLYK-BASICALL-PAP-M",
+          "size": "M",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p05_L_Paper",
+          "sku": "NLYK-BASICALL-PAP-L",
+          "size": "L",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p05_XL_Paper",
+          "sku": "NLYK-BASICALL-PAP-XL",
+          "size": "XL",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p05_XS_Jet",
+          "sku": "NLYK-BASICALL-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p05_S_Jet",
+          "sku": "NLYK-BASICALL-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p05_M_Jet",
+          "sku": "NLYK-BASICALL-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p05_L_Jet",
+          "sku": "NLYK-BASICALL-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p05_XL_Jet",
+          "sku": "NLYK-BASICALL-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        }
+      ],
+      "stock": 10,
+      "status": "active",
+      "newArrival": true,
+      "bestSeller": false,
+      "featured": false,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "tees",
+        "men"
+      ],
+      "created_at": "2026-12-15T09:29:23.954974+00:00",
+      "updated_at": "2026-12-15T09:29:23.954979+00:00"
+    },
+    "p06": {
+      "id": "p06",
+      "slug": "frequency-tee",
+      "name": "FREQUENCY TEE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 999,
+      "compareAt": null,
+      "cost_price": 400,
+      "category": "tees",
+      "gender": "unisex",
+      "badge": null,
+      "desc": "Tune in, opt out. A tonal graphic tee for people whose vibe is legally distinct from everyone else’s.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.26 PM.jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        },
+        {
+          "name": "Maroon",
+          "hex": "#5C2E2E"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p06_XS_Jet",
+          "sku": "NLYK-FREQUENC-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 4,
+          "price_override": null
+        },
+        {
+          "id": "var_p06_S_Jet",
+          "sku": "NLYK-FREQUENC-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 4,
+          "price_override": null
+        },
+        {
+          "id": "var_p06_M_Jet",
+          "sku": "NLYK-FREQUENC-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 4,
+          "price_override": null
+        },
+        {
+          "id": "var_p06_L_Jet",
+          "sku": "NLYK-FREQUENC-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 4,
+          "price_override": null
+        },
+        {
+          "id": "var_p06_XL_Jet",
+          "sku": "NLYK-FREQUENC-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 4,
+          "price_override": null
+        },
+        {
+          "id": "var_p06_XS_Maroon",
+          "sku": "NLYK-FREQUENC-MAR-XS",
+          "size": "XS",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 4,
+          "price_override": null
+        },
+        {
+          "id": "var_p06_S_Maroon",
+          "sku": "NLYK-FREQUENC-MAR-S",
+          "size": "S",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 4,
+          "price_override": null
+        },
+        {
+          "id": "var_p06_M_Maroon",
+          "sku": "NLYK-FREQUENC-MAR-M",
+          "size": "M",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 4,
+          "price_override": null
+        },
+        {
+          "id": "var_p06_L_Maroon",
+          "sku": "NLYK-FREQUENC-MAR-L",
+          "size": "L",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 4,
+          "price_override": null
+        },
+        {
+          "id": "var_p06_XL_Maroon",
+          "sku": "NLYK-FREQUENC-MAR-XL",
+          "size": "XL",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 4,
+          "price_override": null
+        }
+      ],
+      "stock": 40,
+      "status": "active",
+      "newArrival": false,
+      "bestSeller": false,
+      "featured": false,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "tees",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.955070+00:00",
+      "updated_at": "2026-12-15T09:29:23.955073+00:00"
+    },
+    "p07": {
+      "id": "p07",
+      "slug": "after-hours-tee",
+      "name": "AFTER HOURS TEE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 1149,
+      "compareAt": null,
+      "cost_price": 460,
+      "category": "tees",
+      "gender": "women",
+      "badge": "NEW",
+      "desc": "Cut for the hours that don’t make it to the group chat. Cropped boxy fit, midnight-grade cotton.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.27 PM (1).jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        },
+        {
+          "name": "Paper",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p07_XS_Jet",
+          "sku": "NLYK-AFTER-HO-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p07_S_Jet",
+          "sku": "NLYK-AFTER-HO-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p07_M_Jet",
+          "sku": "NLYK-AFTER-HO-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p07_L_Jet",
+          "sku": "NLYK-AFTER-HO-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p07_XL_Jet",
+          "sku": "NLYK-AFTER-HO-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p07_XS_Paper",
+          "sku": "NLYK-AFTER-HO-PAP-XS",
+          "size": "XS",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p07_S_Paper",
+          "sku": "NLYK-AFTER-HO-PAP-S",
+          "size": "S",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p07_M_Paper",
+          "sku": "NLYK-AFTER-HO-PAP-M",
+          "size": "M",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p07_L_Paper",
+          "sku": "NLYK-AFTER-HO-PAP-L",
+          "size": "L",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p07_XL_Paper",
+          "sku": "NLYK-AFTER-HO-PAP-XL",
+          "size": "XL",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 2,
+          "price_override": null
+        }
+      ],
+      "stock": 20,
+      "status": "active",
+      "newArrival": true,
+      "bestSeller": false,
+      "featured": false,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "tees",
+        "women"
+      ],
+      "created_at": "2026-12-15T09:29:23.955155+00:00",
+      "updated_at": "2026-12-15T09:29:23.955159+00:00"
+    },
+    "p08": {
+      "id": "p08",
+      "slug": "her-chaos-crop-tee",
+      "name": "HER CHAOS CROP TEE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 999,
+      "compareAt": 1199,
+      "cost_price": 400,
+      "category": "tees",
+      "gender": "women",
+      "badge": null,
+      "desc": "Cropped, not tamed. A sharper silhouette with the same terrible decision-making built in.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/products/her-chaos-crop-tee-front.jpg",
+        "/products/her-chaos-crop-tee-back.jpg"
+      ],
+      "colorImages": {
+        "Paper": "/her-chaos-crop-tee-white.png"
+      },
+      "colors": [
+        {
+          "name": "Paper",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        },
+        {
+          "name": "Maroon",
+          "hex": "#5C2E2E"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p08_XS_Paper",
+          "sku": "NLYK-HER-CHAO-PAP-XS",
+          "size": "XS",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_S_Paper",
+          "sku": "NLYK-HER-CHAO-PAP-S",
+          "size": "S",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_M_Paper",
+          "sku": "NLYK-HER-CHAO-PAP-M",
+          "size": "M",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_L_Paper",
+          "sku": "NLYK-HER-CHAO-PAP-L",
+          "size": "L",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_XL_Paper",
+          "sku": "NLYK-HER-CHAO-PAP-XL",
+          "size": "XL",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_XS_Jet",
+          "sku": "NLYK-HER-CHAO-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_S_Jet",
+          "sku": "NLYK-HER-CHAO-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_M_Jet",
+          "sku": "NLYK-HER-CHAO-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_L_Jet",
+          "sku": "NLYK-HER-CHAO-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_XL_Jet",
+          "sku": "NLYK-HER-CHAO-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_XS_Maroon",
+          "sku": "NLYK-HER-CHAO-MAR-XS",
+          "size": "XS",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_S_Maroon",
+          "sku": "NLYK-HER-CHAO-MAR-S",
+          "size": "S",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_M_Maroon",
+          "sku": "NLYK-HER-CHAO-MAR-M",
+          "size": "M",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_L_Maroon",
+          "sku": "NLYK-HER-CHAO-MAR-L",
+          "size": "L",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p08_XL_Maroon",
+          "sku": "NLYK-HER-CHAO-MAR-XL",
+          "size": "XL",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 1,
+          "price_override": null
+        }
+      ],
+      "stock": 15,
+      "status": "active",
+      "newArrival": true,
+      "bestSeller": true,
+      "featured": false,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "tees",
+        "women"
+      ],
+      "created_at": "2026-12-15T09:29:23.955291+00:00",
+      "updated_at": "2026-12-15T09:29:23.955295+00:00"
+    },
+    "p09": {
+      "id": "p09",
+      "slug": "off-record-overshirt",
+      "name": "OFF RECORD OVERSHIRT",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 1899,
+      "compareAt": null,
+      "cost_price": 760,
+      "category": "shirts",
+      "gender": "men",
+      "badge": null,
+      "desc": "Nothing you said while wearing this can be used against you. Brushed twill, boxy cut, two chest pockets for secrets.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.27 PM.jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Olive",
+          "hex": "#4A5340"
+        },
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p09_XS_Olive",
+          "sku": "NLYK-OFF-RECO-OLI-XS",
+          "size": "XS",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p09_S_Olive",
+          "sku": "NLYK-OFF-RECO-OLI-S",
+          "size": "S",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p09_M_Olive",
+          "sku": "NLYK-OFF-RECO-OLI-M",
+          "size": "M",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p09_L_Olive",
+          "sku": "NLYK-OFF-RECO-OLI-L",
+          "size": "L",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p09_XL_Olive",
+          "sku": "NLYK-OFF-RECO-OLI-XL",
+          "size": "XL",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p09_XS_Jet",
+          "sku": "NLYK-OFF-RECO-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p09_S_Jet",
+          "sku": "NLYK-OFF-RECO-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p09_M_Jet",
+          "sku": "NLYK-OFF-RECO-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p09_L_Jet",
+          "sku": "NLYK-OFF-RECO-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p09_XL_Jet",
+          "sku": "NLYK-OFF-RECO-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        }
+      ],
+      "stock": 10,
+      "status": "active",
+      "newArrival": false,
+      "bestSeller": false,
+      "featured": true,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "shirts",
+        "men"
+      ],
+      "created_at": "2026-12-15T09:29:23.955396+00:00",
+      "updated_at": "2026-12-15T09:29:23.955400+00:00"
+    },
+    "p10": {
+      "id": "p10",
+      "slug": "quiet-riot-shirt",
+      "name": "QUIET RIOT SHIRT",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 1699,
+      "compareAt": 1999,
+      "cost_price": 680,
+      "category": "shirts",
+      "gender": "men",
+      "badge": null,
+      "desc": "Rebellion, but make it business casual. A camp-collar shirt that behaves in meetings and nowhere else.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.28 PM (1).jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        },
+        {
+          "name": "Chalk",
+          "hex": "#F4F1EA"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p10_XS_Jet",
+          "sku": "NLYK-QUIET-RI-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p10_S_Jet",
+          "sku": "NLYK-QUIET-RI-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p10_M_Jet",
+          "sku": "NLYK-QUIET-RI-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p10_L_Jet",
+          "sku": "NLYK-QUIET-RI-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p10_XL_Jet",
+          "sku": "NLYK-QUIET-RI-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p10_XS_Chalk",
+          "sku": "NLYK-QUIET-RI-CHA-XS",
+          "size": "XS",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p10_S_Chalk",
+          "sku": "NLYK-QUIET-RI-CHA-S",
+          "size": "S",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p10_M_Chalk",
+          "sku": "NLYK-QUIET-RI-CHA-M",
+          "size": "M",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p10_L_Chalk",
+          "sku": "NLYK-QUIET-RI-CHA-L",
+          "size": "L",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p10_XL_Chalk",
+          "sku": "NLYK-QUIET-RI-CHA-XL",
+          "size": "XL",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 15,
+          "price_override": null
+        }
+      ],
+      "stock": 150,
+      "status": "active",
+      "newArrival": false,
+      "bestSeller": false,
+      "featured": false,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "shirts",
+        "men"
+      ],
+      "created_at": "2026-12-15T09:29:23.955506+00:00",
+      "updated_at": "2026-12-15T09:29:23.955510+00:00"
+    },
+    "p11": {
+      "id": "p11",
+      "slug": "night-shift-shirt",
+      "name": "NIGHT SHIFT SHIRT",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 1799,
+      "compareAt": null,
+      "cost_price": 720,
+      "category": "shirts",
+      "gender": "unisex",
+      "badge": "NEW",
+      "desc": "For the 9pm to 4am economy. Fluid drape, dark tones, zero interest in your 9am standup.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.28 PM.jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p11_XS_Jet",
+          "sku": "NLYK-NIGHT-SH-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p11_S_Jet",
+          "sku": "NLYK-NIGHT-SH-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p11_M_Jet",
+          "sku": "NLYK-NIGHT-SH-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p11_L_Jet",
+          "sku": "NLYK-NIGHT-SH-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p11_XL_Jet",
+          "sku": "NLYK-NIGHT-SH-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        }
+      ],
+      "stock": 10,
+      "status": "active",
+      "newArrival": true,
+      "bestSeller": false,
+      "featured": false,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "shirts",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.955562+00:00",
+      "updated_at": "2026-12-15T09:29:23.955566+00:00"
+    },
+    "p12": {
+      "id": "p12",
+      "slug": "summer-of-chaos-shirt",
+      "name": "SUMMER OF CHAOS SHIRT",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 1599,
+      "compareAt": null,
+      "cost_price": 640,
+      "category": "shirts",
+      "gender": "women",
+      "badge": null,
+      "desc": "Breathable, unbothered, slightly wrinkled on purpose. The shirt equivalent of leaving the party without saying bye.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.51 PM.jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Chalk",
+          "hex": "#F4F1EA"
+        },
+        {
+          "name": "Paper",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p12_XS_Chalk",
+          "sku": "NLYK-SUMMER-O-CHA-XS",
+          "size": "XS",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p12_S_Chalk",
+          "sku": "NLYK-SUMMER-O-CHA-S",
+          "size": "S",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p12_M_Chalk",
+          "sku": "NLYK-SUMMER-O-CHA-M",
+          "size": "M",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p12_L_Chalk",
+          "sku": "NLYK-SUMMER-O-CHA-L",
+          "size": "L",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p12_XL_Chalk",
+          "sku": "NLYK-SUMMER-O-CHA-XL",
+          "size": "XL",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p12_XS_Paper",
+          "sku": "NLYK-SUMMER-O-PAP-XS",
+          "size": "XS",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p12_S_Paper",
+          "sku": "NLYK-SUMMER-O-PAP-S",
+          "size": "S",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p12_M_Paper",
+          "sku": "NLYK-SUMMER-O-PAP-M",
+          "size": "M",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p12_L_Paper",
+          "sku": "NLYK-SUMMER-O-PAP-L",
+          "size": "L",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p12_XL_Paper",
+          "sku": "NLYK-SUMMER-O-PAP-XL",
+          "size": "XL",
+          "color_name": "Paper",
+          "color_hex": "#FFFFFF",
+          "stock": 1,
+          "price_override": null
+        }
+      ],
+      "stock": 10,
+      "status": "active",
+      "newArrival": false,
+      "bestSeller": false,
+      "featured": false,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "shirts",
+        "women"
+      ],
+      "created_at": "2026-12-15T09:29:23.955659+00:00",
+      "updated_at": "2026-12-15T09:29:23.955663+00:00"
+    },
+    "p13": {
+      "id": "p13",
+      "slug": "anti-normal-hoodie",
+      "name": "ANTI-NORMAL HOODIE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 2499,
+      "compareAt": null,
+      "cost_price": 1000,
+      "category": "hoodies",
+      "gender": "unisex",
+      "badge": "BEST SELLER",
+      "desc": "400 GSM brushed fleece with a hood big enough to hide from small talk. The uniform of the unapologetic.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.52 PM (1).jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        },
+        {
+          "name": "Ash",
+          "hex": "#8C8C8C"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p13_XS_Jet",
+          "sku": "NLYK-ANTI-NOR-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p13_S_Jet",
+          "sku": "NLYK-ANTI-NOR-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p13_M_Jet",
+          "sku": "NLYK-ANTI-NOR-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p13_L_Jet",
+          "sku": "NLYK-ANTI-NOR-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p13_XL_Jet",
+          "sku": "NLYK-ANTI-NOR-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p13_XS_Ash",
+          "sku": "NLYK-ANTI-NOR-ASH-XS",
+          "size": "XS",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p13_S_Ash",
+          "sku": "NLYK-ANTI-NOR-ASH-S",
+          "size": "S",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p13_M_Ash",
+          "sku": "NLYK-ANTI-NOR-ASH-M",
+          "size": "M",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p13_L_Ash",
+          "sku": "NLYK-ANTI-NOR-ASH-L",
+          "size": "L",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p13_XL_Ash",
+          "sku": "NLYK-ANTI-NOR-ASH-XL",
+          "size": "XL",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 3,
+          "price_override": null
+        }
+      ],
+      "stock": 30,
+      "status": "active",
+      "newArrival": false,
+      "bestSeller": true,
+      "featured": true,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "hoodies",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.955753+00:00",
+      "updated_at": "2026-12-15T09:29:23.955757+00:00"
+    },
+    "p14": {
+      "id": "p14",
+      "slug": "bad-decisions-hoodie",
+      "name": "BAD DECISIONS HOODIE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 2599,
+      "compareAt": 2999,
+      "cost_price": 1040,
+      "category": "hoodies",
+      "gender": "unisex",
+      "badge": null,
+      "desc": "Warm enough for the walk home you should not be taking. Puff print back graphic, kangaroo pocket, no judgement.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.52 PM.jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Maroon",
+          "hex": "#5C2E2E"
+        },
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p14_XS_Maroon",
+          "sku": "NLYK-BAD-DECI-MAR-XS",
+          "size": "XS",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p14_S_Maroon",
+          "sku": "NLYK-BAD-DECI-MAR-S",
+          "size": "S",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p14_M_Maroon",
+          "sku": "NLYK-BAD-DECI-MAR-M",
+          "size": "M",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p14_L_Maroon",
+          "sku": "NLYK-BAD-DECI-MAR-L",
+          "size": "L",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p14_XL_Maroon",
+          "sku": "NLYK-BAD-DECI-MAR-XL",
+          "size": "XL",
+          "color_name": "Maroon",
+          "color_hex": "#5C2E2E",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p14_XS_Jet",
+          "sku": "NLYK-BAD-DECI-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p14_S_Jet",
+          "sku": "NLYK-BAD-DECI-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p14_M_Jet",
+          "sku": "NLYK-BAD-DECI-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p14_L_Jet",
+          "sku": "NLYK-BAD-DECI-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p14_XL_Jet",
+          "sku": "NLYK-BAD-DECI-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        }
+      ],
+      "stock": 10,
+      "status": "active",
+      "newArrival": true,
+      "bestSeller": false,
+      "featured": false,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "hoodies",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.955846+00:00",
+      "updated_at": "2026-12-15T09:29:23.955850+00:00"
+    },
+    "p15": {
+      "id": "p15",
+      "slug": "wrong-crowd-hoodie",
+      "name": "WRONG CROWD HOODIE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 2399,
+      "compareAt": null,
+      "cost_price": 960,
+      "category": "hoodies",
+      "gender": "unisex",
+      "badge": null,
+      "desc": "Heavyweight fleece, embroidered logo, and a fit roomy enough for you and your reputation.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.53 PM (1).jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        },
+        {
+          "name": "Olive",
+          "hex": "#4A5340"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p15_XS_Jet",
+          "sku": "NLYK-WRONG-CR-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p15_S_Jet",
+          "sku": "NLYK-WRONG-CR-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p15_M_Jet",
+          "sku": "NLYK-WRONG-CR-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p15_L_Jet",
+          "sku": "NLYK-WRONG-CR-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p15_XL_Jet",
+          "sku": "NLYK-WRONG-CR-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p15_XS_Olive",
+          "sku": "NLYK-WRONG-CR-OLI-XS",
+          "size": "XS",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p15_S_Olive",
+          "sku": "NLYK-WRONG-CR-OLI-S",
+          "size": "S",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p15_M_Olive",
+          "sku": "NLYK-WRONG-CR-OLI-M",
+          "size": "M",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p15_L_Olive",
+          "sku": "NLYK-WRONG-CR-OLI-L",
+          "size": "L",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p15_XL_Olive",
+          "sku": "NLYK-WRONG-CR-OLI-XL",
+          "size": "XL",
+          "color_name": "Olive",
+          "color_hex": "#4A5340",
+          "stock": 1,
+          "price_override": null
+        }
+      ],
+      "stock": 10,
+      "status": "active",
+      "newArrival": false,
+      "bestSeller": true,
+      "featured": false,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "hoodies",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.955940+00:00",
+      "updated_at": "2026-12-15T09:29:23.955944+00:00"
+    },
+    "p16": {
+      "id": "p16",
+      "slug": "after-dark-hoodie",
+      "name": "AFTER DARK HOODIE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 2699,
+      "compareAt": null,
+      "cost_price": 1080,
+      "category": "hoodies",
+      "gender": "women",
+      "badge": "LIMITED",
+      "desc": "Blackout fleece for blackout plans. Cropped-oversized hybrid fit. Limited run — when it’s gone, it’s a rumour.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.53 PM.jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p16_XS_Jet",
+          "sku": "NLYK-AFTER-DA-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p16_S_Jet",
+          "sku": "NLYK-AFTER-DA-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p16_M_Jet",
+          "sku": "NLYK-AFTER-DA-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p16_L_Jet",
+          "sku": "NLYK-AFTER-DA-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p16_XL_Jet",
+          "sku": "NLYK-AFTER-DA-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        }
+      ],
+      "stock": 5,
+      "status": "active",
+      "newArrival": true,
+      "bestSeller": false,
+      "featured": false,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "hoodies",
+        "women"
+      ],
+      "created_at": "2026-12-15T09:29:23.955993+00:00",
+      "updated_at": "2026-12-15T09:29:23.955997+00:00"
+    },
     "p17": {
       "id": "p17",
       "slug": "off-duty-cargo",
@@ -135,19 +2507,22 @@
       "bestSeller": false,
       "featured": true,
       "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
       "tags": [
         "bottoms",
         "men"
       ],
-      "created_at": "2026-10-25T14:08:07.563435+00:00",
-      "updated_at": "2026-10-25T14:08:07.563435+00:00"
+      "created_at": "2026-12-15T09:29:23.956081+00:00",
+      "updated_at": "2026-12-15T09:29:23.956085+00:00"
     },
     "p18": {
       "id": "p18",
       "slug": "wrong-place-trousers",
       "name": "WRONG PLACE TROUSERS",
       "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1999,
+      "price": 1599,
       "compareAt": 2299,
       "cost_price": 800,
       "category": "bottoms",
@@ -277,12 +2652,15 @@
       "bestSeller": false,
       "featured": false,
       "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
       "tags": [
         "bottoms",
         "men"
       ],
-      "created_at": "2026-10-25T14:08:07.563435+00:00",
-      "updated_at": "2026-10-25T14:08:07.563435+00:00"
+      "created_at": "2026-12-15T09:29:23.956176+00:00",
+      "updated_at": "2026-12-15T09:29:23.956180+00:00"
     },
     "p19": {
       "id": "p19",
@@ -414,17 +2792,20 @@
         }
       ],
       "stock": 10,
-      "status": "archived",
+      "status": "active",
       "newArrival": false,
-      "bestSeller": false,
+      "bestSeller": true,
       "featured": false,
       "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
       "tags": [
         "bottoms",
         "women"
       ],
-      "created_at": "2026-10-25T14:08:07.563435+00:00",
-      "updated_at": "2026-10-26T12:00:31.453910+00:00"
+      "created_at": "2026-12-15T09:29:23.956266+00:00",
+      "updated_at": "2026-12-15T09:29:23.956270+00:00"
     },
     "p20": {
       "id": "p20",
@@ -561,12 +2942,15 @@
       "bestSeller": false,
       "featured": false,
       "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
       "tags": [
         "bottoms",
         "unisex"
       ],
-      "created_at": "2026-10-25T14:08:07.563435+00:00",
-      "updated_at": "2026-10-25T14:08:07.563435+00:00"
+      "created_at": "2026-12-15T09:29:23.956357+00:00",
+      "updated_at": "2026-12-15T09:29:23.956361+00:00"
     },
     "p21": {
       "id": "p21",
@@ -627,12 +3011,15 @@
       "bestSeller": false,
       "featured": false,
       "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
       "tags": [
         "accessories",
         "unisex"
       ],
-      "created_at": "2026-10-25T14:08:07.563435+00:00",
-      "updated_at": "2026-10-25T14:08:07.563435+00:00"
+      "created_at": "2026-12-15T09:29:23.956386+00:00",
+      "updated_at": "2026-12-15T09:29:23.956390+00:00"
     },
     "p22": {
       "id": "p22",
@@ -688,17 +3075,20 @@
         }
       ],
       "stock": 38,
-      "status": "archived",
+      "status": "active",
       "newArrival": false,
-      "bestSeller": false,
+      "bestSeller": true,
       "featured": false,
       "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
       "tags": [
         "accessories",
         "unisex"
       ],
-      "created_at": "2026-10-25T14:08:07.563435+00:00",
-      "updated_at": "2026-10-26T12:07:46.021314+00:00"
+      "created_at": "2026-12-15T09:29:23.956416+00:00",
+      "updated_at": "2026-12-15T09:29:23.956420+00:00"
     },
     "p23": {
       "id": "p23",
@@ -741,17 +3131,20 @@
         }
       ],
       "stock": 15,
-      "status": "archived",
+      "status": "active",
       "newArrival": false,
       "bestSeller": false,
       "featured": false,
       "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
       "tags": [
         "accessories",
         "unisex"
       ],
-      "created_at": "2026-10-25T14:08:07.563435+00:00",
-      "updated_at": "2026-10-26T12:07:41.890081+00:00"
+      "created_at": "2026-12-15T09:29:23.956440+00:00",
+      "updated_at": "2026-12-15T09:29:23.956444+00:00"
     },
     "p24": {
       "id": "p24",
@@ -883,17 +3276,20 @@
         }
       ],
       "stock": 10,
-      "status": "archived",
+      "status": "active",
       "newArrival": false,
       "bestSeller": false,
-      "featured": false,
+      "featured": true,
       "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
       "tags": [
         "accessories",
         "unisex"
       ],
-      "created_at": "2026-10-25T14:08:07.563435+00:00",
-      "updated_at": "2026-10-26T12:00:42.031055+00:00"
+      "created_at": "2026-12-15T09:29:23.956544+00:00",
+      "updated_at": "2026-12-15T09:29:23.956548+00:00"
     },
     "p29": {
       "id": "p29",
@@ -936,17 +3332,406 @@
         }
       ],
       "stock": 25,
-      "status": "archived",
-      "newArrival": false,
+      "status": "active",
+      "newArrival": true,
       "bestSeller": false,
-      "featured": false,
+      "featured": true,
       "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
       "tags": [
         "accessories",
         "women"
       ],
-      "created_at": "2026-10-25T14:08:07.563435+00:00",
-      "updated_at": "2026-10-26T12:07:35.884903+00:00"
+      "created_at": "2026-12-15T09:29:23.956567+00:00",
+      "updated_at": "2026-12-15T09:29:23.956571+00:00"
+    },
+    "p25": {
+      "id": "p25",
+      "slug": "midnight-cargo-tee",
+      "name": "MIDNIGHT CARGO TEE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 1299,
+      "compareAt": null,
+      "cost_price": 520,
+      "category": "tees",
+      "gender": "unisex",
+      "badge": "CLUB",
+      "desc": "A club-first heavyweight tee with utility pocketing. Black on black, because subtlety is a choice we occasionally make.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.57 PM (2).jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p25_XS_Jet",
+          "sku": "NLYK-MIDNIGHT-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p25_S_Jet",
+          "sku": "NLYK-MIDNIGHT-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p25_M_Jet",
+          "sku": "NLYK-MIDNIGHT-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p25_L_Jet",
+          "sku": "NLYK-MIDNIGHT-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p25_XL_Jet",
+          "sku": "NLYK-MIDNIGHT-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 3,
+          "price_override": null
+        }
+      ],
+      "stock": 15,
+      "status": "active",
+      "newArrival": false,
+      "bestSeller": false,
+      "featured": false,
+      "clubEarlyAccess": true,
+      "clubOnly": false,
+      "clubReleaseAt": "2026-10-23T14:17:10.520Z",
+      "publicReleaseAt": "2026-10-28T14:17:10.522Z",
+      "tags": [
+        "tees",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.956621+00:00",
+      "updated_at": "2026-12-15T09:29:23.956626+00:00"
+    },
+    "p26": {
+      "id": "p26",
+      "slug": "the-500-hoodie",
+      "name": "THE 500 HOODIE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 2999,
+      "compareAt": null,
+      "cost_price": 1200,
+      "category": "hoodies",
+      "gender": "unisex",
+      "badge": "CLUB ONLY",
+      "desc": "Made for the first 500 and nobody else. Numbered internal label, 420 GSM fleece, never restocked.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.57 PM.jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        },
+        {
+          "name": "Chalk",
+          "hex": "#F4F1EA"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p26_XS_Jet",
+          "sku": "NLYK-THE-500-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p26_S_Jet",
+          "sku": "NLYK-THE-500-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p26_M_Jet",
+          "sku": "NLYK-THE-500-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p26_L_Jet",
+          "sku": "NLYK-THE-500-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p26_XL_Jet",
+          "sku": "NLYK-THE-500-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p26_XS_Chalk",
+          "sku": "NLYK-THE-500-CHA-XS",
+          "size": "XS",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p26_S_Chalk",
+          "sku": "NLYK-THE-500-CHA-S",
+          "size": "S",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p26_M_Chalk",
+          "sku": "NLYK-THE-500-CHA-M",
+          "size": "M",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p26_L_Chalk",
+          "sku": "NLYK-THE-500-CHA-L",
+          "size": "L",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 15,
+          "price_override": null
+        },
+        {
+          "id": "var_p26_XL_Chalk",
+          "sku": "NLYK-THE-500-CHA-XL",
+          "size": "XL",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 15,
+          "price_override": null
+        }
+      ],
+      "stock": 150,
+      "status": "active",
+      "newArrival": false,
+      "bestSeller": false,
+      "featured": false,
+      "clubEarlyAccess": false,
+      "clubOnly": true,
+      "clubReleaseAt": "2026-10-22T14:17:10.522Z",
+      "publicReleaseAt": null,
+      "tags": [
+        "hoodies",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.956714+00:00",
+      "updated_at": "2026-12-15T09:29:23.956719+00:00"
+    },
+    "p27": {
+      "id": "p27",
+      "slug": "static-noise-overshirt",
+      "name": "STATIC NOISE OVERSHIRT",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 2199,
+      "compareAt": null,
+      "cost_price": 880,
+      "category": "shirts",
+      "gender": "unisex",
+      "badge": "CLUB",
+      "desc": "Textured heavyweight overshirt. Club sees it Thursday. Everyone else squints until Friday.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/product-pack/WhatsApp Image 2026-10-08 at 2.25.58 PM (1).jpeg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Ash",
+          "hex": "#8C8C8C"
+        },
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p27_XS_Ash",
+          "sku": "NLYK-STATIC-N-ASH-XS",
+          "size": "XS",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p27_S_Ash",
+          "sku": "NLYK-STATIC-N-ASH-S",
+          "size": "S",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p27_M_Ash",
+          "sku": "NLYK-STATIC-N-ASH-M",
+          "size": "M",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p27_L_Ash",
+          "sku": "NLYK-STATIC-N-ASH-L",
+          "size": "L",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p27_XL_Ash",
+          "sku": "NLYK-STATIC-N-ASH-XL",
+          "size": "XL",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p27_XS_Jet",
+          "sku": "NLYK-STATIC-N-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p27_S_Jet",
+          "sku": "NLYK-STATIC-N-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p27_M_Jet",
+          "sku": "NLYK-STATIC-N-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p27_L_Jet",
+          "sku": "NLYK-STATIC-N-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p27_XL_Jet",
+          "sku": "NLYK-STATIC-N-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        }
+      ],
+      "stock": 10,
+      "status": "active",
+      "newArrival": false,
+      "bestSeller": false,
+      "featured": false,
+      "clubEarlyAccess": true,
+      "clubOnly": false,
+      "clubReleaseAt": "2026-10-27T14:17:10.522Z",
+      "publicReleaseAt": "2026-10-31T14:17:10.522Z",
+      "tags": [
+        "shirts",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.956814+00:00",
+      "updated_at": "2026-12-15T09:29:23.956818+00:00"
     },
     "p28": {
       "id": "p28",
@@ -1083,39 +3868,334 @@
       "bestSeller": false,
       "featured": false,
       "clubEarlyAccess": true,
+      "clubOnly": false,
+      "clubReleaseAt": "2026-10-18T14:17:10.522Z",
+      "publicReleaseAt": "2026-10-22T14:17:10.522Z",
       "tags": [
         "bottoms",
         "unisex"
       ],
-      "created_at": "2026-10-25T14:08:07.564458+00:00",
-      "updated_at": "2026-10-25T14:08:07.564458+00:00"
+      "created_at": "2026-12-15T09:29:23.956909+00:00",
+      "updated_at": "2026-12-15T09:29:23.956914+00:00"
     },
-    "p_top_01": {
-      "id": "p_top_01",
-      "slug": "crimson-dragon-hoodie",
-      "name": "CRIMSON DRAGON HOODIE",
+    "p30": {
+      "id": "p30",
+      "slug": "devanagari-chaos-tee",
+      "name": "THE DEVANAGARI CHAOS TEE",
       "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 2999,
+      "price": 1499,
+      "compareAt": null,
+      "cost_price": 600,
+      "category": "tees",
+      "gender": "unisex",
+      "badge": "NEW",
+      "desc": "Heavyweight 240 GSM drop-shoulder tee in jet black. Minimal gothic compass star on the chest, raw distressed Devanagari lettering across the back.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/products/devanagari-chaos-tee-front.jpg",
+        "/products/devanagari-chaos-tee-back.jpg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        },
+        {
+          "name": "Ash",
+          "hex": "#8C8C8C"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p30_XS_Jet",
+          "sku": "NLYK-DEVANAGA-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p30_S_Jet",
+          "sku": "NLYK-DEVANAGA-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p30_M_Jet",
+          "sku": "NLYK-DEVANAGA-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p30_L_Jet",
+          "sku": "NLYK-DEVANAGA-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p30_XL_Jet",
+          "sku": "NLYK-DEVANAGA-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p30_XS_Ash",
+          "sku": "NLYK-DEVANAGA-ASH-XS",
+          "size": "XS",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p30_S_Ash",
+          "sku": "NLYK-DEVANAGA-ASH-S",
+          "size": "S",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p30_M_Ash",
+          "sku": "NLYK-DEVANAGA-ASH-M",
+          "size": "M",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p30_L_Ash",
+          "sku": "NLYK-DEVANAGA-ASH-L",
+          "size": "L",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p30_XL_Ash",
+          "sku": "NLYK-DEVANAGA-ASH-XL",
+          "size": "XL",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        }
+      ],
+      "stock": 20,
+      "status": "active",
+      "newArrival": true,
+      "bestSeller": false,
+      "featured": true,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "tees",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.957006+00:00",
+      "updated_at": "2026-12-15T09:29:23.957009+00:00"
+    },
+    "p31": {
+      "id": "p31",
+      "slug": "after-hours-stealth-hoodie",
+      "name": "AFTER HOURS STEALTH HOODIE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 2899,
       "compareAt": null,
       "cost_price": 1160,
       "category": "hoodies",
       "gender": "unisex",
       "badge": "NEW",
-      "desc": "Heavyweight 450 GSM boxy fleece hoodie featuring a crimson dragon front wrap, cracked-scale sleeves, hood and kangaroo pocket with NAलAYAK branding, plus a zippered dragon-eye centerpiece on the back.",
+      "desc": "Heavyweight 420 GSM stealth boxy hoodie in washed mineral black. Concealed kangaroo pocket, tonal high-density compass badge, and midnight architectural typography on back.",
       "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton Fleece. 450 GSM.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
       "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
       "story": "Engineered in India for the ones who were never interested in fitting in.",
       "images": [
-        "/products/crimson-dragon-hoodie-front.jpg",
-        "/products/crimson-dragon-hoodie-back-zip-open.jpg",
-        "/products/crimson-dragon-hoodie-back-zip-closed.jpg",
-        "/products/crimson-dragon-hoodie-zip-detail-open.jpg",
-        "/products/crimson-dragon-hoodie-dragon-artwork.jpg",
-        "/products/crimson-dragon-hoodie-zip-detail-closed.jpg"
+        "/products/after-hours-stealth-hoodie-front.jpg",
+        "/products/after-hours-stealth-hoodie-back.jpg"
       ],
       "colorImages": {},
       "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        },
+        {
+          "name": "Ash",
+          "hex": "#8C8C8C"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "id": "var_p31_XS_Jet",
+          "sku": "NLYK-AFTER-HO-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p31_S_Jet",
+          "sku": "NLYK-AFTER-HO-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p31_M_Jet",
+          "sku": "NLYK-AFTER-HO-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p31_L_Jet",
+          "sku": "NLYK-AFTER-HO-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p31_XL_Jet",
+          "sku": "NLYK-AFTER-HO-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p31_XS_Ash",
+          "sku": "NLYK-AFTER-HO-ASH-XS",
+          "size": "XS",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p31_S_Ash",
+          "sku": "NLYK-AFTER-HO-ASH-S",
+          "size": "S",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p31_M_Ash",
+          "sku": "NLYK-AFTER-HO-ASH-M",
+          "size": "M",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p31_L_Ash",
+          "sku": "NLYK-AFTER-HO-ASH-L",
+          "size": "L",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        },
+        {
+          "id": "var_p31_XL_Ash",
+          "sku": "NLYK-AFTER-HO-ASH-XL",
+          "size": "XL",
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 2,
+          "price_override": null
+        }
+      ],
+      "stock": 20,
+      "status": "active",
+      "newArrival": true,
+      "bestSeller": false,
+      "featured": true,
+      "clubEarlyAccess": false,
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "hoodies",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.957107+00:00",
+      "updated_at": "2026-12-15T09:29:23.957112+00:00"
+    },
+    "p32": {
+      "id": "p32",
+      "slug": "everyday-nalayak-essential-tee",
+      "name": "EVERYDAY NALAYAK ESSENTIAL TEE",
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "price": 1199,
+      "compareAt": null,
+      "cost_price": 480,
+      "category": "tees",
+      "gender": "unisex",
+      "badge": "NEW",
+      "desc": "Chalk-white 220 GSM combed cotton boxy tee. Minimal black embroidered compass emblem on the chest with tonal back stitch detailing.",
+      "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
+      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
+      "story": "Engineered in India for the ones who were never interested in fitting in.",
+      "images": [
+        "/products/everyday-nalayak-essential-tee-front.jpg",
+        "/products/everyday-nalayak-essential-tee-back.jpg"
+      ],
+      "colorImages": {},
+      "colors": [
+        {
+          "name": "Chalk",
+          "hex": "#F4F1EA"
+        },
         {
           "name": "Jet",
           "hex": "#111111"
@@ -1128,192 +4208,143 @@
         "L",
         "XL"
       ],
-      "tags": [
-        "hoodies",
-        "topwear",
-        "unisex",
-        "dragon"
-      ],
       "variants": [
         {
-          "id": "var_p_top_01_XS_Jet",
-          "sku": "NLYK-CRIMSON-JET-XS",
+          "id": "var_p32_XS_Chalk",
+          "sku": "NLYK-EVERYDAY-CHA-XS",
+          "size": "XS",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p32_S_Chalk",
+          "sku": "NLYK-EVERYDAY-CHA-S",
+          "size": "S",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p32_M_Chalk",
+          "sku": "NLYK-EVERYDAY-CHA-M",
+          "size": "M",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p32_L_Chalk",
+          "sku": "NLYK-EVERYDAY-CHA-L",
+          "size": "L",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p32_XL_Chalk",
+          "sku": "NLYK-EVERYDAY-CHA-XL",
+          "size": "XL",
+          "color_name": "Chalk",
+          "color_hex": "#F4F1EA",
+          "stock": 3,
+          "price_override": null
+        },
+        {
+          "id": "var_p32_XS_Jet",
+          "sku": "NLYK-EVERYDAY-JET-XS",
           "size": "XS",
           "color_name": "Jet",
           "color_hex": "#111111",
-          "stock": 5,
+          "stock": 3,
           "price_override": null
         },
         {
-          "id": "var_p_top_01_S_Jet",
-          "sku": "NLYK-CRIMSON-JET-S",
+          "id": "var_p32_S_Jet",
+          "sku": "NLYK-EVERYDAY-JET-S",
           "size": "S",
           "color_name": "Jet",
           "color_hex": "#111111",
-          "stock": 5,
+          "stock": 3,
           "price_override": null
         },
         {
-          "id": "var_p_top_01_M_Jet",
-          "sku": "NLYK-CRIMSON-JET-M",
+          "id": "var_p32_M_Jet",
+          "sku": "NLYK-EVERYDAY-JET-M",
           "size": "M",
           "color_name": "Jet",
           "color_hex": "#111111",
-          "stock": 5,
+          "stock": 3,
           "price_override": null
         },
         {
-          "id": "var_p_top_01_L_Jet",
-          "sku": "NLYK-CRIMSON-JET-L",
+          "id": "var_p32_L_Jet",
+          "sku": "NLYK-EVERYDAY-JET-L",
           "size": "L",
           "color_name": "Jet",
           "color_hex": "#111111",
-          "stock": 5,
+          "stock": 3,
           "price_override": null
         },
         {
-          "id": "var_p_top_01_XL_Jet",
-          "sku": "NLYK-CRIMSON-JET-XL",
+          "id": "var_p32_XL_Jet",
+          "sku": "NLYK-EVERYDAY-JET-XL",
           "size": "XL",
           "color_name": "Jet",
           "color_hex": "#111111",
-          "stock": 5,
+          "stock": 3,
           "price_override": null
         }
       ],
-      "stock": 25,
+      "stock": 30,
       "status": "active",
       "newArrival": true,
-      "bestSeller": true,
+      "bestSeller": false,
       "featured": true,
       "clubEarlyAccess": false,
-      "created_at": "2026-11-27T13:32:21.788Z",
-      "updated_at": "2026-11-27T13:32:21.788Z"
-    },
-    "p_top_02": {
-      "id": "p_top_02",
-      "slug": "nalayak-warrior-crewneck",
-      "name": "NAलAYAK WARRIOR CREWNECK",
-      "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 2999,
-      "compareAt": null,
-      "cost_price": 1000,
-      "category": "hoodies",
-      "gender": "unisex",
-      "badge": "NEW",
-      "desc": "Deep violet 450 GSM cropped boxy crewneck sweatshirt with contrast white architectural seam piping, purple moon warrior artwork across the front and sleeves, and NAलayak warrior chest emblem.",
-      "fit": "Relaxed cropped boxy drop-shoulder silhouette. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton Fleece. 450 GSM.",
-      "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
-      "story": "Engineered in India for the ones who were never interested in fitting in.",
-      "images": [
-        "/products/nalayak-warrior-sweatshirt-front.jpg"
-      ],
-      "colorImages": {},
-      "colors": [
-        {
-          "name": "Violet",
-          "hex": "#3B1E66"
-        }
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
       "tags": [
-        "hoodies",
-        "crewneck",
-        "topwear",
-        "unisex",
-        "warrior"
+        "tees",
+        "unisex"
       ],
-      "variants": [
-        {
-          "id": "var_p_top_02_XS_Violet",
-          "sku": "NLYK-NALAYAK-VIO-XS",
-          "size": "XS",
-          "color_name": "Violet",
-          "color_hex": "#3B1E66",
-          "stock": 5,
-          "price_override": null
-        },
-        {
-          "id": "var_p_top_02_S_Violet",
-          "sku": "NLYK-NALAYAK-VIO-S",
-          "size": "S",
-          "color_name": "Violet",
-          "color_hex": "#3B1E66",
-          "stock": 5,
-          "price_override": null
-        },
-        {
-          "id": "var_p_top_02_M_Violet",
-          "sku": "NLYK-NALAYAK-VIO-M",
-          "size": "M",
-          "color_name": "Violet",
-          "color_hex": "#3B1E66",
-          "stock": 5,
-          "price_override": null
-        },
-        {
-          "id": "var_p_top_02_L_Violet",
-          "sku": "NLYK-NALAYAK-VIO-L",
-          "size": "L",
-          "color_name": "Violet",
-          "color_hex": "#3B1E66",
-          "stock": 5,
-          "price_override": null
-        },
-        {
-          "id": "var_p_top_02_XL_Violet",
-          "sku": "NLYK-NALAYAK-VIO-XL",
-          "size": "XL",
-          "color_name": "Violet",
-          "color_hex": "#3B1E66",
-          "stock": 5,
-          "price_override": null
-        }
-      ],
-      "stock": 25,
-      "status": "archived",
-      "newArrival": true,
-      "bestSeller": true,
-      "featured": true,
-      "clubEarlyAccess": false,
-      "created_at": "2026-11-27T13:32:21.788Z",
-      "updated_at": "2026-11-27T13:32:21.788Z"
+      "created_at": "2026-12-15T09:29:23.957242+00:00",
+      "updated_at": "2026-12-15T09:29:23.957246+00:00"
     },
-    "p_top_03": {
-      "id": "p_top_03",
-      "slug": "nalayak-in-city-crewneck",
-      "name": "NAलAYAK IN CITY CREWNECK",
+    "p33": {
+      "id": "p33",
+      "slug": "archive-specimen-series-001",
+      "name": "ARCHIVE SPECIMEN SERIES 001 TEE",
       "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 2999,
+      "price": 1699,
       "compareAt": null,
-      "cost_price": 1000,
-      "category": "hoodies",
+      "cost_price": 680,
+      "category": "tees",
       "gender": "unisex",
-      "badge": "NEW",
-      "desc": "Cobalt blue 450 GSM relaxed crewneck sweatshirt featuring Naलayak IN CITY typography and an all-over neon city skyline wrap across the front and sleeves.",
+      "badge": "LIMITED",
+      "desc": "Vintage acid-wash charcoal oversized tee. Hand-treated marble finish, discharge ink gothic typography, and SERIES 001 woven archive labeling.",
       "fit": "Oversized boxy drop-shoulder streetwear cut. Pre-shrunk.",
-      "composition": "100% Combed Heavyweight Cotton Fleece. 450 GSM.",
+      "composition": "100% Combed Heavyweight Cotton. 240+ GSM.",
       "care": "Cold machine wash inside out. Line dry in shade. Do not iron directly on print.",
       "story": "Engineered in India for the ones who were never interested in fitting in.",
       "images": [
-        "/products/nalayak-in-city-sweatshirt-front.jpg",
-        "/products/nalayak-in-city-sweatshirt-back.jpg",
-        "/products/nalayak-in-city-sweatshirt-front-angle.jpg",
-        "/products/nalayak-in-city-sweatshirt-front-back.jpg",
-        "/products/nalayak-in-city-sweatshirt-back-angle.jpg"
+        "/products/archive-specimen-series-001-front.jpg",
+        "/products/archive-specimen-series-001-back.jpg"
       ],
       "colorImages": {},
       "colors": [
         {
-          "name": "Cobalt",
-          "hex": "#183B8A"
+          "name": "Ash",
+          "hex": "#8C8C8C"
+        },
+        {
+          "name": "Jet",
+          "hex": "#111111"
         }
       ],
       "sizes": [
@@ -1323,75 +4354,120 @@
         "L",
         "XL"
       ],
-      "tags": [
-        "hoodies",
-        "crewneck",
-        "topwear",
-        "unisex",
-        "city"
-      ],
       "variants": [
         {
-          "id": "var_p_top_03_XS_Cobalt",
-          "sku": "NLYK-NALAYAK-COB-XS",
+          "id": "var_p33_XS_Ash",
+          "sku": "NLYK-ARCHIVE-ASH-XS",
           "size": "XS",
-          "color_name": "Cobalt",
-          "color_hex": "#183B8A",
-          "stock": 5,
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 1,
           "price_override": null
         },
         {
-          "id": "var_p_top_03_S_Cobalt",
-          "sku": "NLYK-NALAYAK-COB-S",
+          "id": "var_p33_S_Ash",
+          "sku": "NLYK-ARCHIVE-ASH-S",
           "size": "S",
-          "color_name": "Cobalt",
-          "color_hex": "#183B8A",
-          "stock": 5,
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 1,
           "price_override": null
         },
         {
-          "id": "var_p_top_03_M_Cobalt",
-          "sku": "NLYK-NALAYAK-COB-M",
+          "id": "var_p33_M_Ash",
+          "sku": "NLYK-ARCHIVE-ASH-M",
           "size": "M",
-          "color_name": "Cobalt",
-          "color_hex": "#183B8A",
-          "stock": 5,
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 1,
           "price_override": null
         },
         {
-          "id": "var_p_top_03_L_Cobalt",
-          "sku": "NLYK-NALAYAK-COB-L",
+          "id": "var_p33_L_Ash",
+          "sku": "NLYK-ARCHIVE-ASH-L",
           "size": "L",
-          "color_name": "Cobalt",
-          "color_hex": "#183B8A",
-          "stock": 5,
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 1,
           "price_override": null
         },
         {
-          "id": "var_p_top_03_XL_Cobalt",
-          "sku": "NLYK-NALAYAK-COB-XL",
+          "id": "var_p33_XL_Ash",
+          "sku": "NLYK-ARCHIVE-ASH-XL",
           "size": "XL",
-          "color_name": "Cobalt",
-          "color_hex": "#183B8A",
-          "stock": 5,
+          "color_name": "Ash",
+          "color_hex": "#8C8C8C",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p33_XS_Jet",
+          "sku": "NLYK-ARCHIVE-JET-XS",
+          "size": "XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p33_S_Jet",
+          "sku": "NLYK-ARCHIVE-JET-S",
+          "size": "S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p33_M_Jet",
+          "sku": "NLYK-ARCHIVE-JET-M",
+          "size": "M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p33_L_Jet",
+          "sku": "NLYK-ARCHIVE-JET-L",
+          "size": "L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p33_XL_Jet",
+          "sku": "NLYK-ARCHIVE-JET-XL",
+          "size": "XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
           "price_override": null
         }
       ],
-      "stock": 25,
+      "stock": 10,
       "status": "active",
       "newArrival": true,
-      "bestSeller": true,
+      "bestSeller": false,
       "featured": true,
       "clubEarlyAccess": false,
-      "created_at": "2026-11-27T13:32:21.788Z",
-      "updated_at": "2026-11-27T13:32:21.788Z"
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "tees",
+        "unisex"
+      ],
+      "created_at": "2026-12-15T09:29:23.957354+00:00",
+      "updated_at": "2026-12-15T09:29:23.957358+00:00"
     },
     "p34": {
       "id": "p34",
       "slug": "shadow-scale-wide-leg-sweatpants",
       "name": "SHADOW SCALE WIDE-LEG SWEATPANTS",
       "kicker": "NALAYAK HEAVYWEIGHT",
-      "price": 1999,
+      "price": 1599,
       "compareAt": null,
       "cost_price": 800,
       "category": "bottoms",
@@ -1399,6 +4475,7 @@
       "badge": "NEW",
       "desc": "Quiet from a distance, unmistakable up close. The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print panels that wrap the lower legs. A subtle NALAYAK mark, drawcord waist and relaxed wide-leg shape keep the look easy; a back utility pocket adds a practical finish. Wear them with the matching dragon hoodie or let the cuff detail do its own thing.",
       "fit": "Relaxed wide-leg fit.",
+      "gsm": "380-420",
       "composition": "Fabric composition details are available on the garment label.",
       "care": "Cold wash inside out with similar colors. Do not iron directly on the print.",
       "story": "A clean black front, tonal scale-print cuffs and an easy wide-leg silhouette.",
@@ -1480,8 +4557,336 @@
         "bottoms",
         "unisex"
       ],
-      "created_at": "2026-12-20T20:25:46.535606+00:00",
-      "updated_at": "2026-12-20T20:25:46.535606+00:00"
+      "created_at": "2026-12-20T20:27:49.734522+00:00",
+      "updated_at": "2026-12-20T20:27:49.734522+00:00"
+    },
+    "p35": {
+      "id": "p35",
+      "slug": "dragon-squad-set",
+      "name": "DRAGON SQUAD SET",
+      "price": 3999,
+      "compareAt": 4999,
+      "category": "sets",
+      "gender": "unisex",
+      "desc": "One complete look, sold as one set. The Dragon Squad Set includes one Crimson Dragon Hoodie and one matching pair of Shadow Scale Wide-Leg Sweatpants. Choose the hoodie and sweatpants sizes separately. The full outfit pairs the crimson dragon graphic and cracked-scale sleeves with relaxed black pants finished with tonal scale-print cuffs.",
+      "gsm": "380-420",
+      "images": [
+        "/products/dragon-squad-set-front.png",
+        "/products/dragon-squad-set-back.png",
+        "/products/dragon-squad-set-three-quarter.png"
+      ],
+      "sizes": [
+        "HOODIE XS / PANTS XS",
+        "HOODIE XS / PANTS S",
+        "HOODIE XS / PANTS M",
+        "HOODIE XS / PANTS L",
+        "HOODIE XS / PANTS XL",
+        "HOODIE S / PANTS XS",
+        "HOODIE S / PANTS S",
+        "HOODIE S / PANTS M",
+        "HOODIE S / PANTS L",
+        "HOODIE S / PANTS XL",
+        "HOODIE M / PANTS XS",
+        "HOODIE M / PANTS S",
+        "HOODIE M / PANTS M",
+        "HOODIE M / PANTS L",
+        "HOODIE M / PANTS XL",
+        "HOODIE L / PANTS XS",
+        "HOODIE L / PANTS S",
+        "HOODIE L / PANTS M",
+        "HOODIE L / PANTS L",
+        "HOODIE L / PANTS XL",
+        "HOODIE XL / PANTS XS",
+        "HOODIE XL / PANTS S",
+        "HOODIE XL / PANTS M",
+        "HOODIE XL / PANTS L",
+        "HOODIE XL / PANTS XL"
+      ],
+      "colors": [
+        {
+          "name": "Jet",
+          "hex": "#111111"
+        }
+      ],
+      "badge": "LIMITED",
+      "stock": 25,
+      "newArrival": true,
+      "bestSeller": false,
+      "featured": true,
+      "clubEarlyAccess": false,
+      "bundleComponents": [
+        {
+          "key": "hoodie",
+          "label": "DRAGON HOODIE",
+          "cartLabel": "HOODIE",
+          "slug": "crimson-dragon-hoodie",
+          "name": "CRIMSON DRAGON HOODIE",
+          "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+          ]
+        },
+        {
+          "key": "sweatpants",
+          "label": "DRAGON SWEATPANTS",
+          "cartLabel": "PANTS",
+          "slug": "shadow-scale-wide-leg-sweatpants",
+          "name": "SHADOW SCALE WIDE-LEG SWEATPANTS",
+          "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_p35_HOODIE_XS___PANTS_XS_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEXSPANTSXS",
+          "size": "HOODIE XS / PANTS XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_XS___PANTS_S_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEXSPANTSS",
+          "size": "HOODIE XS / PANTS S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_XS___PANTS_M_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEXSPANTSM",
+          "size": "HOODIE XS / PANTS M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_XS___PANTS_L_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEXSPANTSL",
+          "size": "HOODIE XS / PANTS L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_XS___PANTS_XL_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEXSPANTSXL",
+          "size": "HOODIE XS / PANTS XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_S___PANTS_XS_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIESPANTSXS",
+          "size": "HOODIE S / PANTS XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_S___PANTS_S_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIESPANTSS",
+          "size": "HOODIE S / PANTS S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_S___PANTS_M_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIESPANTSM",
+          "size": "HOODIE S / PANTS M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_S___PANTS_L_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIESPANTSL",
+          "size": "HOODIE S / PANTS L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_S___PANTS_XL_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIESPANTSXL",
+          "size": "HOODIE S / PANTS XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_M___PANTS_XS_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEMPANTSXS",
+          "size": "HOODIE M / PANTS XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_M___PANTS_S_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEMPANTSS",
+          "size": "HOODIE M / PANTS S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_M___PANTS_M_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEMPANTSM",
+          "size": "HOODIE M / PANTS M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_M___PANTS_L_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEMPANTSL",
+          "size": "HOODIE M / PANTS L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_M___PANTS_XL_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEMPANTSXL",
+          "size": "HOODIE M / PANTS XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_L___PANTS_XS_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIELPANTSXS",
+          "size": "HOODIE L / PANTS XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_L___PANTS_S_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIELPANTSS",
+          "size": "HOODIE L / PANTS S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_L___PANTS_M_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIELPANTSM",
+          "size": "HOODIE L / PANTS M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_L___PANTS_L_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIELPANTSL",
+          "size": "HOODIE L / PANTS L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_L___PANTS_XL_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIELPANTSXL",
+          "size": "HOODIE L / PANTS XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_XL___PANTS_XS_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEXLPANTSXS",
+          "size": "HOODIE XL / PANTS XS",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_XL___PANTS_S_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEXLPANTSS",
+          "size": "HOODIE XL / PANTS S",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_XL___PANTS_M_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEXLPANTSM",
+          "size": "HOODIE XL / PANTS M",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_XL___PANTS_L_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEXLPANTSL",
+          "size": "HOODIE XL / PANTS L",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        },
+        {
+          "id": "var_p35_HOODIE_XL___PANTS_XL_Jet",
+          "sku": "NLYK-DRAGON-S-JET-HOODIEXLPANTSXL",
+          "size": "HOODIE XL / PANTS XL",
+          "color_name": "Jet",
+          "color_hex": "#111111",
+          "stock": 1,
+          "price_override": null
+        }
+      ],
+      "kicker": "NALAYAK HEAVYWEIGHT",
+      "cost_price": 1880,
+      "fit": "Relaxed fit; choose each piece's size separately.",
+      "composition": "See garment labels for fabric details.",
+      "care": "Cold wash inside out. Line dry in shade.",
+      "story": "",
+      "colorImages": {},
+      "clubOnly": false,
+      "clubReleaseAt": null,
+      "publicReleaseAt": null,
+      "tags": [
+        "sets",
+        "unisex"
+      ],
+      "created_at": "2026-12-21T07:40:54.457200+00:00",
+      "updated_at": "2026-12-23T15:25:03.447996+00:00"
     }
   },
   "collections": {
@@ -1493,12 +4898,20 @@
       "desc": "Prints, volume, and a complete disregard for subtlety.",
       "image": "/collections/the-chaos-edit.jpg",
       "products": [
-        "crimson-dragon-hoodie",
+        "devanagari-chaos-tee",
+        "chaos-club-tee",
+        "bad-decisions-hoodie",
+        "anti-normal-hoodie",
+        "wrong-crowd-tee",
+        "basically-famous-tee",
+        "wrong-crowd-hoodie",
+        "nalayak-chain",
+        "daily-chaos-sneakers",
         "off-duty-cargo"
       ],
       "isActive": true,
-      "created_at": "2026-10-25T14:08:07.564458+00:00",
-      "updated_at": "2026-10-25T14:08:07.564458+00:00"
+      "created_at": "2026-12-15T09:29:23.957371+00:00",
+      "updated_at": "2026-12-15T09:29:23.957375+00:00"
     },
     "after-hours": {
       "id": "col_after-hours",
@@ -1508,11 +4921,17 @@
       "desc": "For the plans that start after midnight.",
       "image": "/collections/after-hours.jpg",
       "products": [
-        "nalayak-in-city-crewneck"
+        "after-hours-stealth-hoodie",
+        "after-dark-hoodie",
+        "after-hours-tee",
+        "midnight-cargo-tee",
+        "static-noise-overshirt",
+        "night-shift-shirt",
+        "low-profile-sunnies"
       ],
       "isActive": true,
-      "created_at": "2026-10-25T14:08:07.564458+00:00",
-      "updated_at": "2026-10-25T14:08:07.564458+00:00"
+      "created_at": "2026-12-15T09:29:23.957385+00:00",
+      "updated_at": "2026-12-15T09:29:23.957390+00:00"
     },
     "everyday-nalayak": {
       "id": "col_everyday-nalayak",
@@ -1522,12 +4941,19 @@
       "desc": "The daily uniform of the unapologetic.",
       "image": "/collections/everyday-nalayak.jpg",
       "products": [
+        "everyday-nalayak-essential-tee",
+        "nalayak-standard-tee",
+        "frequency-tee",
+        "off-record-overshirt",
         "side-eye-cap",
+        "wrong-crowd-tote",
+        "denim-but-nalayak",
+        "summer-of-chaos-shirt",
         "shadow-scale-wide-leg-sweatpants"
       ],
       "isActive": true,
-      "created_at": "2026-10-25T14:08:07.564458+00:00",
-      "updated_at": "2026-10-25T14:08:07.564458+00:00"
+      "created_at": "2026-12-15T09:29:23.957396+00:00",
+      "updated_at": "2026-12-15T09:29:23.957400+00:00"
     },
     "limited-drops": {
       "id": "col_limited-drops",
@@ -1537,13 +4963,17 @@
       "desc": "Small runs. Big regret if you miss them.",
       "image": "/collections/limited-drops.jpg",
       "products": [
-        "crimson-dragon-hoodie",
+        "archive-specimen-series-001",
+        "no-approval-oversized-tee",
+        "the-500-hoodie",
+        "quiet-riot-shirt",
         "off-script-denim",
-        "wrong-place-trousers"
+        "wrong-place-trousers",
+        "her-chaos-crop-tee"
       ],
       "isActive": true,
-      "created_at": "2026-10-25T14:08:07.564458+00:00",
-      "updated_at": "2026-10-25T14:08:07.564458+00:00"
+      "created_at": "2026-12-15T09:29:23.957406+00:00",
+      "updated_at": "2026-12-15T09:29:23.957411+00:00"
     }
   },
   "discounts": {
@@ -1557,7 +4987,7 @@
       "usage_limit": 1000,
       "usage_count": 0,
       "is_active": true,
-      "valid_from": "2026-10-25T14:08:07.564458+00:00",
+      "valid_from": "2026-12-15T09:29:23.957416+00:00",
       "valid_to": null,
       "description": "10% off for first-time orders over ₹999"
     },
@@ -1571,7 +5001,7 @@
       "usage_limit": 500,
       "usage_count": 0,
       "is_active": true,
-      "valid_from": "2026-10-25T14:08:07.564458+00:00",
+      "valid_from": "2026-12-15T09:29:23.957422+00:00",
       "valid_to": null,
       "description": "Flat ₹500 off orders above ₹2,499"
     },
@@ -1585,7 +5015,7 @@
       "usage_limit": 500,
       "usage_count": 0,
       "is_active": true,
-      "valid_from": "2026-10-25T14:08:07.564458+00:00",
+      "valid_from": "2026-12-15T09:29:23.957430+00:00",
       "valid_to": null,
       "description": "15% off AW26 drops over ₹1,999"
     }
@@ -1638,10 +5068,22 @@
     },
     "categoryTiles": [
       {
+        "label": "TEES",
+        "spec": "240 GSM COMBED",
+        "to": "/tees",
+        "image": "/products/devanagari-chaos-tee-front.jpg"
+      },
+      {
+        "label": "SHIRTS",
+        "spec": "HEAVY TWILL",
+        "to": "/shirts",
+        "image": "photo-1596755094514-f87e34085b2c"
+      },
+      {
         "label": "HOODIES",
-        "spec": "450 GSM FLEECE",
+        "spec": "420 GSM FLEECE",
         "to": "/hoodies",
-        "image": "/products/crimson-dragon-hoodie-front.jpg"
+        "image": "/products/after-hours-stealth-hoodie-front.jpg"
       },
       {
         "label": "BOTTOMS",
@@ -1658,64 +5100,58 @@
     ]
   },
   "admin_sessions": {
-    "nlyk_adm_08a648a108d649528e8b2ffebf727a54": {
-      "token": "nlyk_adm_08a648a108d649528e8b2ffebf727a54",
+    "nlyk_adm_b571813ba5494d398725b3af2310b231": {
+      "token": "nlyk_adm_b571813ba5494d398725b3af2310b231",
       "admin_identity": "superadmin",
-      "created_at": "2026-12-09T13:03:23.700431+00:00",
-      "expires_at": "2026-12-11T13:03:23.700419+00:00"
+      "created_at": "2026-12-18T19:49:43.932465+00:00",
+      "expires_at": "2026-12-20T19:49:43.932448+00:00"
     },
-    "nlyk_adm_9405a8d2045c46719bd256fc6b70c29b": {
-      "token": "nlyk_adm_9405a8d2045c46719bd256fc6b70c29b",
+    "nlyk_adm_69ba296889664905a8ac9ae38da96fb5": {
+      "token": "nlyk_adm_69ba296889664905a8ac9ae38da96fb5",
       "admin_identity": "superadmin",
-      "created_at": "2026-12-09T13:04:46.859038+00:00",
-      "expires_at": "2026-12-11T13:04:46.859025+00:00"
+      "created_at": "2026-12-18T19:52:37.589992+00:00",
+      "expires_at": "2026-12-20T19:52:37.589979+00:00"
     },
-    "nlyk_adm_9ff47d8bdae1441290a7ba96d5e877ad": {
-      "token": "nlyk_adm_9ff47d8bdae1441290a7ba96d5e877ad",
+    "nlyk_adm_2ea12ef8459f44f4940c1b09eb4586ef": {
+      "token": "nlyk_adm_2ea12ef8459f44f4940c1b09eb4586ef",
       "admin_identity": "superadmin",
-      "created_at": "2026-12-09T13:08:22.512992+00:00",
-      "expires_at": "2026-12-11T13:08:22.512962+00:00"
+      "created_at": "2026-12-19T09:01:58.458722+00:00",
+      "expires_at": "2026-12-21T09:01:58.458700+00:00"
     },
-    "nlyk_adm_b8444b85e10d4359bd53fa9eb8b58034": {
-      "token": "nlyk_adm_b8444b85e10d4359bd53fa9eb8b58034",
+    "nlyk_adm_46d21a0642c74ec6b5e17c5fb274c322": {
+      "token": "nlyk_adm_46d21a0642c74ec6b5e17c5fb274c322",
       "admin_identity": "superadmin",
-      "created_at": "2026-12-10T14:04:58.304366+00:00",
-      "expires_at": "2026-12-12T14:04:58.304357+00:00"
+      "created_at": "2026-12-23T15:25:07.987750+00:00",
+      "expires_at": "2026-12-25T15:25:07.987736+00:00"
     },
-    "nlyk_adm_3847ebf5cce24a4bb66fb29c4b446ff1": {
-      "token": "nlyk_adm_3847ebf5cce24a4bb66fb29c4b446ff1",
+    "nlyk_adm_8fd01439f15b49a2aa55d7ee49931650": {
+      "token": "nlyk_adm_8fd01439f15b49a2aa55d7ee49931650",
       "admin_identity": "superadmin",
-      "created_at": "2026-12-10T14:06:13.482880+00:00",
-      "expires_at": "2026-12-12T14:06:13.482869+00:00"
+      "created_at": "2026-12-24T06:31:09.877592+00:00",
+      "expires_at": "2026-12-26T06:31:09.877579+00:00"
     },
-    "nlyk_adm_3fccb28f322f4469bb389f7682481047": {
-      "token": "nlyk_adm_3fccb28f322f4469bb389f7682481047",
+    "nlyk_adm_0f25d3305d424d63971e37c5ee83fef1": {
+      "token": "nlyk_adm_0f25d3305d424d63971e37c5ee83fef1",
       "admin_identity": "superadmin",
-      "created_at": "2026-12-10T14:27:14.064908+00:00",
-      "expires_at": "2026-12-12T14:27:14.064899+00:00"
-    },
-    "nlyk_adm_023e0bbde474453ca8688f5a8463ed14": {
-      "token": "nlyk_adm_023e0bbde474453ca8688f5a8463ed14",
-      "admin_identity": "superadmin",
-      "created_at": "2026-12-12T12:36:56.058073+00:00",
-      "expires_at": "2026-12-14T12:36:56.058064+00:00"
+      "created_at": "2026-12-24T06:32:01.088806+00:00",
+      "expires_at": "2026-12-26T06:32:01.088795+00:00"
     }
   },
   "audit_logs": [
     {
-      "id": "log_7ffb7f97",
+      "id": "log_3ebb19f9",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_6ba3e8",
+      "entity_id": "p_a9d31c",
       "details": {
         "name": "TEST HOODIE",
         "permanent": true
       },
-      "timestamp": "2026-12-12T12:36:56.129850+00:00"
+      "timestamp": "2026-12-24T06:32:01.202680+00:00"
     },
     {
-      "id": "log_a915b771",
+      "id": "log_f6efcc4e",
       "admin_identity": "test_admin",
       "action": "update_inventory",
       "entity_type": "inventory",
@@ -1723,103 +5159,103 @@
       "details": {
         "count": 1
       },
-      "timestamp": "2026-12-12T12:36:56.116838+00:00"
+      "timestamp": "2026-12-24T06:32:01.169562+00:00"
     },
     {
-      "id": "log_c9158acb",
+      "id": "log_c4d5801c",
       "admin_identity": "test_admin",
       "action": "create_product",
       "entity_type": "product",
-      "entity_id": "p_6ba3e8",
+      "entity_id": "p_a9d31c",
       "details": {
         "name": "TEST HOODIE",
         "price": 2999
       },
-      "timestamp": "2026-12-12T12:36:56.110844+00:00"
+      "timestamp": "2026-12-24T06:32:01.161051+00:00"
     },
     {
-      "id": "log_f49e4e0f",
+      "id": "log_d6ff8260",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_407e26",
+      "entity_id": "p_3a43ea",
       "details": {
         "name": "UPDATED TEE (COPY)",
         "permanent": true
       },
-      "timestamp": "2026-12-12T12:36:56.102482+00:00"
+      "timestamp": "2026-12-24T06:32:01.151338+00:00"
     },
     {
-      "id": "log_71d79cf0",
+      "id": "log_c97def93",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_53a3ba",
+      "entity_id": "p_8cb950",
       "details": {
         "name": "UPDATED TEE",
         "permanent": true
       },
-      "timestamp": "2026-12-12T12:36:56.096703+00:00"
+      "timestamp": "2026-12-24T06:32:01.143834+00:00"
     },
     {
-      "id": "log_1112b236",
+      "id": "log_96fc30b5",
       "admin_identity": "test_admin",
       "action": "archive_product",
       "entity_type": "product",
-      "entity_id": "p_53a3ba",
+      "entity_id": "p_8cb950",
       "details": {
         "status": "archived"
       },
-      "timestamp": "2026-12-12T12:36:56.090470+00:00"
+      "timestamp": "2026-12-24T06:32:01.136005+00:00"
     },
     {
-      "id": "log_e385c74c",
+      "id": "log_ced3f9fe",
       "admin_identity": "test_admin",
       "action": "duplicate_product",
       "entity_type": "product",
-      "entity_id": "p_407e26",
+      "entity_id": "p_3a43ea",
       "details": {
-        "cloned_from": "p_53a3ba"
+        "cloned_from": "p_8cb950"
       },
-      "timestamp": "2026-12-12T12:36:56.084324+00:00"
+      "timestamp": "2026-12-24T06:32:01.127678+00:00"
     },
     {
-      "id": "log_55b45a20",
+      "id": "log_b20f52c5",
       "admin_identity": "test_admin",
       "action": "update_product",
       "entity_type": "product",
-      "entity_id": "p_53a3ba",
+      "entity_id": "p_8cb950",
       "details": {
         "name": "UPDATED TEE"
       },
-      "timestamp": "2026-12-12T12:36:56.077362+00:00"
+      "timestamp": "2026-12-24T06:32:01.119048+00:00"
     },
     {
-      "id": "log_73dad7bb",
+      "id": "log_559e3c6d",
       "admin_identity": "test_admin",
       "action": "create_product",
       "entity_type": "product",
-      "entity_id": "p_53a3ba",
+      "entity_id": "p_8cb950",
       "details": {
         "name": "TEST STREETWEAR TEE",
         "price": 1499
       },
-      "timestamp": "2026-12-12T12:36:56.070604+00:00"
+      "timestamp": "2026-12-24T06:32:01.105558+00:00"
     },
     {
-      "id": "log_343bbbf9",
+      "id": "log_2c6d5d57",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_ec69b0",
+      "entity_id": "p_e70c98",
       "details": {
         "name": "TEST HOODIE",
         "permanent": true
       },
-      "timestamp": "2026-12-10T14:27:14.141426+00:00"
+      "timestamp": "2026-12-24T06:31:10.028087+00:00"
     },
     {
-      "id": "log_28b8d146",
+      "id": "log_7a6d84cb",
       "admin_identity": "test_admin",
       "action": "update_inventory",
       "entity_type": "inventory",
@@ -1827,103 +5263,103 @@
       "details": {
         "count": 1
       },
-      "timestamp": "2026-12-10T14:27:14.127564+00:00"
+      "timestamp": "2026-12-24T06:31:09.985364+00:00"
     },
     {
-      "id": "log_368f128e",
+      "id": "log_0729f733",
       "admin_identity": "test_admin",
       "action": "create_product",
       "entity_type": "product",
-      "entity_id": "p_ec69b0",
+      "entity_id": "p_e70c98",
       "details": {
         "name": "TEST HOODIE",
         "price": 2999
       },
-      "timestamp": "2026-12-10T14:27:14.122232+00:00"
+      "timestamp": "2026-12-24T06:31:09.969516+00:00"
     },
     {
-      "id": "log_b21a01d9",
+      "id": "log_f1618f5c",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_e2a45d",
+      "entity_id": "p_a26eba",
       "details": {
         "name": "UPDATED TEE (COPY)",
         "permanent": true
       },
-      "timestamp": "2026-12-10T14:27:14.111692+00:00"
+      "timestamp": "2026-12-24T06:31:09.953760+00:00"
     },
     {
-      "id": "log_a532f1aa",
+      "id": "log_cdb02340",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_02f0b9",
+      "entity_id": "p_e486b3",
       "details": {
         "name": "UPDATED TEE",
         "permanent": true
       },
-      "timestamp": "2026-12-10T14:27:14.103859+00:00"
+      "timestamp": "2026-12-24T06:31:09.944012+00:00"
     },
     {
-      "id": "log_2fc1ffce",
+      "id": "log_42f097d0",
       "admin_identity": "test_admin",
       "action": "archive_product",
       "entity_type": "product",
-      "entity_id": "p_02f0b9",
+      "entity_id": "p_e486b3",
       "details": {
         "status": "archived"
       },
-      "timestamp": "2026-12-10T14:27:14.095035+00:00"
+      "timestamp": "2026-12-24T06:31:09.934514+00:00"
     },
     {
-      "id": "log_f06c25e0",
+      "id": "log_8dbea939",
       "admin_identity": "test_admin",
       "action": "duplicate_product",
       "entity_type": "product",
-      "entity_id": "p_e2a45d",
+      "entity_id": "p_a26eba",
       "details": {
-        "cloned_from": "p_02f0b9"
+        "cloned_from": "p_e486b3"
       },
-      "timestamp": "2026-12-10T14:27:14.086657+00:00"
+      "timestamp": "2026-12-24T06:31:09.924082+00:00"
     },
     {
-      "id": "log_72aa4cfb",
+      "id": "log_0e2bf830",
       "admin_identity": "test_admin",
       "action": "update_product",
       "entity_type": "product",
-      "entity_id": "p_02f0b9",
+      "entity_id": "p_e486b3",
       "details": {
         "name": "UPDATED TEE"
       },
-      "timestamp": "2026-12-10T14:27:14.081521+00:00"
+      "timestamp": "2026-12-24T06:31:09.910002+00:00"
     },
     {
-      "id": "log_1d95efc9",
+      "id": "log_b93bacbd",
       "admin_identity": "test_admin",
       "action": "create_product",
       "entity_type": "product",
-      "entity_id": "p_02f0b9",
+      "entity_id": "p_e486b3",
       "details": {
         "name": "TEST STREETWEAR TEE",
         "price": 1499
       },
-      "timestamp": "2026-12-10T14:27:14.075051+00:00"
+      "timestamp": "2026-12-24T06:31:09.896032+00:00"
     },
     {
-      "id": "log_91e9ef87",
+      "id": "log_2a4bcf9a",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_2f7797",
+      "entity_id": "p_8ba298",
       "details": {
         "name": "TEST HOODIE",
         "permanent": true
       },
-      "timestamp": "2026-12-10T14:06:13.564005+00:00"
+      "timestamp": "2026-12-23T15:25:08.369801+00:00"
     },
     {
-      "id": "log_1faa8b35",
+      "id": "log_8b137b52",
       "admin_identity": "test_admin",
       "action": "update_inventory",
       "entity_type": "inventory",
@@ -1931,103 +5367,103 @@
       "details": {
         "count": 1
       },
-      "timestamp": "2026-12-10T14:06:13.551056+00:00"
+      "timestamp": "2026-12-23T15:25:08.275123+00:00"
     },
     {
-      "id": "log_c6e9075a",
+      "id": "log_c32fcc95",
       "admin_identity": "test_admin",
       "action": "create_product",
       "entity_type": "product",
-      "entity_id": "p_2f7797",
+      "entity_id": "p_8ba298",
       "details": {
         "name": "TEST HOODIE",
         "price": 2999
       },
-      "timestamp": "2026-12-10T14:06:13.543050+00:00"
+      "timestamp": "2026-12-23T15:25:08.248275+00:00"
     },
     {
-      "id": "log_01907e3a",
+      "id": "log_ba993d81",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_52350d",
+      "entity_id": "p_0bd13b",
       "details": {
         "name": "UPDATED TEE (COPY)",
         "permanent": true
       },
-      "timestamp": "2026-12-10T14:06:13.535327+00:00"
+      "timestamp": "2026-12-23T15:25:08.204254+00:00"
     },
     {
-      "id": "log_b89aaaed",
+      "id": "log_5e16b355",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_4d58b3",
+      "entity_id": "p_128352",
       "details": {
         "name": "UPDATED TEE",
         "permanent": true
       },
-      "timestamp": "2026-12-10T14:06:13.526959+00:00"
+      "timestamp": "2026-12-23T15:25:08.130379+00:00"
     },
     {
-      "id": "log_6f5c6c55",
+      "id": "log_07a5cdd2",
       "admin_identity": "test_admin",
       "action": "archive_product",
       "entity_type": "product",
-      "entity_id": "p_4d58b3",
+      "entity_id": "p_128352",
       "details": {
         "status": "archived"
       },
-      "timestamp": "2026-12-10T14:06:13.520907+00:00"
+      "timestamp": "2026-12-23T15:25:08.106124+00:00"
     },
     {
-      "id": "log_f3fe04bc",
+      "id": "log_069a0596",
       "admin_identity": "test_admin",
       "action": "duplicate_product",
       "entity_type": "product",
-      "entity_id": "p_52350d",
+      "entity_id": "p_0bd13b",
       "details": {
-        "cloned_from": "p_4d58b3"
+        "cloned_from": "p_128352"
       },
-      "timestamp": "2026-12-10T14:06:13.512915+00:00"
+      "timestamp": "2026-12-23T15:25:08.081820+00:00"
     },
     {
-      "id": "log_36decbc7",
+      "id": "log_0892a8fa",
       "admin_identity": "test_admin",
       "action": "update_product",
       "entity_type": "product",
-      "entity_id": "p_4d58b3",
+      "entity_id": "p_128352",
       "details": {
         "name": "UPDATED TEE"
       },
-      "timestamp": "2026-12-10T14:06:13.505785+00:00"
+      "timestamp": "2026-12-23T15:25:08.060570+00:00"
     },
     {
-      "id": "log_60fa038e",
+      "id": "log_347d93aa",
       "admin_identity": "test_admin",
       "action": "create_product",
       "entity_type": "product",
-      "entity_id": "p_4d58b3",
+      "entity_id": "p_128352",
       "details": {
         "name": "TEST STREETWEAR TEE",
         "price": 1499
       },
-      "timestamp": "2026-12-10T14:06:13.497512+00:00"
+      "timestamp": "2026-12-23T15:25:08.030688+00:00"
     },
     {
-      "id": "log_46c1e209",
+      "id": "log_2e60dac0",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_a23b42",
+      "entity_id": "p_d981ae",
       "details": {
         "name": "TEST HOODIE",
         "permanent": true
       },
-      "timestamp": "2026-12-10T14:04:58.385798+00:00"
+      "timestamp": "2026-12-19T09:01:58.603460+00:00"
     },
     {
-      "id": "log_3a5cab62",
+      "id": "log_78f30596",
       "admin_identity": "test_admin",
       "action": "update_inventory",
       "entity_type": "inventory",
@@ -2035,196 +5471,103 @@
       "details": {
         "count": 1
       },
-      "timestamp": "2026-12-10T14:04:58.370478+00:00"
+      "timestamp": "2026-12-19T09:01:58.563668+00:00"
     },
     {
-      "id": "log_7361f6b9",
+      "id": "log_d20f7128",
       "admin_identity": "test_admin",
       "action": "create_product",
       "entity_type": "product",
-      "entity_id": "p_a23b42",
+      "entity_id": "p_d981ae",
       "details": {
         "name": "TEST HOODIE",
         "price": 2999
       },
-      "timestamp": "2026-12-10T14:04:58.364306+00:00"
+      "timestamp": "2026-12-19T09:01:58.553082+00:00"
     },
     {
-      "id": "log_36cbb936",
+      "id": "log_ad8980e4",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_cea949",
+      "entity_id": "p_aaf69e",
       "details": {
         "name": "UPDATED TEE (COPY)",
         "permanent": true
       },
-      "timestamp": "2026-12-10T14:04:58.356426+00:00"
+      "timestamp": "2026-12-19T09:01:58.539717+00:00"
     },
     {
-      "id": "log_d4f381b4",
+      "id": "log_c1311917",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_938770",
+      "entity_id": "p_52dd45",
       "details": {
         "name": "UPDATED TEE",
         "permanent": true
       },
-      "timestamp": "2026-12-10T14:04:58.346986+00:00"
+      "timestamp": "2026-12-19T09:01:58.528124+00:00"
     },
     {
-      "id": "log_c408ef3e",
+      "id": "log_99ec4dab",
       "admin_identity": "test_admin",
       "action": "archive_product",
       "entity_type": "product",
-      "entity_id": "p_938770",
+      "entity_id": "p_52dd45",
       "details": {
         "status": "archived"
       },
-      "timestamp": "2026-12-10T14:04:58.337468+00:00"
+      "timestamp": "2026-12-19T09:01:58.517298+00:00"
     },
     {
-      "id": "log_b05bdc4c",
+      "id": "log_5b8b1342",
       "admin_identity": "test_admin",
       "action": "duplicate_product",
       "entity_type": "product",
-      "entity_id": "p_cea949",
+      "entity_id": "p_aaf69e",
       "details": {
-        "cloned_from": "p_938770"
+        "cloned_from": "p_52dd45"
       },
-      "timestamp": "2026-12-10T14:04:58.327874+00:00"
+      "timestamp": "2026-12-19T09:01:58.503344+00:00"
     },
     {
-      "id": "log_d2af56da",
+      "id": "log_f9301995",
       "admin_identity": "test_admin",
       "action": "update_product",
       "entity_type": "product",
-      "entity_id": "p_938770",
+      "entity_id": "p_52dd45",
       "details": {
         "name": "UPDATED TEE"
       },
-      "timestamp": "2026-12-10T14:04:58.321624+00:00"
+      "timestamp": "2026-12-19T09:01:58.492161+00:00"
     },
     {
-      "id": "log_3826d125",
+      "id": "log_89344737",
       "admin_identity": "test_admin",
       "action": "create_product",
       "entity_type": "product",
-      "entity_id": "p_938770",
+      "entity_id": "p_52dd45",
       "details": {
         "name": "TEST STREETWEAR TEE",
         "price": 1499
       },
-      "timestamp": "2026-12-10T14:04:58.314132+00:00"
+      "timestamp": "2026-12-19T09:01:58.481052+00:00"
     },
     {
-      "id": "log_c0ffc124",
-      "admin_identity": "test-admin",
-      "action": "delete_irl",
-      "entity_type": "irl",
-      "entity_id": "irl_a3ecb5b3",
-      "details": {},
-      "timestamp": "2026-12-10T14:03:58.092500+00:00"
-    },
-    {
-      "id": "log_55bf22ee",
-      "admin_identity": "test-admin",
-      "action": "update_irl_status",
-      "entity_type": "irl",
-      "entity_id": "irl_a3ecb5b3",
-      "details": {
-        "status": "pending"
-      },
-      "timestamp": "2026-12-10T14:03:58.087172+00:00"
-    },
-    {
-      "id": "log_85860a60",
-      "admin_identity": "admin",
-      "action": "create_irl",
-      "entity_type": "irl",
-      "entity_id": "irl_a3ecb5b3",
-      "details": {
-        "name": "Temporary IRL test"
-      },
-      "timestamp": "2026-12-10T14:03:58.080278+00:00"
-    },
-    {
-      "id": "log_84c3c73e",
-      "admin_identity": "test-admin",
-      "action": "delete_irl",
-      "entity_type": "irl",
-      "entity_id": "irl_28f388ff",
-      "details": {},
-      "timestamp": "2026-12-10T14:02:56.465298+00:00"
-    },
-    {
-      "id": "log_3e44c1d8",
-      "admin_identity": "test-admin",
-      "action": "update_irl_status",
-      "entity_type": "irl",
-      "entity_id": "irl_28f388ff",
-      "details": {
-        "status": "pending"
-      },
-      "timestamp": "2026-12-10T14:02:56.456338+00:00"
-    },
-    {
-      "id": "log_35712cda",
-      "admin_identity": "admin",
-      "action": "create_irl",
-      "entity_type": "irl",
-      "entity_id": "irl_28f388ff",
-      "details": {
-        "name": "Temporary IRL test"
-      },
-      "timestamp": "2026-12-10T14:02:56.447939+00:00"
-    },
-    {
-      "id": "log_5d563a27",
-      "admin_identity": "test-admin",
-      "action": "delete_irl",
-      "entity_type": "irl",
-      "entity_id": "irl_cfa68e91",
-      "details": {},
-      "timestamp": "2026-12-09T13:08:23.936289+00:00"
-    },
-    {
-      "id": "log_4f6b48f5",
-      "admin_identity": "test-admin",
-      "action": "update_irl_status",
-      "entity_type": "irl",
-      "entity_id": "irl_cfa68e91",
-      "details": {
-        "status": "pending"
-      },
-      "timestamp": "2026-12-09T13:08:23.930696+00:00"
-    },
-    {
-      "id": "log_79ba08c9",
-      "admin_identity": "admin",
-      "action": "create_irl",
-      "entity_type": "irl",
-      "entity_id": "irl_cfa68e91",
-      "details": {
-        "name": "Temporary IRL test"
-      },
-      "timestamp": "2026-12-09T13:08:23.921713+00:00"
-    },
-    {
-      "id": "log_f1893f30",
+      "id": "log_0fc7c6a6",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_69af37",
+      "entity_id": "p_2d55d2",
       "details": {
         "name": "TEST HOODIE",
         "permanent": true
       },
-      "timestamp": "2026-12-09T13:08:22.678708+00:00"
+      "timestamp": "2026-12-18T19:52:37.739510+00:00"
     },
     {
-      "id": "log_0f201ee7",
+      "id": "log_809d0c27",
       "admin_identity": "test_admin",
       "action": "update_inventory",
       "entity_type": "inventory",
@@ -2232,165 +5575,103 @@
       "details": {
         "count": 1
       },
-      "timestamp": "2026-12-09T13:08:22.570107+00:00"
+      "timestamp": "2026-12-18T19:52:37.703034+00:00"
     },
     {
-      "id": "log_b47f6d52",
+      "id": "log_a44d4e1d",
       "admin_identity": "test_admin",
       "action": "create_product",
       "entity_type": "product",
-      "entity_id": "p_69af37",
+      "entity_id": "p_2d55d2",
       "details": {
         "name": "TEST HOODIE",
         "price": 2999
       },
-      "timestamp": "2026-12-09T13:08:22.564929+00:00"
+      "timestamp": "2026-12-18T19:52:37.690992+00:00"
     },
     {
-      "id": "log_8010b612",
+      "id": "log_885970a3",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_cc66e5",
+      "entity_id": "p_0df8be",
       "details": {
         "name": "UPDATED TEE (COPY)",
         "permanent": true
       },
-      "timestamp": "2026-12-09T13:08:22.556941+00:00"
+      "timestamp": "2026-12-18T19:52:37.673297+00:00"
     },
     {
-      "id": "log_3e4acd1a",
+      "id": "log_0977335f",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_65a6c2",
+      "entity_id": "p_70b245",
       "details": {
         "name": "UPDATED TEE",
         "permanent": true
       },
-      "timestamp": "2026-12-09T13:08:22.551460+00:00"
+      "timestamp": "2026-12-18T19:52:37.663756+00:00"
     },
     {
-      "id": "log_05f597e7",
+      "id": "log_88560153",
       "admin_identity": "test_admin",
       "action": "archive_product",
       "entity_type": "product",
-      "entity_id": "p_65a6c2",
+      "entity_id": "p_70b245",
       "details": {
         "status": "archived"
       },
-      "timestamp": "2026-12-09T13:08:22.544468+00:00"
+      "timestamp": "2026-12-18T19:52:37.647666+00:00"
     },
     {
-      "id": "log_c6416883",
+      "id": "log_7cc81991",
       "admin_identity": "test_admin",
       "action": "duplicate_product",
       "entity_type": "product",
-      "entity_id": "p_cc66e5",
+      "entity_id": "p_0df8be",
       "details": {
-        "cloned_from": "p_65a6c2"
+        "cloned_from": "p_70b245"
       },
-      "timestamp": "2026-12-09T13:08:22.536837+00:00"
+      "timestamp": "2026-12-18T19:52:37.633523+00:00"
     },
     {
-      "id": "log_1f672c16",
+      "id": "log_9c77dce5",
       "admin_identity": "test_admin",
       "action": "update_product",
       "entity_type": "product",
-      "entity_id": "p_65a6c2",
+      "entity_id": "p_70b245",
       "details": {
         "name": "UPDATED TEE"
       },
-      "timestamp": "2026-12-09T13:08:22.528002+00:00"
+      "timestamp": "2026-12-18T19:52:37.622473+00:00"
     },
     {
-      "id": "log_ea876199",
+      "id": "log_1b18bdf3",
       "admin_identity": "test_admin",
       "action": "create_product",
       "entity_type": "product",
-      "entity_id": "p_65a6c2",
+      "entity_id": "p_70b245",
       "details": {
         "name": "TEST STREETWEAR TEE",
         "price": 1499
       },
-      "timestamp": "2026-12-09T13:08:22.521873+00:00"
+      "timestamp": "2026-12-18T19:52:37.607110+00:00"
     },
     {
-      "id": "log_b19c7e3a",
-      "admin_identity": "test-admin",
-      "action": "delete_irl",
-      "entity_type": "irl",
-      "entity_id": "irl_bf1c39f7",
-      "details": {},
-      "timestamp": "2026-12-09T13:07:21.122397+00:00"
-    },
-    {
-      "id": "log_43ab905e",
-      "admin_identity": "test-admin",
-      "action": "update_irl_status",
-      "entity_type": "irl",
-      "entity_id": "irl_bf1c39f7",
-      "details": {
-        "status": "pending"
-      },
-      "timestamp": "2026-12-09T13:07:21.117194+00:00"
-    },
-    {
-      "id": "log_c8ed0869",
-      "admin_identity": "admin",
-      "action": "create_irl",
-      "entity_type": "irl",
-      "entity_id": "irl_bf1c39f7",
-      "details": {
-        "name": "Temporary IRL test"
-      },
-      "timestamp": "2026-12-09T13:07:21.111190+00:00"
-    },
-    {
-      "id": "log_e4293fc9",
-      "admin_identity": "test-admin",
-      "action": "delete_irl",
-      "entity_type": "irl",
-      "entity_id": "irl_d18e5699",
-      "details": {},
-      "timestamp": "2026-12-09T13:04:47.565018+00:00"
-    },
-    {
-      "id": "log_962c275a",
-      "admin_identity": "test-admin",
-      "action": "update_irl_status",
-      "entity_type": "irl",
-      "entity_id": "irl_d18e5699",
-      "details": {
-        "status": "pending"
-      },
-      "timestamp": "2026-12-09T13:04:47.559225+00:00"
-    },
-    {
-      "id": "log_78f1c3ee",
-      "admin_identity": "admin",
-      "action": "create_irl",
-      "entity_type": "irl",
-      "entity_id": "irl_d18e5699",
-      "details": {
-        "name": "Temporary IRL test"
-      },
-      "timestamp": "2026-12-09T13:04:47.553180+00:00"
-    },
-    {
-      "id": "log_d759e7cf",
+      "id": "log_291a078b",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_a7198c",
+      "entity_id": "p_e88528",
       "details": {
         "name": "TEST HOODIE",
         "permanent": true
       },
-      "timestamp": "2026-12-09T13:04:46.926171+00:00"
+      "timestamp": "2026-12-18T19:49:44.104118+00:00"
     },
     {
-      "id": "log_2629c4a4",
+      "id": "log_9a46154e",
       "admin_identity": "test_admin",
       "action": "update_inventory",
       "entity_type": "inventory",
@@ -2398,857 +5679,91 @@
       "details": {
         "count": 1
       },
-      "timestamp": "2026-12-09T13:04:46.911259+00:00"
+      "timestamp": "2026-12-18T19:49:44.061840+00:00"
     },
     {
-      "id": "log_b668e6f1",
+      "id": "log_29e17d53",
       "admin_identity": "test_admin",
       "action": "create_product",
       "entity_type": "product",
-      "entity_id": "p_a7198c",
+      "entity_id": "p_e88528",
       "details": {
         "name": "TEST HOODIE",
         "price": 2999
       },
-      "timestamp": "2026-12-09T13:04:46.905195+00:00"
+      "timestamp": "2026-12-18T19:49:44.048939+00:00"
     },
     {
-      "id": "log_7d883c4b",
+      "id": "log_1a5719ed",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_b14771",
+      "entity_id": "p_fb7074",
       "details": {
         "name": "UPDATED TEE (COPY)",
         "permanent": true
       },
-      "timestamp": "2026-12-09T13:04:46.895989+00:00"
+      "timestamp": "2026-12-18T19:49:44.032719+00:00"
     },
     {
-      "id": "log_d1dfefca",
+      "id": "log_598c1453",
       "admin_identity": "test_admin",
       "action": "delete_product",
       "entity_type": "product",
-      "entity_id": "p_389f57",
+      "entity_id": "p_1b9737",
       "details": {
         "name": "UPDATED TEE",
         "permanent": true
       },
-      "timestamp": "2026-12-09T13:04:46.890111+00:00"
+      "timestamp": "2026-12-18T19:49:44.017907+00:00"
     },
     {
-      "id": "log_6e1c2eac",
+      "id": "log_ba07319a",
       "admin_identity": "test_admin",
       "action": "archive_product",
       "entity_type": "product",
-      "entity_id": "p_389f57",
+      "entity_id": "p_1b9737",
       "details": {
         "status": "archived"
       },
-      "timestamp": "2026-12-09T13:04:46.885030+00:00"
+      "timestamp": "2026-12-18T19:49:44.002966+00:00"
     },
     {
-      "id": "log_e2bf18c6",
+      "id": "log_6ca80976",
       "admin_identity": "test_admin",
       "action": "duplicate_product",
       "entity_type": "product",
-      "entity_id": "p_b14771",
+      "entity_id": "p_fb7074",
       "details": {
-        "cloned_from": "p_389f57"
+        "cloned_from": "p_1b9737"
       },
-      "timestamp": "2026-12-09T13:04:46.878990+00:00"
+      "timestamp": "2026-12-18T19:49:43.987196+00:00"
     },
     {
-      "id": "log_e37e2c8e",
+      "id": "log_a90715ad",
       "admin_identity": "test_admin",
       "action": "update_product",
       "entity_type": "product",
-      "entity_id": "p_389f57",
+      "entity_id": "p_1b9737",
       "details": {
         "name": "UPDATED TEE"
       },
-      "timestamp": "2026-12-09T13:04:46.873820+00:00"
+      "timestamp": "2026-12-18T19:49:43.967639+00:00"
     },
     {
-      "id": "log_82ffd435",
+      "id": "log_ca90b9df",
       "admin_identity": "test_admin",
       "action": "create_product",
       "entity_type": "product",
-      "entity_id": "p_389f57",
+      "entity_id": "p_1b9737",
       "details": {
         "name": "TEST STREETWEAR TEE",
         "price": 1499
       },
-      "timestamp": "2026-12-09T13:04:46.868355+00:00"
+      "timestamp": "2026-12-18T19:49:43.953939+00:00"
     },
     {
-      "id": "log_9ae23851",
-      "admin_identity": "test-admin",
-      "action": "delete_irl",
-      "entity_type": "irl",
-      "entity_id": "irl_f5cb644a",
-      "details": {},
-      "timestamp": "2026-12-09T13:04:07.353432+00:00"
-    },
-    {
-      "id": "log_fbc29288",
-      "admin_identity": "test-admin",
-      "action": "update_irl_status",
-      "entity_type": "irl",
-      "entity_id": "irl_f5cb644a",
-      "details": {
-        "status": "pending"
-      },
-      "timestamp": "2026-12-09T13:04:07.347770+00:00"
-    },
-    {
-      "id": "log_772bc1ae",
-      "admin_identity": "admin",
-      "action": "create_irl",
-      "entity_type": "irl",
-      "entity_id": "irl_f5cb644a",
-      "details": {
-        "name": "Temporary IRL test"
-      },
-      "timestamp": "2026-12-09T13:04:07.340735+00:00"
-    },
-    {
-      "id": "log_1885847d",
-      "admin_identity": "test_admin",
-      "action": "delete_product",
-      "entity_type": "product",
-      "entity_id": "p_f1a922",
-      "details": {
-        "name": "TEST HOODIE",
-        "permanent": true
-      },
-      "timestamp": "2026-12-09T13:03:23.774201+00:00"
-    },
-    {
-      "id": "log_f7e36f54",
-      "admin_identity": "test_admin",
-      "action": "update_inventory",
-      "entity_type": "inventory",
-      "entity_id": "batch",
-      "details": {
-        "count": 1
-      },
-      "timestamp": "2026-12-09T13:03:23.762753+00:00"
-    },
-    {
-      "id": "log_c8eb4e7a",
-      "admin_identity": "test_admin",
-      "action": "create_product",
-      "entity_type": "product",
-      "entity_id": "p_f1a922",
-      "details": {
-        "name": "TEST HOODIE",
-        "price": 2999
-      },
-      "timestamp": "2026-12-09T13:03:23.756859+00:00"
-    },
-    {
-      "id": "log_265dfb89",
-      "admin_identity": "test_admin",
-      "action": "delete_product",
-      "entity_type": "product",
-      "entity_id": "p_d8bcf5",
-      "details": {
-        "name": "UPDATED TEE (COPY)",
-        "permanent": true
-      },
-      "timestamp": "2026-12-09T13:03:23.748631+00:00"
-    },
-    {
-      "id": "log_2dd22134",
-      "admin_identity": "test_admin",
-      "action": "delete_product",
-      "entity_type": "product",
-      "entity_id": "p_48c2b3",
-      "details": {
-        "name": "UPDATED TEE",
-        "permanent": true
-      },
-      "timestamp": "2026-12-09T13:03:23.742843+00:00"
-    },
-    {
-      "id": "log_fb9ade0e",
-      "admin_identity": "test_admin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p_48c2b3",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-12-09T13:03:23.736296+00:00"
-    },
-    {
-      "id": "log_268a94fc",
-      "admin_identity": "test_admin",
-      "action": "duplicate_product",
-      "entity_type": "product",
-      "entity_id": "p_d8bcf5",
-      "details": {
-        "cloned_from": "p_48c2b3"
-      },
-      "timestamp": "2026-12-09T13:03:23.730334+00:00"
-    },
-    {
-      "id": "log_b646e05e",
-      "admin_identity": "test_admin",
-      "action": "update_product",
-      "entity_type": "product",
-      "entity_id": "p_48c2b3",
-      "details": {
-        "name": "UPDATED TEE"
-      },
-      "timestamp": "2026-12-09T13:03:23.724096+00:00"
-    },
-    {
-      "id": "log_6a660610",
-      "admin_identity": "test_admin",
-      "action": "create_product",
-      "entity_type": "product",
-      "entity_id": "p_48c2b3",
-      "details": {
-        "name": "TEST STREETWEAR TEE",
-        "price": 1499
-      },
-      "timestamp": "2026-12-09T13:03:23.714482+00:00"
-    },
-    {
-      "id": "log_6febf7bb",
-      "admin_identity": "cleanup",
-      "action": "delete_review",
-      "entity_type": "review",
-      "entity_id": "rev-cust-74fa9112ec",
-      "details": {
-        "author": "Arjun Singhania"
-      },
-      "timestamp": "2026-10-28T09:25:41.548578+00:00"
-    },
-    {
-      "id": "log_d685379d",
-      "admin_identity": "admin_paap",
-      "action": "review_rejected",
-      "entity_type": "review",
-      "entity_id": "rev-cust-74fa9112ec",
-      "details": {
-        "status": "rejected",
-        "author": "Arjun Singhania",
-        "is_verified": false
-      },
-      "timestamp": "2026-10-28T09:25:41.540989+00:00"
-    },
-    {
-      "id": "log_95cc379d",
-      "admin_identity": "admin_paap",
-      "action": "review_approved",
-      "entity_type": "review",
-      "entity_id": "rev-cust-74fa9112ec",
-      "details": {
-        "status": "approved",
-        "author": "Arjun Singhania",
-        "is_verified": false
-      },
-      "timestamp": "2026-10-28T09:25:41.514737+00:00"
-    },
-    {
-      "id": "log_306edb35",
-      "admin_identity": "superadmin",
-      "action": "delete_review",
-      "entity_type": "review",
-      "entity_id": "rev-cust-612ffe4934",
-      "details": {
-        "author": "Aarav Sen"
-      },
-      "timestamp": "2026-10-28T07:37:25.448077+00:00"
-    },
-    {
-      "id": "log_6b465b31",
-      "admin_identity": "superadmin",
-      "action": "delete_review",
-      "entity_type": "review",
-      "entity_id": "rev-cust-65a1e3af03",
-      "details": {
-        "author": "Simran K."
-      },
-      "timestamp": "2026-10-28T07:37:25.426847+00:00"
-    },
-    {
-      "id": "log_9634a9ec",
-      "admin_identity": "superadmin",
-      "action": "review_rejected",
-      "entity_type": "review",
-      "entity_id": "rev-cust-65a1e3af03",
-      "details": {
-        "status": "rejected",
-        "author": "Simran K.",
-        "is_verified": false
-      },
-      "timestamp": "2026-10-28T07:37:25.389711+00:00"
-    },
-    {
-      "id": "log_f0026a76",
-      "admin_identity": "superadmin",
-      "action": "review_approved",
-      "entity_type": "review",
-      "entity_id": "rev-cust-65a1e3af03",
-      "details": {
-        "status": "approved",
-        "author": "Simran K.",
-        "is_verified": false
-      },
-      "timestamp": "2026-10-28T07:37:25.360880+00:00"
-    },
-    {
-      "id": "log_6a959bf3",
-      "admin_identity": "superadmin",
-      "action": "delete_review",
-      "entity_type": "review",
-      "entity_id": "rev-cust-71d10b43fa",
-      "details": {
-        "author": "Aarav Sen"
-      },
-      "timestamp": "2026-10-28T06:31:52.666872+00:00"
-    },
-    {
-      "id": "log_b65a83d4",
-      "admin_identity": "superadmin",
-      "action": "delete_review",
-      "entity_type": "review",
-      "entity_id": "rev-cust-cb7ac3e1d9",
-      "details": {
-        "author": "Simran K."
-      },
-      "timestamp": "2026-10-28T06:31:52.622583+00:00"
-    },
-    {
-      "id": "log_30081116",
-      "admin_identity": "superadmin",
-      "action": "review_rejected",
-      "entity_type": "review",
-      "entity_id": "rev-cust-cb7ac3e1d9",
-      "details": {
-        "status": "rejected",
-        "author": "Simran K.",
-        "is_verified": false
-      },
-      "timestamp": "2026-10-28T06:31:52.561521+00:00"
-    },
-    {
-      "id": "log_fbbe449b",
-      "admin_identity": "superadmin",
-      "action": "review_approved",
-      "entity_type": "review",
-      "entity_id": "rev-cust-cb7ac3e1d9",
-      "details": {
-        "status": "approved",
-        "author": "Simran K.",
-        "is_verified": false
-      },
-      "timestamp": "2026-10-28T06:31:52.503471+00:00"
-    },
-    {
-      "id": "log_d6d182b6",
-      "admin_identity": "superadmin",
-      "action": "delete_review",
-      "entity_type": "review",
-      "entity_id": "rev-cust-0f1286dd71",
-      "details": {
-        "author": "Aarav Sen"
-      },
-      "timestamp": "2026-10-27T16:55:11.403168+00:00"
-    },
-    {
-      "id": "log_7a2f6112",
-      "admin_identity": "superadmin",
-      "action": "delete_review",
-      "entity_type": "review",
-      "entity_id": "rev-cust-15e0d81bcc",
-      "details": {
-        "author": "Simran K."
-      },
-      "timestamp": "2026-10-27T16:55:11.377614+00:00"
-    },
-    {
-      "id": "log_42c220a8",
-      "admin_identity": "superadmin",
-      "action": "review_rejected",
-      "entity_type": "review",
-      "entity_id": "rev-cust-15e0d81bcc",
-      "details": {
-        "status": "rejected",
-        "author": "Simran K.",
-        "is_verified": false
-      },
-      "timestamp": "2026-10-27T16:55:11.342728+00:00"
-    },
-    {
-      "id": "log_b6c0a423",
-      "admin_identity": "superadmin",
-      "action": "review_approved",
-      "entity_type": "review",
-      "entity_id": "rev-cust-15e0d81bcc",
-      "details": {
-        "status": "approved",
-        "author": "Simran K.",
-        "is_verified": false
-      },
-      "timestamp": "2026-10-27T16:55:11.319550+00:00"
-    },
-    {
-      "id": "log_ba5a5e32",
-      "admin_identity": "superadmin",
-      "action": "delete_category",
-      "entity_type": "category",
-      "entity_id": "accessories",
-      "details": {
-        "name": "ACCESSORIES",
-        "slug": "accessories"
-      },
-      "timestamp": "2026-10-26T16:14:38.170897+00:00"
-    },
-    {
-      "id": "log_d2b86223",
-      "admin_identity": "superadmin",
-      "action": "create_category",
-      "entity_type": "category",
-      "entity_id": "cat_accessories",
-      "details": {
-        "slug": "accessories",
-        "name": "ACCESSORIES"
-      },
-      "timestamp": "2026-10-26T16:10:02.952909+00:00"
-    },
-    {
-      "id": "log_133173c9",
-      "admin_identity": "superadmin",
-      "action": "delete_category",
-      "entity_type": "category",
-      "entity_id": "accessories",
-      "details": {
-        "name": "ACCESSORIES",
-        "slug": "accessories"
-      },
-      "timestamp": "2026-10-26T16:02:53.383393+00:00"
-    },
-    {
-      "id": "log_2b1182aa",
-      "admin_identity": "test_admin",
-      "action": "delete_category",
-      "entity_type": "category",
-      "entity_id": "test-cat",
-      "details": {
-        "name": "TEST CATEGORY",
-        "slug": "test-cat"
-      },
-      "timestamp": "2026-10-26T12:11:14.115983+00:00"
-    },
-    {
-      "id": "log_fbd7e12f",
-      "admin_identity": "test_admin",
-      "action": "create_category",
-      "entity_type": "category",
-      "entity_id": "cat_test-cat",
-      "details": {
-        "slug": "test-cat",
-        "name": "TEST CATEGORY"
-      },
-      "timestamp": "2026-10-26T12:11:14.114547+00:00"
-    },
-    {
-      "id": "log_d1c237e8",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p22",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:07:46.021314+00:00"
-    },
-    {
-      "id": "log_36497475",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p23",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:07:41.896131+00:00"
-    },
-    {
-      "id": "log_7cf18311",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p29",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:07:35.884903+00:00"
-    },
-    {
-      "id": "log_04f4a8a4",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p26",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:07:27.793382+00:00"
-    },
-    {
-      "id": "log_7ec32ae7",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p11",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:02:40.945669+00:00"
-    },
-    {
-      "id": "log_ab2ee0c0",
-      "admin_identity": "superadmin",
-      "action": "delete_product",
-      "entity_type": "product",
-      "entity_id": "p09",
-      "details": {
-        "name": "OFF RECORD OVERSHIRT",
-        "permanent": true
-      },
-      "timestamp": "2026-10-26T12:02:37.263138+00:00"
-    },
-    {
-      "id": "log_43fbfe33",
-      "admin_identity": "superadmin",
-      "action": "delete_product",
-      "entity_type": "product",
-      "entity_id": "p10",
-      "details": {
-        "name": "QUIET RIOT SHIRT",
-        "permanent": true
-      },
-      "timestamp": "2026-10-26T12:02:34.232941+00:00"
-    },
-    {
-      "id": "log_fd6781bb",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p12",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:02:26.405768+00:00"
-    },
-    {
-      "id": "log_bef54f85",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p13",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:02:23.820827+00:00"
-    },
-    {
-      "id": "log_75f9f5ad",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p14",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:02:20.857006+00:00"
-    },
-    {
-      "id": "log_22c5ca58",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p32",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:00:56.545734+00:00"
-    },
-    {
-      "id": "log_ffbeb0ee",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p25",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:00:44.963728+00:00"
-    },
-    {
-      "id": "log_952bff17",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p24",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:00:42.031055+00:00"
-    },
-    {
-      "id": "log_6a1529ee",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p19",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:00:31.453910+00:00"
-    },
-    {
-      "id": "log_f76693fe",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p16",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:00:24.542111+00:00"
-    },
-    {
-      "id": "log_cdcbeb23",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p15",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:00:19.651943+00:00"
-    },
-    {
-      "id": "log_c0856f87",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p10",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:00:03.236257+00:00"
-    },
-    {
-      "id": "log_41bf469f",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p09",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T12:00:00.099192+00:00"
-    },
-    {
-      "id": "log_00a20330",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p07",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T11:59:54.872162+00:00"
-    },
-    {
-      "id": "log_2b4c839f",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p06",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T11:59:49.970745+00:00"
-    },
-    {
-      "id": "log_3c354962",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p04",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T11:59:45.949055+00:00"
-    },
-    {
-      "id": "log_ad9c5e11",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p03",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T11:59:42.713694+00:00"
-    },
-    {
-      "id": "log_580e66b8",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p01",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T11:59:32.606521+00:00"
-    },
-    {
-      "id": "log_6de3e631",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p08",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T11:59:07.408731+00:00"
-    },
-    {
-      "id": "log_b23bf067",
-      "admin_identity": "superadmin",
-      "action": "delete_product",
-      "entity_type": "product",
-      "entity_id": "p02",
-      "details": {
-        "name": "WRONG CROWD TEE",
-        "permanent": true
-      },
-      "timestamp": "2026-10-26T09:10:56.609242+00:00"
-    },
-    {
-      "id": "log_21417d84",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p02",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T09:06:44.364627+00:00"
-    },
-    {
-      "id": "log_d07d350f",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p02",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T09:05:47.385688+00:00"
-    },
-    {
-      "id": "log_be6b331d",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p02",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T08:55:30.626251+00:00"
-    },
-    {
-      "id": "log_58a83617",
-      "admin_identity": "superadmin",
-      "action": "archive_product",
-      "entity_type": "product",
-      "entity_id": "p02",
-      "details": {
-        "status": "archived"
-      },
-      "timestamp": "2026-10-26T08:54:52.055326+00:00"
-    },
-    {
-      "id": "log_79fadd65",
-      "admin_identity": "superadmin",
-      "action": "update_product",
-      "entity_type": "product",
-      "entity_id": "p_92dc77",
-      "details": {
-        "name": "RED FLAG — DESI REBELLION HOODIE"
-      },
-      "timestamp": "2026-10-26T08:50:50.662797+00:00"
-    },
-    {
-      "id": "log_dd8e3d9f",
-      "admin_identity": "superadmin",
-      "action": "update_product",
-      "entity_type": "product",
-      "entity_id": "p_92dc77",
-      "details": {
-        "name": "RED FLAG — DESI REBELLION HOODIE"
-      },
-      "timestamp": "2026-10-26T08:50:19.870999+00:00"
-    },
-    {
-      "id": "log_d983b026",
-      "admin_identity": "superadmin",
-      "action": "create_product",
-      "entity_type": "product",
-      "entity_id": "p_92dc77",
-      "details": {
-        "name": "RED FLAG — DESI REBELLION HOODIE",
-        "price": 1999
-      },
-      "timestamp": "2026-10-26T08:49:00.574751+00:00"
-    },
-    {
-      "id": "log_cbb79f8c",
-      "admin_identity": "superadmin",
-      "action": "update_product",
-      "entity_type": "product",
-      "entity_id": "p_fb5714",
-      "details": {
-        "name": "RED FLAG — SCARLET REBELLION HOODIE"
-      },
-      "timestamp": "2026-10-26T08:44:43.969216+00:00"
-    },
-    {
-      "id": "log_69312ec9",
-      "admin_identity": "superadmin",
-      "action": "update_product",
-      "entity_type": "product",
-      "entity_id": "p_fb5714",
-      "details": {
-        "name": "RED FLAG — SCARLET REBELLION HOODIE"
-      },
-      "timestamp": "2026-10-26T08:43:25.703130+00:00"
-    },
-    {
-      "id": "log_8990573f",
-      "admin_identity": "superadmin",
-      "action": "create_product",
-      "entity_type": "product",
-      "entity_id": "p_fb5714",
-      "details": {
-        "name": "RED FLAG — SCARLET REBELLION HOODIE",
-        "price": 1999
-      },
-      "timestamp": "2026-10-26T08:41:58.196716+00:00"
-    },
-    {
-      "id": "log_55c42111",
+      "id": "log_76ac4456",
       "admin_identity": "system",
       "action": "seed_catalog",
       "entity_type": "system",
@@ -3257,7 +5772,7 @@
         "product_count": 33,
         "collection_count": 4
       },
-      "timestamp": "2026-10-25T14:08:07.564458+00:00"
+      "timestamp": "2026-12-15T09:29:23.957468+00:00"
     }
   ],
   "orders": {
@@ -3461,7 +5976,7 @@
       "image_url": "photo-1492707892479-7bc8d5a4ee93",
       "caption": "Tactical cargo chain detail in CP. Streetwear perfection.",
       "order_id": "NLO-9104",
-      "status": "pending",
+      "status": "approved",
       "created_at": "2026-10-25T12:00:00Z"
     }
   },
@@ -3509,7 +6024,7 @@
       "desc": "Heavyweight combed cotton oversized tees with drop-shoulder silhouettes.",
       "image": "/products/devanagari-chaos-tee-front.jpg",
       "display_order": 1,
-      "is_active": false
+      "is_active": true
     },
     "shirts": {
       "id": "cat_shirts",
@@ -3519,15 +6034,15 @@
       "desc": "Relaxed-fit heavyweight twill and utility button-downs.",
       "image": "photo-1596755094514-f87e34085b2c",
       "display_order": 2,
-      "is_active": false
+      "is_active": true
     },
     "hoodies": {
       "id": "cat_hoodies",
       "slug": "hoodies",
       "name": "HOODIES",
-      "subtitle": "450 GSM BRUSHED FLEECE",
-      "desc": "Ultra-dense 450 GSM box-cut fleece hoodies and crewnecks.",
-      "image": "/products/crimson-dragon-hoodie-front.jpg",
+      "subtitle": "420 GSM BRUSHED FLEECE",
+      "desc": "Ultra-dense 420 GSM box-cut fleece hoodies and crewnecks.",
+      "image": "/products/after-hours-stealth-hoodie-front.jpg",
       "display_order": 3,
       "is_active": true
     },
@@ -3539,6 +6054,16 @@
       "desc": "Tactical wide-leg cargo pants, heavy wash denim and hardware tracks.",
       "image": "/female-jeans-chain.png",
       "display_order": 4,
+      "is_active": true
+    },
+    "accessories": {
+      "id": "cat_accessories",
+      "slug": "accessories",
+      "name": "ACCESSORIES",
+      "subtitle": "HARDWARE, CAPS & BAGS",
+      "desc": "Signature sterling-finish chains, distress-embroidered caps and heavy canvas totes.",
+      "image": "/products/nalayak-chain-front.png",
+      "display_order": 5,
       "is_active": true
     },
     "custom-design": {
@@ -3557,6 +6082,7 @@
       "id": "rev-01",
       "source": "community",
       "status": "approved",
+      "is_demo": true,
       "author": "Rohan D.",
       "initials": "RD",
       "avatar_url": "photo-1507003211169-0a1dd7228f2d",
@@ -3591,13 +6117,13 @@
       "tag": "240 GSM HEAVYWEIGHT",
       "is_verified_buyer": true,
       "verified_badge": "✦ VERIFIED BUYER",
-      "created_at": "2026-10-01T10:00:00Z",
-      "is_demo": true
+      "created_at": "2026-10-01T10:00:00Z"
     },
     "rev-02": {
       "id": "rev-02",
       "source": "community",
       "status": "approved",
+      "is_demo": true,
       "author": "Ananya M.",
       "initials": "AM",
       "avatar_url": "photo-1494790108377-be9c29b29330",
@@ -3632,13 +6158,13 @@
       "tag": "NO APPROVAL · DROP 02",
       "is_verified_buyer": true,
       "verified_badge": "✦ FOUNDING MEMBER",
-      "created_at": "2026-09-15T12:00:00Z",
-      "is_demo": true
+      "created_at": "2026-09-15T12:00:00Z"
     },
     "rev-03": {
       "id": "rev-03",
       "source": "community",
       "status": "approved",
+      "is_demo": true,
       "author": "Kabir S.",
       "initials": "KS",
       "avatar_url": "photo-1500648767791-00dcc994a43e",
@@ -3673,13 +6199,13 @@
       "tag": "1.25\" HEAVY RIB",
       "is_verified_buyer": true,
       "verified_badge": "✦ VERIFIED BUYER",
-      "created_at": "2026-08-20T14:30:00Z",
-      "is_demo": true
+      "created_at": "2026-08-20T14:30:00Z"
     },
     "rev-04": {
       "id": "rev-04",
       "source": "community",
       "status": "approved",
+      "is_demo": true,
       "author": "Tanya K.",
       "initials": "TK",
       "avatar_url": "photo-1524504388940-b1c1722653e1",
@@ -3714,13 +6240,13 @@
       "tag": "DISCHARGE INK",
       "is_verified_buyer": true,
       "verified_badge": "✦ ATELIER TESTED",
-      "created_at": "2026-10-10T16:00:00Z",
-      "is_demo": true
+      "created_at": "2026-10-10T16:00:00Z"
     },
     "rev-05": {
       "id": "rev-05",
       "source": "community",
       "status": "approved",
+      "is_demo": true,
       "author": "Varun P.",
       "initials": "VP",
       "avatar_url": "photo-1506794778202-cad84cf45f1d",
@@ -3755,13 +6281,13 @@
       "tag": "420 GSM FLEECE",
       "is_verified_buyer": true,
       "verified_badge": "✦ VERIFIED BUYER",
-      "created_at": "2026-09-28T09:00:00Z",
-      "is_demo": true
+      "created_at": "2026-09-28T09:00:00Z"
     },
     "rev-06": {
       "id": "rev-06",
       "source": "community",
       "status": "approved",
+      "is_demo": true,
       "author": "Meera V.",
       "initials": "MV",
       "avatar_url": "photo-1531746020798-e6953c6e8e04",
@@ -3796,206 +6322,13 @@
       "tag": "STRUCTURED CROP",
       "is_verified_buyer": true,
       "verified_badge": "✦ VERIFIED BUYER",
-      "created_at": "2026-08-14T11:00:00Z",
-      "is_demo": true
-    },
-    "google-places_ChIJN1t_tDeuEmsRUsoyG83frY4_reviews_101": {
-      "id": "google-places_ChIJN1t_tDeuEmsRUsoyG83frY4_reviews_101",
-      "google_review_id": "places/ChIJN1t_tDeuEmsRUsoyG83frY4/reviews/101",
-      "source": "google",
-      "status": "approved",
-      "author": "Priya Sharma",
-      "initials": "PS",
-      "avatar_url": "https://lh3.googleusercontent.com/a/sample-photo-101",
-      "rating": 5,
-      "highlight": "Kolkata atelier vibe is unreal",
-      "quote": "Visited the brand popup in Kolkata. Packaging, branding, and staff are top notch.",
-      "date": "2 WEEKS AGO",
-      "publish_time": "2026-10-14T11:00:00Z",
-      "attribution_url": "https://maps.google.com/?cid=12345",
-      "category": "google",
-      "category_label": "GOOGLE REVIEWS",
-      "categoryLabel": "GOOGLE REVIEWS",
-      "is_verified_buyer": false,
-      "verified_badge": null,
-      "verifiedBadge": null,
-      "piece": null,
-      "product_slug": null,
-      "productSlug": null,
-      "specs": [],
-      "image": null,
-      "created_at": "2026-10-14T11:00:00Z",
-      "is_demo": true
-    },
-    "google-places_ChIJN1t_tDeuEmsRUsoyG83frY4_reviews_102": {
-      "id": "google-places_ChIJN1t_tDeuEmsRUsoyG83frY4_reviews_102",
-      "google_review_id": "places/ChIJN1t_tDeuEmsRUsoyG83frY4/reviews/102",
-      "source": "google",
-      "status": "approved",
-      "author": "Dev Malhotra",
-      "initials": "DM",
-      "avatar_url": null,
-      "rating": 5,
-      "highlight": "Great customer service and fast shipping",
-      "quote": "Dispatched within 24 hours. Minimalist aesthetic on the packaging is insane.",
-      "date": "1 MONTH AGO",
-      "publish_time": "2026-09-28T14:30:00Z",
-      "attribution_url": "https://maps.google.com/?cid=12345",
-      "category": "google",
-      "category_label": "GOOGLE REVIEWS",
-      "categoryLabel": "GOOGLE REVIEWS",
-      "is_verified_buyer": false,
-      "verified_badge": null,
-      "verifiedBadge": null,
-      "piece": null,
-      "product_slug": null,
-      "productSlug": null,
-      "specs": [],
-      "image": null,
-      "created_at": "2026-09-28T14:30:00Z",
-      "is_demo": true
-    },
-    "rev-cust-6de8a5a745": {
-      "id": "rev-cust-6de8a5a745",
-      "source": "customer",
-      "status": "approved",
-      "author": "shakib",
-      "initials": "SH",
-      "email": "khanshakib0000@gmail.com",
-      "piece": "General Atelier Experience",
-      "product_slug": null,
-      "productSlug": null,
-      "variant": null,
-      "rating": 5,
-      "highlight": "AMAZING QUALITY",
-      "quote": "Amazing quality",
-      "created_at": "2026-10-28T09:28:09.100122+00:00",
-      "date": "OCT 2026",
-      "category": "fabric",
-      "category_label": "CUSTOMER VERBATIM",
-      "categoryLabel": "CUSTOMER VERBATIM",
-      "is_verified_buyer": false,
-      "verified_badge": null,
-      "verifiedBadge": null,
-      "verified_order_id": null,
-      "moderated_by": null,
-      "moderated_at": null,
-      "specs": [
-        {
-          "label": "PIECE",
-          "value": "General Atelier Experience"
-        },
-        {
-          "label": "RATING",
-          "value": "5.0 / 5.0"
-        },
-        {
-          "label": "VERIFICATION",
-          "value": "Community Submission"
-        }
-      ]
-    },
-    "rev-cust-0732646e1e": {
-      "id": "rev-cust-0732646e1e",
-      "source": "customer",
-      "status": "approved",
-      "author": "Kabir Mehta",
-      "initials": "KM",
-      "email": "kabir.m@test.com",
-      "piece": "WRONG CROWD TEE",
-      "product_slug": null,
-      "productSlug": null,
-      "variant": null,
-      "rating": 5,
-      "highlight": "BEST WASH AND WEIGHT",
-      "quote": "The acid wash and print quality are exceptional. Zero collar warp after wash.",
-      "created_at": "2026-10-28T09:51:14.921837+00:00",
-      "date": "OCT 2026",
-      "category": "fabric",
-      "category_label": "CUSTOMER VERBATIM",
-      "categoryLabel": "CUSTOMER VERBATIM",
-      "is_verified_buyer": false,
-      "verified_badge": null,
-      "verifiedBadge": null,
-      "verified_order_id": null,
-      "moderated_by": null,
-      "moderated_at": null,
-      "specs": [
-        {
-          "label": "PIECE",
-          "value": "WRONG CROWD TEE"
-        },
-        {
-          "label": "RATING",
-          "value": "5.0 / 5.0"
-        },
-        {
-          "label": "VERIFICATION",
-          "value": "Community Submission"
-        }
-      ],
-      "is_demo": true
-    },
-    "google-places_ChIJtest123_reviews_r1": {
-      "id": "google-places_ChIJtest123_reviews_r1",
-      "google_review_id": "places/ChIJtest123/reviews/r1",
-      "source": "google",
-      "status": "approved",
-      "is_demo": true,
-      "author": "Aman Verma",
-      "initials": "AV",
-      "avatar_url": "https://lh3.googleusercontent.com/a-/test-photo",
-      "rating": 5,
-      "highlight": "BEST HEAVYWEIGHT BOXY TEE I HAVE EVER BOUGHT IN INDIA",
-      "quote": "Best heavyweight boxy tee I have ever bought in India. The GSM is legitimate and collar doesn't sag.",
-      "date": "2 WEEKS AGO",
-      "publish_time": "2026-10-01T12:00:00Z",
-      "attribution_url": "https://maps.google.com/?cid=12345",
-      "category": "google",
-      "category_label": "GOOGLE REVIEWS",
-      "categoryLabel": "GOOGLE REVIEWS",
-      "is_verified_buyer": false,
-      "verified_badge": null,
-      "verifiedBadge": null,
-      "piece": null,
-      "product_slug": null,
-      "productSlug": null,
-      "specs": [],
-      "image": null,
-      "created_at": "2026-10-01T12:00:00Z"
-    },
-    "google-places_ChIJtest123_reviews_r2": {
-      "id": "google-places_ChIJtest123_reviews_r2",
-      "google_review_id": "places/ChIJtest123/reviews/r2",
-      "source": "google",
-      "status": "approved",
-      "is_demo": true,
-      "author": "Rhea S",
-      "initials": "RS",
-      "avatar_url": null,
-      "rating": 5,
-      "highlight": "BRUTAL STYLING, PROMPT DELIVERY TO BANDRA",
-      "quote": "Brutal styling, prompt delivery to Bandra. Will definitely order the trench coat next.",
-      "date": "A MONTH AGO",
-      "publish_time": "2026-09-15T10:00:00Z",
-      "attribution_url": "https://maps.google.com/?cid=12345",
-      "category": "google",
-      "category_label": "GOOGLE REVIEWS",
-      "categoryLabel": "GOOGLE REVIEWS",
-      "is_verified_buyer": false,
-      "verified_badge": null,
-      "verifiedBadge": null,
-      "piece": null,
-      "product_slug": null,
-      "productSlug": null,
-      "specs": [],
-      "image": null,
-      "created_at": "2026-09-15T10:00:00Z"
+      "created_at": "2026-08-14T11:00:00Z"
     }
   },
+  "newsletter_subscribers": {},
   "google_reviews_cache": {
     "data": null,
-    "timestamp": 0
+    "timestamp": 0.0
   },
-  "newsletter_subscribers": {}
+  "storefront_release_migration": "launch-products-2026-12-v4"
 }

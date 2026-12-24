@@ -272,7 +272,11 @@ export default function ProductCard({ product, priority = false }) {
             {product.compareAt && (
               <span className="text-[12px] text-smoke line-through">{formatINR(product.compareAt)}</span>
             )}
+            {product.compareAt && (
+              <span className="text-[9px] font-semibold tracking-[0.08em] text-rust">20% OFF</span>
+            )}
           </div>
+          <p className="mt-1 text-[10px] font-medium tracking-wide text-smoke">Pre-order · Pay ₹499 now</p>
         </div>
         <div className="flex gap-1 pt-1">
           {(product.colors || []).map((c) => (

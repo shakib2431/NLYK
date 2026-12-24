@@ -607,7 +607,7 @@
       "id": "p18",
       "slug": "wrong-place-trousers",
       "name": "WRONG PLACE TROUSERS",
-      "price": 1999,
+      "price": 1599,
       "compareAt": 2299,
       "category": "bottoms",
       "gender": "men",
@@ -902,7 +902,7 @@
       "compareAt": null,
       "category": "hoodies",
       "gender": "unisex",
-      "desc": "Made for the first 500 and nobody else. Numbered internal label, 450 GSM fleece, never restocked.",
+      "desc": "Made for the first 500 and nobody else. Numbered internal label, 420 GSM fleece, never restocked.",
       "images": [
         "/product-pack/WhatsApp Image 2026-10-08 at 2.25.57 PM.jpeg"
       ],
@@ -1053,7 +1053,7 @@
       "compareAt": null,
       "category": "hoodies",
       "gender": "unisex",
-      "desc": "Heavyweight 450 GSM stealth boxy hoodie in washed mineral black. Concealed kangaroo pocket, tonal high-density compass badge, and midnight architectural typography on back.",
+      "desc": "Heavyweight 420 GSM stealth boxy hoodie in washed mineral black. Concealed kangaroo pocket, tonal high-density compass badge, and midnight architectural typography on back.",
       "images": [
         "/products/after-hours-stealth-hoodie-front.jpg",
         "/products/after-hours-stealth-hoodie-back.jpg"
@@ -1160,12 +1160,13 @@
       "id": "p34",
       "slug": "shadow-scale-wide-leg-sweatpants",
       "name": "SHADOW SCALE WIDE-LEG SWEATPANTS",
-      "price": 1999,
+      "price": 1599,
       "compareAt": null,
       "category": "bottoms",
       "gender": "unisex",
       "desc": "Quiet from a distance, unmistakable up close. The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print panels that wrap the lower legs. A subtle NALAYAK mark, drawcord waist and relaxed wide-leg shape keep the look easy; a back utility pocket adds a practical finish. Wear them with the matching dragon hoodie or let the cuff detail do its own thing.",
       "fit": "Relaxed wide-leg fit.",
+      "gsm": "380-420",
       "composition": "Fabric composition details are available on the garment label.",
       "care": "Cold wash inside out with similar colors. Do not iron directly on the print.",
       "images": [
@@ -1189,11 +1190,12 @@
       "id": "p35",
       "slug": "dragon-squad-set",
       "name": "DRAGON SQUAD SET",
-      "price": 4699,
-      "compareAt": 4899,
+      "price": 3999,
+      "compareAt": 4999,
       "category": "sets",
       "gender": "unisex",
       "desc": "One complete look, sold as one set. The Dragon Squad Set includes one Crimson Dragon Hoodie and one matching pair of Shadow Scale Wide-Leg Sweatpants. Choose the hoodie and sweatpants sizes separately. The full outfit pairs the crimson dragon graphic and cracked-scale sleeves with relaxed black pants finished with tonal scale-print cuffs.",
+      "gsm": "380-420",
       "images": [
         "/products/dragon-squad-set-front.png",
         "/products/dragon-squad-set-back.png",
@@ -1378,7 +1380,7 @@
     },
     {
       "label": "HOODIES",
-      "spec": "450 GSM FLEECE",
+      "spec": "420 GSM FLEECE",
       "to": "/hoodies",
       "image": "/products/after-hours-stealth-hoodie-front.jpg"
     },

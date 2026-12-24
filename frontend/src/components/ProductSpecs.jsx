@@ -17,7 +17,12 @@ export function extractVerifiedSpecs(product) {
   if (gsmMatch) {
     const gsmVal = `${gsmMatch[1] || gsmMatch[0]} GSM`;
     badges.push(gsmVal);
-    details.push({ label: 'FABRIC WEIGHT', value: `${gsmVal} Heavyweight Jersey` });
+    const weightLabel = category === 'bottoms'
+      ? `${gsmVal} Heavyweight Cotton Fleece`
+      : category === 'sets'
+        ? `${gsmVal} Cotton Fleece`
+        : `${gsmVal} Heavyweight Cotton Fleece`;
+    details.push({ label: 'FABRIC WEIGHT', value: weightLabel });
   }
 
   // 2. Fabric Composition

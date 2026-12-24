@@ -2412,7 +2412,8 @@ async def _find_existing_checkout(
                     "shipping_address,shipping_city,shipping_state,shipping_pincode,"
                     "items,subtotal,discount_code,discount_amount,shipping,"
                     "tracking_token_hash,cashfree_payment_session_id,"
-                    "receipt_email_status,payment_method,inventory_status"
+                    "receipt_email_status,payment_method,inventory_status,"
+                    "deposit_amount,balance_due"
                 ),
                 "order_id": f"eq.{order_id}",
                 "limit": "1",
@@ -2466,6 +2467,8 @@ async def _find_existing_checkout(
             "discount": existing_order.get("discount_amount"),
             "shipping": existing_order.get("shipping"),
             "total": existing_order.get("total"),
+            "depositAmount": existing_order.get("deposit_amount"),
+            "balanceDue": existing_order.get("balance_due"),
         }
     if (
         existing_order.get("payment_status") != "PENDING"
@@ -2778,6 +2781,12 @@ async def create_order(
     qualifying_subtotal = max(0, auth_subtotal - auth_discount)
     auth_shipping = 0 if qualifying_subtotal >= 999 else 99
     auth_total = qualifying_subtotal + auth_shipping
+    pre_order_deposit = 499 * sum(
+        int(raw_item.get("qty", 1))
+        for raw_item in input.items
+        if isinstance(raw_item, dict)
+    )
+    pre_order_balance = max(0, auth_total - pre_order_deposit)
 
     tracking_token_hash = hashlib.sha256(
         tracking_token.encode("utf-8")
@@ -2801,6 +2810,11 @@ async def create_order(
         "discount_amount": auth_discount,
         "shipping": auth_shipping,
         "total": auth_total,
+        "depositAmount": pre_order_deposit,
+        "balanceDue": pre_order_balance,
+        "deposit_amount": pre_order_deposit,
+        "balance_due": pre_order_balance,
+        "payment_type": "pre_order_part_payment",
         "status": (
             "placed"
             if input.payment_method == "Cash on Delivery (COD)"
@@ -2839,7 +2853,7 @@ async def create_order(
         try:
             cashfree_order = await cashfree_create_order(
                 order_id=order_id,
-                amount=auth_total,
+                amount=pre_order_deposit,
                 customer={
                     "id": member_id,
                     "name": input.name.strip(),
@@ -2931,6 +2945,8 @@ async def create_order(
         "discount": auth_discount,
         "shipping": auth_shipping,
         "total": auth_total,
+        "depositAmount": pre_order_deposit,
+        "balanceDue": pre_order_balance,
     }
     if input.payment_method == "Cashfree":
         result.update({
@@ -2949,7 +2965,7 @@ async def _sync_cashfree_order(order_id: str, user_id: Optional[str] = None):
         "select": (
             "order_id,user_id,total,payment_status,status,email,name,items,"
             "shipping,receipt_email_status,inventory_status,shipping_status,"
-            "cashfree_payment_id"
+            "cashfree_payment_id,deposit_amount,balance_due"
         ),
         "order_id": f"eq.{order_id}",
         "limit": "1",
@@ -3014,7 +3030,11 @@ async def _sync_cashfree_order(order_id: str, user_id: Optional[str] = None):
         default={},
     )
 
-    if cashfree_order_is_paid(provider_order, int(local_order.get("total") or 0)):
+    expected_deposit = int(
+        local_order.get("deposit_amount")
+        or int(local_order.get("total") or 0)
+    )
+    if cashfree_order_is_paid(provider_order, expected_deposit):
         payment_status = "PAID"
         update_doc = {
             "payment_status": payment_status,

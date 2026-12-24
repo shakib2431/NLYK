@@ -125,6 +125,8 @@ const [checkoutPincode, setCheckoutPincode] = useState('');
   const discountedSubtotal = Math.max(0, cartSubtotal - discountAmount);
   const shipping = discountedSubtotal >= FREE_SHIPPING_THRESHOLD || discountedSubtotal === 0 ? 0 : 99;
   const finalTotal = discountedSubtotal + shipping;
+  const preOrderDeposit = 499 * cart.reduce((sum, item) => sum + item.qty, 0);
+  const preOrderBalance = Math.max(0, finalTotal - preOrderDeposit);
 
   const [shippingValidationAttempted, setShippingValidationAttempted] = useState(false);
 
@@ -174,6 +176,8 @@ const [checkoutPincode, setCheckoutPincode] = useState('');
             trackingToken: returnDetails.trackingToken || '',
             emailed: payment.emailed || returnDetails.emailed || false,
             total: returnDetails.total || 0,
+            depositAmount: returnDetails.depositAmount || 499,
+            balanceDue: returnDetails.balanceDue || 0,
             paymentMethod: 'Cashfree',
           });
           trackEvent('purchase', {
@@ -361,6 +365,8 @@ return;
         trackingToken: data.trackingToken,
         emailed: data.emailed,
         total: data.total || finalTotal,
+        depositAmount: data.depositAmount || preOrderDeposit,
+        balanceDue: data.balanceDue || preOrderBalance,
         paymentMethod,
         inventoryStatus: data.inventoryStatus,
       });
@@ -391,6 +397,8 @@ return;
         trackingToken: data.trackingToken,
         emailed: data.emailed,
         total: data.total || finalTotal,
+        depositAmount: data.depositAmount || preOrderDeposit,
+        balanceDue: data.balanceDue || preOrderBalance,
         items: cart.map((item) => ({
           item_id: item.id || item.slug,
           item_name: item.name,
@@ -448,7 +456,15 @@ return;
                 ? 'Payment confirmed and receipt sent to your email. We are preparing your order.'
                 : 'Payment confirmed. We are preparing your order.'}
           </p>
-          <p className="mt-2 text-sm font-semibold">Total — ₹{order.total.toLocaleString('en-IN')}</p>
+          {order.paymentMethod === 'Cashfree' ? (
+            <>
+              <p className="mt-2 text-sm font-semibold">Paid today — ₹{(order.depositAmount || 499).toLocaleString('en-IN')}</p>
+              <p className="mt-1 text-sm text-smoke">Balance due before dispatch — ₹{(order.balanceDue || 0).toLocaleString('en-IN')}</p>
+              <p className="mt-1 text-xs text-smoke">Order total — ₹{order.total.toLocaleString('en-IN')}</p>
+            </>
+          ) : (
+            <p className="mt-2 text-sm font-semibold">Total — ₹{order.total.toLocaleString('en-IN')}</p>
+          )}
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Link
   to={`/track/${order.id}?token=${encodeURIComponent(order.trackingToken)}`}
@@ -537,6 +553,18 @@ return;
                 <span>Total</span>
                 <span data-testid="summary-total">{formatINR(finalTotal)}</span>
               </div>
+              {paymentMethod === 'Cashfree' && (
+                <>
+                  <div className="flex justify-between rounded-lg bg-[#F4F2EE] px-3 py-2 text-sm font-semibold text-ink">
+                    <span>Pay today</span>
+                    <span>{formatINR(preOrderDeposit)}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-smoke">Balance due before dispatch</span>
+                    <span className="font-medium">{formatINR(preOrderBalance)}</span>
+                  </div>
+                </>
+              )}
             </div>
             <div className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-smoke" data-testid="cart-preorder-notice">
               <p className="font-semibold text-ink">PRE-ORDER · MADE TO ORDER</p>
@@ -812,7 +840,7 @@ return;
                 : checkoutOpen
                   ? paymentMethod === 'Cash on Delivery (COD)'
                     ? `PLACE COD ORDER · ${formatINR(finalTotal)}`
-                    : `CONTINUE TO CASHFREE · ${formatINR(finalTotal)}`
+                    : `PRE-ORDER · PAY ₹${preOrderDeposit.toLocaleString('en-IN')}`
                   : 'ENTER SHIPPING DETAILS'}
             </button>
             <p className="mt-3 text-xs text-smoke text-center tracking-wide">

@@ -74,6 +74,13 @@ export default function ProductDetail() {
     : product?.category === 'hoodies'
       ? 'SWEATSHIRTS & HOODIES'
       : (product?.category || 'shop').toUpperCase();
+  const preOrderBalance = product?.slug === 'dragon-squad-set'
+    ? 3500
+    : product?.slug === 'shadow-scale-wide-leg-sweatpants'
+      ? 1100
+      : product?.slug === 'crimson-dragon-hoodie' || product?.slug === 'nalayak-in-city-crewneck'
+        ? 1900
+        : null;
   const selectedColorImage = product?.colorImages?.[color?.name] || null;
   const galleryImageSource = selectedColorImage || product?.images?.[imgIndex] || product?.images?.[0];
   const galleryImageDimensions = imageManifest.images[galleryImageSource];
@@ -611,6 +618,14 @@ export default function ProductDetail() {
               )}
             </div>
             <p className="mt-1 text-[11px] text-smoke tracking-wide">MRP incl. of all taxes</p>
+            {preOrderBalance !== null && (
+              <div className="mt-4 rounded-xl border border-line bg-[#F4F2EE] p-4" data-testid="pdp-part-payment">
+                <p className="text-[11px] font-bold tracking-[0.14em] text-ink">PAY ₹499 TODAY. REST BEFORE DISPATCH.</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#6E6C68]">
+                  Lock your piece for ₹499. Pay the remaining ₹{preOrderBalance.toLocaleString('en-IN')} only when your order is ready to ship. No extra charge. Full refund if the batch does not fill.
+                </p>
+              </div>
+            )}
             {(product.modelHeight || product.modelSizeWorn) && (
               <p className="mt-2 text-[11px] tracking-wide text-smoke">
                 {product.modelHeight ? `Model ${product.modelHeight}` : 'Model'}{product.modelSizeWorn ? ` · wearing size ${product.modelSizeWorn}` : ''}
@@ -764,7 +779,7 @@ export default function ProductDetail() {
                       onClick={() => tryAdd(false)}
                       className="rounded-xl bg-ink text-paper py-4 text-[11px] tracking-[0.22em] font-semibold hover:bg-charcoal transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
-                      {soldOut ? 'SOLD OUT' : 'ADD TO BAG'}
+                      {soldOut ? 'SOLD OUT' : 'PRE-ORDER — PAY ₹499'}
                     </button>
                     <button
                       data-testid="pdp-wishlist-btn"
@@ -784,8 +799,13 @@ export default function ProductDetail() {
                       onClick={() => tryAdd(true)}
                       className="mt-2.5 w-full rounded-xl border border-ink py-3.5 text-[11px] tracking-[0.22em] font-medium text-ink hover:bg-ink hover:text-paper transition-colors duration-300"
                     >
-                      BUY NOW
+                      PRE-ORDER — PAY ₹499
                     </button>
+                  )}
+                  {preOrderBalance !== null && (
+                    <p className="mt-3 text-center text-[10px] tracking-[0.08em] text-smoke">
+                      ₹499 today · ₹{preOrderBalance.toLocaleString('en-IN')} before dispatch · Free shipping
+                    </p>
                   )}
                 </>
               )}
