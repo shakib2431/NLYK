@@ -158,7 +158,7 @@ export default function WelcomePopup() {
               </h2>
 
               <p className="mt-5 text-[17px] font-bold text-[#121212]">
-                Pay ₹499 today. Rest before dispatch.
+                Pay ₹499 today. Rest after dispatch.
               </p>
 
               <div className="mt-4 space-y-1 text-[15px] leading-[1.55] text-[#6E6C68]">

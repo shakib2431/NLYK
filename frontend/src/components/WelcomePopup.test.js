@@ -76,7 +76,7 @@ describe('WelcomePopup limited-drop announcement', () => {
 
     expect(container.querySelector('[role="dialog"]')).not.toBeNull();
     expect(container.textContent).toContain('WELCOME TO THE WRONG CROWD.');
-    expect(container.textContent).toContain('Pay ₹499 today. Rest before dispatch.');
+    expect(container.textContent).toContain('Pay ₹499 today. Rest after dispatch.');
     expect(container.textContent).toContain('Four pieces. Limited quantities.');
 
     const cta = container.querySelector('[data-testid="welcome-explore-drops"]');
