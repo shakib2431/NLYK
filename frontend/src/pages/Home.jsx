@@ -10,10 +10,95 @@ import SectionHeader from '@/components/SectionHeader';
 import { Reveal } from '@/components/Reveal';
 import { useLiveCatalog } from '@/services/catalog';
 import {
-  manifesto, campaign, story, newsletter, categoryTiles, customDesign, formatINR, img,
+  manifesto, campaign, story, newsletter, categoryTiles, customDesign, formatINR, img, products as fallbackProducts,
 } from '@/data/storeData';
 import { useSeo } from '@/hooks/useSeo';
 import { backendBaseUrl } from '@/services/backend';
+
+export function SeasonalOfferPopup({ products = [] }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeOfferIndex, setActiveOfferIndex] = useState(0);
+  const offerDefinitions = [
+    { slug: 'nalayak-in-city-crewneck', discount: 20 },
+    { slug: 'shadow-scale-wide-leg-sweatpants', discount: 15 },
+  ];
+  const offers = offerDefinitions.flatMap((definition) => {
+    const product = products.find((item) => item.slug === definition.slug);
+    if (!product || !product.compareAt || product.compareAt <= product.price) return [];
+
+    const discount = Math.round(((product.compareAt - product.price) / product.compareAt) * 100);
+    return discount === definition.discount ? [{ product, discount }] : [];
+  });
+  const activeOffer = offers[activeOfferIndex] || offers[0];
+
+  useEffect(() => {
+    if (offers.length === 0) return undefined;
+
+    const revealTimeout = window.setTimeout(() => setIsOpen(true), 3500);
+    const rotateInterval = window.setInterval(() => {
+      setActiveOfferIndex((index) => (index + 1) % offers.length);
+    }, 12000);
+    return () => {
+      window.clearTimeout(revealTimeout);
+      window.clearInterval(rotateInterval);
+    };
+  }, [offers.length]);
+
+  if (!activeOffer) return null;
+
+  const { product, discount } = activeOffer;
+  return (
+    <div className="santa-offer-widget" data-testid="santa-offer-widget">
+      {isOpen && (
+        <section
+          className="santa-offer-card"
+          data-testid="santa-offer-card"
+          aria-label={`${discount}% off ${product.name}`}
+        >
+          <Link
+            to={`/product/${product.slug}`}
+            className="block pr-5"
+            aria-label={`Shop ${product.name} at ${discount}% off`}
+          >
+            <div className="flex items-start gap-3">
+              <span className="santa-offer-card__santa" aria-hidden="true">🎅</span>
+              <div className="min-w-0">
+                <p className="text-[9px] font-semibold tracking-[0.18em] text-[#6E6C68]">A NEW YEAR SURPRISE</p>
+                <p className="mt-1 font-display text-3xl font-black leading-none text-[#A51E26]">{discount}% OFF</p>
+                <p className="mt-2 truncate text-xs font-semibold tracking-wide text-ink">{product.name}</p>
+                <p className="mt-1 text-xs text-smoke">
+                  <span className="mr-2 line-through">{formatINR(product.compareAt)}</span>
+                  <span className="font-bold text-ink">{formatINR(product.price)}</span>
+                </p>
+              </div>
+            </div>
+            <span className="mt-3 inline-flex rounded-full bg-[#17352B] px-4 py-2 text-[9px] font-semibold tracking-[0.18em] text-white">
+              SHOP THIS PICK <span className="ml-2" aria-hidden="true">↗</span>
+            </span>
+          </Link>
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            aria-label="Close festive offer"
+            className="absolute right-3 top-3 rounded-full px-1.5 text-lg leading-none text-smoke hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust"
+          >
+            ×
+          </button>
+        </section>
+      )}
+      <button
+        type="button"
+        className="santa-offer-trigger"
+        onClick={() => setIsOpen((open) => !open)}
+        aria-label={`${isOpen ? 'Hide' : 'Show'} festive offer: ${discount}% off ${product.name}`}
+        aria-expanded={isOpen}
+      >
+        <span aria-hidden="true">🎅</span>
+        <span className="santa-offer-trigger__badge">{discount}%</span>
+      </button>
+    </div>
+  );
+}
 
 export function StandardHero() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -745,6 +830,7 @@ export default function Home() {
     <main className="home-theme bg-paper text-ink">
       {/* 1. Standard full-width hero slide */}
       <StandardHero />
+      <SeasonalOfferPopup products={products.length ? products : fallbackProducts} />
       <PreorderPromise />
 
       {/* 2. Editorial Marquee */}

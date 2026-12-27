@@ -1,7 +1,7 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useReducedMotion } from 'framer-motion';
-import { Categories, StandardHero } from './Home';
+import { Categories, SeasonalOfferPopup, StandardHero } from './Home';
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -117,6 +117,26 @@ describe('StandardHero', () => {
       '/hero/nalayak-festive-hero-3-hoodie-sweatpants-mobile-1200x1500-v2.jpg'
     );
     expect(cta().getAttribute('href')).toBe('/all');
+  });
+
+  test('reveals and rotates between current discounted product offers', async () => {
+    const offerProducts = [
+      { slug: 'nalayak-in-city-crewneck', name: 'In City Crewneck', price: 2399, compareAt: 2999 },
+      { slug: 'shadow-scale-wide-leg-sweatpants', name: 'Shadow Scale Sweatpants', price: 1699, compareAt: 1999 },
+    ];
+    await act(async () => root.render(<SeasonalOfferPopup products={offerProducts} />));
+
+    expect(container.querySelector('[data-testid="santa-offer-card"]')).toBeNull();
+    await act(async () => jest.advanceTimersByTime(3500));
+
+    let offerCard = container.querySelector('[data-testid="santa-offer-card"]');
+    expect(offerCard.getAttribute('aria-label')).toBe('20% off In City Crewneck');
+    expect(offerCard.querySelector('a').getAttribute('href')).toBe('/product/nalayak-in-city-crewneck');
+
+    await act(async () => jest.advanceTimersByTime(12000));
+    offerCard = container.querySelector('[data-testid="santa-offer-card"]');
+    expect(offerCard.getAttribute('aria-label')).toBe('15% off Shadow Scale Sweatpants');
+    expect(offerCard.querySelector('a').getAttribute('href')).toBe('/product/shadow-scale-wide-leg-sweatpants');
   });
 });
 

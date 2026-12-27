@@ -4,11 +4,10 @@ import { useState } from 'react';
 // Note: 8-hour dispatch is intentionally omitted because store shipping policy
 // states a 48-hour dispatch window (InfoPages.jsx).
 export const ANNOUNCEMENT_ITEMS = [
-  'NOT FOR EVERYONE.',
-  'THE NEW DROP IS HERE.',
-  'PRE-ORDERS ARE NOW OPEN.',
+  'NEW YEAR OFFER: IN CITY CREWNECK 20% OFF — ₹2,399.',
+  'NEW YEAR OFFER: SHADOW SCALE SWEATPANTS 15% OFF — ₹1,699.',
+  'PAY ₹499 TODAY. REST AFTER DISPATCH.',
   'BUILT DIFFERENT. WORN DIFFERENT.',
-  'YOUR STYLE. YOUR RULES.',
 ];
 
 function CompassCrossSeparator() {
@@ -60,10 +59,10 @@ export default function AnnouncementMarquee() {
 
   return (
     <div
-      className="nlyk-marquee-viewport relative flex h-[34px] w-full select-none items-center overflow-hidden bg-ink font-sans text-[11px] font-semibold uppercase leading-none tracking-[1.8px] text-paper md:h-[36px] md:text-[11.5px]"
+      className="nlyk-marquee-viewport relative flex h-[34px] w-full select-none items-center overflow-hidden bg-[#A51E26] font-sans text-[11px] font-semibold uppercase leading-none tracking-[1.8px] text-paper md:h-[36px] md:text-[11.5px]"
       data-testid="announcement-bar"
       role="region"
-      aria-label="Brand announcements"
+      aria-label="New Year offers and brand announcements"
     >
       <div className={`nlyk-marquee-track flex items-center w-max${paused ? ' is-paused' : ''}`}>
         <MarqueeSequence />
@@ -71,7 +70,7 @@ export default function AnnouncementMarquee() {
       </div>
       <button
         type="button"
-        className="absolute right-0 z-10 h-full bg-ink px-3 text-[9px] tracking-[0.12em] text-paper/80 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-paper"
+        className="absolute right-0 z-10 h-full border-l border-paper/20 bg-[#861920] px-3 text-[9px] tracking-[0.12em] text-paper/90 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-paper"
         aria-label={paused ? 'Resume announcements' : 'Pause announcements'}
         aria-pressed={paused}
         onClick={() => setPaused((current) => !current)}
