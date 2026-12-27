@@ -714,18 +714,18 @@ export function PreOrderPolicy() {
       </LegalSection>
 
       <LegalSection number="02" title="Batch Production">
-        <p>Each design has a minimum batch of 30 pieces. The batch window closes 14 days after your order, and production begins once that 30-piece batch is reached. Allow 29-34 total days: up to 14 days for the batch to fill, plus 15-20 days for production and delivery. If the batch does not fill, we cancel the pre-order and issue a full refund.</p>
+        <p>Each design has a minimum batch of 30 pieces. Allow 15–17 days total from your order. If the batch does not fill within 14 days of your order, we cancel the pre-order and issue a full refund.</p>
         <p>If a batch cannot proceed for another reason, we will contact you with the available resolution, including a full refund where the order cannot be fulfilled.</p>
       </LegalSection>
 
       <LegalSection number="03" title="Delivery Estimate">
-        <p>Once production begins, please allow an estimated 15-20 days for delivery. For a 30-piece batch per design, allow 29-34 total days from the order: up to 14 days for the batch to fill, plus 15-20 days after production starts.</p>
+        <p>For pre-orders, please allow an estimated 15–17 days total from the date you place your order.</p>
         <p>This is an estimate, not a guaranteed delivery date. Production, quality checks, courier operations, destination serviceability, weather or public holidays may affect timing. Tracking details are shared after dispatch.</p>
       </LegalSection>
 
       <LegalSection number="04" title="Order Updates & Delays">
         <p>We will share order and dispatch updates through the contact details provided at checkout. If your order is delayed beyond the estimated window, contact us with your order number so we can check its status and provide an updated estimate.</p>
-        <p>If your order has not been dispatched within 20 days after production begins, contact support to request cancellation and a full refund. This does not limit any rights or remedies available under applicable law.</p>
+        <p>If your order has not been delivered within 17 days of your order date, contact support to request cancellation and a full refund. This does not limit any rights or remedies available under applicable law.</p>
       </LegalSection>
 
       <LegalSection number="05" title="Cancellations & Refunds">
@@ -747,7 +747,7 @@ export function PreOrderPolicy() {
 
       <LegalSection number="08" title="Quick Answers">
         <p><strong>Why is this a pre-order?</strong> The item is made after you order rather than held as ready stock.</p>
-        <p><strong>When does the delivery estimate start?</strong> The 15-20 day estimate starts when production begins after the 30-piece batch fills. Allow 29-34 total days from order.</p>
+        <p><strong>When does the delivery estimate start?</strong> Allow 15–17 days total from the date you place your order. If the 30-piece batch does not fill within 14 days, your pre-order is cancelled and fully refunded.</p>
         <p><strong>What if the batch does not fill?</strong> If it is not filled within 14 days of your order, we cancel it and issue a full refund.</p>
         <p><strong>How do I ask about my order?</strong> Email <a href="mailto:nalayakstoresupport@gmail.com">nalayakstoresupport@gmail.com</a> with your order number.</p>
       </LegalSection>
@@ -770,7 +770,7 @@ export function Shipping() {
     >
       <LegalSection number="01" title="Limited Releases">
         <p>NALAYAK operates through limited-quantity releases. Pre-order releases are made to order and follow our <Link to="/pre-order-policy">Pre-Order Policy</Link>; the applicable product or collection page identifies the release and its availability.</p>
-        <p>Each design uses a 30-piece minimum batch. The batch window lasts 14 days. Allow 29-34 total days from order: up to 14 days to fill the batch, plus 15-20 days for production and delivery. If the batch does not fill, the pre-order is cancelled and paid amounts are refunded.</p>
+        <p>Each design uses a 30-piece minimum batch. Allow 15–17 days total from the date you place your order. If the batch does not fill within 14 days, the pre-order is cancelled and paid amounts are refunded.</p>
       </LegalSection>
 
       <LegalSection number="02" title="Order Confirmation">
@@ -1068,7 +1068,7 @@ export function FaqPage() {
     ['What does Nalayak even mean?', 'Look it up. Then buy the tee anyway.'],
     ['Can I return a limited drop?', 'Limited drops marked Final Sale or Non-Exchangeable are not eligible for voluntary return or exchange. Genuine defects, incorrect items and statutory remedies remain eligible for review.'],
     ['How much does shipping cost?', 'Shipping is free on orders above ₹999. Orders below ₹999 have a flat ₹99 shipping charge.'],
-    ['How long does delivery take?', 'Ready-to-ship orders are usually dispatched within 48 hours. Pre-orders follow the dispatch estimate shown for that release on its product or collection page. After dispatch, delivery timing depends on your destination and courier operations; tracking is sent to your registered contact details.'],
+    ['How long does delivery take?', 'Ready-to-ship orders are usually dispatched within 48 hours. For pre-orders, allow 15–17 days total from the date you place your order. If the 30-piece batch does not fill within 14 days, your pre-order is cancelled and fully refunded. Tracking is sent to your registered contact details.'],
     ['What is the exchange window?', 'You have 7 calendar days from delivery to request an eligible exchange. Items must be unworn, unwashed, unused and returned with original tags and packaging.'],
     ['How do I choose my size?', 'Compare the topwear chest and length or bottoms waist measurements with a similar garment you own. Fit and available sizes vary by product; check the product page before ordering.'],
     ['Is NALAYAK membership free?', 'Yes. Membership is free and gives members access to drops and perks.'],

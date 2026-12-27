@@ -102,7 +102,7 @@ export function StandardHero() {
 function PreorderPromise() {
   return (
     <div className="border-b border-line bg-white px-4 py-3 text-center text-[10px] font-semibold tracking-[0.12em] text-ink sm:text-[11px]" data-testid="homepage-preorder-promise">
-      30-PIECE BATCH PER DESIGN · ALLOW 29-34 DAYS TOTAL · 14-DAY BATCH WINDOW + 15-20-DAY DELIVERY
+      30-PIECE BATCH PER DESIGN · ALLOW 15–17 DAYS TOTAL FROM ORDER · FULL REFUND IF BATCH DOESN'T FILL IN 14 DAYS
     </div>
   );
 }

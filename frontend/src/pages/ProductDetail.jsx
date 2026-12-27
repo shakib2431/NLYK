@@ -634,7 +634,7 @@ export default function ProductDetail() {
             <div className="mt-4 border border-line bg-neutral-50 p-4" data-testid="pdp-preorder-notice">
               <p className="text-[10px] font-semibold tracking-[0.2em] text-ink">PRE-ORDER · MADE TO ORDER</p>
               <p className="mt-2 text-xs leading-relaxed text-smoke">
-                30-piece batch per design. The batch closes 14 days after your order; allow 29-34 total days: 14 days to fill the batch, plus 15-20 days for production and delivery. If the batch does not fill, you receive a full refund.{' '}
+                30-piece batch per design. Allow 15–17 days total from your order. If the batch does not fill within 14 days, you receive a full refund.{' '}
                 <Link to="/pre-order-policy" data-testid="pdp-preorder-policy-link" className="text-rust underline underline-offset-4">Read the policy</Link>
               </p>
             </div>
@@ -814,7 +814,7 @@ export default function ProductDetail() {
             <div className="mt-5 grid grid-cols-2 gap-2">
               <div className="flex items-start gap-2.5 rounded-xl border border-line bg-neutral-50 p-3">
                 <Truck size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-smoke" />
-                <p className="text-[10px] leading-relaxed text-smoke">Free shipping on orders ₹999+; ₹99 below.<br /><span className="text-ink">Allow 29-34 days total per 30-piece batch; 14 days to fill + 15-20 days to deliver.</span></p>
+                <p className="text-[10px] leading-relaxed text-smoke">Free shipping on orders ₹999+; ₹99 below.<br /><span className="text-ink">Allow 15–17 days total from order; full refund if the 30-piece batch does not fill in 14 days.</span></p>
               </div>
               <div className="flex items-start gap-2.5 rounded-xl border border-line bg-neutral-50 p-3">
                 <RotateCcw size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-smoke" />
@@ -893,7 +893,7 @@ export default function ProductDetail() {
                 )}
                 {detailsTab === 'shipping' && (
                   <div className="space-y-3">
-                    <p>This piece is made to order in a 30-piece batch per design. Allow 29-34 total days: 14 days for the batch to fill, plus 15-20 days for production and delivery after production starts. If the batch is not filled within 14 days of your order, you receive a full refund.</p>
+                    <p>This piece is made to order in a 30-piece batch per design. Allow 15–17 days total from your order. If the batch is not filled within 14 days, you receive a full refund.</p>
                     <p>Shipping is free on orders of ₹999 or more and ₹99 on orders below ₹999; the applicable charge is confirmed at checkout. After dispatch, delivery timing depends on courier operations and destination serviceability. Tracking is sent to your registered contact details.</p>
                     <p>Eligible size exchanges may be requested within 7 days of delivery. See the <Link to="/pre-order-policy" className="text-rust underline underline-offset-4">Pre-Order Policy</Link> and <Link to="/returns" className="text-rust underline underline-offset-4">Returns Policy</Link> for details.</p>
                   </div>
