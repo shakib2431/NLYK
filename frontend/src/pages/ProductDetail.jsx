@@ -77,7 +77,7 @@ export default function ProductDetail() {
   const preOrderBalance = product?.slug === 'dragon-squad-set'
     ? 3500
     : product?.slug === 'shadow-scale-wide-leg-sweatpants'
-      ? 1100
+      ? 1200
       : product?.slug === 'crimson-dragon-hoodie' || product?.slug === 'nalayak-in-city-crewneck'
         ? 1900
         : null;

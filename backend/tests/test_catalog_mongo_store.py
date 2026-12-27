@@ -191,6 +191,7 @@ def test_storefront_release_migration_updates_products_once(monkeypatch, tmp_pat
                 "products": ["daily-chaos-joggers"],
             }
         },
+        "storefront_release_migration": "launch-products-2026-12-v4",
     }
 
     store._apply_storefront_release_migration()
@@ -201,7 +202,11 @@ def test_storefront_release_migration_updates_products_once(monkeypatch, tmp_pat
         "/products/city-new.jpg"
     ]
     assert store._store["products"]["p_top_02"]["status"] == "archived"
-    assert store._store["products"]["p34"]["price"] == 1999
+    assert store._store["products"]["p34"]["price"] == 1699
+    assert store._store["products"]["p34"]["compareAt"] == 1999
+    assert store._store["storefront_release_migration"] == (
+        catalog_db.STOREFRONT_RELEASE_MIGRATION
+    )
     bundle = store._store["products"]["p35"]
     assert bundle["slug"] == "dragon-squad-set"
     assert bundle["price"] == 4699

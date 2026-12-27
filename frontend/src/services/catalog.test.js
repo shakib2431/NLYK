@@ -152,7 +152,7 @@ test('excludes the retired Daily Chaos Joggers and keeps Shadow Scale pants avai
   expect(getProductBySlug('daily-chaos-joggers')).toBeNull();
   expect(getProductBySlug('shadow-scale-wide-leg-sweatpants')).toMatchObject({
     name: 'SHADOW SCALE WIDE-LEG SWEATPANTS',
-    price: 1599,
+    price: 1699,
     compareAt: 1999,
     category: 'bottoms',
     images: shadowScaleGallery,

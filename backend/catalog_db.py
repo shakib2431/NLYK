@@ -41,7 +41,7 @@ VERIFIED_ACTIVE_PRODUCT_IDS = {
 VERIFIED_ACTIVE_STOCK_SHA256 = (
     "107814825885553c41ddb18f10525a2eed16dd8e7870bd0684b69562f886d656"
 )
-STOREFRONT_RELEASE_MIGRATION = "launch-products-2026-12-v4"
+STOREFRONT_RELEASE_MIGRATION = "launch-products-2026-12-v5"
 
 _lock = threading.RLock()
 
@@ -484,6 +484,20 @@ class CatalogStore:
                 seed_products = json.load(file).get("products")
         except (OSError, json.JSONDecodeError) as error:
             raise RuntimeError("Could not load Dragon Squad Set seed data.") from error
+        pants_source = next(
+            (
+                product
+                for product in seed_products or []
+                if isinstance(product, dict) and product.get("id") == "p34"
+            ),
+            None,
+        )
+        pants = products.get("p34")
+        if not isinstance(pants_source, dict) or not isinstance(pants, dict):
+            raise RuntimeError("Shadow Scale Sweatpants seed data is incomplete.")
+        pants["price"] = int(pants_source["price"])
+        pants["compareAt"] = pants_source.get("compareAt")
+
         bundle_source = next(
             (
                 product

@@ -221,8 +221,8 @@ export const products = [
   },
   {
     id: 'p34', slug: 'shadow-scale-wide-leg-sweatpants', name: 'SHADOW SCALE WIDE-LEG SWEATPANTS',
-    price: 1599, compareAt: 1999, category: 'bottoms', gender: 'unisex',
-    metaDescription: 'The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print cuffs and an easy streetwear fit. Pre-order ₹1,599.',
+    price: 1699, compareAt: 1999, category: 'bottoms', gender: 'unisex',
+    metaDescription: 'The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print cuffs and an easy streetwear fit. Pre-order ₹1,699.',
     desc: 'Quiet from a distance, unmistakable up close. The Shadow Scale Wide-Leg Sweatpants pair a clean black front with tonal scale-print panels that wrap the lower legs. A subtle NALAYAK mark, drawcord waist and relaxed wide-leg shape keep the look easy; a back utility pocket adds a practical finish. Wear them with the matching dragon hoodie or let the cuff detail do its own thing.',
     images: [
       '/products/01-shadow-scale-sweatpants-male-model-front.jpg',
