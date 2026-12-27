@@ -3543,6 +3543,198 @@
           "width": 640
         }
       ]
+    },
+    "/hero/nalayak-festive-hero-1-coord-desktop-2400x1200.jpg": {
+      "width": 1536,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-1-coord-desktop-2400x1200-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-1-coord-desktop-2400x1200-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-1-coord-desktop-2400x1200-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-1-coord-desktop-2400x1200-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-1-coord-desktop-2400x1200-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-1-coord-desktop-2400x1200-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-1-coord-desktop-2400x1200-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-1-coord-desktop-2400x1200-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/hero/nalayak-festive-hero-1-coord-mobile-1200x1500.jpg": {
+      "width": 768,
+      "height": 960,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-1-coord-mobile-1200x1500-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-1-coord-mobile-1200x1500-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-1-coord-mobile-1200x1500-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-1-coord-mobile-1200x1500-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/hero/nalayak-festive-hero-2-crewneck-desktop-2400x1200.jpg": {
+      "width": 1536,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-2-crewneck-desktop-2400x1200-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-2-crewneck-desktop-2400x1200-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-2-crewneck-desktop-2400x1200-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-2-crewneck-desktop-2400x1200-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-2-crewneck-desktop-2400x1200-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-2-crewneck-desktop-2400x1200-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-2-crewneck-desktop-2400x1200-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-2-crewneck-desktop-2400x1200-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/hero/nalayak-festive-hero-2-crewneck-mobile-1200x1500.jpg": {
+      "width": 768,
+      "height": 960,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-2-crewneck-mobile-1200x1500-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-2-crewneck-mobile-1200x1500-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-2-crewneck-mobile-1200x1500-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-2-crewneck-mobile-1200x1500-640.webp",
+          "width": 640
+        }
+      ]
+    },
+    "/hero/nalayak-festive-hero-3-hoodie-sweatpants-desktop-2400x1200.jpg": {
+      "width": 1536,
+      "height": 768,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-3-hoodie-sweatpants-desktop-2400x1200-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-3-hoodie-sweatpants-desktop-2400x1200-640.avif",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-3-hoodie-sweatpants-desktop-2400x1200-960.avif",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-3-hoodie-sweatpants-desktop-2400x1200-1280.avif",
+          "width": 1280
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-3-hoodie-sweatpants-desktop-2400x1200-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-3-hoodie-sweatpants-desktop-2400x1200-640.webp",
+          "width": 640
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-3-hoodie-sweatpants-desktop-2400x1200-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-3-hoodie-sweatpants-desktop-2400x1200-1280.webp",
+          "width": 1280
+        }
+      ]
+    },
+    "/hero/nalayak-festive-hero-3-hoodie-sweatpants-mobile-1200x1500.jpg": {
+      "width": 768,
+      "height": 960,
+      "avif": [
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-3-hoodie-sweatpants-mobile-1200x1500-320.avif",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-3-hoodie-sweatpants-mobile-1200x1500-640.avif",
+          "width": 640
+        }
+      ],
+      "webp": [
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-3-hoodie-sweatpants-mobile-1200x1500-320.webp",
+          "width": 320
+        },
+        {
+          "src": "/image-variants/hero/nalayak-festive-hero-3-hoodie-sweatpants-mobile-1200x1500-640.webp",
+          "width": 640
+        }
+      ]
     }
   }
 }
