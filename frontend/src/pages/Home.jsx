@@ -20,27 +20,27 @@ export function StandardHero() {
   const reduceMotion = useReducedMotion();
   const slides = [
     {
-      desktop: '/hero/nalayak-hero-slide-1-desktop.jpg',
-      mobile: '/hero/nalayak-hero-slide-1-mobile.jpg',
-      label: 'THE CO-ORD SET',
+      desktop: '/hero/nalayak-festive-hero-1-coord-desktop-2400x1200.jpg',
+      mobile: '/hero/nalayak-festive-hero-1-coord-mobile-1200x1500-v2.jpg',
+      label: 'THE FESTIVE DROP — 20% OFF',
       title: 'NOT FOR EVERYONE.',
-      description: 'Crimson Dragon Hoodie with the Shadow Scale Sweatpants. Pre-orders open, limited quantities.',
+      description: 'Dragon co-ord set ₹3,999. Pay ₹499 today. Rest after dispatch.',
       primary: { to: '/new-arrivals' },
     },
     {
-      desktop: '/hero/nalayak-hero-slide-2-desktop.jpg',
-      mobile: '/hero/nalayak-hero-slide-2-mobile.jpg',
-      label: 'IN CITY CREWNECK — 420 GSM',
+      desktop: '/hero/nalayak-festive-hero-2-crewneck-desktop-2400x1200.jpg',
+      mobile: '/hero/nalayak-festive-hero-2-crewneck-mobile-1200x1500-v2.jpg',
+      label: 'IN CITY CREWNECK — 420 GSM · 20% OFF',
       title: 'THE CITY NEVER SLEEPS.',
-      description: 'Cobalt heavyweight crewneck, neon skyline wrap. Made for every city.',
+      description: '₹2,399. Pay ₹499 today. Rest after dispatch.',
       primary: { to: '/collections' },
     },
     {
-      desktop: '/hero/nalayak-hero-slide-3-desktop.jpg',
-      mobile: '/hero/nalayak-hero-slide-3-mobile.jpg',
-      label: 'CRIMSON DRAGON HOODIE',
-      title: 'THE DRAGON HAS AN EYE.',
-      description: 'Unzip the back and it opens. Welcome to the wrong crowd.',
+      desktop: '/hero/nalayak-festive-hero-3-hoodie-sweatpants-desktop-2400x1200.jpg',
+      mobile: '/hero/nalayak-festive-hero-3-hoodie-sweatpants-mobile-1200x1500-v2.jpg',
+      label: 'WINTER SALE — HOODIE 20% OFF · SWEATPANTS 15% OFF',
+      title: 'WEAR THE DRAGON.',
+      description: 'Hoodie ₹2,399 · Sweatpants ₹1,699. Pay ₹499 today. Rest after dispatch.',
       primary: { to: '/all' },
     },
   ];
@@ -63,13 +63,18 @@ export function StandardHero() {
     >
       <div
         key={activeIndex}
-        className={`relative h-[clamp(320px,52vh,460px)] overflow-hidden bg-paper md:h-auto md:aspect-[2/1] ${reduceMotion ? '' : 'animate-in fade-in duration-500'}`}
+        className={`relative aspect-[4/5] w-full overflow-hidden bg-paper md:aspect-[2/1] ${reduceMotion ? '' : 'animate-in fade-in duration-500'}`}
         role="group"
         aria-roledescription="slide"
         aria-label={`${activeIndex + 1} of ${slides.length}: ${activeSlide.title}`}
       >
         <h1 className="sr-only">{activeSlide.title}</h1>
         <p className="sr-only">{activeSlide.label}. {activeSlide.description}</p>
+        <div className="hero-snow" data-testid="hero-snow" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, index) => (
+            <span key={index} className="hero-snowflake" />
+          ))}
+        </div>
         <Link
           to={activeSlide.primary.to}
           aria-label={`PRE-ORDER NOW: ${activeSlide.label}`}

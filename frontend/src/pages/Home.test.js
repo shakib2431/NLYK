@@ -28,7 +28,10 @@ jest.mock('@/components/ResponsiveImage', () => {
   const React = require('react');
   return {
     __esModule: true,
-    default: ({ src }) => React.createElement('div', { 'data-image-src': src }),
+    default: ({ src, mobileSrc }) => React.createElement('div', {
+      'data-image-src': src,
+      'data-mobile-image-src': mobileSrc,
+    }),
   };
 });
 jest.mock('@/components/SafeImg', () => {
@@ -72,14 +75,23 @@ describe('StandardHero', () => {
     jest.useRealTimers();
   });
 
-  test('shows the responsive campaign art and preserves each slide destination', async () => {
+  test('shows fitted desktop and mobile campaign art and preserves each slide destination', async () => {
     await act(async () => root.render(<StandardHero />));
 
     expect(container.querySelector('h1').textContent).toBe('NOT FOR EVERYONE.');
     expect(container.querySelector('[data-image-src]').getAttribute('data-image-src')).toBe(
-      '/hero/nalayak-hero-slide-1-desktop.jpg'
+      '/hero/nalayak-festive-hero-1-coord-desktop-2400x1200.jpg'
     );
-    expect(container.textContent).toContain('Crimson Dragon Hoodie with the Shadow Scale Sweatpants.');
+    expect(container.querySelector('[data-mobile-image-src]').getAttribute('data-mobile-image-src')).toBe(
+      '/hero/nalayak-festive-hero-1-coord-mobile-1200x1500-v2.jpg'
+    );
+    const snowfall = container.querySelector('[data-testid="hero-snow"]');
+    expect(snowfall.getAttribute('aria-hidden')).toBe('true');
+    expect(snowfall.querySelectorAll('.hero-snowflake')).toHaveLength(12);
+    const slide = () => container.querySelector('[data-testid="hero"] [role="group"]');
+    expect(slide().className).toContain('aspect-[4/5]');
+    expect(slide().className).toContain('md:aspect-[2/1]');
+    expect(container.textContent).toContain('Dragon co-ord set ₹3,999. Pay ₹499 today. Rest after dispatch.');
 
     const cta = () => Array.from(container.querySelectorAll('[data-testid="hero"] a'))
       .find((link) => link.textContent.trim() === 'PRE-ORDER NOW');
@@ -88,10 +100,22 @@ describe('StandardHero', () => {
 
     await act(async () => jest.advanceTimersByTime(6000));
     expect(container.querySelector('h1').textContent).toBe('THE CITY NEVER SLEEPS.');
+    expect(container.querySelector('[data-image-src]').getAttribute('data-image-src')).toBe(
+      '/hero/nalayak-festive-hero-2-crewneck-desktop-2400x1200.jpg'
+    );
+    expect(container.querySelector('[data-mobile-image-src]').getAttribute('data-mobile-image-src')).toBe(
+      '/hero/nalayak-festive-hero-2-crewneck-mobile-1200x1500-v2.jpg'
+    );
     expect(cta().getAttribute('href')).toBe('/collections');
 
     await act(async () => jest.advanceTimersByTime(6000));
-    expect(container.querySelector('h1').textContent).toBe('THE DRAGON HAS AN EYE.');
+    expect(container.querySelector('h1').textContent).toBe('WEAR THE DRAGON.');
+    expect(container.querySelector('[data-image-src]').getAttribute('data-image-src')).toBe(
+      '/hero/nalayak-festive-hero-3-hoodie-sweatpants-desktop-2400x1200.jpg'
+    );
+    expect(container.querySelector('[data-mobile-image-src]').getAttribute('data-mobile-image-src')).toBe(
+      '/hero/nalayak-festive-hero-3-hoodie-sweatpants-mobile-1200x1500-v2.jpg'
+    );
     expect(cta().getAttribute('href')).toBe('/all');
   });
 });

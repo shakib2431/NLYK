@@ -38,3 +38,52 @@
 .home-theme .product-card-price {
   color: var(--brand-rust);
 }
+
+.hero-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-snowflake {
+  position: absolute;
+  top: -24px;
+  color: rgba(255, 255, 255, 0.95);
+  font-family: "Segoe UI Symbol", sans-serif;
+  line-height: 1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  animation: hero-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+.hero-snowflake::before {
+  content: '❄';
+}
+
+.hero-snowflake:nth-child(1) { left: 6%; font-size: 14px; --snow-duration: 11s; --snow-delay: -4s; --snow-drift: 14px; --snow-static-top: 12%; }
+.hero-snowflake:nth-child(2) { left: 17%; font-size: 11px; --snow-duration: 14s; --snow-delay: -9s; --snow-drift: -10px; --snow-static-top: 34%; }
+.hero-snowflake:nth-child(3) { left: 28%; font-size: 16px; --snow-duration: 12s; --snow-delay: -2s; --snow-drift: 18px; --snow-static-top: 58%; }
+.hero-snowflake:nth-child(4) { left: 39%; font-size: 12px; --snow-duration: 15s; --snow-delay: -7s; --snow-drift: -14px; --snow-static-top: 79%; }
+.hero-snowflake:nth-child(5) { left: 50%; font-size: 15px; --snow-duration: 10s; --snow-delay: -6s; --snow-drift: 11px; --snow-static-top: 22%; }
+.hero-snowflake:nth-child(6) { left: 61%; font-size: 11px; --snow-duration: 13s; --snow-delay: -3s; --snow-drift: -16px; --snow-static-top: 46%; }
+.hero-snowflake:nth-child(7) { left: 72%; font-size: 14px; --snow-duration: 16s; --snow-delay: -11s; --snow-drift: 13px; --snow-static-top: 68%; }
+.hero-snowflake:nth-child(8) { left: 83%; font-size: 12px; --snow-duration: 11s; --snow-delay: -5s; --snow-drift: -12px; --snow-static-top: 89%; }
+.hero-snowflake:nth-child(9) { left: 94%; font-size: 16px; --snow-duration: 14s; --snow-delay: -8s; --snow-drift: 10px; --snow-static-top: 17%; }
+.hero-snowflake:nth-child(10) { left: 12%; font-size: 13px; --snow-duration: 16s; --snow-delay: -13s; --snow-drift: -17px; --snow-static-top: 52%; }
+.hero-snowflake:nth-child(11) { left: 47%; font-size: 12px; --snow-duration: 13s; --snow-delay: -10s; --snow-drift: 15px; --snow-static-top: 73%; }
+.hero-snowflake:nth-child(12) { left: 77%; font-size: 13px; --snow-duration: 12s; --snow-delay: -1s; --snow-drift: -12px; --snow-static-top: 29%; }
+
+@keyframes hero-snowfall {
+  to {
+    top: calc(100% + 24px);
+    transform: translateX(var(--snow-drift)) rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-snowflake {
+    top: var(--snow-static-top);
+    animation: none;
+  }
+}
