@@ -459,7 +459,7 @@ return;
           {order.paymentMethod === 'Cashfree' ? (
             <>
               <p className="mt-2 text-sm font-semibold">Paid today — ₹{(order.depositAmount || 499).toLocaleString('en-IN')}</p>
-              <p className="mt-1 text-sm text-smoke">Balance due before dispatch — ₹{(order.balanceDue || 0).toLocaleString('en-IN')}</p>
+              <p className="mt-1 text-sm text-smoke">Balance due after dispatch — ₹{(order.balanceDue || 0).toLocaleString('en-IN')}</p>
               <p className="mt-1 text-xs text-smoke">Order total — ₹{order.total.toLocaleString('en-IN')}</p>
             </>
           ) : (
@@ -560,7 +560,7 @@ return;
                     <span>{formatINR(preOrderDeposit)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-smoke">Balance due before dispatch</span>
+                    <span className="text-smoke">Balance due after dispatch</span>
                     <span className="font-medium">{formatINR(preOrderBalance)}</span>
                   </div>
                 </>

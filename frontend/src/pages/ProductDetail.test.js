@@ -4,11 +4,13 @@ import ProductDetail from './ProductDetail';
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
 
+const mockRouteParams = { slug: 'test-hoodie' };
+
 jest.mock('react-router-dom', () => {
   const React = require('react');
   return {
     Link: ({ children, to, ...props }) => React.createElement('a', { href: to, ...props }, children),
-    useParams: () => ({ slug: 'test-hoodie' }),
+    useParams: () => mockRouteParams,
     useNavigate: () => jest.fn(),
   };
 }, { virtual: true });
@@ -94,6 +96,7 @@ describe('ProductDetail image gallery', () => {
   let root;
 
   beforeEach(() => {
+    mockRouteParams.slug = 'test-hoodie';
     window.matchMedia = window.matchMedia || (() => ({
       matches: false,
       addEventListener: jest.fn(),
@@ -176,5 +179,18 @@ describe('ProductDetail image gallery', () => {
 
     expect(zoomImage().getAttribute('src')).toBe('/products/detail.jpg');
     expect(container.querySelector('[aria-label="Product image zoom viewer"]').textContent).toContain('100%');
+  });
+
+  test('shows that the preorder balance is due after dispatch', async () => {
+    const preorderProduct = { ...product, slug: 'shadow-scale-wide-leg-sweatpants' };
+    mockRouteParams.slug = preorderProduct.slug;
+    jest.requireMock('@/services/catalog').useLiveCatalog.mockReturnValue({ products: [preorderProduct] });
+
+    await act(async () => root.render(<ProductDetail />));
+
+    const partPayment = container.querySelector('[data-testid="pdp-part-payment"]');
+    expect(partPayment.textContent).toContain('PAY ₹499 TODAY. REST AFTER DISPATCH.');
+    expect(partPayment.textContent).toContain('only after your order has been dispatched');
+    expect(container.textContent).toContain('₹499 today · ₹1,200 after dispatch · Free shipping');
   });
 });

@@ -620,9 +620,9 @@ export default function ProductDetail() {
             <p className="mt-1 text-[11px] text-smoke tracking-wide">MRP incl. of all taxes</p>
             {preOrderBalance !== null && (
               <div className="mt-4 rounded-xl border border-line bg-[#F4F2EE] p-4" data-testid="pdp-part-payment">
-                <p className="text-[11px] font-bold tracking-[0.14em] text-ink">PAY ₹499 TODAY. REST BEFORE DISPATCH.</p>
+                <p className="text-[11px] font-bold tracking-[0.14em] text-ink">PAY ₹499 TODAY. REST AFTER DISPATCH.</p>
                 <p className="mt-2 text-xs leading-relaxed text-[#6E6C68]">
-                  Lock your piece for ₹499. Pay the remaining ₹{preOrderBalance.toLocaleString('en-IN')} only when your order is ready to ship. No extra charge. Full refund if the batch does not fill.
+                  Lock your piece for ₹499. Pay the remaining ₹{preOrderBalance.toLocaleString('en-IN')} only after your order has been dispatched. No extra charge. Full refund if the batch does not fill.
                 </p>
               </div>
             )}
@@ -804,7 +804,7 @@ export default function ProductDetail() {
                   )}
                   {preOrderBalance !== null && (
                     <p className="mt-3 text-center text-[10px] tracking-[0.08em] text-smoke">
-                      ₹499 today · ₹{preOrderBalance.toLocaleString('en-IN')} before dispatch · Free shipping
+                      ₹499 today · ₹{preOrderBalance.toLocaleString('en-IN')} after dispatch · Free shipping
                     </p>
                   )}
                 </>
