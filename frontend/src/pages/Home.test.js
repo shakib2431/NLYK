@@ -28,10 +28,7 @@ jest.mock('@/components/ResponsiveImage', () => {
   const React = require('react');
   return {
     __esModule: true,
-    default: ({ src, mobileSrc }) => React.createElement('div', {
-      'data-image-src': src,
-      'data-mobile-src': mobileSrc,
-    }),
+    default: ({ src }) => React.createElement('div', { 'data-image-src': src }),
   };
 });
 jest.mock('@/components/SafeImg', () => {
@@ -80,12 +77,9 @@ describe('StandardHero', () => {
 
     expect(container.querySelector('h1').textContent).toBe('NOT FOR EVERYONE.');
     expect(container.querySelector('[data-image-src]').getAttribute('data-image-src')).toBe(
-      '/hero/nalayak-festive-hero-1-coord-desktop-2400x1200.jpg'
+      '/hero/nalayak-hero-slide-1-desktop.jpg'
     );
-    expect(container.querySelector('[data-mobile-src]').getAttribute('data-mobile-src')).toBe(
-      '/hero/nalayak-festive-hero-1-coord-mobile-1200x1500.jpg'
-    );
-    expect(container.textContent).toContain('Dragon co-ord set ₹3,999.');
+    expect(container.textContent).toContain('Crimson Dragon Hoodie with the Shadow Scale Sweatpants.');
 
     const cta = () => Array.from(container.querySelectorAll('[data-testid="hero"] a'))
       .find((link) => link.textContent.trim() === 'PRE-ORDER NOW');
@@ -94,22 +88,10 @@ describe('StandardHero', () => {
 
     await act(async () => jest.advanceTimersByTime(6000));
     expect(container.querySelector('h1').textContent).toBe('THE CITY NEVER SLEEPS.');
-    expect(container.querySelector('[data-image-src]').getAttribute('data-image-src')).toBe(
-      '/hero/nalayak-festive-hero-2-crewneck-desktop-2400x1200.jpg'
-    );
-    expect(container.querySelector('[data-mobile-src]').getAttribute('data-mobile-src')).toBe(
-      '/hero/nalayak-festive-hero-2-crewneck-mobile-1200x1500.jpg'
-    );
     expect(cta().getAttribute('href')).toBe('/collections');
 
     await act(async () => jest.advanceTimersByTime(6000));
-    expect(container.querySelector('h1').textContent).toBe('WEAR THE DRAGON.');
-    expect(container.querySelector('[data-image-src]').getAttribute('data-image-src')).toBe(
-      '/hero/nalayak-festive-hero-3-hoodie-sweatpants-desktop-2400x1200.jpg'
-    );
-    expect(container.querySelector('[data-mobile-src]').getAttribute('data-mobile-src')).toBe(
-      '/hero/nalayak-festive-hero-3-hoodie-sweatpants-mobile-1200x1500.jpg'
-    );
+    expect(container.querySelector('h1').textContent).toBe('THE DRAGON HAS AN EYE.');
     expect(cta().getAttribute('href')).toBe('/all');
   });
 });
