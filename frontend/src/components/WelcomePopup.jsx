@@ -96,7 +96,7 @@ export default function WelcomePopup() {
       {open && (
         <motion.div
           data-testid="welcome-popup-overlay"
-          className="fixed inset-0 z-[100] flex items-end justify-center bg-black/65 sm:items-center sm:p-6"
+          className="fixed inset-0 z-[100] flex items-end justify-center bg-black/65 md:items-center md:p-6"
           initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
@@ -111,7 +111,7 @@ export default function WelcomePopup() {
             aria-modal="true"
             aria-labelledby="welcome-title"
             data-testid="welcome-popup"
-            className="relative h-[min(92vh,720px)] w-full overflow-y-auto bg-[#F4F2EE] text-[#121212] shadow-2xl sm:h-[min(620px,calc(100vh-32px))] sm:max-w-[1100px] sm:overflow-y-auto sm:grid sm:grid-cols-[45%_55%]"
+            className="relative h-auto max-h-[98dvh] w-full overflow-y-auto bg-[#F4F2EE] text-[#121212] shadow-2xl md:h-[min(620px,calc(100vh-32px))] md:max-h-none md:max-w-[1100px] md:overflow-y-auto md:grid md:grid-cols-[45%_55%]"
             initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.98 }}
@@ -128,7 +128,7 @@ export default function WelcomePopup() {
               <X size={22} strokeWidth={1.8} />
             </button>
 
-            <div className="relative h-[38vh] min-h-[220px] overflow-hidden bg-[#F4F2EE] sm:h-full sm:min-h-0">
+            <div className="relative h-[min(30vh,240px)] min-h-[190px] overflow-hidden bg-[#F4F2EE] md:h-full md:min-h-0">
               <picture className="absolute inset-0 flex h-full w-full items-center justify-center">
                 <source
                   media="(max-width: 639px)"
@@ -140,19 +140,19 @@ export default function WelcomePopup() {
                   className="h-full w-full object-contain object-center"
                 />
               </picture>
-              <div className="absolute left-4 top-4 bg-[#121212] px-4 py-3 text-[11px] font-bold tracking-[0.08em] text-white sm:left-6 sm:top-6 sm:px-5">
+              <div className="absolute left-4 top-4 bg-[#121212] px-4 py-3 text-[11px] font-bold tracking-[0.08em] text-white md:left-6 md:top-6 md:px-5">
                 PRE-ORDER OPEN · 20% OFF
               </div>
             </div>
 
-            <div className="flex min-h-0 flex-col px-5 pb-6 pt-7 sm:px-12 sm:py-10 lg:px-14">
+            <div className="flex min-h-0 flex-col px-5 pb-6 pt-7 md:px-8 md:py-8 lg:px-14 lg:py-10">
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#C81E28]">
                 THE FIRST DROP · PRE-ORDER
               </p>
 
               <h2
                 id="welcome-title"
-                className="mt-5 max-w-[520px] font-display text-[42px] font-black uppercase leading-[0.88] tracking-[-0.035em] sm:text-[58px]"
+                className="mt-5 max-w-[520px] font-display text-[42px] font-black uppercase leading-[0.88] tracking-[-0.035em] lg:text-[58px]"
               >
                 WELCOME TO THE WRONG CROWD.
               </h2>
