@@ -2,6 +2,7 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import Account from './Account';
 import { useStore } from '@/context/StoreContext';
+import { trackEvent } from '@/services/analytics';
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -28,6 +29,10 @@ jest.mock('react-router-dom', () => ({
 
 jest.mock('@/hooks/useSeo', () => ({
   useSeo: jest.fn(),
+}));
+
+jest.mock('@/services/analytics', () => ({
+  trackEvent: jest.fn(),
 }));
 
 jest.mock('sonner', () => ({
@@ -57,11 +62,13 @@ describe('Account sign-in', () => {
   let container;
   let root;
   let resolveInitialSession;
+  let authEvent;
   const setMember = jest.fn();
 
   beforeEach(() => {
     localStorage.clear();
     setMember.mockClear();
+    authEvent = 'sign_up';
     useStore.mockReturnValue({
       wishlistProducts: [],
       member: null,
@@ -86,6 +93,7 @@ describe('Account sign-in', () => {
         return Promise.resolve(jsonResponse({
           success: true,
           verified: true,
+          auth_event: authEvent,
           email: 'test@example.com',
           member: {
             id: 'member-1',
@@ -134,6 +142,7 @@ describe('Account sign-in', () => {
         .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
+    expect(trackEvent).not.toHaveBeenCalled();
 
     await act(async () => {
       changeInput(container.querySelector('[data-testid="otp-input"]'), '123456');
@@ -149,6 +158,8 @@ describe('Account sign-in', () => {
 
     expect(container.querySelector('[data-testid="account-dashboard"]')).not.toBeNull();
     expect(container.textContent).toContain('Test Customer');
+    expect(trackEvent).toHaveBeenCalledTimes(1);
+    expect(trackEvent).toHaveBeenCalledWith('sign_up', { method: 'email_otp' });
     expect(setMember).toHaveBeenCalledWith(
       expect.objectContaining({ name: 'Test Customer', email: 'test@example.com' })
     );
@@ -160,5 +171,33 @@ describe('Account sign-in', () => {
 
     expect(container.querySelector('[data-testid="account-dashboard"]')).not.toBeNull();
     expect(container.textContent).toContain('Test Customer');
+    expect(trackEvent).toHaveBeenCalledTimes(1);
+  });
+
+  test('fires login for a returning account after email OTP verification', async () => {
+    authEvent = 'login';
+    await act(async () => {
+      root.render(<Account />);
+    });
+
+    await act(async () => {
+      changeInput(container.querySelector('[data-testid="signin-email-input"]'), 'test@example.com');
+      container
+        .querySelector('[data-testid="signin-form"]')
+        .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(trackEvent).not.toHaveBeenCalled();
+    await act(async () => {
+      changeInput(container.querySelector('[data-testid="otp-input"]'), '123456');
+      container
+        .querySelector('[data-testid="otp-form"]')
+        .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(trackEvent).toHaveBeenCalledTimes(1);
+    expect(trackEvent).toHaveBeenCalledWith('login', { method: 'email_otp' });
   });
 });

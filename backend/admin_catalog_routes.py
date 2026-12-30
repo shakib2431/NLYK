@@ -3,16 +3,20 @@ NALAYAK STUDIOS — ADMIN STUDIO & CATALOGUE ROUTER
 Complete Shopify-style e-commerce administration and public storefront endpoints.
 """
 
+import asyncio
 import hmac
 import logging
 import math
 import os
 import re
 import shutil
+import threading
+import time
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, time as datetime_time, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, File, Header, HTTPException, Query, Request, UploadFile
 from pydantic import BaseModel, Field
@@ -25,20 +29,63 @@ logger = logging.getLogger(__name__)
 ROOT_DIR = Path(__file__).parent.parent
 UPLOADS_DIR = ROOT_DIR / "frontend" / "public" / "uploads"
 UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+_ADMIN_LOGIN_ATTEMPTS: Dict[str, Dict[str, float]] = {}
+_ADMIN_LOGIN_ATTEMPTS_LOCK = threading.Lock()
+_ADMIN_LOGIN_WINDOW_SECONDS = 15 * 60
+_ADMIN_LOGIN_LOCK_SECONDS = 15 * 60
+_ADMIN_LOGIN_MAX_FAILURES = 5
+
+
+def _admin_login_retry_after(client_id: str) -> int:
+    now = time.monotonic()
+    with _ADMIN_LOGIN_ATTEMPTS_LOCK:
+        attempt = _ADMIN_LOGIN_ATTEMPTS.get(client_id)
+        if not attempt:
+            return 0
+        if now - attempt["last_failure"] >= _ADMIN_LOGIN_WINDOW_SECONDS:
+            _ADMIN_LOGIN_ATTEMPTS.pop(client_id, None)
+            return 0
+        retry_at = max(attempt["next_allowed_at"], attempt["locked_until"])
+        return max(0, math.ceil(retry_at - now))
+
+
+def _record_admin_login_failure(client_id: str) -> int:
+    now = time.monotonic()
+    with _ADMIN_LOGIN_ATTEMPTS_LOCK:
+        attempt = _ADMIN_LOGIN_ATTEMPTS.get(client_id)
+        if not attempt or now - attempt["last_failure"] >= _ADMIN_LOGIN_WINDOW_SECONDS:
+            attempt = {
+                "failures": 0,
+                "last_failure": now,
+                "next_allowed_at": 0,
+                "locked_until": 0,
+            }
+        attempt["failures"] += 1
+        attempt["last_failure"] = now
+        if attempt["failures"] >= _ADMIN_LOGIN_MAX_FAILURES:
+            attempt["locked_until"] = now + _ADMIN_LOGIN_LOCK_SECONDS
+            attempt["next_allowed_at"] = attempt["locked_until"]
+        else:
+            attempt["next_allowed_at"] = now + min(
+                2 ** (attempt["failures"] - 1),
+                8,
+            )
+        _ADMIN_LOGIN_ATTEMPTS[client_id] = attempt
+        return max(0, math.ceil(attempt["next_allowed_at"] - now))
+
+
+def _clear_admin_login_failures(client_id: str) -> None:
+    with _ADMIN_LOGIN_ATTEMPTS_LOCK:
+        _ADMIN_LOGIN_ATTEMPTS.pop(client_id, None)
 
 
 # ── ADMIN AUTHENTICATION DEPENDENCY ──────────────────────────────────────────
 
 def verify_admin(
-    x_admin_key: Optional[str] = Header(None, alias="X-Admin-Key"),
     x_admin_session: Optional[str] = Header(None, alias="X-Admin-Session"),
     authorization: Optional[str] = Header(None, alias="Authorization"),
 ) -> Dict[str, Any]:
-    """
-    Validates either:
-    1. A cryptographic session token via X-Admin-Session or Authorization: Bearer <token>
-    2. An authoritative master admin key via X-Admin-Key
-    """
+    """Validates an expiring admin session."""
     token = None
     if isinstance(x_admin_session, str) and x_admin_session.strip():
         token = x_admin_session.strip()
@@ -50,21 +97,13 @@ def verify_admin(
         if sess:
             return {"admin_identity": sess["admin_identity"], "token": token, "type": "session"}
 
-    # Fallback to master key check with constant-time comparison
-    expected_key = os.environ.get("ADMIN_KEY")
-    if expected_key and expected_key.strip() and isinstance(x_admin_key, str) and x_admin_key.strip():
-        if hmac.compare_digest(x_admin_key.strip(), expected_key.strip()):
-            return {"admin_identity": "superadmin", "token": None, "type": "master_key"}
-
     raise HTTPException(status_code=401, detail="unauthorized")
 
 
 # ── INPUT MODELS ─────────────────────────────────────────────────────────────
 
 class AdminLoginInput(BaseModel):
-    key: Optional[str] = None
-    username: Optional[str] = None
-    password: Optional[str] = None
+    key: str = Field(..., min_length=1, max_length=256)
 
 
 class ProductVariantInput(BaseModel):
@@ -261,36 +300,39 @@ async def validate_discount_code(input: CouponValidationInput):
 # ── ADMIN AUTHENTICATION ENDPOINTS ───────────────────────────────────────────
 
 @router.post("/admin/login")
-async def admin_login(input: AdminLoginInput):
+async def admin_login(input: AdminLoginInput, request: Request):
     """
-    Authenticates an administrator with the master key or credentials and returns a session token.
+    Exchanges the server-side passkey for a short-lived admin session.
     """
     key = (input.key or "").strip()
-    expected_key = (os.environ.get("ADMIN_KEY") or "").strip()
+    expected_key = (os.environ.get("ADMIN_PASSKEY") or "").strip()
+    if len(expected_key) < 24:
+        logger.error("ADMIN_PASSKEY is not configured with the required length")
+        raise HTTPException(status_code=503, detail="admin_not_configured")
 
-    authenticated = False
-    identity = "admin"
+    client_id = request.client.host if request.client else "unknown"
+    retry_after = _admin_login_retry_after(client_id)
+    if retry_after:
+        raise HTTPException(
+            status_code=429,
+            detail="admin_login_temporarily_locked",
+            headers={"Retry-After": str(retry_after)},
+        )
 
-    if expected_key and key:
-        if hmac.compare_digest(key, expected_key):
-            authenticated = True
-            identity = "superadmin"
+    if not key or not hmac.compare_digest(key, expected_key):
+        delay = _record_admin_login_failure(client_id)
+        raise HTTPException(
+            status_code=401,
+            detail="invalid_credentials",
+            headers={"Retry-After": str(delay)},
+        )
 
-    # Also support username/password for staff if configured
-    if not authenticated and input.username and input.password:
-        staff_pwd = os.environ.get("ADMIN_PASSWORD") or expected_key
-        if staff_pwd and hmac.compare_digest(input.password.strip(), staff_pwd.strip()):
-            authenticated = True
-            identity = input.username.strip()
-
-    if not authenticated:
-        raise HTTPException(status_code=401, detail="invalid_credentials")
-
-    token = catalog_store.create_admin_session(admin_identity=identity)
+    _clear_admin_login_failures(client_id)
+    token = catalog_store.create_admin_session(admin_identity="superadmin")
     return {
         "authenticated": True,
         "token": token,
-        "admin": {"identity": identity, "role": "admin"},
+        "admin": {"identity": "superadmin", "role": "admin"},
         "message": "Welcome to NALAYAK Admin Studio.",
     }
 
@@ -312,6 +354,79 @@ async def admin_me(admin: Dict[str, Any] = Depends(verify_admin)):
     Returns authenticated administrator identity and session details.
     """
     return {"authenticated": True, "admin": admin}
+
+
+def _member_count_from_response(response) -> int:
+    content_range = response.headers.get("content-range", "")
+    match = re.fullmatch(r"(?:\d+-\d+|\*)/(\d+)", content_range)
+    if not match:
+        raise HTTPException(status_code=502, detail="signup_stats_unavailable")
+    return int(match.group(1))
+
+
+def _utc_timestamp(value: datetime) -> str:
+    return value.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+@router.get("/admin/customer-signup-stats")
+async def admin_customer_signup_stats(
+    admin: Dict[str, Any] = Depends(verify_admin),
+):
+    import httpx
+
+    from server import supabase_rest_headers, supabase_rest_url
+
+    now_ist = datetime.now(ZoneInfo("Asia/Kolkata"))
+    today_start = datetime.combine(
+        now_ist.date(),
+        datetime_time.min,
+        tzinfo=ZoneInfo("Asia/Kolkata"),
+    )
+    last_7_days_start = today_start - timedelta(days=6)
+    tomorrow_start = today_start + timedelta(days=1)
+    headers = {
+        **supabase_rest_headers(),
+        "Prefer": "count=exact",
+        "Range": "0-0",
+    }
+
+    async with httpx.AsyncClient(timeout=30) as client:
+        counts = {}
+        for name, filters in (
+            ("total_customers", []),
+            (
+                "new_signups_today",
+                [
+                    ("created_at", f"gte.{_utc_timestamp(today_start)}"),
+                    ("created_at", f"lt.{_utc_timestamp(tomorrow_start)}"),
+                ],
+            ),
+            (
+                "new_signups_last_7_days",
+                [
+                    ("created_at", f"gte.{_utc_timestamp(last_7_days_start)}"),
+                    ("created_at", f"lt.{_utc_timestamp(tomorrow_start)}"),
+                ],
+            ),
+        ):
+            response = await client.get(
+                f"{supabase_rest_url()}/members",
+                params=[("select", "id"), *filters],
+                headers=headers,
+            )
+            if response.status_code >= 400:
+                logger.error(
+                    "Admin signup count failed metric=%s status=%s",
+                    name,
+                    response.status_code,
+                )
+                raise HTTPException(
+                    status_code=502,
+                    detail="signup_stats_unavailable",
+                )
+            counts[name] = _member_count_from_response(response)
+
+    return counts
 
 
 # ── ADMIN CATALOGUE: PRODUCTS ────────────────────────────────────────────────
@@ -1648,6 +1763,7 @@ async def list_admin_customers(
             "total_orders": 0,
             "total_spent": 0,
             "orders": [],
+            "created_at": member.get("created_at"),
             "first_order_at": member.get("joined_at") or member.get("created_at"),
             "last_order_at": None,
             "email_verified": bool(email),
@@ -1676,6 +1792,7 @@ async def list_admin_customers(
                 "total_orders": 0,
                 "total_spent": 0,
                 "orders": [],
+                "created_at": None,
                 "first_order_at": order.get("created_at"),
                 "last_order_at": order.get("created_at"),
                 "email_verified": False,

@@ -11,6 +11,7 @@ const desktopNav = [
   { label: 'NEW IN', to: '/new-arrivals', megaKey: 'NEW IN' },
   { label: 'COLLECTIONS', to: '/collections', megaKey: 'COLLECTIONS' },
   { label: 'SHOP', to: '/all', megaKey: 'CATEGORIES' },
+  { label: 'COMMUNITY', to: '/community' },
 ];
 
 export default function Header() {

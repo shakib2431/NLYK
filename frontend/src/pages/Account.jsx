@@ -18,6 +18,7 @@ import { Timeline } from '@/pages/TrackOrder';
 import SafeImg from '@/components/SafeImg';
 import { useSeo } from '@/hooks/useSeo';
 import { backendBaseUrl } from '@/services/backend';
+import { trackEvent } from '@/services/analytics';
 
 const TABS = ['PROFILE', 'MEMBERSHIP', 'ORDERS', 'WISHLIST', 'ALERTS', 'ADDRESSES'];
 
@@ -922,6 +923,9 @@ export default function Account() {
       setUser(u);
       localStorage.setItem('nalayak_user', JSON.stringify(u));
       setMember(mapBackendMember(memberData));
+      if (data.auth_event === 'sign_up' || data.auth_event === 'login') {
+        trackEvent(data.auth_event, { method: 'email_otp' });
+      }
 
       toast.success(
         `Welcome to the wrong crowd, ${u.name.split(' ')[0]}.`

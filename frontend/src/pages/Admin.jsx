@@ -10,6 +10,14 @@ import { refreshCatalog, markProductArchivedLocally, markCategoryDeletedLocally,
 import { useSeo } from '@/hooks/useSeo';
 import { backendBaseUrl } from '@/services/backend';
 import {
+  formatAdminDateTime,
+  isInAdminDateRange,
+  maskCustomerEmail,
+  maskCustomerPhone,
+  sortCustomersByJoinedDate,
+} from '@/services/adminCustomerDisplay';
+import AdminCommunity from '@/components/AdminCommunity';
+import {
   LayoutDashboard,
   LayoutGrid,
   ShoppingBag,
@@ -48,17 +56,19 @@ import {
 const API = () => backendBaseUrl();
 
 async function adminFetch(path, key, options = {}) {
-  const token = localStorage.getItem('nalayak_admin_session') || '';
+  const token = key || localStorage.getItem('nalayak_admin_session') || '';
   const res = await fetch(`${API()}${path}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
-      'X-Admin-Key': key || '',
       'X-Admin-Session': token,
       ...(options.headers || {}),
     },
   });
-  if (res.status === 401) throw new Error('unauthorized');
+  if (res.status === 401) {
+    window.dispatchEvent(new Event('nalayak-admin-session-expired'));
+    throw new Error('unauthorized');
+  }
   if (!res.ok) {
     let detail = 'failed';
     try {
@@ -83,7 +93,7 @@ function canCreateShiprocketShipment(order) {
   );
 }
 
-function AdminIrlImage({ item, adminKey }) {
+function AdminIrlImage({ item, adminSession }) {
   const [src, setSrc] = useState('');
   const [failed, setFailed] = useState(false);
 
@@ -95,8 +105,7 @@ function AdminIrlImage({ item, adminKey }) {
 
     fetch(`${API()}/api/admin/irl-file/${encodeURIComponent(item.id)}`, {
       headers: {
-        'X-Admin-Key': adminKey || '',
-        'X-Admin-Session': localStorage.getItem('nalayak_admin_session') || '',
+        'X-Admin-Session': adminSession || '',
       },
     })
       .then((response) => {
@@ -119,7 +128,7 @@ function AdminIrlImage({ item, adminKey }) {
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [adminKey, item.id]);
+  }, [adminSession, item.id]);
 
   if (failed) {
     return <div className="w-full h-full flex items-center justify-center text-[10px] text-zinc-500 font-mono">IMAGE UNAVAILABLE</div>;
@@ -185,8 +194,7 @@ function shiprocketStatusLabel(status) {
 
 export default function Admin() {
   useSeo('Admin Studio', 'NALAYAK Operations & Catalogue Command.');
-  const [key, setKey] = useState(() => localStorage.getItem('nalayak_admin') || '');
-  const [sessionToken, setSessionToken] = useState(() => localStorage.getItem('nalayak_admin_session') || '');
+  const [key, setKey] = useState(() => localStorage.getItem('nalayak_admin_session') || '');
   const [input, setInput] = useState('');
   const [tab, setTab] = useState('dashboard');
   const [loading, setLoading] = useState(false);
@@ -208,8 +216,10 @@ export default function Admin() {
   const [tickets, setTickets] = useState([]);
   const [customers, setCustomers] = useState([]);
   const [accounts, setAccounts] = useState([]);
+  const [signupStats, setSignupStats] = useState(null);
   const [customerDataError, setCustomerDataError] = useState('');
   const [customerSearch, setCustomerSearch] = useState('');
+  const [customerDateRange, setCustomerDateRange] = useState('all');
   const [customerSubView, setCustomerSubView] = useState('customers'); // 'customers' | 'accounts'
   const [viewingCustomer, setViewingCustomer] = useState(null);
   const [orderPaymentFilter, setOrderPaymentFilter] = useState('ALL');
@@ -235,6 +245,21 @@ export default function Admin() {
   const [shiprocketConnection, setShiprocketConnection] = useState(null);
   const [inventoryBatch, setInventoryBatch] = useState({});
   useEffect(() => {
+    localStorage.removeItem('nalayak_admin');
+    const expireSession = () => {
+      if (!localStorage.getItem('nalayak_admin_session')) return;
+      localStorage.removeItem('nalayak_admin_session');
+      setKey('');
+      setError(true);
+      toast.error('Your admin session expired. Sign in again.');
+    };
+    window.addEventListener('nalayak-admin-session-expired', expireSession);
+    return () => {
+      window.removeEventListener('nalayak-admin-session-expired', expireSession);
+    };
+  }, []);
+
+  useEffect(() => {
     setShiprocketCouriers([]);
     setShiprocketCourierId('');
   }, [selectedOrder?.order_id]);
@@ -246,6 +271,34 @@ export default function Admin() {
   const [lowStockOnly, setLowStockOnly] = useState(false);
   const [orderSearch, setOrderSearch] = useState('');
   const [orderStatusFilter, setOrderStatusFilter] = useState('ALL');
+  const filteredCustomers = useMemo(() => {
+    const query = customerSearch.trim().toLowerCase();
+    const matchesSearch = (customer) =>
+      !query
+      || customer.name?.toLowerCase().includes(query)
+      || customer.email?.toLowerCase().includes(query)
+      || customer.phone?.toLowerCase().includes(query)
+      || customer.city?.toLowerCase().includes(query);
+    return sortCustomersByJoinedDate(
+      customers.filter((customer) =>
+        matchesSearch(customer)
+        && isInAdminDateRange(customer.created_at, customerDateRange)
+      )
+    );
+  }, [customers, customerSearch, customerDateRange]);
+  const filteredAccounts = useMemo(() => {
+    const query = customerSearch.trim().toLowerCase();
+    return sortCustomersByJoinedDate(
+      accounts.filter((account) => {
+        const matchesSearch =
+          !query
+          || account.name?.toLowerCase().includes(query)
+          || account.email?.toLowerCase().includes(query);
+        return matchesSearch
+          && isInAdminDateRange(account.created_at, customerDateRange);
+      })
+    );
+  }, [accounts, customerSearch, customerDateRange]);
 
   // Load all studio data
   const loadStudio = async (activeKey) => {
@@ -347,6 +400,12 @@ export default function Admin() {
       } catch (accountError) {
         setAccounts([]);
         customerErrors.push(`sign-in accounts: ${accountError.message}`);
+      }
+      try {
+        setSignupStats(await adminFetch('/api/admin/customer-signup-stats', activeKey));
+      } catch (statsError) {
+        setSignupStats(null);
+        customerErrors.push(`signup metrics: ${statsError.message}`);
       }
       setCustomerDataError(customerErrors.join('; '));
 
@@ -452,31 +511,51 @@ export default function Admin() {
       });
 
       if (!res.ok) {
-        throw new Error('Invalid key');
+        let detail = 'Access denied. Invalid administrator passkey.';
+        try {
+          const errorData = await res.json();
+          if (errorData.detail === 'admin_not_configured') {
+            detail = 'Administrator access is not configured on the server.';
+          } else if (errorData.detail === 'admin_login_temporarily_locked') {
+            detail = 'Too many attempts. Wait before trying again.';
+          }
+        } catch {
+          detail = `Administrator sign-in failed (${res.status}).`;
+        }
+        throw new Error(detail);
       }
 
       const data = await res.json();
-      localStorage.setItem('nalayak_admin', trimmed);
-      if (data.token) {
-        localStorage.setItem('nalayak_admin_session', data.token);
-        setSessionToken(data.token);
-      }
-      setKey(trimmed);
+      if (!data.token) throw new Error('Admin session was not created.');
+      localStorage.removeItem('nalayak_admin');
+      localStorage.setItem('nalayak_admin_session', data.token);
+      setKey(data.token);
       setError(false);
+      setInput('');
       toast.success('Access granted. Welcome to NALAYAK Studio.');
-      await loadStudio(trimmed);
-    } catch {
+      await loadStudio(data.token);
+    } catch (loginError) {
       setError(true);
-      toast.error('Access denied. Invalid administrator key.');
+      toast.error(loginError.message || 'Administrator sign-in failed.');
+    } finally {
+      setInput('');
     }
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('nalayak_admin');
-    localStorage.removeItem('nalayak_admin_session');
-    setKey('');
-    setSessionToken('');
-    toast.info('Logged out from Studio.');
+  const handleLogout = async () => {
+    try {
+      if (key) await adminFetch('/api/admin/logout', key, { method: 'POST' });
+      toast.info('Logged out from Studio.');
+    } catch (logoutError) {
+      if (logoutError.message !== 'unauthorized') {
+        console.error('ADMIN LOGOUT ERROR:', logoutError);
+        toast.error('Could not revoke the server session. It will expire automatically.');
+      }
+    } finally {
+      localStorage.removeItem('nalayak_admin');
+      localStorage.removeItem('nalayak_admin_session');
+      setKey('');
+    }
   };
 
   useEffect(() => {
@@ -716,6 +795,7 @@ export default function Admin() {
             { id: 'support', label: 'SUPPORT', icon: null, count: tickets.length },
             { id: 'irl', label: 'IRL', icon: null, count: irl.length },
             { id: 'reviews', label: 'REVIEWS', icon: MessageSquareQuote, count: adminReviews.filter((r) => r.status === 'pending').length },
+            { id: 'community', label: 'COMMUNITY', icon: MessageSquareQuote, count: null },
             { id: 'drops', label: 'DROPS', icon: null, count: null },
           ].map((t) => {
             const Icon = t.icon;
@@ -795,6 +875,21 @@ export default function Admin() {
                   View stock matrix &rarr;
                 </button>
               </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {[
+                ['New signups today', signupStats?.new_signups_today],
+                ['New signups last 7 days', signupStats?.new_signups_last_7_days],
+                ['Total customers', signupStats?.total_customers],
+              ].map(([label, count]) => (
+                <div key={label} className="border border-zinc-800 bg-zinc-900/40 p-4">
+                  <p className="text-[10px] tracking-widest font-mono text-zinc-400 uppercase">{label}</p>
+                  <p className="font-display font-black text-xl text-white mt-1">
+                    {count === undefined ? '—' : count}
+                  </p>
+                </div>
+              ))}
             </div>
 
             {/* Quick Actions & Recent Orders */}
@@ -1770,6 +1865,17 @@ export default function Admin() {
                 placeholder="Search by customer name, email, phone, city..."
                 className="bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none w-72"
               />
+              <select
+                aria-label="Filter customers by join date"
+                value={customerDateRange}
+                onChange={(e) => setCustomerDateRange(e.target.value)}
+                className="bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs font-mono text-white focus:outline-none"
+              >
+                <option value="today">Today</option>
+                <option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="all">All</option>
+              </select>
             </div>
 
             {/* View 1: Customer Profiles */}
@@ -1780,6 +1886,7 @@ export default function Admin() {
                     <tr>
                       <th className="p-3">CUSTOMER</th>
                       <th className="p-3">CONTACT</th>
+                      <th className="p-3">JOINED</th>
                       <th className="p-3">LOCATION</th>
                       <th className="p-3">ORDERS</th>
                       <th className="p-3">TOTAL SPENT</th>
@@ -1788,12 +1895,7 @@ export default function Admin() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-zinc-800">
-                    {customers
-                      .filter((c) => {
-                        const q = customerSearch.toLowerCase();
-                        return !q || c.name?.toLowerCase().includes(q) || c.email?.toLowerCase().includes(q) || c.phone?.toLowerCase().includes(q) || c.city?.toLowerCase().includes(q);
-                      })
-                      .map((c) => (
+                    {filteredCustomers.map((c) => (
                         <tr key={c.id || c.email} className="hover:bg-zinc-900/50">
                           <td className="p-3 font-bold text-white flex items-center gap-2">
                             <span className="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center text-[10px] text-zinc-300 font-mono">
@@ -1802,8 +1904,11 @@ export default function Admin() {
                             <span>{c.name}</span>
                           </td>
                           <td className="p-3 text-zinc-300">
-                            <div>{c.email}</div>
-                            <div className="text-[10px] text-zinc-500">{c.phone}</div>
+                            <div>{maskCustomerEmail(c.email)}</div>
+                            <div className="text-[10px] text-zinc-500">{maskCustomerPhone(c.phone)}</div>
+                          </td>
+                          <td className="p-3 text-zinc-400 text-[11px]">
+                            {formatAdminDateTime(c.created_at)}
                           </td>
                           <td className="p-3 text-zinc-400">
                             {c.city !== '—' ? `${c.city}, ${c.state || ''}` : '—'}
@@ -1828,7 +1933,7 @@ export default function Admin() {
                             </button>
                           </td>
                         </tr>
-                      ))}
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -1842,6 +1947,7 @@ export default function Admin() {
                     <tr>
                       <th className="p-3">ACCOUNT EMAIL</th>
                       <th className="p-3">NAME</th>
+                      <th className="p-3">JOINED</th>
                       <th className="p-3">AUTH PROVIDER</th>
                       <th className="p-3">ROLE</th>
                       <th className="p-3">LAST SIGN IN</th>
@@ -1849,13 +1955,16 @@ export default function Admin() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-zinc-800">
-                    {accounts.map((acc, aIdx) => (
-                      <tr key={aIdx} className="hover:bg-zinc-900/50">
+                    {filteredAccounts.map((acc) => (
+                      <tr key={acc.id || acc.email} className="hover:bg-zinc-900/50">
                         <td className="p-3 font-bold text-white flex items-center gap-1.5">
                           <Lock size={12} className="text-zinc-500" />
-                          <span>{acc.email}</span>
+                          <span>{maskCustomerEmail(acc.email)}</span>
                         </td>
                         <td className="p-3 text-zinc-300">{acc.name || '—'}</td>
+                        <td className="p-3 text-zinc-400 text-[11px]">
+                          {formatAdminDateTime(acc.created_at)}
+                        </td>
                         <td className="p-3">
                           <span className="text-[10px] px-2 py-0.5 bg-zinc-900 border border-zinc-800 text-zinc-300 uppercase">
                             {acc.auth_provider || 'Email OTP'}
@@ -1863,7 +1972,7 @@ export default function Admin() {
                         </td>
                         <td className="p-3 text-zinc-300">{acc.role || 'Customer'}</td>
                         <td className="p-3 text-zinc-400 text-[11px]">
-                          {acc.last_sign_in ? new Date(acc.last_sign_in).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—'}
+                          {acc.last_sign_in ? formatAdminDateTime(acc.last_sign_in) : '—'}
                         </td>
                         <td className="p-3 text-right">
                           <span className="text-[9px] px-2 py-0.5 bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold uppercase">
@@ -2183,7 +2292,7 @@ export default function Admin() {
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                         ) : (
-                          <AdminIrlImage item={item} adminKey={key} />
+                          <AdminIrlImage item={item} adminSession={key} />
                         )}
                         <span className={`absolute top-2 left-2 text-[9px] font-bold px-2 py-0.5 uppercase tracking-wider font-mono ${
                           isApproved ? 'bg-emerald-500 text-black' : 'bg-amber-500 text-black'
@@ -2502,6 +2611,10 @@ export default function Admin() {
               )}
             </div>
           </div>
+        )}
+
+        {tab === 'community' && (
+          <AdminCommunity adminFetch={adminFetch} adminKey={key} />
         )}
 
         {tab === 'drops' && (
@@ -2907,8 +3020,7 @@ export default function Admin() {
                             const res = await fetch(`${API()}/api/admin/catalog/media/upload`, {
                               method: 'POST',
                               headers: {
-                                'X-Admin-Key': key || '',
-                                'X-Admin-Session': sessionToken || '',
+                                'X-Admin-Session': key || '',
                               },
                               body: formData,
                             });

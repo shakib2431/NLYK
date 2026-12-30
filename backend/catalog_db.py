@@ -1438,7 +1438,7 @@ class CatalogStore:
     def create_admin_session(self, admin_identity: str = "staff") -> str:
         with _lock:
             token = f"nlyk_adm_{uuid.uuid4().hex}"
-            expires = datetime.now(timezone.utc) + timedelta(hours=48)
+            expires = datetime.now(timezone.utc) + timedelta(hours=12)
             self._store.setdefault("admin_sessions", {})[token] = {
                 "token": token,
                 "admin_identity": admin_identity,
@@ -1456,8 +1456,22 @@ class CatalogStore:
             if not session:
                 return None
             try:
-                exp = datetime.fromisoformat(session["expires_at"].replace("Z", "+00:00"))
-                if datetime.now(timezone.utc) > exp:
+                created_at = datetime.fromisoformat(
+                    session["created_at"].replace("Z", "+00:00")
+                )
+                expires_at = datetime.fromisoformat(
+                    session["expires_at"].replace("Z", "+00:00")
+                )
+                if created_at.tzinfo is None:
+                    created_at = created_at.replace(tzinfo=timezone.utc)
+                if expires_at.tzinfo is None:
+                    expires_at = expires_at.replace(tzinfo=timezone.utc)
+                now = datetime.now(timezone.utc)
+                if (
+                    created_at > now
+                    or now >= expires_at
+                    or now >= created_at + timedelta(hours=12)
+                ):
                     del self._store["admin_sessions"][token]
                     self.save()
                     return None
@@ -1474,6 +1488,13 @@ class CatalogStore:
         return False
 
     # ── AUDIT LOGS ─────────────────────────────────────────────────
+
+    def record_user_signup(self, user_id: str) -> None:
+        if not user_id:
+            raise ValueError("A user id is required to audit signup.")
+        with _lock:
+            self._log_audit("system", "USER_SIGNUP", "user", user_id, {})
+            self.save()
 
     def _log_audit(self, admin_identity: str, action: str, entity_type: str, entity_id: str, details: Dict[str, Any]):
         log_entry = {

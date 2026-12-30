@@ -89,7 +89,7 @@ def health_check():
 api_router = APIRouter(prefix="/api")
 
 # NALAYAK Admin Studio & Storefront Catalog Router
-from admin_catalog_routes import router as catalog_router
+from admin_catalog_routes import router as catalog_router, verify_admin as admin_guard
 api_router.include_router(catalog_router)
 
 # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -543,6 +543,9 @@ async def verify_otp(
             )
 
         member = created[0]
+        from catalog_db import catalog_store
+
+        catalog_store.record_user_signup(str(member["id"]))
 
     # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     # Create persistent session
@@ -854,6 +857,7 @@ async def verify_email_otp(
         )
 
     members = member_resp.json() or []
+    created_new_member = False
     member = members[0] if members else None
 
     if not member:
@@ -976,6 +980,36 @@ async def verify_email_otp(
                     "We could not create your account. Please try again later.",
                 )
             member = created_members[0]
+            created_new_member = True
+            from catalog_db import catalog_store
+
+            catalog_store.record_user_signup(str(member["id"]))
+
+    last_sign_in = datetime.now(timezone.utc).isoformat()
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        sign_in_resp = await client_http.patch(
+            f"{base_url}/members",
+            params={"id": f"eq.{member['id']}"},
+            headers={**headers, "Prefer": "return=representation"},
+            json={"last_sign_in": last_sign_in},
+        )
+
+    if sign_in_resp.status_code >= 400:
+        logging.getLogger(__name__).error(
+            "Email member last-sign-in update failed status=%s code=%s",
+            sign_in_resp.status_code,
+            postgrest_error_code(sign_in_resp) or "unknown",
+        )
+        return otp_error_response(
+            502,
+            "account_update_failed",
+            "We could not complete sign-in. Please try again later.",
+        )
+    updated_members = sign_in_resp.json() or []
+    if updated_members:
+        member = updated_members[0]
+    else:
+        member["last_sign_in"] = last_sign_in
 
     session_token = str(uuid.uuid4())
     expires_at = (datetime.now(timezone.utc) + timedelta(days=30)).isoformat()
@@ -1018,6 +1052,7 @@ async def verify_email_otp(
         "verified": True,
         "email": email,
         "expires_at": expires_at,
+        "auth_event": "sign_up" if created_new_member else "login",
         "member": member,
     }
 
@@ -1856,10 +1891,8 @@ def resolve_drop_image(image: str) -> str:
 @api_router.post("/drops/go-live")
 async def drop_go_live(
     input: DropGoLiveInput,
-    x_admin_key: str = Header(None),
+    admin: Dict[str, Any] = Depends(admin_guard),
 ):
-    admin_guard(x_admin_key)
-
     if not RESEND_API_KEY:
         return {
             "status": "skipped",
@@ -2187,10 +2220,8 @@ async def create_custom_request(input: CustomRequestInput):
 
 @api_router.get("/admin/custom-requests")
 async def admin_custom_requests(
-    x_admin_key: str = Header(None),
+    admin: Dict[str, Any] = Depends(admin_guard),
 ):
-    admin_guard(x_admin_key)
-
     headers = supabase_rest_headers()
     base_url = supabase_rest_url()
 
@@ -2224,10 +2255,8 @@ async def admin_custom_requests(
 async def update_custom_request_status(
     ref: str,
     input: RequestStatusInput,
-    x_admin_key: str = Header(None),
+    admin: Dict[str, Any] = Depends(admin_guard),
 ):
-    admin_guard(x_admin_key)
-
     allowed = [
         "received",
         "in-progress",
@@ -3577,10 +3606,8 @@ class OrderStatusInput(BaseModel):
 async def update_order_status(
     order_id: str,
     input: OrderStatusInput,
-    x_admin_key: str = Header(None),
+    admin: Dict[str, Any] = Depends(admin_guard),
 ):
-    admin_guard(x_admin_key)
-
     allowed = [
         "placed",
         "confirmed",
@@ -3690,10 +3717,8 @@ async def update_order_status(
 # â”€â”€ Admin orders list â€” Supabase â”€â”€
 @api_router.get("/admin/orders")
 async def admin_orders(
-    x_admin_key: str = Header(None),
+    admin: Dict[str, Any] = Depends(admin_guard),
 ):
-    admin_guard(x_admin_key)
-
     headers = supabase_rest_headers()
     base_url = supabase_rest_url()
 
@@ -3774,7 +3799,6 @@ SUPABASE_STORAGE_KEY = (
 ).strip()
 
 APP_NAME = "nalayak"
-ADMIN_KEY = os.environ.get("ADMIN_KEY")
 
 
 def init_storage(force: bool = False):
@@ -3851,36 +3875,6 @@ def get_object(path: str):
             "application/octet-stream",
         ),
     )
-
-
-def admin_guard(
-    x_admin_key: str = Header(None, alias="X-Admin-Key"),
-    x_admin_session: str = Header(None, alias="X-Admin-Session"),
-    authorization: str = Header(None, alias="Authorization"),
-):
-    from catalog_db import catalog_store
-
-    # 1. Validate session token if provided
-    token = None
-    if x_admin_session and x_admin_session.strip():
-        token = x_admin_session.strip()
-    elif authorization and authorization.lower().startswith("bearer "):
-        token = authorization[7:].strip()
-
-    if token:
-        sess = catalog_store.validate_admin_session(token)
-        if sess:
-            return {"admin_identity": sess["admin_identity"], "token": token}
-
-    # 2. Validate master admin key
-    if not ADMIN_KEY or not ADMIN_KEY.strip():
-        logger.error("ADMIN_KEY is not configured; admin access is disabled")
-        raise HTTPException(status_code=503, detail="admin_not_configured")
-
-    if not x_admin_key or not hmac.compare_digest(x_admin_key.strip(), ADMIN_KEY.strip()):
-        raise HTTPException(status_code=401, detail="unauthorized")
-
-    return {"admin_identity": "superadmin", "token": None}
 
 
 # â”€â”€ IRL / Real Life uploads â€” Supabase Storage + Supabase Postgres â”€â”€
@@ -4327,10 +4321,8 @@ async def get_my_support_ticket(
 
 @api_router.get("/admin/support/tickets")
 async def admin_support_tickets(
-    x_admin_key: str = Header(None),
+    admin: Dict[str, Any] = Depends(admin_guard),
 ):
-    admin_guard(x_admin_key)
-
     headers = supabase_rest_headers()
     base_url = supabase_rest_url()
 
@@ -4365,10 +4357,8 @@ async def admin_support_tickets(
 async def admin_update_support_ticket(
     ticket_number: str,
     input: SupportTicketStatusInput,
-    x_admin_key: str = Header(None),
+    admin: Dict[str, Any] = Depends(admin_guard),
 ):
-    admin_guard(x_admin_key)
-
     status = (input.status or "").strip().lower()
 
     if status not in SUPPORT_STATUSES:
@@ -4786,13 +4776,13 @@ async def create_contact_message(input: ContactMessageInput):
 
 
 @api_router.post("/contact/retry-notifications")
-async def retry_contact_notifications(admin_key: str = Header(None, alias="X-Admin-Key")):
+async def retry_contact_notifications(
+    admin: Dict[str, Any] = Depends(admin_guard),
+):
     """
     Retry any pending or failed contact email notifications.
     Deduplicates automatically so sent notifications are never duplicated.
     """
-    admin_guard(x_admin_key=admin_key)
-
     cursor = db.contact_messages.find({"notification_status": {"$in": ["pending", "failed"]}})
     retried = 0
     succeeded = 0
@@ -6946,6 +6936,120 @@ async def verify_cashfree_club_payment(
     member_id = str(await get_authenticated_member_id(nalayak_session))
     return await _sync_club_cashfree_order(input.order_id, member_id)
 
+
+async def _community_upload_private_photo(path: str, data: bytes, content_type: str):
+    try:
+        async with _httpx.AsyncClient(timeout=120) as client_http:
+            response = await client_http.post(
+                supabase_storage_url(f"object/irl/{path}"),
+                headers=supabase_storage_headers(content_type),
+                content=data,
+            )
+        if response.status_code >= 400:
+            logger.error("Community photo upload failed status=%s", response.status_code)
+            raise HTTPException(status_code=502, detail="community_photo_upload_failed")
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("Community photo upload failed: %s", type(exc).__name__)
+        raise HTTPException(status_code=502, detail="community_photo_upload_failed")
+
+
+async def _community_fetch_private_photo(path: str):
+    try:
+        async with _httpx.AsyncClient(timeout=30) as client_http:
+            response = await client_http.get(
+                supabase_storage_url(f"object/irl/{path}"),
+                headers=supabase_storage_headers(),
+            )
+        if response.status_code == 404:
+            raise HTTPException(status_code=404, detail="photo_not_found")
+        if response.status_code >= 400:
+            logger.error("Community photo fetch failed status=%s", response.status_code)
+            raise HTTPException(status_code=502, detail="community_photo_unavailable")
+        return response.content, response.headers.get("content-type")
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("Community photo fetch failed: %s", type(exc).__name__)
+        raise HTTPException(status_code=502, detail="community_photo_unavailable")
+
+
+async def _community_delete_private_photo(path: str):
+    try:
+        async with _httpx.AsyncClient(timeout=30) as client_http:
+            response = await client_http.delete(
+                supabase_storage_url(f"object/irl/{path}"),
+                headers=supabase_storage_headers(),
+            )
+        if response.status_code >= 400 and response.status_code != 404:
+            logger.error("Community photo delete failed status=%s", response.status_code)
+            raise HTTPException(status_code=502, detail="community_photo_cleanup_failed")
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("Community photo delete failed: %s", type(exc).__name__)
+        raise HTTPException(status_code=502, detail="community_photo_cleanup_failed")
+
+
+async def _community_send_email_digest(member_id: str, notifications: list[dict]):
+    headers = supabase_rest_headers()
+    base_url = supabase_rest_url()
+    async with _httpx.AsyncClient(timeout=30) as client_http:
+        member_response = await client_http.get(
+            f"{base_url}/members",
+            params={
+                "select": "email",
+                "id": f"eq.{member_id}",
+                "limit": "1",
+            },
+            headers=headers,
+        )
+    if member_response.status_code >= 400:
+        logger.error("Community digest member lookup failed status=%s", member_response.status_code)
+        raise HTTPException(status_code=502, detail="community_digest_unavailable")
+    members = member_response.json() or []
+    recipient = members[0].get("email") if members else None
+    if not recipient:
+        raise HTTPException(status_code=404, detail="community_email_not_found")
+
+    entries = "".join(
+        "<li style=\"margin:0 0 16px\">"
+        f"<strong>{_escape(str(item.get('actor_name', 'The Wrong Crowd')))}</strong>: "
+        f"{_escape(str(item.get('message', 'New community activity')))}"
+        "</li>"
+        for item in notifications
+    )
+    today = datetime.now(timezone.utc).date().isoformat()
+    await send_email(
+        to=recipient,
+        subject="Your Wrong Crowd activity",
+        html=(
+            "<div style=\"font-family:Arial,sans-serif;color:#121212\">"
+            "<h1>The Wrong Crowd</h1>"
+            "<p>Here is your unread community activity.</p>"
+            f"<ul>{entries}</ul>"
+            "<p><a href=\"https://nalayak.store/community\">Open the community</a></p>"
+            "</div>"
+        ),
+        safe_error_logging=True,
+        idempotency_key=f"community-digest-{member_id}-{today}",
+    )
+
+
+from community_routes import create_community_router
+
+api_router.include_router(
+    create_community_router(
+        db,
+        get_authenticated_member_id,
+        admin_guard,
+        _community_upload_private_photo,
+        _community_fetch_private_photo,
+        _community_delete_private_photo,
+        _community_send_email_digest,
+    )
+)
 
 # Include the router in the main app
 

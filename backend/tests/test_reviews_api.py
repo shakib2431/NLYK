@@ -272,18 +272,21 @@ def test_reviews_cache_purge_endpoint():
             "data": {"some": "data"},
         }
 
-        with patch.object(server, "ADMIN_KEY", "test-admin-secret"):
+        with patch(
+            "admin_catalog_routes.catalog_store.validate_admin_session",
+            side_effect=lambda token: (
+                {"admin_identity": "test"} if token == "valid-session" else None
+            ),
+        ):
             with pytest.raises(HTTPException) as exc:
                 server.admin_guard(
-                    x_admin_key=None,
                     x_admin_session=None,
                     authorization=None,
                 )
             assert exc.value.status_code == 401
 
             admin_auth = server.admin_guard(
-                x_admin_key="test-admin-secret",
-                x_admin_session=None,
+                x_admin_session="valid-session",
                 authorization=None,
             )
             purge_res = await server.purge_reviews_cache(admin_auth=admin_auth)

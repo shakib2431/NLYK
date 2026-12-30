@@ -32,6 +32,7 @@ const publicPages = [
   '/returns',
   '/faq',
   '/membership',
+  '/community',
 ];
 const appPages = [
   '/cart',

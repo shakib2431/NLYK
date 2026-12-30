@@ -11,11 +11,13 @@ Tests:
 
 import asyncio
 import os
+from datetime import datetime, timedelta, timezone
 from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from fastapi import HTTPException
 
 import server
+import admin_catalog_routes
 from catalog_db import catalog_store
 
 
@@ -29,37 +31,87 @@ def test_catalog_keeps_seeded_club_release_metadata():
 
 
 def test_admin_authentication_and_sessions():
-    """Verify admin login with master key, session generation, and rejection of invalid keys."""
+    """Verify passkey login, session-only authorization, and rejection of invalid credentials."""
     async def run():
-        # Set dummy ADMIN_KEY for test
-        with patch.dict(os.environ, {"ADMIN_KEY": "test-super-secret-key-2026"}):
-            with patch.object(server, "ADMIN_KEY", "test-super-secret-key-2026"):
-                # 1. Invalid key rejected
-                from admin_catalog_routes import AdminLoginInput, admin_login, verify_admin
+        from admin_catalog_routes import AdminLoginInput, admin_login, admin_logout, verify_admin
+
+        request = server.Request({
+            "type": "http",
+            "http_version": "1.1",
+            "method": "POST",
+            "scheme": "https",
+            "path": "/api/admin/login",
+            "headers": [],
+            "client": ("192.0.2.10", 12345),
+            "server": ("api.example.test", 443),
+        })
+        expected_key = "a-random-test-passkey-that-is-long-enough"
+        with patch.dict(os.environ, {"ADMIN_PASSKEY": expected_key}, clear=False):
+            with patch(
+                "admin_catalog_routes.catalog_store.create_admin_session",
+                return_value="nlyk_adm_test_session",
+            ), patch(
+                "admin_catalog_routes.catalog_store.validate_admin_session",
+                side_effect=lambda token: (
+                    {"admin_identity": "superadmin"}
+                    if token == "nlyk_adm_test_session"
+                    else None
+                ),
+            ):
+                res = await admin_login(AdminLoginInput(key=expected_key), request)
+                assert res["authenticated"] is True
+                assert res["token"] == "nlyk_adm_test_session"
+
                 with pytest.raises(HTTPException) as exc:
-                    await admin_login(AdminLoginInput(key="wrong-key"))
+                    await admin_login(AdminLoginInput(key="wrong-key"), request)
                 assert exc.value.status_code == 401
 
-                # 2. Valid key accepted
-                res = await admin_login(AdminLoginInput(key="test-super-secret-key-2026"))
-                assert res["authenticated"] is True
-                token = res["token"]
-                assert token.startswith("nlyk_adm_")
-
-                # 3. Session token authorizes admin requests
-                admin_info = verify_admin(x_admin_session=token)
+                admin_info = verify_admin(x_admin_session=res["token"])
                 assert admin_info["type"] == "session"
 
-                # 4. Master key authorizes admin requests
-                admin_master = verify_admin(x_admin_key="test-super-secret-key-2026")
-                assert admin_master["type"] == "master_key"
+                with pytest.raises(TypeError):
+                    verify_admin(x_admin_key=expected_key)
 
-                # 5. Invalid session token rejected
                 with pytest.raises(HTTPException) as exc:
                     verify_admin(x_admin_session="fake_token_123")
                 assert exc.value.status_code == 401
+                with patch(
+                    "admin_catalog_routes.catalog_store.revoke_admin_session",
+                    return_value=True,
+                ) as revoke:
+                    assert await admin_logout(admin_info) == {"logged_out": True}
+                    revoke.assert_called_once_with(res["token"])
 
     asyncio.run(run())
+
+
+def test_admin_sessions_enforce_a_twelve_hour_maximum(monkeypatch):
+    sessions = {}
+    monkeypatch.setitem(catalog_store._store, "admin_sessions", sessions)
+    monkeypatch.setattr(catalog_store, "save", lambda: None)
+
+    token = catalog_store.create_admin_session("test-admin")
+    session = sessions[token]
+    created = datetime.fromisoformat(session["created_at"])
+    expires = datetime.fromisoformat(session["expires_at"])
+    assert timedelta(0) < expires - created <= timedelta(hours=12)
+    assert catalog_store.validate_admin_session(token) is not None
+
+    session["created_at"] = (datetime.now(timezone.utc) - timedelta(hours=12, seconds=1)).isoformat()
+    session["expires_at"] = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
+    assert catalog_store.validate_admin_session(token) is None
+
+
+def test_admin_login_failures_apply_temporary_lockout(monkeypatch):
+    client_id = "rate-limit-test-client"
+    admin_catalog_routes._ADMIN_LOGIN_ATTEMPTS.pop(client_id, None)
+    monkeypatch.setattr(admin_catalog_routes.time, "monotonic", lambda: 100.0)
+
+    for _ in range(admin_catalog_routes._ADMIN_LOGIN_MAX_FAILURES):
+        admin_catalog_routes._record_admin_login_failure(client_id)
+
+    assert admin_catalog_routes._admin_login_retry_after(client_id) == 900
+    admin_catalog_routes._ADMIN_LOGIN_ATTEMPTS.pop(client_id, None)
 
 
 def test_product_crud_and_duplication():

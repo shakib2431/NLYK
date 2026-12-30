@@ -1,0 +1,21 @@
+.community-input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #dedbd5;
+  background: #fff;
+  padding: 11px 13px;
+  color: #121212;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.community-input:focus {
+  border-color: #121212;
+  outline: 2px solid #121212;
+  outline-offset: 2px;
+}
+
+.community-input::placeholder {
+  color: #8b8984;
+}

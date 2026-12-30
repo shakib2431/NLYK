@@ -1,4 +1,6 @@
 import asyncio
+from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -7,7 +9,13 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 import server
-from admin_catalog_routes import list_admin_accounts, list_admin_customers
+from catalog_db import catalog_store
+import admin_catalog_routes
+from admin_catalog_routes import (
+    admin_customer_signup_stats,
+    list_admin_accounts,
+    list_admin_customers,
+)
 
 
 def _response(payload, status_code=200):
@@ -120,6 +128,59 @@ def test_admin_customer_endpoint_reports_supabase_read_failures():
     asyncio.run(run())
 
 
+def test_admin_signup_counts_use_ist_calendar_boundaries(monkeypatch):
+    class CountResponse:
+        status_code = 200
+
+        def __init__(self, total):
+            self.headers = {"content-range": f"0-0/{total}"}
+
+    responses = [CountResponse(9), CountResponse(2), CountResponse(4)]
+    calls = []
+
+    async def get_count(url, params=None, headers=None):
+        calls.append(params)
+        return responses[len(calls) - 1]
+
+    fake_client = AsyncMock()
+    fake_client.get.side_effect = get_count
+    fake_client.__aenter__.return_value = fake_client
+    fixed_utc_now = datetime(2026, 12, 30, 0, 30, tzinfo=timezone.utc)
+    monkeypatch.setattr(
+        admin_catalog_routes,
+        "datetime",
+        SimpleNamespace(
+            now=lambda tz: fixed_utc_now.astimezone(tz),
+            combine=datetime.combine,
+        ),
+    )
+    monkeypatch.setattr(
+        admin_catalog_routes,
+        "ZoneInfo",
+        lambda _: timezone(timedelta(hours=5, minutes=30)),
+    )
+
+    async def run():
+        with (
+            patch.object(server, "supabase_rest_headers", return_value={}),
+            patch.object(server, "supabase_rest_url", return_value="https://supabase.example.test/rest/v1"),
+            patch.object(server._httpx, "AsyncClient", return_value=fake_client),
+        ):
+            stats = await admin_customer_signup_stats(admin={"admin_identity": "test"})
+
+        assert stats == {
+            "total_customers": 9,
+            "new_signups_today": 2,
+            "new_signups_last_7_days": 4,
+        }
+        assert calls[0] == [("select", "id")]
+        assert ("created_at", "gte.2026-12-29T18:30:00Z") in calls[1]
+        assert ("created_at", "lt.2026-12-30T18:30:00Z") in calls[1]
+        assert ("created_at", "gte.2026-12-23T18:30:00Z") in calls[2]
+
+    asyncio.run(run())
+
+
 def test_email_otp_signup_is_visible_in_admin_customer_and_account_views(monkeypatch):
     class OTPCollection:
         async def find_one_and_delete(self, query):
@@ -128,6 +189,7 @@ def test_email_otp_signup_is_visible_in_admin_customer_and_account_views(monkeyp
             return {"_id": "new@example.com"}
 
     members = []
+    signup_audit_entries = []
 
     async def get_from_supabase(url, params=None, **kwargs):
         if url.endswith("/members"):
@@ -149,12 +211,26 @@ def test_email_otp_signup_is_visible_in_admin_customer_and_account_views(monkeyp
             return _response([], status_code=201)
         raise AssertionError(f"Unexpected Supabase POST: {url}")
 
+    async def patch_supabase(url, params=None, json=None, **kwargs):
+        if url.endswith("/members"):
+            member_id = (params or {}).get("id", "").removeprefix("eq.")
+            member = next(member for member in members if member["id"] == member_id)
+            member.update(json or {})
+            return _response([member])
+        raise AssertionError(f"Unexpected Supabase PATCH: {url}")
+
     async def run():
         fake_client = AsyncMock()
         fake_client.get.side_effect = get_from_supabase
         fake_client.post.side_effect = post_to_supabase
+        fake_client.patch.side_effect = patch_supabase
         fake_client.__aenter__.return_value = fake_client
         monkeypatch.setattr(server, "db", {"email_login_otps": OTPCollection()})
+        monkeypatch.setattr(
+            catalog_store,
+            "record_user_signup",
+            lambda user_id: signup_audit_entries.append(user_id),
+        )
         monkeypatch.setattr(server, "email_otp_digest", lambda email, code: "test-digest")
         monkeypatch.setattr(server, "supabase_rest_headers", lambda: {})
         monkeypatch.setattr(server, "supabase_rest_url", lambda: "https://supabase.example.test/rest/v1")
@@ -180,14 +256,27 @@ def test_email_otp_signup_is_visible_in_admin_customer_and_account_views(monkeyp
             request,
             response,
         )
+        returning_login = await server.verify_email_otp(
+            server.VerifyEmailOTPRequest(
+                email="new@example.com",
+                code="123456",
+                name="New Customer",
+            ),
+            request,
+            response,
+        )
 
         customer_result = await list_admin_customers(admin={"admin_identity": "test"})
         account_result = await list_admin_accounts(admin={"admin_identity": "test"})
 
         assert login["success"] is True
+        assert login["auth_event"] == "sign_up"
+        assert returning_login["auth_event"] == "login"
         assert login["member"]["id"] == "member-new"
+        assert returning_login["member"]["last_sign_in"]
         assert response.headers.get("set-cookie", "").startswith("nalayak_session=")
         assert len(members) == 1
+        assert signup_audit_entries == ["member-new"]
         assert [customer["email"] for customer in customer_result["customers"]] == ["new@example.com"]
         assert [account["email"] for account in account_result["accounts"]] == ["new@example.com"]
 

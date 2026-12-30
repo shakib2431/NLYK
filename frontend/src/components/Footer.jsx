@@ -111,7 +111,7 @@ export default function Footer() {
         <div className="pb-8 text-[10px] leading-relaxed tracking-[0.08em] text-paper/55">
           <p className="font-semibold text-paper/75">LEGAL SELLER: NALAYAK</p>
           <p>7/1 Bedia Danga, Masjid Bari Bye Lane, Bediadanga, West Bengal 700039, India</p>
-          <p>Support: nalayakstoresupport@gmail.com · WhatsApp: +91 79800 74936</p>
+          <p>Support: nalayakstoresupport@gmail.com · WhatsApp: +91 79800 74936 / +91 90737 15989</p>
           <p>GST details are shown on the applicable tax invoice.</p>
         </div>
 
