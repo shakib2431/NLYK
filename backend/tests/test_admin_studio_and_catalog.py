@@ -85,6 +85,37 @@ def test_admin_authentication_and_sessions():
     asyncio.run(run())
 
 
+def test_admin_authentication_accepts_render_admin_key_name():
+    async def run():
+        from admin_catalog_routes import AdminLoginInput, admin_login
+
+        request = server.Request({
+            "type": "http",
+            "http_version": "1.1",
+            "method": "POST",
+            "scheme": "https",
+            "path": "/api/admin/login",
+            "headers": [],
+            "client": ("192.0.2.11", 12345),
+            "server": ("api.example.test", 443),
+        })
+        expected_key = "a-random-test-passkey-that-is-long-enough"
+        with patch.dict(
+            os.environ,
+            {"ADMIN_PASSKEY": "", "ADMIN_KEY": expected_key},
+            clear=False,
+        ), patch(
+            "admin_catalog_routes.catalog_store.create_admin_session",
+            return_value="nlyk_adm_alias_test_session",
+        ):
+            result = await admin_login(AdminLoginInput(key=expected_key), request)
+
+        assert result["authenticated"] is True
+        assert result["token"] == "nlyk_adm_alias_test_session"
+
+    asyncio.run(run())
+
+
 def test_admin_sessions_enforce_a_twelve_hour_maximum(monkeypatch):
     sessions = {}
     monkeypatch.setitem(catalog_store._store, "admin_sessions", sessions)

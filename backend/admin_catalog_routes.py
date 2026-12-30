@@ -306,8 +306,10 @@ async def admin_login(input: AdminLoginInput, request: Request):
     """
     key = (input.key or "").strip()
     expected_key = (os.environ.get("ADMIN_PASSKEY") or "").strip()
+    if not expected_key:
+        expected_key = (os.environ.get("ADMIN_KEY") or "").strip()
     if len(expected_key) < 24:
-        logger.error("ADMIN_PASSKEY is not configured with the required length")
+        logger.error("ADMIN_PASSKEY or ADMIN_KEY is not configured with the required length")
         raise HTTPException(status_code=503, detail="admin_not_configured")
 
     client_id = request.client.host if request.client else "unknown"
