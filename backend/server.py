@@ -7037,20 +7037,6 @@ async def _community_send_email_digest(member_id: str, notifications: list[dict]
     )
 
 
-from community_routes import create_community_router
-
-api_router.include_router(
-    create_community_router(
-        db,
-        get_authenticated_member_id,
-        admin_guard,
-        _community_upload_private_photo,
-        _community_fetch_private_photo,
-        _community_delete_private_photo,
-        _community_send_email_digest,
-    )
-)
-
 # Include the router in the main app
 
 # Include the router in the main app

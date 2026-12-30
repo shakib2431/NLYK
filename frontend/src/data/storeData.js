@@ -21,7 +21,6 @@ export const nav = [
   { label: 'COLLECTIONS', to: '/collections' },
   { label: 'SWEATSHIRTS & HOODIES', to: '/hoodies' },
   { label: 'SWEATPANTS', to: '/bottoms' },
-  { label: 'COMMUNITY', to: '/community' },
 ];
 
 // export const hero = {
@@ -374,7 +373,6 @@ export const footerLinks = {
   ],
   NALAYAK: [
     { label: 'Our Story', to: '/about' },
-    { label: 'COMMUNITY', to: '/community' },
     { label: 'Members', to: '/membership' },
     { label: 'Custom Design', to: '/custom-design' },
     { label: 'Instagram', to: 'https://www.instagram.com/nalayak.store/' },

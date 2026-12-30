@@ -16,7 +16,6 @@ import {
   maskCustomerPhone,
   sortCustomersByJoinedDate,
 } from '@/services/adminCustomerDisplay';
-import AdminCommunity from '@/components/AdminCommunity';
 import {
   LayoutDashboard,
   LayoutGrid,
@@ -795,7 +794,6 @@ export default function Admin() {
             { id: 'support', label: 'SUPPORT', icon: null, count: tickets.length },
             { id: 'irl', label: 'IRL', icon: null, count: irl.length },
             { id: 'reviews', label: 'REVIEWS', icon: MessageSquareQuote, count: adminReviews.filter((r) => r.status === 'pending').length },
-            { id: 'community', label: 'COMMUNITY', icon: MessageSquareQuote, count: null },
             { id: 'drops', label: 'DROPS', icon: null, count: null },
           ].map((t) => {
             const Icon = t.icon;
@@ -2611,10 +2609,6 @@ export default function Admin() {
               )}
             </div>
           </div>
-        )}
-
-        {tab === 'community' && (
-          <AdminCommunity adminFetch={adminFetch} adminKey={key} />
         )}
 
         {tab === 'drops' && (

@@ -30,7 +30,6 @@ const Club = lazy(() => import('@/pages/Club'));
 const ClubDrops = lazy(() => import('@/pages/ClubDrops'));
 const FoundingCard = lazy(() => import('@/pages/FoundingCard'));
 const CustomDesign = lazy(() => import('@/pages/CustomDesign'));
-const Community = lazy(() => import('@/pages/Community'));
 const About = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.About })));
 const Contact = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.Contact })));
 const SizeGuide = lazy(() => import('@/pages/InfoPages').then((module) => ({ default: module.SizeGuide })));
@@ -84,10 +83,6 @@ function Shell() {
             <Route path="/club" element={<Club />} />
             <Route path="/club/drops" element={<ClubDrops />} />
             <Route path="/custom-design" element={<CustomDesign />} />
-            <Route path="/community" element={<Community />} />
-            <Route path="/community/story/:slug" element={<Community />} />
-            <Route path="/community/discussion/:slug" element={<Community />} />
-            <Route path="/community/profile/:memberId" element={<Community />} />
             <Route path="/account" element={<Account />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
