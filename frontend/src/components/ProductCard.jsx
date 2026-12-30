@@ -129,7 +129,7 @@ export default function ProductCard({ product, priority = false }) {
 
         {product.badge && (
           <span
-            className={`absolute top-3 left-3 max-w-[calc(100%-1.5rem)] whitespace-nowrap px-2.5 py-1 text-[8px] leading-none tracking-[0.08em] font-bold uppercase shadow-sm ${
+            className={`absolute top-3 left-3 max-w-[calc(100%-1.5rem)] whitespace-nowrap px-2.5 py-1 text-[10px] leading-none tracking-[0.06em] font-bold uppercase shadow-sm ${
               product.badge === 'BEST SELLER'
                 ? 'bg-rust text-paper'
                 : product.badge === 'NEW'
@@ -147,7 +147,7 @@ export default function ProductCard({ product, priority = false }) {
           </span>
         )}
         {discount > 0 && !product.badge && (
-          <span className="absolute top-3 left-3 px-2.5 py-1 text-[9.5px] tracking-[0.2em] font-bold uppercase bg-rust text-paper">
+          <span className="absolute top-3 left-3 px-2.5 py-1 text-[11px] tracking-[0.12em] font-bold uppercase bg-rust text-paper">
             -{discount}%
           </span>
         )}
@@ -198,7 +198,7 @@ export default function ProductCard({ product, priority = false }) {
               <Link
                 to={`/product/${product.slug}`}
                 data-testid={`bundle-choose-sizes-${product.slug}`}
-                className="block w-full px-3 py-2.5 text-center text-[10px] tracking-[0.18em] font-bold uppercase bg-ink text-paper hover:bg-ink/85 transition-colors"
+                className="block w-full px-3 py-2.5 text-center text-xs tracking-[0.12em] font-bold uppercase bg-ink text-paper hover:bg-ink/85 transition-colors"
               >
                 CHOOSE HOODIE + PANT SIZES
               </Link>
@@ -214,11 +214,11 @@ export default function ProductCard({ product, priority = false }) {
                       const def = product.sizes.includes('M') ? 'M' : product.sizes[0];
                       quickAdd(def);
                     }}
-                    className="text-[10px] tracking-[0.2em] font-bold uppercase flex items-center gap-1 text-ink hover:text-smoke active:scale-95 transition-all cursor-pointer"
+                    className="text-xs tracking-[0.12em] font-bold uppercase flex items-center gap-1 text-ink hover:text-smoke active:scale-95 transition-all cursor-pointer"
                   >
                     <Plus size={11} strokeWidth={2.5} /> QUICK ADD
                   </button>
-                  <span className="text-[9px] tracking-[0.15em] text-smoke uppercase font-mono">
+                  <span className="text-[11px] tracking-[0.1em] text-smoke uppercase font-mono">
                     SELECT SIZE
                   </span>
                 </div>
@@ -233,7 +233,7 @@ export default function ProductCard({ product, priority = false }) {
                         e.preventDefault();
                         quickAdd(s);
                       }}
-                      className="text-[10.5px] font-semibold py-1 bg-white border border-ink/30 hover:border-ink hover:bg-ink hover:text-paper active:scale-95 transition-all duration-150 text-center cursor-pointer"
+                      className="text-xs font-semibold py-1 bg-white border border-ink/30 hover:border-ink hover:bg-ink hover:text-paper active:scale-95 transition-all duration-150 text-center cursor-pointer"
                     >
                       {s}
                     </button>
@@ -249,7 +249,7 @@ export default function ProductCard({ product, priority = false }) {
                   e.preventDefault();
                   quickAdd(product.sizes?.[0] || 'OS');
                 }}
-                className="w-full py-2.5 px-3 flex items-center justify-center gap-2 text-[11px] tracking-[0.22em] font-bold uppercase bg-ink text-paper hover:bg-ink/85 active:scale-[0.99] transition-all cursor-pointer"
+                className="w-full py-2.5 px-3 flex items-center justify-center gap-2 text-xs tracking-[0.16em] font-bold uppercase bg-ink text-paper hover:bg-ink/85 active:scale-[0.99] transition-all cursor-pointer"
               >
                 <Plus size={12} strokeWidth={2.5} /> QUICK ADD {product.sizes?.[0] ? `· ${product.sizes[0]}` : ''}
               </button>
@@ -265,7 +265,7 @@ export default function ProductCard({ product, priority = false }) {
       <div className="pt-2 flex items-start justify-between gap-2">
         <div>
           <Link to={`/product/${product.slug}`} className="block">
-            <h3 className="text-[13px] font-medium tracking-wide leading-snug">{product.name}</h3>
+            <h3 className="text-sm font-medium tracking-wide leading-snug">{product.name}</h3>
           </Link>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="product-card-price font-display font-bold text-sm tracking-tight text-ink">{formatINR(product.price)}</span>
@@ -273,10 +273,10 @@ export default function ProductCard({ product, priority = false }) {
               <span className="text-[12px] text-smoke line-through">{formatINR(product.compareAt)}</span>
             )}
             {product.compareAt && (
-              <span className="text-[9px] font-semibold tracking-[0.08em] text-rust">20% OFF</span>
+              <span className="text-[11px] font-semibold tracking-[0.06em] text-rust">20% OFF</span>
             )}
           </div>
-          <p className="mt-1 text-[10px] font-medium tracking-wide text-smoke">Pre-order · Pay ₹499 now</p>
+          <p className="mt-1 text-xs font-medium tracking-wide text-smoke">Pre-order · Pay ₹499 now</p>
         </div>
         <div className="flex gap-1 pt-1">
           {(product.colors || []).map((c) => (

@@ -59,7 +59,7 @@ export default function AnnouncementMarquee() {
 
   return (
     <div
-      className="nlyk-marquee-viewport relative flex h-[34px] w-full select-none items-center overflow-hidden bg-[#A51E26] font-sans text-[11px] font-semibold uppercase leading-none tracking-[1.8px] text-paper md:h-[36px] md:text-[11.5px]"
+      className="nlyk-marquee-viewport relative flex h-[36px] w-full select-none items-center overflow-hidden bg-[#A51E26] font-sans text-xs font-semibold uppercase leading-none tracking-[1.4px] text-paper md:h-[36px] md:text-[11.5px]"
       data-testid="announcement-bar"
       role="region"
       aria-label="New Year offers and brand announcements"
@@ -70,7 +70,7 @@ export default function AnnouncementMarquee() {
       </div>
       <button
         type="button"
-        className="absolute right-0 z-10 h-full border-l border-paper/20 bg-[#861920] px-3 text-[9px] tracking-[0.12em] text-paper/90 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-paper"
+        className="absolute right-0 z-10 h-full border-l border-paper/20 bg-[#861920] px-3 text-[11px] tracking-[0.08em] text-paper/90 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-paper"
         aria-label={paused ? 'Resume announcements' : 'Pause announcements'}
         aria-pressed={paused}
         onClick={() => setPaused((current) => !current)}

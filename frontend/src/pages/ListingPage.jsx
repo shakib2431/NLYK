@@ -205,7 +205,7 @@ export default function ListingPage({ listingKey }) {
           <div className="relative z-10 h-full max-w-[1600px] mx-auto px-4 md:px-8 flex flex-col justify-between pt-6 sm:pt-8 pb-10 sm:pb-12 text-paper">
             {/* Top Bar inside Hero */}
             <div className="flex items-center justify-between">
-              <nav className="text-[10px] tracking-[0.25em] text-paper/70" aria-label="Breadcrumb">
+              <nav className="text-xs tracking-[0.2em] text-paper/70" aria-label="Breadcrumb">
                 <Link to="/" className="hover:text-paper transition-colors" data-testid="breadcrumb-home">
                   HOME
                 </Link>
@@ -214,7 +214,7 @@ export default function ListingPage({ listingKey }) {
               </nav>
 
               {cfg.hero.badge && (
-                <div className="inline-flex items-center gap-2 border border-paper/30 bg-ink/60 px-3.5 py-1 text-[10px] font-mono tracking-widest text-paper/90 uppercase">
+                <div className="inline-flex items-center gap-2 border border-paper/30 bg-ink/60 px-3.5 py-1 text-xs font-mono tracking-widest text-paper/90 uppercase">
                   <span className="w-1.5 h-1.5 bg-rust" />
                   {cfg.hero.badge}
                 </div>
@@ -225,7 +225,7 @@ export default function ListingPage({ listingKey }) {
             <div className="max-w-3xl">
               <Reveal y={20}>
                 {cfg.hero.tagline && (
-                  <p className="text-[11px] sm:text-xs tracking-[0.35em] text-paper/75 font-mono mb-2.5 uppercase flex items-center gap-2">
+                  <p className="text-xs sm:text-xs tracking-[0.28em] text-paper/75 font-mono mb-2.5 uppercase flex items-center gap-2">
                     <span className="inline-block w-4 h-px bg-paper/60" />
                     {cfg.hero.tagline}
                   </p>
@@ -234,7 +234,7 @@ export default function ListingPage({ listingKey }) {
                   {cfg.hero.headline || cfg.title}
                 </h1>
                 {cfg.hero.subhead && (
-                  <p className="mt-3.5 text-paper/85 text-xs sm:text-sm md:text-base max-w-xl font-sans leading-relaxed">
+                  <p className="mt-3.5 text-sm sm:text-sm md:text-base max-w-xl font-sans leading-relaxed">
                     {cfg.hero.subhead}
                   </p>
                 )}
@@ -244,7 +244,7 @@ export default function ListingPage({ listingKey }) {
                   <button
                     type="button"
                     onClick={scrollToCatalog}
-                    className="group inline-flex items-center gap-3 bg-paper text-ink px-8 py-3.5 text-xs tracking-[0.25em] font-bold uppercase hover:bg-neutral-200 transition-colors cursor-pointer active:scale-[0.99]"
+                    className="group inline-flex items-center gap-3 bg-paper text-ink px-8 py-3.5 text-[13px] sm:text-xs tracking-[0.2em] font-bold uppercase hover:bg-neutral-200 transition-colors cursor-pointer active:scale-[0.99]"
                   >
                     <span>{cfg.hero.cta || 'EXPLORE CATALOG'}</span>
                     <svg
@@ -268,7 +268,7 @@ export default function ListingPage({ listingKey }) {
         /* Fallback text banner for non-hero routes like /tees, /shirts, /all */
         <div className="px-4 md:px-8 max-w-[1600px] mx-auto pt-8 pb-2">
           {/* Breadcrumb */}
-          <nav className="text-[10px] tracking-[0.25em] text-smoke mb-6" aria-label="Breadcrumb">
+          <nav className="text-xs tracking-[0.2em] text-smoke mb-6" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-ink transition-colors" data-testid="breadcrumb-home">
               HOME
             </Link>
@@ -278,7 +278,7 @@ export default function ListingPage({ listingKey }) {
 
           {/* Header Banner */}
           <Reveal y={16}>
-            <p className="text-[11px] tracking-[0.3em] text-smoke mb-2 uppercase">{cfg?.kicker}</p>
+            <p className="text-xs tracking-[0.25em] text-smoke mb-2 uppercase">{cfg?.kicker}</p>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h1 className="font-display font-black uppercase tracking-tighter leading-[0.9] text-5xl md:text-7xl">
                 {cfg?.title}
@@ -308,7 +308,7 @@ export default function ListingPage({ listingKey }) {
                       setCats([pill.category]);
                     }
                   }}
-                  className={`px-4 sm:px-5 py-2 text-xs font-semibold tracking-wider whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                  className={`px-4 sm:px-5 py-2 text-[13px] sm:text-xs font-semibold tracking-wider whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                     isSelected
                       ? 'bg-ink text-paper shadow-sm ring-1 ring-ink'
                       : 'bg-white border border-line text-ink/80 hover:border-ink hover:text-ink hover:bg-neutral-50'
@@ -325,19 +325,19 @@ export default function ListingPage({ listingKey }) {
         <div className="flex items-center justify-between border-y border-line py-3.5">
           <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <span className="text-xs tracking-[0.2em] font-bold uppercase text-ink">
+              <span className="text-[13px] sm:text-xs tracking-[0.16em] font-bold uppercase text-ink">
                 {listingKey === 'all'
                   ? `THE FIRST DROP — ${firstDropPieceCount} EXCLUSIVE PIECES`
                   : cfg?.title}
               </span>
               {listingKey !== 'all' && (
-                <span className="text-[11px] tracking-[0.15em] font-mono text-smoke" data-testid="product-count">
+                <span className="text-xs tracking-[0.12em] font-mono text-smoke" data-testid="product-count">
                   ({filtered.length} {filtered.length === 1 ? 'PIECE' : 'PIECES'})
                 </span>
               )}
             </div>
             {listingKey === 'all' && (
-              <p className="text-[10px] sm:text-[11px] tracking-[0.08em] text-smoke">
+              <p className="text-xs sm:text-[11px] tracking-[0.08em] text-smoke">
                 FOUR DESIGNS. NO RE-RUNS. Limited releases. Pre-orders now open.
               </p>
             )}
@@ -347,7 +347,7 @@ export default function ListingPage({ listingKey }) {
             {activeFiltersCount > 0 && (
               <button
                 onClick={handleResetAll}
-                className="text-[10px] tracking-[0.15em] font-mono text-smoke hover:text-ink underline uppercase hidden sm:inline-block cursor-pointer mr-1"
+                className="text-xs tracking-[0.12em] font-mono text-smoke hover:text-ink underline uppercase hidden sm:inline-block cursor-pointer mr-1"
               >
                 CLEAR ALL ({activeFiltersCount})
               </button>
@@ -388,12 +388,12 @@ export default function ListingPage({ listingKey }) {
             <button
               data-testid="filter-drawer-btn"
               onClick={() => setDrawerOpen(true)}
-              className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase border border-line bg-white hover:border-ink hover:bg-neutral-50 px-4 py-2 transition-colors cursor-pointer"
+              className="flex items-center gap-2 text-[13px] sm:text-xs font-semibold tracking-wider uppercase border border-line bg-white hover:border-ink hover:bg-neutral-50 px-4 py-2 transition-colors cursor-pointer"
             >
               <SlidersHorizontal size={13} strokeWidth={2} />
               <span>Advanced Filters</span>
               {activeFiltersCount > 0 && (
-                <span className="h-4 w-4 rounded-full bg-ink text-paper text-[9px] flex items-center justify-center font-bold">
+                <span className="h-5 min-w-5 rounded-full bg-ink px-1 text-[11px] flex items-center justify-center font-bold">
                   {activeFiltersCount}
                 </span>
               )}
@@ -446,7 +446,7 @@ export default function ListingPage({ listingKey }) {
                       key={item.id}
                       className="flex items-center justify-center p-2.5 aspect-[3/4] bg-white border border-ink select-none"
                     >
-                      <span className="font-display font-extrabold uppercase text-[11px] sm:text-xs tracking-widest text-ink text-center leading-tight">
+                      <span className="font-display font-extrabold uppercase text-xs sm:text-xs tracking-wider text-ink text-center leading-tight">
                         {item.title}
                       </span>
                     </div>
@@ -468,10 +468,10 @@ export default function ListingPage({ listingKey }) {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-2 text-paper">
-                      <p className="text-[10px] font-bold uppercase tracking-tight truncate leading-tight">
+                      <p className="text-xs font-bold uppercase tracking-tight truncate leading-tight">
                         {p.name}
                       </p>
-                      <p className="text-[9px] font-mono text-paper/85 mt-0.5">
+                      <p className="text-[11px] font-mono text-paper/85 mt-0.5">
                         {formatINR(p.price)}
                       </p>
                     </div>
